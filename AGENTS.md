@@ -1,10 +1,13 @@
 # Agent instructions — anagen
 
-Work only in this repository. This is a static research map of hair-follicle
+Work only in this repository. This is a research map of hair-follicle
 and tooth regeneration. It is not medical or dental advice and not a stack.
 
-The live reader is GitHub Pages (`docs/` plus root `index.html`). Trial status
-was described as “as of August 2026.” Do not leave that sentence unchanged if you edit trial rows.
+There are two surfaces in this repository:
+- The live static GitHub Pages reader (`docs/` plus root `index.html`), which runs directly without a build step, account, or API keys.
+- The full local TanStack Start / Nitro app (`src/`, `vite.config.ts`).
+
+Trial status was described as “as of August 2026.” Do not leave that sentence unchanged if you edit trial rows.
 
 ## Do not
 
@@ -16,11 +19,12 @@ was described as “as of August 2026.” Do not leave that sentence unchanged i
 ## First commands
 
 ```bash
-npm install
+npm ci --include=dev --include=optional
 npm test
+npm run typecheck
 ```
 
-If `npm test` is not defined, run the project's existing check script if one exists (`npm run build` or the Pages static check). Do not add a heavy framework to force a test.
+Use `npm ci --include=dev --include=optional` for a clean, lockfile-faithful, platform-specific install. `npm run build` chains `npm run db:migrate`, so prefer `npm test`, `npm run typecheck`, or `npm run build:dev` when validating without database migrations (or static `docs/` checks for Pages-only work). Do not add a heavy framework to force a test.
 
 ## Improve, in this order
 
