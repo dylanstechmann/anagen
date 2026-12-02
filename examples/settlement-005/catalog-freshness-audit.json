@@ -1,0 +1,242 @@
+{
+  "as_of_date": "2026-12-02",
+  "atlas_opened_scopes": {
+    "baldScope": {
+      "card_count": 7,
+      "cross_card_reused_url_count": 5,
+      "cross_card_reused_urls": [
+        {
+          "occurrence_count": 2,
+          "url": "https://doi.org/10.1093/bjd/ljae365"
+        },
+        {
+          "occurrence_count": 2,
+          "url": "https://doi.org/10.1097/dss.0000000000004707"
+        },
+        {
+          "occurrence_count": 2,
+          "url": "https://jci.org/articles/view/44478"
+        },
+        {
+          "occurrence_count": 2,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3855115/"
+        },
+        {
+          "occurrence_count": 2,
+          "url": "https://www.frontiersin.org/articles/10.3389/fmed.2021.790597/full"
+        }
+      ],
+      "days_old": 20,
+      "days_until_staleness_boundary": 70,
+      "first_stale_date": "2027-02-11",
+      "geroscience_coupling_hits": [],
+      "invalid_url_count": 0,
+      "invalid_urls": [],
+      "missing_review_date_cards": [],
+      "placeholder_url_count": 0,
+      "review_dates": [
+        "2026-11-12"
+      ],
+      "review_state": "FRESH",
+      "scope_name": "baldScope",
+      "staleness_boundary_date": "2027-02-10",
+      "total_citation_occurrences": 25,
+      "unique_url_count": 20,
+      "unique_urls": [
+        "https://clinicaltrials.gov/study/NCT07819435",
+        "https://doi.org/10.1093/bjd/ljae365",
+        "https://doi.org/10.1097/dss.0000000000004707",
+        "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
+        "https://hairclone.me/newlook/hairclone-begins-clinical-testing/",
+        "https://jamanetwork.com/journals/jamadermatology/fullarticle/2822460",
+        "https://jcasonline.com/hair-transplant-practice-guidelines/",
+        "https://jci.org/articles/view/44478",
+        "https://pelagepharma.com/press-releases/pp405-awaken-trial-first-patient-dosed/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3855115/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6371726/",
+        "https://pubmed.ncbi.nlm.nih.gov/17507982/",
+        "https://pubmed.ncbi.nlm.nih.gov/8496421/",
+        "https://web.archive.org/web/20220614051142/https://www.fda.gov/news-events/press-announcements/fda-approves-first-systemic-treatment-alopecia-areata",
+        "https://www.fda.gov/drugs/development-approval-process-drugs/drug-trials-snapshots/litfulo",
+        "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-leqselvi",
+        "https://www.frontiersin.org/articles/10.3389/fmed.2021.790597/full",
+        "https://www.jaad.org/article/S0190-9622(24)02550-7/fulltext",
+        "https://www.nature.com/articles/s41586-020-2352-3",
+        "https://www.nejm.org/doi/full/10.1056/nejmoa2110343"
+      ],
+      "valid_unique_url_count": 20,
+      "within_card_duplicate_count": 0,
+      "within_card_duplicates": []
+    },
+    "regenScope": {
+      "card_count": 10,
+      "cross_card_reused_url_count": 0,
+      "cross_card_reused_urls": [],
+      "days_old": 20,
+      "days_until_staleness_boundary": 70,
+      "first_stale_date": "2027-02-11",
+      "geroscience_coupling_hits": [],
+      "invalid_url_count": 0,
+      "invalid_urls": [],
+      "missing_review_date_cards": [],
+      "placeholder_url_count": 0,
+      "review_dates": [
+        "2026-11-12"
+      ],
+      "review_state": "FRESH",
+      "scope_name": "regenScope",
+      "staleness_boundary_date": "2027-02-10",
+      "total_citation_occurrences": 31,
+      "unique_url_count": 31,
+      "unique_urls": [
+        "https://clinicaltrials.gov/study/NCT01286649",
+        "https://clinicaltrials.gov/study/NCT03491267",
+        "https://clinmedjournals.org/articles/ijdrt/journal-of-dermatology-research-and-therapy-ijdrt-11-131.php",
+        "https://doi.org/10.1097/dss.0000000000004707",
+        "https://hairclone.me/newlook/hairclone-begins-clinical-testing/",
+        "https://jcasonline.com/hair-transplant-practice-guidelines/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709086/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11725629/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12021125/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12266755/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12913381/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12960685/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6925069/",
+        "https://pubmed.ncbi.nlm.nih.gov/37118377/",
+        "https://pubmed.ncbi.nlm.nih.gov/39970235/",
+        "https://pubmed.ncbi.nlm.nih.gov/40042061/",
+        "https://pubmed.ncbi.nlm.nih.gov/40083946/",
+        "https://pubmed.ncbi.nlm.nih.gov/40570815/",
+        "https://pubmed.ncbi.nlm.nih.gov/41001936/",
+        "https://pubmed.ncbi.nlm.nih.gov/41664452/",
+        "https://pubmed.ncbi.nlm.nih.gov/41762869/",
+        "https://pubmed.ncbi.nlm.nih.gov/42501773/",
+        "https://pubmed.ncbi.nlm.nih.gov/42698274/",
+        "https://pubmed.ncbi.nlm.nih.gov/42903992/",
+        "https://pubmed.ncbi.nlm.nih.gov/42969371/",
+        "https://www.accessnewswire.com/newsroom/en/biotechnology/replicel-terminates-license-agreement-with-shiseido-678894",
+        "https://www.dnovobio.com/",
+        "https://www.mdpi.com/1420-3049/29/4/798",
+        "https://www.organ-tech.jp/en/business/hair_regeneration.html",
+        "https://www.stockwatch.com/News/Item/Z-C!RP-3652041/C/RP",
+        "https://www.thno.org/v15p2933.htm"
+      ],
+      "valid_unique_url_count": 31,
+      "within_card_duplicate_count": 0,
+      "within_card_duplicates": []
+    }
+  },
+  "atlas_pipeline_summary": {
+    "hair_pipeline_rows": 7,
+    "hair_pipeline_static_linked_rows": 2,
+    "hair_pipeline_unlinked_rows": 4,
+    "hair_pipeline_vdphl01_json_backed_rows": 1,
+    "invalid_url_count": 0,
+    "invalid_urls": [],
+    "note": "Unlinked pipeline rows render in docs/atlas.js as 'Unverified · no linked source is attached to this record.' No row or trial status is modified or fabricated by this offline audit.",
+    "static_pipeline_unique_url_count": 5,
+    "static_pipeline_unique_urls": [
+      "https://clinicaltrials.gov/study/NCT05910450",
+      "https://clinicaltrials.gov/study/NCT05914805",
+      "https://pubmed.ncbi.nlm.nih.gov/41762869/",
+      "https://www.cosmohealthconfidence.com/news/98958067-clascoterone-12-month-safety-results-ende",
+      "https://www.organ-tech.jp/en/business/hair_regeneration.html"
+    ],
+    "tooth_pipeline_rows": 5,
+    "tooth_pipeline_static_linked_rows": 0,
+    "tooth_pipeline_unlinked_rows": 5
+  },
+  "disclaimer": "AI-assisted personal hobby and learning offline catalog provenance and freshness audit for anagen (settlement-005). Zero network requests were executed. Validating HTTPS URL syntax, duplicate/placeholder hygiene, and review-date arithmetic does not verify live URL reachability, does not certify clinical claims, does not invent or upgrade trial phases, enrollments, durability, or regulatory approvals, and is NOT medical or dental advice. Decoupled from geroscience-compound-atlas.",
+  "generated_by": "node scripts/audit-catalog-freshness.mjs --as-of 2026-12-02 --out examples/settlement-005/catalog-freshness-audit.json",
+  "inputs": [
+    {
+      "bytes": 65942,
+      "path": "docs/atlas.js",
+      "sha256": "65f5bbecbd29b6483412342a90c4249ab15bbe2f99590aecb22e6af7d2ab4b43"
+    },
+    {
+      "bytes": 2134,
+      "path": "docs/data/trial-record.schema.json",
+      "sha256": "82327bdf3f9985aa916707654e83c0036e90bc6e849ab2e2156832ed8f8e64c1"
+    },
+    {
+      "bytes": 4234,
+      "path": "docs/data/vdphl01.json",
+      "sha256": "db30b06c1aa7af4251974de2c77db6feac702519f855b815fbe4f970dd1f1583"
+    },
+    {
+      "bytes": 2612,
+      "path": "docs/registry-check-2026-10-08.md",
+      "sha256": "0d8ef343fc6c7ca4f73332cb79d32e57a2cdb0dc7e3e3d88c017c64fc57203bb"
+    }
+  ],
+  "network_calls_made": 0,
+  "opened_url_summary": {
+    "bald_scope_citation_occurrences": 25,
+    "bald_scope_unique_urls": 20,
+    "distinct_url_count": 48,
+    "geroscience_coupling_hits": 0,
+    "invalid_url_count": 0,
+    "placeholder_url_count": 0,
+    "regen_scope_citation_occurrences": 31,
+    "regen_scope_unique_urls": 31,
+    "section_unique_url_sum": 51,
+    "shared_across_sections_count": 3,
+    "shared_across_sections_urls": [
+      "https://doi.org/10.1097/dss.0000000000004707",
+      "https://hairclone.me/newlook/hairclone-begins-clinical-testing/",
+      "https://jcasonline.com/hair-transplant-practice-guidelines/"
+    ],
+    "total_citation_occurrences": 56,
+    "within_card_duplicate_count": 0
+  },
+  "repo": "anagen",
+  "scenario_id": "settlement-005",
+  "schema": "anagen-catalog-freshness-audit/1",
+  "status": "PASS",
+  "trial_records_freshness": {
+    "as_of_date": "2026-12-02",
+    "fresh_count": 1,
+    "max_age_days": 90,
+    "record_count": 1,
+    "records": [
+      {
+        "days_old": 60,
+        "days_until_staleness_boundary": 30,
+        "duplicate_url_count": 0,
+        "duplicate_urls": [],
+        "first_stale_date": "2027-01-02",
+        "id": "vdphl01",
+        "invalid_registry_ids": [],
+        "invalid_url_count": 0,
+        "invalid_urls": [],
+        "max_age_days": 90,
+        "owner_review_status": "pending",
+        "reasons": [],
+        "recorded_status": "results-reported",
+        "registry_check_ref": "docs/registry-check-2026-10-08.md",
+        "registry_id_count": 2,
+        "review_date": "2026-10-03",
+        "source_count": 3,
+        "source_file": "docs/data/vdphl01.json",
+        "source_status": "sponsor-reported topline; no peer-reviewed report is linked in this record",
+        "staleness_boundary_date": "2027-01-01",
+        "state": "FRESH",
+        "unique_url_count": 5,
+        "unique_urls": [
+          "https://clinicaltrials.gov/study/NCT06724614",
+          "https://clinicaltrials.gov/study/NCT06972264",
+          "https://ir.veradermics.com/news-releases/news-release-details/veradermics-oral-vdphl01-achieved-early-consistent-and-robust",
+          "https://ir.veradermics.com/news-releases/news-release-details/veradermics-reports-second-quarter-2026-financial-results-and",
+          "https://ir.veradermics.com/static-files/11e390e1-936f-4c55-abad-ed8e2df25870"
+        ],
+        "upcoming_staleness_warning": true,
+        "warning_note": "Review date 2026-10-03 is 60 days old as of 2026-12-02 (FRESH against 90-day maxAgeDays) and reaches its 90-day staleness boundary on 2027-01-01 (becomes STALE on 2027-01-02); no trial phase, enrollment, or status is fabricated or upgraded offline.",
+        "warning_threshold_days": 30
+      }
+    ],
+    "stale_count": 0,
+    "unverified_count": 0,
+    "upcoming_staleness_warning_count": 1
+  }
+}
