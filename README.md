@@ -52,6 +52,16 @@ future, or impossible dates and incomplete source/milestone metadata report
 and does not certify external source availability or claim support. The legacy
 atlas entries do not yet have complete structured records.
 
+### Portfolio `settlement-004` contribution (synthetic operations & evidence map)
+
+An AI-assisted synthetic `operations-contribution/2` record for the cross-repository
+`settlement-004` operations and longevity wave (`zone_id: medical-research`, `capabilities: []`,
+`literature_evidence_only` links) lives in
+`examples/settlement-004/operations-contribution.json`, emitted deterministically by
+`scripts/emit-settlement-004.mjs`, validated by vendored `scripts/settlement_004_contract.py`, and
+documented in [docs/settlement-004.md](docs/settlement-004.md). It leaves the static atlas reader
+and trial rows untouched and makes no clinical, dental, or therapeutic readiness claim.
+
 ## GitHub Pages
 
 Enabled from branch `main`. Root `index.html` forwards to `docs/`, which is the phone-friendly atlas.
