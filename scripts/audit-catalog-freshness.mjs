@@ -15,7 +15,15 @@
  */
 
 import { createHash } from "node:crypto";
-import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -520,13 +528,13 @@ export function buildCatalogFreshnessAudit({
     compareCodePoints,
   );
 
-  const records =
-    trialRecords !== null
-      ? trialRecords
-      : repoRoot === REPO_ROOT
-        ? loadTrialRecords()
-        : [JSON.parse(readFileSync(join(repoRoot, "docs", "data", "vdphl01.json"), "utf8"))];
+  const trialDataDir = join(repoRoot, "docs", "data");
+  const records = trialRecords !== null ? trialRecords : loadTrialRecords(trialDataDir);
   const trialFreshness = auditTrialRecords(records, asOfDate);
+  const trialInputRelPaths = readdirSync(trialDataDir)
+    .filter((name) => name.endsWith(".json") && name !== "trial-record.schema.json")
+    .sort(compareCodePoints)
+    .map((name) => `docs/data/${name}`);
 
   const totalInvalidUrls =
     baldAudit.invalid_url_count +
@@ -575,7 +583,7 @@ export function buildCatalogFreshnessAudit({
     inputs: [
       fileProvenance(repoRoot, "docs/atlas.js"),
       fileProvenance(repoRoot, "docs/data/trial-record.schema.json"),
-      fileProvenance(repoRoot, "docs/data/vdphl01.json"),
+      ...trialInputRelPaths.map((relPath) => fileProvenance(repoRoot, relPath)),
       fileProvenance(repoRoot, "docs/registry-check-2026-10-08.md"),
     ],
     network_calls_made: 0,

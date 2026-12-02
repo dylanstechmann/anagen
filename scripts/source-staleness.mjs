@@ -72,11 +72,11 @@ export function buildStalenessReport(records, today = new Date()) {
   return { results, markdown: `${lines.join("\n")}\n` };
 }
 
-export function loadTrialRecords() {
-  return readdirSync(dataDir)
+export function loadTrialRecords(targetDataDir = dataDir) {
+  return readdirSync(targetDataDir)
     .filter((name) => name.endsWith(".json") && name !== "trial-record.schema.json")
     .sort()
-    .map((name) => JSON.parse(readFileSync(join(dataDir, name), "utf8")));
+    .map((name) => JSON.parse(readFileSync(join(targetDataDir, name), "utf8")));
 }
 
 function main() {

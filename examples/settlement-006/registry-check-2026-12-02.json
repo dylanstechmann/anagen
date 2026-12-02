@@ -1,0 +1,270 @@
+{
+  "api_base_url": "https://clinicaltrials.gov/api/v2/studies/",
+  "as_of_date": "2026-12-02",
+  "baseline_doc": {
+    "bytes": 2612,
+    "path": "docs/registry-check-2026-10-08.md",
+    "sha256": "0d8ef343fc6c7ca4f73332cb79d32e57a2cdb0dc7e3e3d88c017c64fc57203bb"
+  },
+  "checked_at_utc": "2026-12-02T21:21:46Z",
+  "disclaimer": "AI-assisted personal hobby and learning read-only ClinicalTrials.gov API v2 snapshot for anagen (settlement-006, checked on 2026-12-02). No rows in docs/index.html, docs/atlas.js, or docs/data/vdphl01.json were modified. Neither registry entries nor sponsor press releases are peer-reviewed clinical evidence, and nothing here is medical or dental advice or a treatment stack. Human owner review remains pending.",
+  "repo": "anagen",
+  "scenario_id": "settlement-006",
+  "schema": "anagen-clinicaltrials-v2-registry-check/1",
+  "static_pages_untouched": true,
+  "studies": [
+    {
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT05910450",
+      "baseline_2026_10_08": {
+        "enrollment_count": 703,
+        "enrollment_type": "ACTUAL",
+        "hasResults": false,
+        "lastUpdatePostDate": null,
+        "overallStatus": "COMPLETED",
+        "phases": [
+          "PHASE3"
+        ],
+        "stored_note": "SCALP-1 listed as completed in src/lib/data.ts (703 + 762 = 1,465 men)."
+      },
+      "briefTitle": "A Study to Evaluate the Efficacy and Safety of Clascoterone Solution in Treatment of Male Pattern Hair Loss",
+      "completionDateStruct": {
+        "date": "2026-01-26",
+        "type": "ACTUAL"
+      },
+      "diff_vs_2026_10_08": {
+        "changed_fields": [],
+        "enrollment_changed": false,
+        "last_update_changed": false,
+        "phases_changed": false,
+        "results_posted_changed": false,
+        "status_changed": false,
+        "summary": "Unchanged vs 2026-10-08 baseline (COMPLETED, phases=['PHASE3'], enrollment=703 ACTUAL, hasResults=False)."
+      },
+      "enrollmentInfo": {
+        "count": 703,
+        "type": "ACTUAL"
+      },
+      "fetch_error": null,
+      "fetched_at_utc": "2026-12-02T21:21:46Z",
+      "hasResults": false,
+      "http_status": 200,
+      "lastUpdatePostDateStruct": {
+        "date": "2026-06-08",
+        "type": "ACTUAL"
+      },
+      "nct_id": "NCT05910450",
+      "overallStatus": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primaryCompletionDateStruct": {
+        "date": "2026-01-26",
+        "type": "ACTUAL"
+      },
+      "program": "Clascoterone",
+      "response_bytes": 20944,
+      "response_sha256": "2104a786f08a565e47ded56ca9955892b1577a95e26d758ab912cf54cd761b1a",
+      "resultsFirstPostDateStruct": null,
+      "statusVerifiedDate": "2026-06",
+      "study_label": "SCALP-1",
+      "study_url": "https://clinicaltrials.gov/study/NCT05910450"
+    },
+    {
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT05914805",
+      "baseline_2026_10_08": {
+        "enrollment_count": 762,
+        "enrollment_type": "ACTUAL",
+        "hasResults": false,
+        "lastUpdatePostDate": null,
+        "overallStatus": "COMPLETED",
+        "phases": [
+          "PHASE3"
+        ],
+        "stored_note": "SCALP-2 listed as completed in src/lib/data.ts (703 + 762 = 1,465 men)."
+      },
+      "briefTitle": "A Study to Evaluate the Efficacy and Safety of Clascoterone Solution in Treatment of Male Pattern Hair Loss (SCALP2)",
+      "completionDateStruct": {
+        "date": "2025-07-16",
+        "type": "ACTUAL"
+      },
+      "diff_vs_2026_10_08": {
+        "changed_fields": [],
+        "enrollment_changed": false,
+        "last_update_changed": false,
+        "phases_changed": false,
+        "results_posted_changed": false,
+        "status_changed": false,
+        "summary": "Unchanged vs 2026-10-08 baseline (COMPLETED, phases=['PHASE3'], enrollment=762 ACTUAL, hasResults=False)."
+      },
+      "enrollmentInfo": {
+        "count": 762,
+        "type": "ACTUAL"
+      },
+      "fetch_error": null,
+      "fetched_at_utc": "2026-12-02T21:21:47Z",
+      "hasResults": false,
+      "http_status": 200,
+      "lastUpdatePostDateStruct": {
+        "date": "2025-12-22",
+        "type": "ACTUAL"
+      },
+      "nct_id": "NCT05914805",
+      "overallStatus": "COMPLETED",
+      "phases": [
+        "PHASE3"
+      ],
+      "primaryCompletionDateStruct": {
+        "date": "2025-07-16",
+        "type": "ACTUAL"
+      },
+      "program": "Clascoterone",
+      "response_bytes": 21624,
+      "response_sha256": "ced8344038400137511962be4ef8eccc79f04f7945a091efbd60f98fe898c8d0",
+      "resultsFirstPostDateStruct": null,
+      "statusVerifiedDate": "2025-12",
+      "study_label": "SCALP-2",
+      "study_url": "https://clinicaltrials.gov/study/NCT05914805"
+    },
+    {
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT06724614",
+      "baseline_2026_10_08": {
+        "enrollment_count": 480,
+        "enrollment_type": "ESTIMATED",
+        "hasResults": false,
+        "lastUpdatePostDate": "2025-11-06",
+        "overallStatus": "ACTIVE_NOT_RECRUITING",
+        "phases": [
+          "PHASE2",
+          "PHASE3"
+        ],
+        "stored_note": "docs/data/vdphl01.json stores sponsor-reported topline for 519 men; registry showed 480 estimated and no posted results."
+      },
+      "briefTitle": "Efficacy and Safety of VDPHL01 in Males With AGA",
+      "completionDateStruct": {
+        "date": "2026-09",
+        "type": "ESTIMATED"
+      },
+      "diff_vs_2026_10_08": {
+        "changed_fields": [],
+        "enrollment_changed": false,
+        "last_update_changed": false,
+        "phases_changed": false,
+        "results_posted_changed": false,
+        "status_changed": false,
+        "summary": "Unchanged vs 2026-10-08 baseline (ACTIVE_NOT_RECRUITING, phases=['PHASE2', 'PHASE3'], enrollment=480 ESTIMATED, hasResults=False). Estimated completion 2026-09 has passed without a registry update since 2025-11-06; no results posted."
+      },
+      "enrollmentInfo": {
+        "count": 480,
+        "type": "ESTIMATED"
+      },
+      "fetch_error": null,
+      "fetched_at_utc": "2026-12-02T21:21:47Z",
+      "hasResults": false,
+      "http_status": 200,
+      "lastUpdatePostDateStruct": {
+        "date": "2025-11-06",
+        "type": "ACTUAL"
+      },
+      "nct_id": "NCT06724614",
+      "overallStatus": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE2",
+        "PHASE3"
+      ],
+      "primaryCompletionDateStruct": {
+        "date": "2026-02",
+        "type": "ESTIMATED"
+      },
+      "program": "VDPHL01",
+      "response_bytes": 14463,
+      "response_sha256": "aa2c1418fc76f5789eb7481ff6a8936319417834ca51f0dc235029a8ac45224d",
+      "resultsFirstPostDateStruct": null,
+      "statusVerifiedDate": "2025-11",
+      "study_label": "Study 302",
+      "study_url": "https://clinicaltrials.gov/study/NCT06724614"
+    },
+    {
+      "api_url": "https://clinicaltrials.gov/api/v2/studies/NCT06972264",
+      "baseline_2026_10_08": {
+        "enrollment_count": 480,
+        "enrollment_type": "ESTIMATED",
+        "hasResults": false,
+        "lastUpdatePostDate": "2026-02-12",
+        "overallStatus": "ACTIVE_NOT_RECRUITING",
+        "phases": [
+          "PHASE3"
+        ],
+        "stored_note": "docs/data/vdphl01.json lists Study 304 as planned (readout anticipated in 2H26); registry showed ACTIVE_NOT_RECRUITING at 480 estimated and no posted results."
+      },
+      "briefTitle": "Safety and Efficacy of VDPHL01 in Males With AGA",
+      "completionDateStruct": {
+        "date": "2027-07",
+        "type": "ESTIMATED"
+      },
+      "diff_vs_2026_10_08": {
+        "changed_fields": [],
+        "enrollment_changed": false,
+        "last_update_changed": false,
+        "phases_changed": false,
+        "results_posted_changed": false,
+        "status_changed": false,
+        "summary": "Unchanged vs 2026-10-08 baseline (ACTIVE_NOT_RECRUITING, phases=['PHASE3'], enrollment=480 ESTIMATED, hasResults=False). Estimated primary completion is 2026-12 and estimated completion is 2027-07; last registry update remains 2026-02-12 with no results posted."
+      },
+      "enrollmentInfo": {
+        "count": 480,
+        "type": "ESTIMATED"
+      },
+      "fetch_error": null,
+      "fetched_at_utc": "2026-12-02T21:21:47Z",
+      "hasResults": false,
+      "http_status": 200,
+      "lastUpdatePostDateStruct": {
+        "date": "2026-02-12",
+        "type": "ACTUAL"
+      },
+      "nct_id": "NCT06972264",
+      "overallStatus": "ACTIVE_NOT_RECRUITING",
+      "phases": [
+        "PHASE3"
+      ],
+      "primaryCompletionDateStruct": {
+        "date": "2026-12",
+        "type": "ESTIMATED"
+      },
+      "program": "VDPHL01",
+      "response_bytes": 14250,
+      "response_sha256": "d3a65903ff9c03a3493a1e2c7c8cf49f1c90323dea81c14c7aa797f3119ff0a1",
+      "resultsFirstPostDateStruct": null,
+      "statusVerifiedDate": "2026-02",
+      "study_label": "Study 304",
+      "study_url": "https://clinicaltrials.gov/study/NCT06972264"
+    }
+  ],
+  "summary": {
+    "fetch_error_count": 0,
+    "http_200_count": 4,
+    "results_posted_count": 0,
+    "studies_checked": 4,
+    "studies_with_changes_vs_2026_10_08": 0,
+    "vdphl01_days_until_staleness_boundary": 30,
+    "vdphl01_staleness_boundary_date": "2027-01-01"
+  },
+  "vdphl01_record_pin": {
+    "bytes": 4234,
+    "path": "docs/data/vdphl01.json",
+    "sha256": "db30b06c1aa7af4251974de2c77db6feac702519f855b815fbe4f970dd1f1583"
+  },
+  "vdphl01_staleness_countdown": {
+    "as_of_date": "2026-12-02",
+    "days_old": 60,
+    "days_until_staleness_boundary": 30,
+    "first_stale_date": "2027-01-02",
+    "max_age_days": 90,
+    "record_id": "vdphl01",
+    "record_path": "docs/data/vdphl01.json",
+    "review_date": "2026-10-03",
+    "staleness_boundary_date": "2027-01-01",
+    "state": "FRESH",
+    "upcoming_staleness_warning": true
+  }
+}

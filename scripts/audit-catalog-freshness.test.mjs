@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+
+import { loadTrialRecords } from "./source-staleness.mjs";
 
 import {
   AUDIT_SCHEMA,
@@ -194,4 +197,59 @@ test("CLI parser accepts valid flags and rejects malformed dates or unknown flag
   assert.throws(() => parseCliArgs(["--as-of"]), /requires a YYYY-MM-DD date argument/);
   assert.throws(() => parseCliArgs(["--out"]), /requires a path argument/);
   assert.throws(() => parseCliArgs(["--bogus"]), /unknown argument/);
+});
+
+test("loadTrialRecords(targetDataDir) and buildCatalogFreshnessAudit handle multi-record temp roots", () => {
+  const tempRoot = mkdtempSync(join(tmpdir(), "anagen-multi-record-audit-"));
+  try {
+    const tempDocs = join(tempRoot, "docs");
+    const tempData = join(tempDocs, "data");
+    mkdirSync(tempData, { recursive: true });
+
+    copyFileSync(join(root, "docs", "atlas.js"), join(tempDocs, "atlas.js"));
+    copyFileSync(
+      join(root, "docs", "registry-check-2026-10-08.md"),
+      join(tempDocs, "registry-check-2026-10-08.md"),
+    );
+    copyFileSync(
+      join(root, "docs", "data", "trial-record.schema.json"),
+      join(tempData, "trial-record.schema.json"),
+    );
+    copyFileSync(join(root, "docs", "data", "vdphl01.json"), join(tempData, "vdphl01.json"));
+
+    const secondRecord = JSON.parse(readFileSync(join(root, "docs", "data", "vdphl01.json"), "utf8"));
+    secondRecord.id = "synthetic-follow-on";
+    secondRecord.name = "Synthetic Follow-On Trial";
+    secondRecord.review.date = "2026-08-15";
+    writeFileSync(
+      join(tempData, "synthetic-follow-on.json"),
+      `${JSON.stringify(secondRecord, null, 2)}\n`,
+      "utf8",
+    );
+
+    const loaded = loadTrialRecords(tempData);
+    assert.deepEqual(
+      loaded.map((r) => r.id),
+      ["synthetic-follow-on", "vdphl01"],
+    );
+
+    const audit = buildCatalogFreshnessAudit({ repoRoot: tempRoot, asOfDate: "2026-12-02" });
+    assert.equal(audit.trial_records_freshness.record_count, 2);
+    assert.equal(audit.trial_records_freshness.fresh_count, 1);
+    assert.equal(audit.trial_records_freshness.stale_count, 1);
+    assert.equal(audit.trial_records_freshness.unverified_count, 0);
+    assert.equal(audit.status, "STALE");
+
+    const byId = new Map(audit.trial_records_freshness.records.map((r) => [r.id, r]));
+    assert.equal(byId.get("synthetic-follow-on")?.state, "STALE");
+    assert.equal(byId.get("synthetic-follow-on")?.days_old, 109);
+    assert.equal(byId.get("vdphl01")?.state, "FRESH");
+    assert.equal(byId.get("vdphl01")?.days_until_staleness_boundary, 30);
+
+    const inputPaths = audit.inputs.map((item) => item.path);
+    assert.ok(inputPaths.includes("docs/data/synthetic-follow-on.json"));
+    assert.ok(inputPaths.includes("docs/data/vdphl01.json"));
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
 });
