@@ -1,0 +1,545 @@
+{
+  "as_of_date": "2026-12-02",
+  "atlas_section_audit": {
+    "baldScope": {
+      "counts_by_review_date": {
+        "2026-11-12": 7
+      },
+      "days_old_oldest": 20,
+      "days_until_staleness_boundary_oldest": 70,
+      "entry_count": 7,
+      "first_stale_date_oldest": "2027-02-11",
+      "oldest_review_date": "2026-11-12",
+      "review_dates": [
+        "2026-11-12"
+      ],
+      "section": "baldScope",
+      "staleness_boundary_date_oldest": "2027-02-10"
+    },
+    "hairCompareTrials": {
+      "counts_by_review_date": {
+        "2026-09-28": 6,
+        "2026-10-03": 1
+      },
+      "days_old_oldest": 65,
+      "days_until_staleness_boundary_oldest": 25,
+      "entry_count": 7,
+      "first_stale_date_oldest": "2026-12-28",
+      "oldest_review_date": "2026-09-28",
+      "review_dates": [
+        "2026-09-28",
+        "2026-10-03"
+      ],
+      "section": "hairCompareTrials",
+      "staleness_boundary_date_oldest": "2026-12-27"
+    },
+    "pipeline": {
+      "counts_by_review_date": {
+        "2026-09-28": 5,
+        "2026-10-03": 1,
+        "2026-11-12": 1
+      },
+      "days_old_oldest": 65,
+      "days_until_staleness_boundary_oldest": 25,
+      "entry_count": 7,
+      "first_stale_date_oldest": "2026-12-28",
+      "oldest_review_date": "2026-09-28",
+      "review_dates": [
+        "2026-09-28",
+        "2026-10-03",
+        "2026-11-12"
+      ],
+      "section": "pipeline",
+      "staleness_boundary_date_oldest": "2026-12-27"
+    },
+    "regenScope": {
+      "counts_by_review_date": {
+        "2026-11-12": 10
+      },
+      "days_old_oldest": 20,
+      "days_until_staleness_boundary_oldest": 70,
+      "entry_count": 10,
+      "first_stale_date_oldest": "2027-02-11",
+      "oldest_review_date": "2026-11-12",
+      "review_dates": [
+        "2026-11-12"
+      ],
+      "section": "regenScope",
+      "staleness_boundary_date_oldest": "2027-02-10"
+    },
+    "toothCompareTrials": {
+      "counts_by_review_date": {
+        "2026-09-28": 5
+      },
+      "days_old_oldest": 65,
+      "days_until_staleness_boundary_oldest": 25,
+      "entry_count": 5,
+      "first_stale_date_oldest": "2026-12-28",
+      "oldest_review_date": "2026-09-28",
+      "review_dates": [
+        "2026-09-28"
+      ],
+      "section": "toothCompareTrials",
+      "staleness_boundary_date_oldest": "2026-12-27"
+    },
+    "toothPipe": {
+      "counts_by_review_date": {
+        "2026-09-28": 5
+      },
+      "days_old_oldest": 65,
+      "days_until_staleness_boundary_oldest": 25,
+      "entry_count": 5,
+      "first_stale_date_oldest": "2026-12-28",
+      "oldest_review_date": "2026-09-28",
+      "review_dates": [
+        "2026-09-28"
+      ],
+      "section": "toothPipe",
+      "staleness_boundary_date_oldest": "2026-12-27"
+    }
+  },
+  "authorizing": false,
+  "candidate_preflight_commands": [
+    "node scripts/review-refresh-checklist.mjs --validate-candidate docs/data/vdphl01.json --as-of 2026-12-02",
+    "node scripts/review-refresh-checklist.mjs --validate-candidate /path/to/candidate-vdphl01.json --as-of 2026-12-20",
+    "SOURCE_STALENESS_AS_OF=2027-01-01 node scripts/source-staleness.mjs"
+  ],
+  "disclaimer": "AI-assisted personal hobby and learning pre-2027 owner review refresh checklist for anagen (settlement-007). Strictly read-only against docs/index.html, docs/atlas.js, docs/data/vdphl01.json, and docs/data/trial-record.schema.json with zero network calls. Research map of hair-follicle and tooth mini-organ regeneration only; NOT medical or dental advice and not a treatment stack. Human owner verification is required before any docs/ edit. Standalone repository scope with zero external compound-atlas coupling.",
+  "generated_by": "node scripts/review-refresh-checklist.mjs --emit --as-of 2026-12-02 --out examples/settlement-007/owner-review-refresh-checklist.json",
+  "human_owner_approval_required": true,
+  "max_age_days": 90,
+  "network_calls_made": 0,
+  "pinned_inputs": [
+    {
+      "bytes": 65942,
+      "path": "docs/atlas.js",
+      "sha256": "65f5bbecbd29b6483412342a90c4249ab15bbe2f99590aecb22e6af7d2ab4b43"
+    },
+    {
+      "bytes": 2134,
+      "path": "docs/data/trial-record.schema.json",
+      "sha256": "82327bdf3f9985aa916707654e83c0036e90bc6e849ab2e2156832ed8f8e64c1"
+    },
+    {
+      "bytes": 4234,
+      "path": "docs/data/vdphl01.json",
+      "sha256": "db30b06c1aa7af4251974de2c77db6feac702519f855b815fbe4f970dd1f1583"
+    },
+    {
+      "bytes": 9831,
+      "path": "examples/settlement-006/registry-check-2026-12-02.json",
+      "sha256": "13a92dac5a70e0f3f933f98115671deee5a655accdad59e5d2a2b2958ed0d234"
+    }
+  ],
+  "registry_pre_edit_checks": [
+    {
+      "completion_date": "2026-01-26",
+      "deadline_id": "atlas-2026-09-28-static-cards",
+      "enrollment_count": 703,
+      "enrollment_type": "ACTUAL",
+      "has_results": false,
+      "last_checked_utc": "2026-12-02T21:21:46Z",
+      "last_update_post_date": "2026-06-08",
+      "nct_id": "NCT05910450",
+      "overall_status": "COMPLETED",
+      "owner_pre_edit_checks": [
+        "Confirm whether ClinicalTrials.gov v2 posted SCALP-1 study results (hasResults was false on 2026-12-02; lastUpdatePostDate 2026-06-08; COMPLETED, n=703 ACTUAL).",
+        "Inspect Cosmo Pharmaceuticals primary regulatory filing announcements before updating Clascoterone 5% review dates in docs/atlas.js (pipeline & hairCompareTrials reviewed 2026-09-28; 90-day boundary 2026-12-27).",
+        "Preserve non-approval framing unless an official FDA/EMA approval letter is directly verified by the human owner."
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2026-01-26",
+      "program": "Clascoterone",
+      "snapshot_response_sha256": "2104a786f08a565e47ded56ca9955892b1577a95e26d758ab912cf54cd761b1a",
+      "study_label": "SCALP-1",
+      "study_url": "https://clinicaltrials.gov/study/NCT05910450",
+      "target_file": "docs/atlas.js",
+      "target_sections": [
+        "pipeline",
+        "hairCompareTrials"
+      ]
+    },
+    {
+      "completion_date": "2025-07-16",
+      "deadline_id": "atlas-2026-09-28-static-cards",
+      "enrollment_count": 762,
+      "enrollment_type": "ACTUAL",
+      "has_results": false,
+      "last_checked_utc": "2026-12-02T21:21:47Z",
+      "last_update_post_date": "2025-12-22",
+      "nct_id": "NCT05914805",
+      "overall_status": "COMPLETED",
+      "owner_pre_edit_checks": [
+        "Confirm whether ClinicalTrials.gov v2 posted SCALP-2 study results (hasResults was false on 2026-12-02; lastUpdatePostDate 2025-12-22; COMPLETED, n=762 ACTUAL).",
+        "Cross-check pooled SCALP-1 + SCALP-2 (n=1,465 men) wording and 12-month safety extension links before refreshing the 2026-09-28 review stamps in docs/atlas.js ahead of 2026-12-27.",
+        "Keep sponsor press releases distinct from peer-reviewed publication status."
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2025-07-16",
+      "program": "Clascoterone",
+      "snapshot_response_sha256": "ced8344038400137511962be4ef8eccc79f04f7945a091efbd60f98fe898c8d0",
+      "study_label": "SCALP-2",
+      "study_url": "https://clinicaltrials.gov/study/NCT05914805",
+      "target_file": "docs/atlas.js",
+      "target_sections": [
+        "pipeline",
+        "hairCompareTrials"
+      ]
+    },
+    {
+      "completion_date": "2026-09",
+      "deadline_id": "vdphl01-2026-10-03-trial-record",
+      "enrollment_count": 480,
+      "enrollment_type": "ESTIMATED",
+      "has_results": false,
+      "last_checked_utc": "2026-12-02T21:21:47Z",
+      "last_update_post_date": "2025-11-06",
+      "nct_id": "NCT06724614",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "owner_pre_edit_checks": [
+        "Re-query ClinicalTrials.gov v2 for Study 302 (estimated completion 2026-09 passed with lastUpdatePostDate still 2025-11-06; ACTIVE_NOT_RECRUITING, n=480 ESTIMATED vs sponsor topline n=519; hasResults=false on 2026-12-02).",
+        "Keep co-primary objective hair-count (+30.3/+33.0 vs +7.3 hairs/cm2) and co-primary AAIRS (48.4%/62.9% vs 13.4%) strictly separated from secondary patient-reported any-improvement (79.3%/86.0% vs 35.6%).",
+        "Run `node scripts/review-refresh-checklist.mjs --validate-candidate <CANDIDATE_JSON> --as-of <YYYY-MM-DD>` before replacing docs/data/vdphl01.json ahead of the 2027-01-01 90-day staleness boundary."
+      ],
+      "phases": [
+        "PHASE2",
+        "PHASE3"
+      ],
+      "primary_completion_date": "2026-02",
+      "program": "VDPHL01",
+      "snapshot_response_sha256": "aa2c1418fc76f5789eb7481ff6a8936319417834ca51f0dc235029a8ac45224d",
+      "study_label": "Study 302",
+      "study_url": "https://clinicaltrials.gov/study/NCT06724614",
+      "target_file": "docs/data/vdphl01.json",
+      "target_sections": [
+        "docs/data/vdphl01.json",
+        "pipeline (dynamic)",
+        "hairCompareTrials (dynamic)"
+      ]
+    },
+    {
+      "completion_date": "2027-07",
+      "deadline_id": "vdphl01-2026-10-03-trial-record",
+      "enrollment_count": 480,
+      "enrollment_type": "ESTIMATED",
+      "has_results": false,
+      "last_checked_utc": "2026-12-02T21:21:47Z",
+      "last_update_post_date": "2026-02-12",
+      "nct_id": "NCT06972264",
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "owner_pre_edit_checks": [
+        "Re-query ClinicalTrials.gov v2 for confirmatory Phase 3 Study 304 (estimated primaryCompletion 2026-12, estimated completion 2027-07, lastUpdatePostDate 2026-02-12, ACTIVE_NOT_RECRUITING, n=480 ESTIMATED, hasResults=false on 2026-12-02).",
+        "If Veradermics posts a Study 304 topline release or peer-reviewed paper before 2027-01-01, add the primary HTTPS URL and exact sourceDate <= review.date <= asOf in a candidate JSON and validate offline first.",
+        "Do not upgrade Study 304 from status='planned' or claim durability/approval without verified primary evidence."
+      ],
+      "phases": [
+        "PHASE3"
+      ],
+      "primary_completion_date": "2026-12",
+      "program": "VDPHL01",
+      "snapshot_response_sha256": "d3a65903ff9c03a3493a1e2c7c8cf49f1c90323dea81c14c7aa797f3119ff0a1",
+      "study_label": "Study 304",
+      "study_url": "https://clinicaltrials.gov/study/NCT06972264",
+      "target_file": "docs/data/vdphl01.json",
+      "target_sections": [
+        "docs/data/vdphl01.json",
+        "pipeline (dynamic)",
+        "hairCompareTrials (dynamic)"
+      ]
+    }
+  ],
+  "repo": "anagen",
+  "scenario_id": "settlement-007",
+  "schema": "anagen-owner-review-refresh-checklist/1",
+  "static_pages_untouched": true,
+  "summary": {
+    "atlas_2026_09_28_days_remaining": 25,
+    "atlas_2026_09_28_entry_count": 21,
+    "atlas_2026_09_28_staleness_boundary_date": "2026-12-27",
+    "atlas_2026_11_12_days_remaining": 70,
+    "atlas_2026_11_12_entry_count": 18,
+    "atlas_2026_11_12_staleness_boundary_date": "2027-02-10",
+    "earliest_days_remaining": 25,
+    "earliest_staleness_boundary_date": "2026-12-27",
+    "imminent_deadlines_within_30_days": 2,
+    "registry_studies_tracked": 4,
+    "static_pages_untouched": true,
+    "vdphl01_days_remaining": 30,
+    "vdphl01_staleness_boundary_date": "2027-01-01"
+  },
+  "upcoming_deadlines": [
+    {
+      "affected_file": "docs/atlas.js",
+      "days_old": 65,
+      "days_until_staleness_boundary": 25,
+      "deadline_id": "atlas-2026-09-28-static-cards",
+      "entries": [
+        {
+          "review_date": "2026-09-28",
+          "section": "hairCompareTrials",
+          "title": "Clascoterone 5%"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "hairCompareTrials",
+          "title": "PP405"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "hairCompareTrials",
+          "title": "Follicle Germ Reconstitution"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "hairCompareTrials",
+          "title": "HMI-115"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "hairCompareTrials",
+          "title": "Wound-Induced Hair Neogenesis (WIHN)"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "hairCompareTrials",
+          "title": "iPSC Follicle Organoids"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "pipeline",
+          "title": "Clascoterone 5%"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "pipeline",
+          "title": "PP405"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "pipeline",
+          "title": "HMI-115"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "pipeline",
+          "title": "Wound-induced neogenesis"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "pipeline",
+          "title": "iPSC follicle organoids"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothCompareTrials",
+          "title": "TRG035 (Anti-USAG-1)"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothCompareTrials",
+          "title": "Bioengineered Tooth Germ"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothCompareTrials",
+          "title": "Autologous PDL Cell Sheets"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothCompareTrials",
+          "title": "REGROTH (rhFGF-2 0.3%)"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothCompareTrials",
+          "title": "iPSC Tooth Organoids"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothPipe",
+          "title": "TRG035 - anti-USAG-1"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothPipe",
+          "title": "Bioengineered tooth germ"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothPipe",
+          "title": "Autologous PDL cell sheets"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothPipe",
+          "title": "FGF-2 (trafermin, REGROTH)"
+        },
+        {
+          "review_date": "2026-09-28",
+          "section": "toothPipe",
+          "title": "iPSC tooth organoids"
+        }
+      ],
+      "entry_count": 21,
+      "first_stale_date": "2026-12-28",
+      "note": "21 static entries in docs/atlas.js (5 hair pipeline rows, 6 hairCompareTrials cards, 5 toothPipe rows, 5 toothCompareTrials cards — including Clascoterone 5% referencing NCT05910450 and NCT05914805) carry 2026-09-28 review stamps and reach their 90-day staleness boundary on 2026-12-27 (25 days remaining as of 2026-12-02; STALE on 2026-12-28). Note that opened-source baldScope (7 cards) and regenScope (10 cards) in docs/atlas.js were already refreshed to 2026-11-12 (boundary 2027-02-10, 70 days remaining).",
+      "registry_ids": [
+        "NCT05910450",
+        "NCT05914805"
+      ],
+      "review_date": "2026-09-28",
+      "sections": {
+        "hairCompareTrials": 6,
+        "pipeline": 5,
+        "toothCompareTrials": 5,
+        "toothPipe": 5
+      },
+      "staleness_boundary_date": "2026-12-27",
+      "state": "FRESH",
+      "urgency": "imminent_within_30_days"
+    },
+    {
+      "affected_file": "docs/data/vdphl01.json",
+      "also_rendered_in": [
+        "docs/atlas.js#pipeline",
+        "docs/atlas.js#hairCompareTrials"
+      ],
+      "current_preflight_status": "VALID",
+      "days_old": 60,
+      "days_until_staleness_boundary": 30,
+      "deadline_id": "vdphl01-2026-10-03-trial-record",
+      "entry_count": 1,
+      "first_stale_date": "2027-01-02",
+      "note": "Canonical trial record docs/data/vdphl01.json (reviewed 2026-10-03) reaches its 90-day staleness boundary on 2027-01-01 (30 days remaining as of 2026-12-02; STALE starting 2027-01-02 via scripts/source-staleness.mjs). Owner must inspect NCT06724614, NCT06972264, and primary sponsor releases and validate any candidate JSON with --validate-candidate before modifying docs/data/vdphl01.json.",
+      "record_id": "vdphl01",
+      "registry_ids": [
+        "NCT06724614",
+        "NCT06972264"
+      ],
+      "review_date": "2026-10-03",
+      "staleness_boundary_date": "2027-01-01",
+      "state": "FRESH",
+      "urgency": "imminent_within_30_days"
+    },
+    {
+      "affected_file": "docs/atlas.js",
+      "days_old": 20,
+      "days_until_staleness_boundary": 70,
+      "deadline_id": "atlas-2026-11-12-opened-scope-cards",
+      "entries": [
+        {
+          "review_date": "2026-11-12",
+          "section": "baldScope",
+          "title": "One bare scalp, three different diseases"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "baldScope",
+          "title": "Immune-driven total loss has approved JAK inhibitors"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "baldScope",
+          "title": "Dormant, depleted, but not all gone"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "baldScope",
+          "title": "Transplant is supply-to-demand math, and supply is small"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "baldScope",
+          "title": "Scarring leaves nothing to revive"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "baldScope",
+          "title": "Regeneration is in the lab and early trials, not the clinic"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "baldScope",
+          "title": "What nobody can promise"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "pipeline",
+          "title": "Follicle germ reconstitution"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "Regeneration is five terms, not one breakthrough"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "2025: printed skin made follicles and visible shafts"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "1,450 spheres a batch gave 171 follicles"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "A third mesenchymal cell enables full-size cycling follicles — in mice"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "Human cells form pegs and spheroids, not mature follicles"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "HairClone, RepliCel, dNovo: programs, not results"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "Mouse WIHN does not yet cross to humans"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "Aging cells can be cleared, but the human leap is unmade"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "Reprogramming, NAD+ and mTOR: mouse and cell evidence"
+        },
+        {
+          "review_date": "2026-11-12",
+          "section": "regenScope",
+          "title": "Forever hair has no human proof of concept"
+        }
+      ],
+      "entry_count": 18,
+      "first_stale_date": "2027-02-11",
+      "note": "18 opened-source entries in docs/atlas.js (7 baldScope cards, 10 regenScope cards, and 1 hair pipeline row for Follicle germ reconstitution) carry 2026-11-12 stamps and stay FRESH until 2027-02-10 (70 days remaining as of 2026-12-02; STALE on 2027-02-11).",
+      "registry_ids": [
+        "NCT01286649",
+        "NCT03491267",
+        "NCT07819435"
+      ],
+      "review_date": "2026-11-12",
+      "sections": {
+        "baldScope": 7,
+        "pipeline": 1,
+        "regenScope": 10
+      },
+      "staleness_boundary_date": "2027-02-10",
+      "state": "FRESH",
+      "urgency": "monitor_later"
+    }
+  ],
+  "warning_threshold_days": 30
+}
