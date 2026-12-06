@@ -62,6 +62,10 @@ An AI-assisted synthetic `operations-contribution/2` record for the cross-reposi
 documented in [docs/settlement-004.md](docs/settlement-004.md). It leaves the static atlas reader
 and trial rows untouched and makes no clinical, dental, or therapeutic readiness claim.
 
+### Related CRISPR & base-editing reference (link-only)
+
+For general CRISPR, DNA base-editing, epigenetic (`CRISPRi`/`CRISPRa`), and RNA-editing trade-offs relevant to androgenetic alopecia (`AR`, `SRD5A2`, Wnt inhibitors `DKK1`/`SFRP1`) and ex vivo engineered dermal papilla / follicle germs, see the sibling [`base-editing-hub` balding & hair-follicles guide](https://github.com/dylanstechmann/base-editing-hub/blob/main/applications/balding-and-hair-follicles.md). Link-only reference; adds no atlas rows or clinical claims.
+
 ## GitHub Pages
 
 Enabled from branch `main`. Root `index.html` forwards to `docs/`, which is the phone-friendly atlas.
