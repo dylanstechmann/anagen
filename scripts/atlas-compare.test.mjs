@@ -948,6 +948,52 @@ test("ABS-201 record keeps sponsor-reported interim data apart from recruiting r
   assert.equal(abs201.review.date, "2026-12-28");
 });
 
+test("PP405 record keeps completed Phase 2a results separate from recruiting male and female trials", () => {
+  assert.equal(pp405.status, "recruiting");
+  assert.deepEqual(
+    pp405.milestones.map(({ study, phase, status, sourceDate }) => [
+      study,
+      phase,
+      status,
+      sourceDate,
+    ]),
+    [
+      ["Phase 2a", "Phase 2", "completed", "2026-10-21"],
+      ["AWAKEN", "Phase 2/3", "recruiting", "2026-12-09"],
+      ["AWAKENING", "Phase 2", "recruiting", "2026-12-17"],
+    ],
+  );
+  assert.deepEqual(
+    pp405.registryIds.map(({ study, id }) => [study, id]),
+    [
+      ["AWAKEN", "NCT07819435"],
+      ["AWAKENING", "NCT07907783"],
+      ["Phase 2a", "NCT06393452"],
+    ],
+  );
+  for (const { sourceDate } of pp405.milestones) {
+    assert.ok(pp405.review.sources.some((source) => source.sourceDate === sourceDate));
+  }
+  for (const source of pp405.review.sources) {
+    assert.ok(source.label);
+    assert.equal(new URL(source.url).protocol, "https:");
+    assert.ok(source.sourceDate);
+  }
+  assert.equal(pp405.outcomes.phase2a.n, 78);
+  assert.equal(pp405.outcomes.phase2a.registryResultsFirstPosted, "2026-09-22");
+  assert.match(pp405.outcomes.phase2a.note, /safety measures/);
+  assert.equal(pp405.outcomes.awaken.targetN, 600);
+  assert.equal(pp405.outcomes.awakening.targetN, 200);
+  assert.equal(pp405.outcomes.awaken.registryStatus, "recruiting");
+  assert.equal(pp405.outcomes.awakening.registryStatus, "recruiting");
+  assert.match(pp405.signal, /results posted on ClinicalTrials\.gov since 2026-09-22/);
+  assert.match(pp405.signal, /Neither recruiting trial posts results/);
+  assert.match(pp405.sourceStatus, /no results posted/);
+  assert.match(pp405.sourceStatus, /no peer-reviewed/);
+  assert.equal(pp405.review.date, "2026-12-28");
+  assert.doesNotMatch(js, /Phase 2a complete; AWAKEN/);
+});
+
 test("Pages show Clascoterone and VDPHL01 results and sources only after their shared records load", async () => {
   const { doc } = bootAtlas({ fetchImpl: recordFetch() });
   const compare = doc.getElementById("hair-compare");

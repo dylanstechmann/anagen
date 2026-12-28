@@ -3,59 +3,104 @@
   "name": "PP405",
   "sponsor": "Pelage Pharmaceuticals / UCLA",
   "org": "Pelage Pharmaceuticals (UCLA lineage)",
-  "phase": "Phase 2a complete; AWAKEN Phase 2/3 recruiting (~600 men, Norwood IV–V)",
-  "year": "2025–2026",
+  "phase": "Phase 2a completed with registry results posted; AWAKEN Phase 2/3 recruiting (~600 men); AWAKENING Phase 2 recruiting (~200 women)",
+  "year": "2024–2028",
   "mechanism": "Topical mitochondrial pyruvate carrier inhibitor. Hair-follicle stem cells run a metabolic switch; forcing lactate production is the published reactivation thesis aimed at dormant bulge stem cells rather than androgens.",
-  "signal": "Phase 2a (78 subjects, 0.05% gel for 4 weeks) met primary safety with no systemic absorption detected and reported early density increases at week 8. AWAKEN Phase 2/3 (NCT07819435, ~600 men, Norwood IV–V) dosed its first patient in October 2026; AWAKEN explicitly enrolls Norwood IV–V, not completely bald scalps.",
-  "why": "If the dormant-organ model holds, this tests rescue of follicles current anti-androgens leave behind. Early Phase 2a dosing was short; AWAKEN confirmatory efficacy data are not yet reported.",
+  "signal": "Phase 2a (NCT06393452; 78 adults, 0.05% gel for 28 days of blinded treatment) is completed and has results posted on ClinicalTrials.gov since 2026-09-22; the registry primary outcomes are safety measures, and the sponsor's early week-8 density signal remains company-reported. AWAKEN Phase 2/3 (NCT07819435; ~600 men, Norwood IV–V) started 2026-09-21 and is recruiting, with the sponsor reporting first dosing in October 2026. AWAKENING Phase 2 (NCT07907783; ~200 women, 1:1 PP405 0.05% gel or vehicle for 24 weeks) started 2026-11-10 and is recruiting. Neither recruiting trial posts results; estimated primary completion is 2027-12 for AWAKEN and 2027-09 for AWAKENING.",
+  "why": "If the dormant-organ model holds, this tests rescue of follicles current anti-androgens leave behind. Phase 2a used short 28-day blinded dosing, its registry results are safety-primary and no peer-reviewed efficacy report is linked, and the recruiting trials' confirmatory efficacy data are not yet reported.",
   "horizon": "rescue",
   "status": "recruiting",
-  "sourceStatus": "sponsor Phase 2a readout + October 2026 AWAKEN dosing press release + NCT07819435 cited 2026-11-12; no peer-reviewed Phase 2/3 efficacy report",
+  "sourceStatus": "ClinicalTrials.gov lists Phase 2a (NCT06393452) completed with results posted, and AWAKEN (NCT07819435) and AWAKENING (NCT07907783) recruiting with no results posted; Phase 2a and AWAKEN first-dosing figures are sponsor-reported and no peer-reviewed Phase 2/3 efficacy report is linked.",
   "registryIds": [
     {
       "study": "AWAKEN",
       "id": "NCT07819435",
       "url": "https://clinicaltrials.gov/study/NCT07819435"
+    },
+    {
+      "study": "AWAKENING",
+      "id": "NCT07907783",
+      "url": "https://clinicaltrials.gov/study/NCT07907783"
+    },
+    {
+      "study": "Phase 2a",
+      "id": "NCT06393452",
+      "url": "https://clinicaltrials.gov/study/NCT06393452"
     }
   ],
   "milestones": [
     {
+      "study": "Phase 2a",
+      "phase": "Phase 2",
+      "status": "completed",
+      "sourceDate": "2026-10-21",
+      "outcome": "Completed on 2025-10-01 with 78 actual participants; results first posted 2026-09-22; registry primary outcomes are safety measures through Day 84."
+    },
+    {
       "study": "AWAKEN",
       "phase": "Phase 2/3",
       "status": "recruiting",
-      "sourceDate": "2026-11-12",
-      "outcome": "First patient dosed October 2026 (~600 men, Norwood IV–V; explicitly not fully-bald scalps); prior unlinked Phase 2a signal summarized in signal/outcomes"
+      "sourceDate": "2026-12-09",
+      "outcome": "Started 2026-09-21; estimated enrollment 600 men; estimated primary completion 2027-12; sponsor reported first patient dosed in October 2026; no results posted."
+    },
+    {
+      "study": "AWAKENING",
+      "phase": "Phase 2",
+      "status": "recruiting",
+      "sourceDate": "2026-12-17",
+      "outcome": "Started 2026-11-10; estimated enrollment 200 women; randomized 1:1 to PP405 0.05% gel or vehicle for 24 weeks; estimated primary completion 2027-09; no results posted."
     }
   ],
   "outcomes": {
     "phase2a": {
       "n": 78,
       "durationWeeks": 4,
-      "dose": "0.05% gel"
+      "dose": "0.05% gel",
+      "registryResultsFirstPosted": "2026-09-22",
+      "note": "Registry primary outcomes are safety measures through Day 84; the early week-8 density signal is sponsor-reported."
     },
     "awaken": {
       "design": "Phase 2/3",
       "targetN": 600,
-      "population": "Norwood IV–V"
+      "population": "Norwood IV–V",
+      "registryStatus": "recruiting",
+      "estimatedPrimaryCompletion": "2027-12"
+    },
+    "awakening": {
+      "design": "Phase 2",
+      "targetN": 200,
+      "registryStatus": "recruiting",
+      "estimatedPrimaryCompletion": "2027-09"
     }
   },
   "comparison": {
     "target": "Mitochondrial Pyruvate Carrier (MPC1)",
-    "timeline": "AWAKEN Phase 2/3 (NCT07819435) first patient dosed October 2026.",
-    "limits": "Requires surviving bulge stem cells; Phase 2a was short 4-week dosing; AWAKEN enrolls Norwood IV–V, explicitly not completely bald scalps."
+    "evidence": "Phase 2a completed in 78 adults with registry results posted; AWAKEN (men) and AWAKENING (women) are recruiting with no results posted.",
+    "timeline": "AWAKEN Phase 2/3 (NCT07819435) started 2026-09-21 and first dosed in October 2026 per the sponsor; AWAKENING Phase 2 (NCT07907783) started 2026-11-10.",
+    "limits": "Requires surviving bulge stem cells; Phase 2a used 28 days of blinded treatment; AWAKEN enrolls Norwood IV–V, explicitly not completely bald scalps; no peer-reviewed Phase 2/3 efficacy report is linked."
   },
   "review": {
-    "date": "2026-11-12",
+    "date": "2026-12-28",
     "sources": [
+      {
+        "label": "ClinicalTrials.gov NCT07819435 (AWAKEN)",
+        "url": "https://clinicaltrials.gov/study/NCT07819435",
+        "sourceDate": "2026-12-09"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT07907783 (AWAKENING)",
+        "url": "https://clinicaltrials.gov/study/NCT07907783",
+        "sourceDate": "2026-12-17"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT06393452 (Phase 2a)",
+        "url": "https://clinicaltrials.gov/study/NCT06393452",
+        "sourceDate": "2026-10-21"
+      },
       {
         "label": "Pelage AWAKEN release, Oct 2026",
         "url": "https://pelagepharma.com/press-releases/pp405-awaken-trial-first-patient-dosed/",
         "sourceDate": "2026-10"
-      },
-      {
-        "label": "ClinicalTrials.gov NCT07819435",
-        "url": "https://clinicaltrials.gov/study/NCT07819435",
-        "sourceDate": "2026-11-12"
       }
     ]
   }

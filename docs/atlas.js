@@ -134,13 +134,14 @@ const pipeline = [
     dataKey: "pp405",
     name: "PP405",
     org: "Pelage Pharmaceuticals (UCLA lineage)",
-    phase: "Phase 2a complete; AWAKEN Phase 2/3 recruiting (~600 men, Norwood IV–V)",
-    year: "2025–2026",
+    phase:
+      "Phase 2a completed with registry results posted; AWAKEN Phase 2/3 recruiting (~600 men); AWAKENING Phase 2 recruiting (~200 women)",
+    year: "2024–2028",
     mechanism:
       "Topical mitochondrial pyruvate carrier inhibitor aimed at dormant bulge hair-follicle stem cells via lactate-linked reactivation.",
     signal:
-      "Phase 2a (78 subjects, 4 weeks) met primary safety with early week-8 density signals; AWAKEN Phase 2/3 (NCT07819435, ~600 men, Norwood IV–V) dosed first patient in October 2026.",
-    why: "Tests rescue of follicles current anti-androgens leave behind; AWAKEN confirmatory efficacy is not yet reported.",
+      "Phase 2a (NCT06393452; 78 adults) completed with registry results posted; AWAKEN Phase 2/3 (NCT07819435; ~600 men, Norwood IV–V) and AWAKENING Phase 2 (NCT07907783; ~200 women) are recruiting; neither recruiting trial posts results.",
+    why: "Tests rescue of follicles current anti-androgens leave behind; recruiting-trial confirmatory efficacy is not yet reported.",
     review: null,
   },
   {
@@ -315,16 +316,18 @@ const hairCompareTrials = [
     dataKey: "pp405",
     name: "PP405",
     sponsor: "Pelage Pharmaceuticals / UCLA",
-    phase: "Phase 2a complete; AWAKEN Phase 2/3 recruiting (~600 men, Norwood IV–V)",
+    phase:
+      "Phase 2a completed with registry results posted; AWAKEN Phase 2/3 recruiting (~600 men); AWAKENING Phase 2 recruiting (~200 women)",
     target: "Mitochondrial Pyruvate Carrier (MPC1)",
     horizon: "I · Rescue",
     mechanism:
       "Topical MPC inhibitor shifting follicle stem-cell metabolism toward lactate-linked reactivation.",
     evidence:
-      "Phase 2a (78 subjects, 4 weeks) met primary safety with week-8 density signal; AWAKEN Phase 2/3 (NCT07819435, ~600 men, Norwood IV–V) dosed first patient Oct 2026.",
+      "Phase 2a completed in 78 adults with registry results posted; AWAKEN (men) and AWAKENING (women) recruiting with no results posted.",
     limits:
-      "Requires surviving bulge stem cells; Phase 2a was short 4-week dosing; AWAKEN enrolls Norwood IV–V, explicitly not completely bald scalps.",
-    timeline: "AWAKEN Phase 2/3 (NCT07819435) first patient dosed October 2026.",
+      "Requires surviving bulge stem cells; Phase 2a used 28 days of blinded treatment; AWAKEN enrolls Norwood IV–V, explicitly not completely bald scalps.",
+    timeline:
+      "AWAKEN Phase 2/3 (NCT07819435) started 2026-09-21 and first dosed October 2026 per the sponsor; AWAKENING Phase 2 (NCT07907783) started 2026-11-10.",
     review: null,
   },
   {
