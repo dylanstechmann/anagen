@@ -14,6 +14,10 @@ const organtechText = readFileSync(join(root, "docs/programs/organtech.json"), "
 const regenBlock = extractConstArrayBlock(js, "regenScope");
 const regenCards = parseConstArrayBlock(regenBlock, "regenScope");
 const baldBlock = extractConstArrayBlock(js, "baldScope");
+const regenPanel =
+  html.match(/<section\b[^>]*\bid="hair-panel-regen"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? "";
+// The full stop matters: the review must not claim a research route that was not used.
+const REVIEW_LINE = /Reviewed \d{4}-\d{2}-\d{2} with sources opened this session\./;
 
 test("regen section wires into index.html", () => {
   assert.ok(html.includes('data-panel="regen"'));
@@ -21,18 +25,17 @@ test("regen section wires into index.html", () => {
   assert.ok(html.includes("The real goal"));
   assert.ok(html.includes("Regenerate."));
   assert.ok(html.includes("throughput × take × patterning × maturation × cycling"));
-  assert.ok(
-    /Reviewed \d{4}-\d{2}-\d{2} with sources opened this session through the regen-workbench research desk/.test(
-      html,
-    ),
-  );
+  assert.match(regenPanel, REVIEW_LINE);
 });
 
 test("regen scope registers in atlas.js", () => {
   assert.equal(regenCards.length, 10);
   assert.ok(/renderScopePanels\(\s*['"]hair-regen['"]\s*,\s*regenScope\s*\)/.test(js));
   assert.ok(/\[['"]regen['"]\s*,\s*['"]Regenerate['"]\]/.test(js));
-  assert.ok(js.indexOf('"Regenerate"') > js.indexOf("hair-tabs") || js.indexOf("'Regenerate'") > js.indexOf("hair-tabs"));
+  assert.ok(
+    js.indexOf('"Regenerate"') > js.indexOf("hair-tabs") ||
+      js.indexOf("'Regenerate'") > js.indexOf("hair-tabs"),
+  );
 });
 
 test("every regen card carries an opened-source stamp", () => {
@@ -152,11 +155,7 @@ test("honest framing stays pinned", () => {
     "no confirmed first-in-human date",
     "limited and fragmented",
   ].forEach((fragment) => assert.ok(regenBlock.includes(fragment), fragment));
-  assert.ok(
-    /Reviewed \d{4}-\d{2}-\d{2} with sources opened this session through the regen-workbench research desk/.test(
-      html,
-    ),
-  );
+  assert.match(regenPanel, REVIEW_LINE);
 });
 
 test("pipeline and transplant corrections land", () => {
