@@ -110,11 +110,16 @@
     "limits": "Sponsor topline data in men, not independent replication or regulatory approval. The 12-month extension had no concurrent placebo group; it does not establish off-treatment durability."
   },
   "review": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "sources": [
       {
         "label": "Study 302 Part A: six-month sponsor topline",
         "url": "https://ir.veradermics.com/news-releases/news-release-details/veradermics-oral-vdphl01-achieved-early-consistent-and-robust",
+        "sourceDate": "2026-04-27"
+      },
+      {
+        "label": "Study 302 Part A: sponsor results slides and arm sizes (SEC exhibit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1827635/000162828026027354/exhibit992-8xkb.htm",
         "sourceDate": "2026-04-27"
       },
       {
@@ -131,6 +136,16 @@
         "label": "Study 302 Part B: 12-month sponsor topline (SEC exhibit)",
         "url": "https://www.sec.gov/Archives/edgar/data/0001827635/000182763526000038/exhibit991datarelease11926.htm",
         "sourceDate": "2026-11-09"
+      },
+      {
+        "label": "Study 302 ClinicalTrials.gov entry (no results posted)",
+        "url": "https://clinicaltrials.gov/study/NCT06724614",
+        "sourceDate": "2025-11-06"
+      },
+      {
+        "label": "Study 304 ClinicalTrials.gov entry (no results posted)",
+        "url": "https://clinicaltrials.gov/study/NCT06972264",
+        "sourceDate": "2026-02-12"
       }
     ]
   }

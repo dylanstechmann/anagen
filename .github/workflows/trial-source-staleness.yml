@@ -23,3 +23,6 @@ jobs:
           node-version: 22
       - name: Generate review-age report
         run: node scripts/source-staleness.mjs
+      - name: Check for registry updates since the last review
+        if: ${{ !cancelled() }}
+        run: node scripts/registry-updates.mjs

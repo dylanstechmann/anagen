@@ -69,6 +69,8 @@ All three metadata checks default to today's UTC date and support overrides (and
 
 All three checks inspect local metadata only and do not certify external source availability or claim support.
 
+`node scripts/registry-updates.mjs` is the one check that goes online. It asks ClinicalTrials.gov when each entry cited in `docs/data/` was last updated and compares that with the date stored at our last review. `CHANGED` means the entry was edited, so reopen it, correct the record if needed, and update its `sourceDate` and review date. `NO_BASELINE` means the record has no dated source for that entry, and `UNREACHABLE` means the lookup failed twice. Anything other than `CURRENT` exits non-zero. The weekly `Trial source review age` workflow runs it after the review-age report.
+
 ### Check another AI model's work
 
 Before you hand the project to a different model, save its exact state. Uncommitted and untracked files are included, and your branch, staged changes and files are left alone:
