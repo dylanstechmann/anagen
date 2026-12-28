@@ -20,7 +20,7 @@ const hairHorizons = [
     "II",
     "Multiply",
     "One follicle into many",
-    "Hair cloning is epithelial-mesenchymal reconstitution: take a follicle, expand the inductive cells, and rebuild germs. Takashi Tsuji's method reports 50-100 follicles from one. That is how you stop playing zero-sum with the occipital donor.",
+    "Hair cloning is epithelial-mesenchymal reconstitution: take a follicle, expand the inductive cells, and rebuild germs. Takashi Tsuji says his method can turn one follicle into 50-100, a figure from an interview rather than published data. If it holds, you stop playing zero-sum with the occipital donor.",
     "Still your genome, still your androgen receptors. Not approved. Preclinical; preparing for clinical research with no confirmed first-in-human date.",
   ],
   [
@@ -174,9 +174,9 @@ const pipeline = [
     name: "Follicle germ reconstitution",
     org: "OrganTech / Takashi Tsuji",
     phase: "Preclinical; preparing for clinical research",
-    year: "2026+",
+    year: "2027–2028 target, unconfirmed",
     mechanism:
-      "Bioengineered hair-follicle germs from epithelial and mesenchymal cells plus a third accessory mesenchymal population for full-size cycling follicles (claim: 1 into 50–100).",
+      "Bioengineered hair-follicle germs from epithelial and mesenchymal cells plus a third accessory mesenchymal population for full-size cycling follicles. The 50–100 follicles from one is an interview claim, not published data.",
     signal:
       "Preclinical only: full-size cycling follicles shown in mice (Toyoshima et al, BBRC 2026); preparing for clinical research with no confirmed first-in-human date.",
     why: "The multiply horizon. Donor supply ceases to be a hard cap if bioengineered germs take, pattern, and cycle in humans.",
@@ -860,14 +860,14 @@ const regenScope = [
     can: "read every result below against all five terms, never against a single headline number",
     cannot: "be collapsed into 'close' — one term passing is not parity",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         {
-          label: "Graft-survival systematic review, Dermatol Surg",
+          label: "Graft survival in primary cicatricial alopecia, Dermatol Surg",
           url: "https://doi.org/10.1097/dss.0000000000004707",
         },
         {
-          label: "JCASTF practice guidelines",
+          label: "Hair Transplant Practice Guidelines, J Cutan Aesthet Surg",
           url: "https://jcasonline.com/hair-transplant-practice-guidelines/",
         },
       ],
@@ -876,12 +876,12 @@ const regenScope = [
   {
     meta: "Printed appendage-bearing skin — proof in mice",
     title: "2025: printed skin made follicles and visible shafts",
-    body: "A 5% GelMA / 0.5% HAMA printed construct carrying murine epidermal stem cells and skin-derived precursors regenerated epidermis, dermis, vessels, sebaceous glands and hair follicles after grafting into nude-mouse wounds (Ma et al, Theranostics 2025). Figure 5 plots roughly 800, 800 and 250 hair shafts after 0, 6 and 12 hours of pre-graft culture — a sharp fall by 12 hours that flags manufacturing robustness as the immediate problem. Four-week mouse endpoint; no human construct, original-density comparison or repeated cycling.",
+    body: "A 5% GelMA / 0.5% HAMA printed construct carrying murine epidermal stem cells and skin-derived precursors regenerated epidermis, dermis, vessels, sebaceous glands and hair follicles after grafting into nude-mouse wounds (Ma et al, Theranostics 2025). By our reading of the bar chart in Figure 5C, grafts grew roughly 830, 830 and 250 hair shafts after 0, 6 and 12 hours of pre-graft culture — a sharp fall by 12 hours that flags manufacturing robustness as the immediate problem. Four-week mouse endpoint; no human construct, original-density comparison or repeated cycling.",
     can: "treat printing as a real route to appendage-bearing skin, with the bioink and cell types now named",
     cannot:
       "claim human follicle density, durability or cycling — the fall in shafts after 12 hours of pre-culture is the honest headline",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "Ma et al, Theranostics 2025", url: "https://www.thno.org/v15p2933.htm" },
         { label: "PubMed 40083946", url: "https://pubmed.ncbi.nlm.nih.gov/40083946/" },
@@ -895,7 +895,7 @@ const regenScope = [
     can: "expose the variables an endowment calculation actually needs — spheres per batch, cells per sphere, follicles recovered",
     cannot: "be read as scalp-scale manufacturing or a validated human engraftment percentage",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "PMC12021125", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12021125/" },
         { label: "PubMed 40042061", url: "https://pubmed.ncbi.nlm.nih.gov/40042061/" },
@@ -905,17 +905,29 @@ const regenScope = [
   {
     meta: "OrganTech — a third cell type, and a status correction",
     title: "A third mesenchymal cell enables full-size cycling follicles — in mice",
-    body: "Germ reconstitution added a PDGFRα+/Sca1+/CD34-high accessory mesenchymal population to epithelial stem cells and dermal papillae, reporting full-size, cycling follicles in preclinical models (Toyoshima et al, BBRC 2026). The official pipeline page still describes humanization and preparation for clinical research and names no confirmed first-in-human date. 'First-in-human late 2026' should not be read as a milestone.",
+    body: "Germ reconstitution added a PDGFRα+/Sca1+/CD34-high accessory mesenchymal population to epithelial stem cells and dermal papillae, reporting full-size, cycling follicles in preclinical models (Toyoshima et al, BBRC 2026). The official pipeline page still describes humanization and preparation for clinical research and names no confirmed first-in-human date. 'First-in-human late 2026' is out of date: in a 2025 interview founder Takashi Tsuji aimed for injections of the third cell type between the end of 2027 and 2028, and for transplanted germs in 2028. The often-quoted 50–100 follicles from one also comes from that interview, not from published data. Two 2026 memoranda, with Swiss Bioscience and Aderans, are agreements to explore working together, not trials.",
     can: "count a defined third cell type as progress on biological completeness and cycling",
     cannot:
       "cite a confirmed first-in-human date — the page reviewed says preparing for clinical research",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "Toyoshima et al, BBRC 2026", url: "https://pubmed.ncbi.nlm.nih.gov/41762869/" },
         {
           label: "OrganTech pipeline page",
           url: "https://www.organ-tech.jp/en/business/hair_regeneration.html",
+        },
+        {
+          label: "HairDAO interview with Takashi Tsuji, Jul 2025",
+          url: "https://anagen.xyz/blog/hair-cloning-when-will-it-be-a-reality-an-exclusive-interview-with-dr",
+        },
+        {
+          label: "Swiss Bioscience memorandum, Sep 2026",
+          url: "https://www.biospace.com/press-releases/swiss-bioscience-and-organtech-sign-mou-to-explore-strategic-collaboration-in-hair-regeneration-in-europe",
+        },
+        {
+          label: "Aderans memorandum, Nov 2026 (Japanese)",
+          url: "https://prtimes.jp/main/html/rd/p/000000021.000116188.html",
         },
       ],
     },
@@ -923,12 +935,12 @@ const regenScope = [
   {
     meta: "Human-cell engineering — patterning before maturation",
     title: "Human cells form pegs and spheroids, not mature follicles",
-    body: "The 2026 human-cell results stay one step short of a follicle. Sourcing: human iPSC-derived ectodermal precursors sprouted only with mouse mesenchyme in chimeric organoids (Kageyama et al). Patterning: human keratinocyte–DP spheroids formed peg-like structures in micropatterned collagen, where the authors write that 'maturation into fully developed hair follicles remains to be achieved' (Siegfried et al). Delivery: 50–70 µm human DP spheroids held 92.95% viability at day 3 and made shafts in mice at 100–150 spheroids per site (Kang et al).",
+    body: "The 2025–2026 human-cell results stay one step short of a follicle. Sourcing: human iPSC-derived ectodermal precursors sprouted only with mouse mesenchyme in chimeric organoids (Kageyama et al). Patterning: human keratinocyte–DP spheroids formed peg-like structures in micropatterned collagen, where the authors write that 'maturation into fully developed hair follicles remains to be achieved' (Siegfried et al). Delivery: 50–70 µm human DP spheroids held 92.95% viability at day 3 and made shafts in mice at 100–150 spheroids per site (Kang et al).",
     can: "build the spatial-patterning and cell-sourcing blocks the five-term checklist needs",
     cannot:
       "claim a mature, pigmented, innervated, repeatedly cycling human follicle from any of these",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         {
           label: "Kageyama et al, ACS Biomater Sci Eng",
@@ -946,18 +958,43 @@ const regenScope = [
     },
   },
   {
-    meta: "Cell-therapy scorecard — announced, not dosed",
-    title: "HairClone, RepliCel, dNovo: programs, not results",
-    body: "HairClone's March 2026 announcement selects volunteers for autologous follicle-cell injections and says injections were still forthcoming — no registered protocol, dosing count or efficacy result. RepliCel's RCH-01 reached a completed 19-person phase I/IIa study (NCT01286649) with no posted results; its 2021 Shiseido licence termination and 2025 asset transaction are corporate milestones, not hair data. dNovo's site rests on company-reported 2020 mouse work with no peer-reviewed validation.",
-    can: "track the manufacturing and company milestones that precede any clinical claim",
+    meta: "Cell-therapy scorecard — people dosed, modest gains",
+    title: "Follicle-cell injections have human data, but no proof of new follicles",
+    body: "The strongest evidence is Japanese: cells from the cup of the follicle's dermal sheath (S-DSC), grown from the back of the scalp and injected where hair is thinning. In a randomized, placebo-controlled trial, 65 people each received three doses and a placebo in separate spots; only the lowest dose beat placebo on hair density and thickness, at 6 and 9 months, and the effect was temporary (Tsuboi 2020). A follow-up trial gave 36 people two rounds of injections with no comparison group. Blinded photo ratings improved in 30.0% at the main endpoint, short of the 50% the trial had planned for, then peaked at 37.1% at 15 months and fell to 24.3% at 18 (Harada 2023 and 2026). Neither trial reported a serious adverse event, and some Japanese medical facilities have provided the treatment since 2024. Others are earlier. Epibiotech's EPI-001 is recruiting toward 42 people in South Korea (NCT07618195). HairClone has injected its first men, with only 12-week slides on 8 of them and no control group. RepliCel's RCH-01 reached a completed 19-person phase I/IIa study (NCT01286649) with no results posted there; its 2021 Shiseido licence termination and 2025 asset transaction are corporate milestones, not hair data. dNovo's site rests on company-reported mouse work with no peer-reviewed validation. None of these reports shows new follicles forming.",
+    can: "show modest, so far temporary gains in existing hair, with no serious adverse events in the two Japanese trials",
     cannot:
-      "treat a company announcement, an asset sale or mouse milestones as human follicle regeneration",
+      "treat thicker existing hair, a company announcement, an asset sale or mouse milestones as human follicle regeneration",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
+        {
+          label: "Tsuboi et al, J Am Acad Dermatol 2020",
+          url: "https://pubmed.ncbi.nlm.nih.gov/32147390/",
+        },
+        {
+          label: "Harada et al, J Dermatol 2023",
+          url: "https://pubmed.ncbi.nlm.nih.gov/37752738/",
+        },
+        {
+          label: "Harada et al, 24-month follow-up, J Dermatol 2026",
+          url: "https://acrjournals.onlinelibrary.wiley.com/doi/10.1111/1346-8138.70587",
+        },
+        {
+          label: "Japan trial registry, jRCTb032200148",
+          url: "https://jrct.mhlw.go.jp/en-latest-detail/jRCTb032200148",
+        },
+        {
+          label: "Shiseido research page on S-DSC",
+          url: "https://corp.shiseido.com/en/rd/development/hair.html",
+        },
+        { label: "NCT07618195", url: "https://clinicaltrials.gov/study/NCT07618195" },
         {
           label: "HairClone announcement, Mar 2026",
           url: "https://hairclone.me/newlook/hairclone-begins-clinical-testing/",
+        },
+        {
+          label: "Hair Loss Cure 2020 on HairClone's slides, Nov 2026",
+          url: "https://www.hairlosscure2020.com/hairclone-autologous-follicle-cell-therapy/",
         },
         { label: "NCT01286649", url: "https://clinicaltrials.gov/study/NCT01286649" },
         {
@@ -980,7 +1017,7 @@ const regenScope = [
     cannot:
       "claim reliable donor regeneration or unlimited supply from 2.6 hairs and one case report",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "NCT03491267", url: "https://clinicaltrials.gov/study/NCT03491267" },
         {
@@ -997,11 +1034,12 @@ const regenScope = [
   {
     meta: "Senescence — a tractable quality-control axis",
     title: "Aging cells can be cleared, but the human leap is unmade",
-    body: "Senescence ties androgen drive to dermal-papilla decline: SFRP2 stabilizes FSTL1 and drives DHT-associated DP senescence (Huang et al, Aging Cell 2026); senolytic D+Q cleared senescent human DP cells and restored inductive function in a mouse reconstitution assay (Pappalardo et al, Aging Cell 2025); and an IGF-1–p53 axis links cycling and pigment decline in mice (Wang et al, Aging Cell 2025). These support senescence as a cell-product release attribute — not yet scalp-directed senolytic therapy.",
+    body: "Senescence ties androgen drive to dermal-papilla decline: SFRP2 stabilizes FSTL1 and drives DHT-associated DP senescence (Huang et al, Aging Cell 2026); senolytic D+Q cleared senescent human DP cells and restored inductive function in a mouse reconstitution assay (Pappalardo et al, Aging Cell 2025); and an IGF-1–p53 axis links cycling and pigment decline in mice (Wang et al, Aging Cell 2025). These support senescence as a cell-product release attribute — not yet scalp-directed senolytic therapy. A first small test has begun: Rubedo's RLS-1496, a cream aimed at senescent cells, is in an open-label study planned for 8 men, with the first dosed in December 2026 and no hair results yet (NCT07984119).",
     can: "position senescence as a disease-modifying readout alongside androgen-pathway activity",
-    cannot: "cite a human senolytic trial restoring scalp density — none was opened this session",
+    cannot:
+      "cite human evidence that clearing senescent cells restores hair — the one trial found here has no results yet",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "Huang et al, Aging Cell 2026", url: "https://pubmed.ncbi.nlm.nih.gov/42698274/" },
         {
@@ -1012,17 +1050,22 @@ const regenScope = [
           label: "Wang et al, Aging Cell 2025",
           url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12266755/",
         },
+        { label: "NCT07984119", url: "https://clinicaltrials.gov/study/NCT07984119" },
+        {
+          label: "Rubedo release, Dec 2026",
+          url: "https://www.morningstar.com/news/business-wire/20261207759502/rubedo-life-sciences-doses-first-patient-in-phase-2a-pattern-hair-loss-study-following-confirmatory-human-ex-vivo-results",
+        },
       ],
     },
   },
   {
     meta: "Rejuvenation levers — hypothesis tier",
     title: "Reprogramming, NAD+ and mTOR: mouse and cell evidence",
-    body: "Partial OSKM reprogramming improved skin repair and shifted aging markers in mice but measured no hair endpoint (Kwak et al; Browder et al). NMN altered DHT-stressed DP readouts — 41.78% inhibition of AR and 75.16% of DKK-1 at 0.316 mg/mL — in cells, not humans (Xu et al). Rapamycin rescued UVA-exacerbated DHT loss in mice; the lone human rapamycin skin study is a 2019 exploratory trial with no hair measure (Wei et al; Chung et al).",
+    body: "Partial OSKM reprogramming improved skin repair and shifted aging markers in mice but measured no hair endpoint (Kwak et al; Browder et al). NMN altered DHT-stressed DP readouts — 41.78% inhibition of AR and 75.16% of DKK-1 at 0.316 mg/mL — in cells, and sped regrowth in DHT-treated mice; neither is human data (Xu et al). Rapamycin rescued UVA-exacerbated DHT loss in mice; the human rapamycin skin study cited here is a 2019 exploratory trial with no hair measure (Wei et al; Chung et al).",
     can: "keep these levers in a hypothesis tier with the mouse caveats attached",
     cannot: "present any as a validated human follicle-rejuvenation result",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         {
           label: "Kwak et al, Nat Commun 2026",
@@ -1047,14 +1090,15 @@ const regenScope = [
   {
     meta: "Genetics, lifestyle, benchmarks — not lifetime levers yet",
     title: "Forever hair has no human proof of concept",
-    body: "AR silencing is transient RNA interference, not permanent editing — AR-27 siRNA grew hair in DHT mice (Feng et al, 2025); in vitro SFRP2 CRISPR reached 67.0% editing in DP cells with no human path (Cai et al, 2026). Lifestyle evidence for preserving density is, in the review's own words, 'limited and fragmented' (Huang et al, 2026). The best cell-resolved human scalp atlas profiled 57,181 cells but only one elderly donor (Zhao et al, 2025) — a benchmark, not yet a rejuvenation target.",
+    body: "AR silencing is transient RNA interference, not permanent editing — AR-27 siRNA grew hair in DHT mice (Feng et al, 2025), and a drug built on the same idea, OLX72021, is in a human trial with no hair-count result yet (NCT07327359); in vitro SFRP2 CRISPR reached 67.0% editing in DP cells with no human path (Cai et al, 2026). Lifestyle evidence for preserving density is, in the review's own words, 'limited and fragmented' (Huang et al, 2026). One cell-resolved human scalp atlas profiled 57,181 cells but only one elderly donor (Zhao et al, 2025) — a benchmark, not yet a rejuvenation target.",
     can: "define cell-type benchmarks and honest editing and hypothesis tiers",
     cannot:
       "claim permanent gene editing, a validated lifestyle lever or a general aging signature from one elderly donor",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "Feng et al, J Med Chem 2025", url: "https://pubmed.ncbi.nlm.nih.gov/41001936/" },
+        { label: "NCT07327359", url: "https://clinicaltrials.gov/study/NCT07327359" },
         {
           label: "Cai et al, J Cell Physiol 2026",
           url: "https://pubmed.ncbi.nlm.nih.gov/42969371/",

@@ -41,7 +41,7 @@ function formatRegistryIds(record) {
 
 export const SYSTEM = `You are the research desk of ANAGEN, an atlas of two mini-organs: the hair follicle and the tooth/periodontium.
 Answer like a careful scientist: precise, sourced when you can, honest about uncertainty.
-Time context: Core map August 2026; Clascoterone reviewed ${clascoteroneRecord.review.date}, VDPHL01 reviewed ${vdphl01Record.review.date}, PP405 reviewed ${pp405Record.review.date}, HMI-115 reviewed ${hmi115Record.review.date}, ABS-201 reviewed ${abs201Record.review.date}, KX-826 reviewed ${kx826Record.review.date}, GT20029 reviewed ${gt20029Record.review.date}, OLX72021 reviewed ${olx72021Record.review.date}, TDM-105795 reviewed ${tdm105795Record.review.date}, OrganTech reviewed ${organtechRecord.review.date}, bald-scalp and regenerate lenses reviewed 2026-11-12.
+Time context: Core map August 2026; Clascoterone reviewed ${clascoteroneRecord.review.date}, VDPHL01 reviewed ${vdphl01Record.review.date}, PP405 reviewed ${pp405Record.review.date}, HMI-115 reviewed ${hmi115Record.review.date}, ABS-201 reviewed ${abs201Record.review.date}, KX-826 reviewed ${kx826Record.review.date}, GT20029 reviewed ${gt20029Record.review.date}, OLX72021 reviewed ${olx72021Record.review.date}, TDM-105795 reviewed ${tdm105795Record.review.date}, OrganTech reviewed ${organtechRecord.review.date}, bald-scalp and regenerate lenses reviewed 2026-12-28.
 
 Hair frame:
 - Androgenetic alopecia is usually miniaturization of existing follicles, not instant erasure.
@@ -56,6 +56,7 @@ Hair frame:
 - ${olx72021Record.name} (${olx72021Record.org}, reviewed ${olx72021Record.review.date}; ${formatRegistryIds(olx72021Record)}): ${olx72021Record.signal} ${olx72021Record.comparison.timeline}
 - ${tdm105795Record.name} (${tdm105795Record.org}, reviewed ${tdm105795Record.review.date}; ${formatRegistryIds(tdm105795Record)}): ${tdm105795Record.signal} ${tdm105795Record.comparison.timeline}
 - ${organtechRecord.org} ${organtechRecord.name.toLowerCase()} (reviewed ${organtechRecord.review.date}): ${organtechRecord.signal}
+- Follicle-cell injections: the strongest human data are for Japanese S-DSC cells. A placebo-controlled trial in 65 people found a temporary gain at the lowest dose. A 36-person trial with no comparison group improved photo ratings in 30.0%, short of the 50% it planned for. No report shows new follicles forming.
 - JAK inhibitors treat alopecia areata, not AGA. Baricitinib, ritlecitinib and deuruxolitinib are FDA-approved for severe disease. Upadacitinib is approved for it in the EU (July 2026), but its November 2026 US label does not list it.
 - Transplants move follicles and do not add any. In one study of 112 men, grafted density was unchanged in only 9% between year one and year four.
 

@@ -69,7 +69,7 @@ export const horizons: {
     roman: "II",
     title: "Multiply",
     kicker: "One follicle into many",
-    body: "Hair cloning is not sci-fi branding. It is epithelial–mesenchymal reconstitution: take a follicle, expand the inductive cells, and rebuild germs. Takashi Tsuji’s method reports 50–100 follicles from one. That is how you stop playing zero-sum with the occipital donor.",
+    body: "Hair cloning is not sci-fi branding. It is epithelial–mesenchymal reconstitution: take a follicle, expand the inductive cells, and rebuild germs. Takashi Tsuji says his method can turn one follicle into 50–100, a figure from an interview rather than published data. If it holds, you stop playing zero-sum with the occipital donor.",
     limit:
       "Still your genome, still your androgen receptors, still a delivery problem. Not approved. Preclinical; preparing for clinical research with no confirmed first-in-human date.",
   },

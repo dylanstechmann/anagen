@@ -6,19 +6,19 @@
   "sponsor": "OrganTech / Takashi Tsuji (RIKEN)",
   "phase": "Preclinical; preparing for clinical research",
   "statusLabel": "preclinical",
-  "year": "2026+",
+  "year": "2027–2028 target, unconfirmed",
   "horizon": "multiply",
-  "mechanism": "Bioengineered hair-follicle germs from epithelial and mesenchymal cells, now with a third accessory mesenchymal population (PDGFRα+/Sca1+/CD34-high) for full-size cycling follicles. Claim: one follicle expanded into 50–100.",
+  "mechanism": "Bioengineered hair-follicle germs from epithelial and mesenchymal cells, now with a third accessory mesenchymal population (PDGFRα+/Sca1+/CD34-high) for full-size cycling follicles. Founder Takashi Tsuji says one follicle can become 50–100; that figure comes from a 2025 interview, not published data.",
   "signal": "Preclinical only: full-size cycling follicles shown in mice (Toyoshima et al, BBRC 2026); the official pipeline page still describes humanization and preparation for clinical research with no confirmed first-in-human date.",
   "why": "The multiply horizon. Donor supply ceases to be a hard cap if bioengineered germs take, pattern, and cycle in humans.",
   "comparison": {
     "target": "Epithelial-Mesenchymal Germ Reconstitution",
     "evidence": "Preclinical validation in mice demonstrating full-size cycling follicles when adding a third accessory mesenchymal population; humanization and clinical research preparation remain ongoing.",
     "limits": "Passaged dermal papilla cells lose inductive identity rapidly; automated clinical-scale micro-assembly and human confirmation remain unestablished. Unapproved; no confirmed first-in-human date.",
-    "timeline": "Preparing for clinical research; no confirmed first-in-human date."
+    "timeline": "Preparing for clinical research; no confirmed first-in-human date. In a 2025 interview the founder aimed for injections of the third cell type between the end of 2027 and 2028, and for transplanted germs in 2028."
   },
   "review": {
-    "date": "2026-11-12",
+    "date": "2026-12-28",
     "sources": [
       {
         "label": "OrganTech pipeline page",
@@ -27,6 +27,11 @@
       {
         "label": "Toyoshima et al, BBRC 2026",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41762869/"
+      },
+      {
+        "label": "HairDAO interview with Takashi Tsuji",
+        "url": "https://anagen.xyz/blog/hair-cloning-when-will-it-be-a-reality-an-exclusive-interview-with-dr",
+        "sourceDate": "2025-07-14"
       }
     ]
   }

@@ -666,6 +666,7 @@ test("SYSTEM prompt dynamically includes canonical trial/program dates and recon
     "519 men",
     "deuruxolitinib",
     "Upadacitinib is approved for it in the EU",
+    "short of the 50% it planned for",
     "cementum",
     "no confirmed first-in-human date",
   ]) {
