@@ -27,7 +27,17 @@ test("canonical trial records and program records have valid schemas and auditab
   assert.ok(records.length >= 3);
   assert.deepEqual(
     records.map((r) => r.id),
-    ["abs-201", "clascoterone", "hmi-115", "pp405", "vdphl01"],
+    [
+      "abs-201",
+      "clascoterone",
+      "gt20029",
+      "hmi-115",
+      "kx-826",
+      "olx72021",
+      "pp405",
+      "tdm-105795",
+      "vdphl01",
+    ],
   );
   assert.ok(programs.some((p) => p.id === "organtech"));
 

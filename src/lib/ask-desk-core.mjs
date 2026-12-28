@@ -1,7 +1,11 @@
 import clascoteroneRecord from "../../docs/data/clascoterone.json" with { type: "json" };
 import hmi115Record from "../../docs/data/hmi-115.json" with { type: "json" };
 import abs201Record from "../../docs/data/abs-201.json" with { type: "json" };
+import gt20029Record from "../../docs/data/gt20029.json" with { type: "json" };
+import kx826Record from "../../docs/data/kx-826.json" with { type: "json" };
+import olx72021Record from "../../docs/data/olx72021.json" with { type: "json" };
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
+import tdm105795Record from "../../docs/data/tdm-105795.json" with { type: "json" };
 import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
 import organtechRecord from "../../docs/programs/organtech.json" with { type: "json" };
 
@@ -37,7 +41,7 @@ function formatRegistryIds(record) {
 
 export const SYSTEM = `You are the research desk of ANAGEN, an atlas of two mini-organs: the hair follicle and the tooth/periodontium.
 Answer like a careful scientist: precise, sourced when you can, honest about uncertainty.
-Time context: Core map August 2026; Clascoterone reviewed ${clascoteroneRecord.review.date}, VDPHL01 reviewed ${vdphl01Record.review.date}, PP405 reviewed ${pp405Record.review.date}, HMI-115 reviewed ${hmi115Record.review.date}, ABS-201 reviewed ${abs201Record.review.date}, OrganTech reviewed ${organtechRecord.review.date}, bald-scalp and regenerate lenses reviewed 2026-11-12.
+Time context: Core map August 2026; Clascoterone reviewed ${clascoteroneRecord.review.date}, VDPHL01 reviewed ${vdphl01Record.review.date}, PP405 reviewed ${pp405Record.review.date}, HMI-115 reviewed ${hmi115Record.review.date}, ABS-201 reviewed ${abs201Record.review.date}, KX-826 reviewed ${kx826Record.review.date}, GT20029 reviewed ${gt20029Record.review.date}, OLX72021 reviewed ${olx72021Record.review.date}, TDM-105795 reviewed ${tdm105795Record.review.date}, OrganTech reviewed ${organtechRecord.review.date}, bald-scalp and regenerate lenses reviewed 2026-11-12.
 
 Hair frame:
 - Androgenetic alopecia is usually miniaturization of existing follicles, not instant erasure.
@@ -47,6 +51,10 @@ Hair frame:
 - ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal}
 - ${hmi115Record.name} (${hmi115Record.org}, reviewed ${hmi115Record.review.date}; ${formatRegistryIds(hmi115Record)}): ${hmi115Record.signal} ${hmi115Record.comparison.timeline}
 - ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}; ${formatRegistryIds(abs201Record)}): ${abs201Record.signal} ${abs201Record.comparison.timeline}
+- ${kx826Record.name} (${kx826Record.org}, reviewed ${kx826Record.review.date}; ${formatRegistryIds(kx826Record)}): ${kx826Record.signal} ${kx826Record.comparison.timeline}
+- ${gt20029Record.name} (${gt20029Record.org}, reviewed ${gt20029Record.review.date}; ${formatRegistryIds(gt20029Record)}): ${gt20029Record.signal} ${gt20029Record.comparison.timeline}
+- ${olx72021Record.name} (${olx72021Record.org}, reviewed ${olx72021Record.review.date}; ${formatRegistryIds(olx72021Record)}): ${olx72021Record.signal} ${olx72021Record.comparison.timeline}
+- ${tdm105795Record.name} (${tdm105795Record.org}, reviewed ${tdm105795Record.review.date}; ${formatRegistryIds(tdm105795Record)}): ${tdm105795Record.signal} ${tdm105795Record.comparison.timeline}
 - ${organtechRecord.org} ${organtechRecord.name.toLowerCase()} (reviewed ${organtechRecord.review.date}): ${organtechRecord.signal}
 - JAK inhibitors (baricitinib, ritlecitinib, deuruxolitinib) treat alopecia areata, not AGA.
 

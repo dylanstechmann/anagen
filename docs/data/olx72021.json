@@ -1,0 +1,70 @@
+{
+  "id": "olx72021",
+  "name": "OLX72021 (OLX104C)",
+  "sponsor": "OliX Pharmaceuticals",
+  "org": "OliX Pharmaceuticals",
+  "phase": "Phase 1b/2a recruiting; first Phase 2a dose reported December 2026",
+  "year": "2025–2027",
+  "mechanism": "RNA-interference drug injected into the scalp skin to lower androgen-receptor production in and around the follicle.",
+  "signal": "No human hair-count result has been reported. ClinicalTrials.gov lists the placebo-controlled Phase 1b/2a trial as recruiting toward 158 men in Australia and New Zealand, with no results posted. OliX said Phase 1b follow-up ended in August 2026 and the first Phase 2a participant was dosed by 2026-12-03. Hair regrowth so far comes from a DHT-treated mouse model, with supporting work in cultured human follicles.",
+  "why": "It targets the same receptor as clascoterone, KX-826 and GT20029, but by silencing its gene message in place. The Phase 2a part is the first controlled test of whether that changes hair count in people.",
+  "horizon": "rescue",
+  "status": "recruiting",
+  "sourceStatus": "Trial status checked in ClinicalTrials.gov, which posts no results. The first Phase 2a dose is a company statement reported by Korea Biomedical Review. The mouse and cultured-follicle paper is co-authored by OliX staff, and the company identifies its compound as OLX104C.",
+  "registryIds": [
+    {
+      "study": "OLX72021-02",
+      "id": "NCT07327359",
+      "url": "https://clinicaltrials.gov/study/NCT07327359"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "OLX72021-02",
+      "phase": "Phase 1b/2a",
+      "status": "recruiting",
+      "sourceDate": "2026-12-21",
+      "outcome": "Started 2025-12-04; estimated enrollment 158 men; estimated primary completion 2027-09. The Phase 2a endpoint is change in non-vellus hair count at 24 weeks; no results posted."
+    }
+  ],
+  "outcomes": {
+    "phase1b2a": {
+      "targetN": 158,
+      "registryStatus": "recruiting",
+      "estimatedPrimaryCompletion": "2027-09",
+      "phase2aEndpoint": "Change from baseline in non-vellus target-area hair count at 24 weeks",
+      "note": "No human efficacy or safety results are posted or linked."
+    }
+  },
+  "comparison": {
+    "target": "Androgen receptor (AR) messenger RNA",
+    "evidence": "No human hair-count data yet. In mice with DHT-induced hair loss, skin injections lowered androgen-receptor levels and promoted regrowth.",
+    "limits": "Needs repeated scalp injections; the trial spaces them 28 days apart. Phase 1b safety results have not been posted, and mouse regrowth does not establish an effect in people.",
+    "timeline": "Phase 2a dosing began by December 2026; the registry estimates primary completion in September 2027."
+  },
+  "review": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label": "ClinicalTrials.gov NCT07327359",
+        "url": "https://clinicaltrials.gov/study/NCT07327359",
+        "sourceDate": "2026-12-21"
+      },
+      {
+        "label": "Korea Biomedical Review on the Phase 2a start, 3 Dec 2026",
+        "url": "https://www.koreabiomed.com/news/articleViewAmp.html?idxno=34068",
+        "sourceDate": "2026-12-03"
+      },
+      {
+        "label": "Moon et al, Mol Pharm 2023 (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36352823/",
+        "sourceDate": "2022-11-09"
+      },
+      {
+        "label": "OliX release linking the paper to OLX104C, 22 Nov 2022",
+        "url": "https://www.biospace.com/olix-pharmaceuticals-publishes-preclinical-research-demonstrating-olx104c-s-potential-as-an-effective-treatment-for-hair-loss",
+        "sourceDate": "2022-11-22"
+      }
+    ]
+  }
+}

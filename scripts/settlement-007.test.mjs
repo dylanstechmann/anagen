@@ -290,13 +290,18 @@ test("owner-review-refresh-checklist validates committed artifact, live schema i
     "NCT06972264",
     "NCT07819435",
     "NCT07317544",
+    "NCT06622824",
+    "NCT06126965",
+    "NCT06692465",
+    "NCT07327359",
+    "NCT05802173",
   ]) {
     assert.ok(nctIds.includes(requiredNct), `missing ${requiredNct}`);
   }
   assert.equal(built.atlas_section_audit.baldScope.entry_count, 7);
   assert.equal(built.atlas_section_audit.regenScope.entry_count, 10);
-  assert.equal(built.atlas_section_audit.pipeline.entry_count, 10);
-  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 8);
+  assert.equal(built.atlas_section_audit.pipeline.entry_count, 14);
+  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 12);
   assert.equal(built.atlas_section_audit.toothPipe.entry_count, 5);
   assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 5);
 

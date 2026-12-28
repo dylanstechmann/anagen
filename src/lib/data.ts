@@ -1,7 +1,11 @@
 import clascoteroneRecord from "../../docs/data/clascoterone.json";
 import hmi115Record from "../../docs/data/hmi-115.json";
 import abs201Record from "../../docs/data/abs-201.json";
+import gt20029Record from "../../docs/data/gt20029.json";
+import kx826Record from "../../docs/data/kx-826.json";
+import olx72021Record from "../../docs/data/olx72021.json";
 import pp405Record from "../../docs/data/pp405.json";
+import tdm105795Record from "../../docs/data/tdm-105795.json";
 import vdphl01Record from "../../docs/data/vdphl01.json";
 import organtechRecord from "../../docs/programs/organtech.json";
 
@@ -20,18 +24,28 @@ export type Evidence =
 export type TrialStatus =
   "planned" | "authorized" | "recruiting" | "completed" | "results-reported" | "approved";
 
-const LATEST_REVIEW_DATE = [
-  clascoteroneRecord.review.date,
-  vdphl01Record.review.date,
-  pp405Record.review.date,
-  hmi115Record.review.date,
-  abs201Record.review.date,
-  organtechRecord.review.date,
+const REVIEW_DATES = [
+  clascoteroneRecord,
+  vdphl01Record,
+  kx826Record,
+  pp405Record,
+  hmi115Record,
+  abs201Record,
+  gt20029Record,
+  olx72021Record,
+  tdm105795Record,
+  organtechRecord,
 ]
-  .sort()
-  .at(-1)!;
+  .map((record) => record.review.date)
+  .sort();
+const EARLIEST_REVIEW_DATE = REVIEW_DATES[0]!;
+const LATEST_REVIEW_DATE = REVIEW_DATES.at(-1)!;
 
-export const AS_OF = `Core map · August 2026; Clascoterone ${clascoteroneRecord.review.date} · VDPHL01 ${vdphl01Record.review.date} · PP405 ${pp405Record.review.date} · HMI-115 ${hmi115Record.review.date} · ABS-201 ${abs201Record.review.date} · OrganTech ${organtechRecord.review.date}`;
+export const AS_OF = `Core map · August 2026; pipeline records reviewed ${
+  EARLIEST_REVIEW_DATE === LATEST_REVIEW_DATE
+    ? LATEST_REVIEW_DATE
+    : `${EARLIEST_REVIEW_DATE} to ${LATEST_REVIEW_DATE}`
+}`;
 export const AS_OF_SHORT = `Updated ${LATEST_REVIEW_DATE}`;
 
 export const horizons: {
@@ -357,9 +371,13 @@ export const pipeline: PipelineItem[] = [
   toPipelineItem(clascoteroneRecord, "trial"),
   toPipelineItem(pp405Record, "trial"),
   toPipelineItem(vdphl01Record, "trial"),
+  toPipelineItem(kx826Record, "trial"),
   toPipelineItem(organtechRecord, "program"),
   toPipelineItem(hmi115Record, "trial"),
   toPipelineItem(abs201Record, "trial"),
+  toPipelineItem(gt20029Record, "trial"),
+  toPipelineItem(olx72021Record, "trial"),
+  toPipelineItem(tdm105795Record, "trial"),
   {
     id: "amp303",
     name: "AMP-303",
@@ -371,7 +389,7 @@ export const pipeline: PipelineItem[] = [
     signal:
       "Sponsor-reported first-in-human study: randomized, double-blind, placebo-controlled, multicenter, bilateral paired (AMP-303 one side, placebo the other) in men aged 18–45. A significantly higher proportion of subjects showed >15% increase in non-vellus hair count vs placebo at 60 days and >10% at 150 days after one cycle; no severe adverse events reported.",
     why: "Early sponsor-reported signal from one treatment cycle; confirmation in additional trials is still ahead.",
-    horizon: "multiply",
+    horizon: "rescue",
     review: {
       date: "2026-12-28",
       sources: [

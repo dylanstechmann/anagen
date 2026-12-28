@@ -1,0 +1,76 @@
+{
+  "id": "gt20029",
+  "name": "GT20029",
+  "sponsor": "Kintor Pharmaceutical",
+  "org": "Kintor Pharmaceutical",
+  "phase": "Phase 2 completed in China and published; later trials planned",
+  "year": "2023–2026",
+  "mechanism": "Topical protein degrader (PROTAC) that tags the androgen receptor for destruction instead of only blocking it.",
+  "signal": "Peer-reviewed Phase 2 trial in 180 men in China, split equally into six groups for 12 weeks. Two of the four active regimens raised target-area non-vellus hair count significantly more than their matching placebo: 0.5% once daily (P=0.032) and 1.0% twice weekly (P=0.023). The abstract reports no such difference for the other two, including 1.0% once daily. Adverse-event rates were similar across groups and mostly mild.",
+  "why": "Removing the receptor is a different way to quiet the same androgen signal that clascoterone and KX-826 block. With 30 men per group, a 12-week endpoint and no reported placebo difference for the strongest regimen, this is an early signal rather than an established effect.",
+  "horizon": "rescue",
+  "status": "results-reported",
+  "sourceStatus": "Phase 2 results are published in a peer-reviewed journal; three of the 16 authors work for Kintor. ClinicalTrials.gov lists the trial as completed with no results posted. In August 2026 Kintor described a China Phase 2b/3 and a US Phase 2 as plans; neither appeared on ClinicalTrials.gov on the review date.",
+  "registryIds": [
+    {
+      "study": "GT20029-CN-1002",
+      "id": "NCT06692465",
+      "url": "https://clinicaltrials.gov/study/NCT06692465"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "GT20029-CN-1002",
+      "phase": "Phase 2",
+      "status": "completed",
+      "sourceDate": "2024-11-18",
+      "outcome": "Completed on 2024-06-30 with 180 actual participants; no results posted on ClinicalTrials.gov."
+    },
+    {
+      "study": "GT20029-CN-1002",
+      "phase": "Phase 2",
+      "status": "results-reported",
+      "sourceDate": "2025-12-02",
+      "outcome": "Published results: 0.5% once daily and 1.0% twice weekly beat their matching placebo on hair count at week 12 (P=0.032 and P=0.023)."
+    }
+  ],
+  "outcomes": {
+    "phase2": {
+      "n": 180,
+      "groups": 6,
+      "timepointWeeks": 12,
+      "endpoint": "Change from baseline in non-vellus target-area hair count",
+      "pVersusMatchingPlacebo": {
+        "strength0_5OnceDaily": 0.032,
+        "strength1_0TwiceWeekly": 0.023
+      },
+      "interpretation": "The abstract gives P values but no hair-count sizes, and reports a significant difference from matching placebo for two of the four active regimens."
+    }
+  },
+  "comparison": {
+    "target": "Androgen receptor (AR), degraded",
+    "evidence": "Peer-reviewed Phase 2 in 180 men: two of four regimens beat their matching placebo on hair count at 12 weeks.",
+    "limits": "30 men per group, 12 weeks of treatment and men in China only. The strongest regimen, 1.0% once daily, was not one of the two that beat placebo. It acts on existing follicles and does not show new follicle creation.",
+    "timeline": "The registry lists Phase 2 completion in June 2024; results were published in December 2025. Kintor plans a China Phase 2b/3 and a US Phase 2, with no dates given."
+  },
+  "review": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label": "Hu et al, J Dermatolog Treat 2025 (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41328006/",
+        "sourceDate": "2025-12-02"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT06692465",
+        "url": "https://clinicaltrials.gov/study/NCT06692465",
+        "sourceDate": "2024-11-18"
+      },
+      {
+        "label": "Kintor 2026 interim results, 19 Aug 2026",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081901703.pdf",
+        "sourceDate": "2026-08-19"
+      }
+    ]
+  }
+}
