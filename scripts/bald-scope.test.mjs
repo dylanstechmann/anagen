@@ -2,14 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { extractConstArrayBlock, parseConstArrayBlock } from "./audit-catalog-freshness.mjs";
 
 const root = process.cwd();
 const html = readFileSync(join(root, "docs/index.html"), "utf8");
 const js = readFileSync(join(root, "docs/atlas.js"), "utf8");
 const readme = readFileSync(join(root, "README.md"), "utf8");
 
-const scopeStart = js.indexOf("const baldScope = [");
-const scope = js.slice(scopeStart, js.indexOf("];", scopeStart));
+const baldBlock = extractConstArrayBlock(js, "baldScope");
+const baldCards = parseConstArrayBlock(baldBlock, "baldScope");
 
 test("bald section wires into index.html", () => {
   assert.ok(html.includes('data-panel="bald"'));
@@ -18,23 +19,35 @@ test("bald section wires into index.html", () => {
   assert.ok(html.includes("Completely bald."));
   assert.ok(html.includes("immune totalis, advanced pattern loss, scarring"));
   assert.ok(html.includes("Only one has an approved drug route back today"));
-  assert.ok(html.includes("bald-scalp lens reviewed 2026-11-12"));
+  const panel = html.match(/<section\b[^>]*\bid="hair-panel-bald"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(panel, "Expected the Bald scalps panel in the static reader");
+  assert.match(panel, /Reviewed \d{4}-\d{2}-\d{2} with sources opened this session/);
 });
 
 test("bald scope registers in atlas.js", () => {
-  assert.ok(scopeStart !== -1);
-  assert.ok(/document\.getElementById\(['"]hair-bald['"]\)/.test(js));
-  assert.ok(/\[['"]bald['"], ['"]Bald scalps['"]\]/.test(js));
+  assert.ok(baldCards.length === 7);
+  assert.ok(/renderScopePanels\(\s*['"]hair-bald['"]\s*,\s*baldScope\s*\)/.test(js));
+  assert.ok(/\[['"]bald['"]\s*,\s*['"]Bald scalps['"]\]/.test(js));
   assert.ok(js.indexOf("Bald scalps") > js.indexOf("hair-tabs"));
 });
 
 test("every bald card carries an opened-source stamp", () => {
-  const stamps = scope.match(/Reviewed on 2026-11-12 · Sources: <a href=/g) || [];
-  assert.equal((scope.match(/review:/g) || []).length, 7);
-  assert.equal(stamps.length, 7);
+  assert.equal(baldCards.length, 7);
+  for (const card of baldCards) {
+    assert.match(card.review?.date ?? "", /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(Array.isArray(card.review?.sources) && card.review.sources.length > 0);
+    for (const src of card.review.sources) {
+      assert.equal(new URL(src.url).protocol, "https:");
+      assert.ok(typeof src.label === "string" && src.label.trim().length > 0);
+    }
+  }
 });
 
 test("all twenty opened sources are cited", () => {
+  const citedUrls = new Set(
+    baldCards.flatMap((card) => card.review.sources.map((src) => src.url)),
+  );
+  assert.equal(citedUrls.size, 20);
   [
     "https://jci.org/articles/view/44478",
     "https://www.frontiersin.org/articles/10.3389/fmed.2021.790597/full",
@@ -56,7 +69,7 @@ test("all twenty opened sources are cited", () => {
     "https://clinicaltrials.gov/study/NCT07819435",
     "https://hairclone.me/newlook/hairclone-begins-clinical-testing/",
     "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
-  ].forEach((url) => assert.ok(scope.includes(url), url));
+  ].forEach((url) => assert.ok(citedUrls.has(url), url));
 });
 
 test("immune-route numbers match the opened trials", () => {
@@ -67,7 +80,7 @@ test("immune-route numbers match the opened trials", () => {
     "SALT ≤20",
     "80% by week 152",
     "boxed warning",
-  ].forEach((fragment) => assert.ok(scope.includes(fragment), fragment));
+  ].forEach((fragment) => assert.ok(baldBlock.includes(fragment), fragment));
 });
 
 test("pattern and transplant numbers match the opened studies", () => {
@@ -76,7 +89,7 @@ test("pattern and transplant numbers match the opened studies", () => {
     "86%",
     "4,000-6,500 grafts",
     "82.7% in the first year, decaying to 39.6%",
-  ].forEach((fragment) => assert.ok(scope.includes(fragment), fragment));
+  ].forEach((fragment) => assert.ok(baldBlock.includes(fragment), fragment));
 });
 
 test("honest framing stays pinned", () => {
@@ -84,14 +97,14 @@ test("honest framing stays pinned", () => {
     "no clinical-stage program has demonstrated regrowth on a follicle-absent pattern-bald scalp",
     "absence of evidence, not proof of impossibility",
     "2030s",
-  ].forEach((fragment) => assert.ok(scope.includes(fragment), fragment));
-  assert.ok(html.includes("Reviewed 2026-11-12 with sources opened this session"));
+  ].forEach((fragment) => assert.ok(baldBlock.includes(fragment), fragment));
+  assert.ok(/Reviewed \d{4}-\d{2}-\d{2} with sources opened this session/.test(html));
 });
 
 test("existing fixtures are untouched", () => {
   assert.ok(readme.includes("Bald scalps"));
-  assert.ok(js.includes('["Bald means the follicles are gone."'));
-  assert.ok(js.includes('fetch(new URL("./data/vdphl01.json", import.meta.url))'));
+  assert.ok(js.includes('"Bald means the follicles are gone."'));
+  assert.ok(js.includes("./data/vdphl01.json"));
   assert.ok(js.includes("const hairCompareTrials"));
-  assert.ok(js.includes("no linked source is attached to this record."));
+  assert.ok(js.includes("no primary source URL is attached to this record."));
 });

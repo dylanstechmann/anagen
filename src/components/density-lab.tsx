@@ -1,40 +1,33 @@
 import { useMemo, useState } from "react";
 import { HairField } from "@/components/hair-field";
-import { norwood, ROI_CM2, YOUNG_DENSITY } from "@/lib/data";
+import {
+  computeDensityModel,
+  NORWOOD_STAGES,
+  ROI_CM2,
+  YOUNG_DENSITY,
+  type NorwoodStageNumber,
+} from "@/lib/density-model.mjs";
 import { cn } from "@/lib/utils";
 
 export function DensityLab() {
-  const [stage, setStage] = useState<(typeof norwood)[number]["stage"]>(5);
+  const [stage, setStage] = useState<NorwoodStageNumber>(5);
   const [rescueNowShare, setRescueNowShare] = useState(0.38);
   const [pipelineRescueShare, setPipelineRescueShare] = useState(0.62);
   const [multiplyFactor, setMultiplyFactor] = useState(1.8);
   const [inventFactor, setInventFactor] = useState(1.35);
-  const row = norwood.find((n) => n.stage === stage) ?? norwood[4]!;
 
-  const model = useMemo(() => {
-    const original = YOUNG_DENSITY;
-    const visible = Math.round(original * row.visible);
-    const dormant = Math.round(original * row.dormant);
-    const gone = Math.max(0, original - visible - dormant);
-    const rescueNow = Math.round(visible + dormant * rescueNowShare);
-    const rescuePipeline = Math.round(visible + dormant * pipelineRescueShare);
-    const multiply = Math.round((visible + dormant) * multiplyFactor);
-    const invent = Math.round(original * inventFactor);
-    return {
-      original,
-      visible,
-      dormant,
-      gone,
-      rescueNow,
-      rescuePipeline,
-      multiply,
-      invent,
-      massInvent: Math.round((invent / original) * 100),
-      rescueRange: [visible, visible + dormant] as const,
-      multiplyRange: [Math.round((visible + dormant) * 1), Math.round((visible + dormant) * 2)] as const,
-      inventRange: [original, Math.round(original * 1.5)] as const,
-    };
-  }, [row, rescueNowShare, pipelineRescueShare, multiplyFactor, inventFactor]);
+  const model = useMemo(
+    () =>
+      computeDensityModel({
+        stage,
+        rescueNowShare,
+        pipelineRescueShare,
+        multiplyFactor,
+        inventFactor,
+      }),
+    [stage, rescueNowShare, pipelineRescueShare, multiplyFactor, inventFactor],
+  );
+  const { row } = model;
 
   const chart = [
     { name: "Visible", v: model.visible },
@@ -52,11 +45,13 @@ export function DensityLab() {
         <p className="text-xs font-medium uppercase tracking-widest text-muted">
           Norwood map
         </p>
-        <div className="mt-4 grid grid-cols-7 gap-1.5">
-          {norwood.map((n) => (
+        <div className="mt-4 grid grid-cols-7 gap-1.5" role="group" aria-label="Norwood stage">
+          {NORWOOD_STAGES.map((n) => (
             <button
               key={n.stage}
               type="button"
+              aria-pressed={stage === n.stage}
+              aria-label={`Stage ${n.label} — ${n.title}`}
               onClick={() => setStage(n.stage)}
               className={cn(
                 "flex min-h-11 flex-col items-center justify-center rounded-lg border text-sm transition-colors duration-150",
@@ -127,7 +122,7 @@ export function DensityLab() {
         </ul>
         <p className="mt-5 max-w-prose text-sm leading-relaxed text-muted">
           Sensitivity spans from these controls are {model.rescueRange[0]}–{model.rescueRange[1]} hairs/cm² for
-          rescue, {model.multiplyRange[0]}–{model.multiplyRange[1]} for multiply, and
+          rescue, {model.multiplyRange[0]}–{model.multiplyRange[1]} for multiply, and{" "}
           {model.inventRange[0]}–{model.inventRange[1]} for invent. These are arithmetic
           scenario bounds, not expected outcomes. No treatment response is predicted.
         </p>
@@ -156,7 +151,12 @@ function ScenarioSlider({
   const shown = suffix === "%" ? `${Math.round(value * 100)}%` : `${value.toFixed(2)}${suffix}`;
   return (
     <label className="mt-3 block text-xs text-muted">
-      <span className="flex justify-between gap-4"><span>{label}</span><span className="font-mono text-fg">{shown}</span></span>
+      <span className="flex justify-between gap-4">
+        <span>{label}</span>
+        <span aria-hidden="true" className="font-mono text-fg">
+          {shown}
+        </span>
+      </span>
       <input
         className="mt-2 w-full accent-current"
         type="range"
@@ -164,6 +164,7 @@ function ScenarioSlider({
         max={max}
         step={step}
         value={value}
+        aria-valuetext={shown}
         onChange={(event) => onChange(Number(event.target.value))}
       />
     </label>

@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { AnatomyHotspot as Hotspot } from "@/components/anatomy-hotspot";
 import { toothAnatomy } from "@/lib/tooth-data";
 import { cn } from "@/lib/utils";
+
+const labelFor = (id: string) =>
+  toothAnatomy.find((item) => item.id === id)?.name ?? id;
 
 export function ToothAnatomy() {
   const [active, setActive] = useState<string>(toothAnatomy[3]!.id);
@@ -12,7 +16,7 @@ export function ToothAnatomy() {
         <svg
           viewBox="0 0 280 440"
           className="mx-auto h-auto w-full max-w-sm text-fg"
-          role="img"
+          role="group"
           aria-label="Cross-section of a tooth in its socket"
         >
           <rect x="8" y="8" width="264" height="424" rx="18" fill="currentColor" opacity="0.03" />
@@ -61,12 +65,13 @@ export function ToothAnatomy() {
             fill="currentColor"
             opacity="0.2"
           />
-          <Hotspot cx={140} cy={58} id="enamel" active={active} onSelect={setActive} />
-          <Hotspot cx={140} cy={118} id="dentin" active={active} onSelect={setActive} />
-          <Hotspot cx={140} cy={148} id="pulp" active={active} onSelect={setActive} />
-          <Hotspot cx={100} cy={220} id="pdl" active={active} onSelect={setActive} />
-          <Hotspot cx={64} cy={280} id="bone" active={active} onSelect={setActive} />
-          <Hotspot cx={140} cy={168} id="gingiva" active={active} onSelect={setActive} />
+          <Hotspot cx={140} cy={58} id="enamel" label={labelFor("enamel")} active={active} onSelect={setActive} />
+          <Hotspot cx={118} cy={114} id="dentin" label={labelFor("dentin")} active={active} onSelect={setActive} />
+          <Hotspot cx={140} cy={148} id="pulp" label={labelFor("pulp")} active={active} onSelect={setActive} />
+          <Hotspot cx={100} cy={220} id="pdl" label={labelFor("pdl")} active={active} onSelect={setActive} />
+          <Hotspot cx={184} cy={250} id="cementum" label={labelFor("cementum")} active={active} onSelect={setActive} />
+          <Hotspot cx={64} cy={280} id="bone" label={labelFor("bone")} active={active} onSelect={setActive} />
+          <Hotspot cx={84} cy={168} id="gingiva" label={labelFor("gingiva")} active={active} onSelect={setActive} />
         </svg>
         <p className="mt-3 text-center text-xs text-faint">
           Tap a node. The ligament is the organ people forget to want.
@@ -79,6 +84,7 @@ export function ToothAnatomy() {
             <li key={item.id}>
               <button
                 type="button"
+                aria-pressed={active === item.id}
                 onClick={() => setActive(item.id)}
                 className={cn(
                   "min-h-10 rounded-full border px-3 py-2 text-sm transition-colors duration-150",
@@ -92,38 +98,13 @@ export function ToothAnatomy() {
             </li>
           ))}
         </ul>
-        <h2 className="mt-6 font-display text-3xl tracking-tight">{current.name}</h2>
-        <p className="mt-3 max-w-prose text-base leading-relaxed text-muted">
-          {current.fact}
-        </p>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 className="mt-6 font-display text-3xl tracking-tight">{current.name}</h2>
+          <p className="mt-3 max-w-prose text-base leading-relaxed text-muted">
+            {current.fact}
+          </p>
+        </div>
       </div>
     </div>
-  );
-}
-
-function Hotspot({
-  cx,
-  cy,
-  id,
-  active,
-  onSelect,
-}: {
-  cx: number;
-  cy: number;
-  id: string;
-  active: string;
-  onSelect: (id: string) => void;
-}) {
-  const is = active === id;
-  return (
-    <g className="cursor-pointer" onClick={() => onSelect(id)}>
-      <circle cx={cx} cy={cy} r={is ? 11 : 9} fill="var(--color-bg)" opacity="0.9" />
-      <circle
-        cx={cx}
-        cy={cy}
-        r={is ? 7 : 5.5}
-        fill={is ? "var(--color-fg)" : "var(--color-muted)"}
-      />
-    </g>
   );
 }

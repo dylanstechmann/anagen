@@ -12,7 +12,7 @@ function ToothPipeline() {
       <PageHead
         kicker="Tooth · Pipeline"
         title="What is actually in motion."
-        lede="One antibody in humans. One germ method that already erupted teeth in adult animals, with the ligament attached. Cell sheets and FGF-2 for the gums and bone you still have. Dates as of August 2026."
+        lede="Core map dates to August 2026; each reviewed row below lists its own review date and primary sources."
       />
       <ol className="relative ml-3 space-y-4 border-l border-border pb-12 sm:ml-4">
         {toothPipeline.map((item) => (
@@ -30,6 +30,31 @@ function ToothPipeline() {
               <p className="mt-4 text-sm leading-relaxed text-muted">{item.mechanism}</p>
               <p className="mt-3 text-sm leading-relaxed text-fg">{item.signal}</p>
               <p className="mt-3 text-sm leading-relaxed text-faint">{item.why}</p>
+              <div className="mt-3 text-xs leading-relaxed text-faint">
+                {item.review ? (
+                  <>
+                    Reviewed on {item.review.date} · Sources:{" "}
+                    {item.review.sources.map((source, index) => (
+                      <span key={source.url}>
+                        {index > 0 ? ", " : ""}
+                        <a
+                          href={source.url}
+                          className="underline"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {source.label}
+                        </a>
+                      </span>
+                    ))}
+                  </>
+                ) : (
+                  <span>
+                    Unverified · no linked primary source URL or review date is attached to this
+                    record.
+                  </span>
+                )}
+              </div>
             </article>
           </li>
         ))}

@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { AnatomyHotspot as Hotspot } from "@/components/anatomy-hotspot";
 import { anatomy } from "@/lib/data";
 import { cn } from "@/lib/utils";
+
+const labelFor = (id: string) =>
+  (anatomy.find((item) => item.id === id)?.name ?? id).split("—")[0]!.trim();
 
 export function FollicleAnatomy() {
   const [active, setActive] = useState(anatomy[1]!.id);
@@ -12,7 +16,7 @@ export function FollicleAnatomy() {
         <svg
           viewBox="0 0 280 440"
           className="mx-auto h-auto w-full max-w-sm text-fg"
-          role="img"
+          role="group"
           aria-label="Cross-section of a hair follicle"
         >
           <rect x="8" y="8" width="264" height="424" rx="18" fill="currentColor" opacity="0.03" />
@@ -53,12 +57,12 @@ export function FollicleAnatomy() {
           <circle cx="154" cy="318" r="34" fill="currentColor" opacity="0.1" />
           <circle cx="154" cy="322" r="16" fill="currentColor" opacity="0.2" />
           <circle cx="154" cy="324" r="7" fill="currentColor" opacity="0.55" />
-          <Hotspot cx={134} cy={36} id="shaft" active={active} onSelect={setActive} />
-          <Hotspot cx={148} cy={168} id="bulge" active={active} onSelect={setActive} />
-          <Hotspot cx={188} cy={118} id="sebaceous" active={active} onSelect={setActive} />
-          <Hotspot cx={128} cy={128} id="isthmus" active={active} onSelect={setActive} />
-          <Hotspot cx={154} cy={292} id="bulb" active={active} onSelect={setActive} />
-          <Hotspot cx={154} cy={324} id="papilla" active={active} onSelect={setActive} />
+          <Hotspot cx={134} cy={36} id="shaft" label={labelFor("shaft")} active={active} onSelect={setActive} />
+          <Hotspot cx={148} cy={168} id="bulge" label={labelFor("bulge")} active={active} onSelect={setActive} />
+          <Hotspot cx={188} cy={118} id="sebaceous" label={labelFor("sebaceous")} active={active} onSelect={setActive} />
+          <Hotspot cx={128} cy={128} id="isthmus" label={labelFor("isthmus")} active={active} onSelect={setActive} />
+          <Hotspot cx={154} cy={292} id="bulb" label={labelFor("bulb")} active={active} onSelect={setActive} />
+          <Hotspot cx={154} cy={324} id="papilla" label={labelFor("papilla")} active={active} onSelect={setActive} />
         </svg>
         <p className="mt-3 text-center text-xs text-faint">
           Tap a node. The organ is still there even when the shaft is not.
@@ -71,12 +75,13 @@ export function FollicleAnatomy() {
             <li key={item.id}>
               <button
                 type="button"
+                aria-pressed={active === item.id}
                 onClick={() => setActive(item.id)}
                 className={cn(
-                  "rounded-full border px-3 py-2 text-sm transition-colors duration-150 min-h-10",
+                  "min-h-10 rounded-full border px-3 py-2 text-sm transition-colors duration-150",
                   active === item.id
                     ? "border-fg bg-fg text-bg"
-                    : "border-border text-muted hover:text-fg hover:bg-raised",
+                    : "border-border text-muted hover:bg-raised hover:text-fg",
                 )}
               >
                 {item.name.split("—")[0]!.trim()}
@@ -84,38 +89,13 @@ export function FollicleAnatomy() {
             </li>
           ))}
         </ul>
-        <h2 className="mt-6 font-display text-3xl tracking-tight">{current.name}</h2>
-        <p className="mt-3 max-w-prose text-base leading-relaxed text-muted">
-          {current.fact}
-        </p>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 className="mt-6 font-display text-3xl tracking-tight">{current.name}</h2>
+          <p className="mt-3 max-w-prose text-base leading-relaxed text-muted">
+            {current.fact}
+          </p>
+        </div>
       </div>
     </div>
-  );
-}
-
-function Hotspot({
-  cx,
-  cy,
-  id,
-  active,
-  onSelect,
-}: {
-  cx: number;
-  cy: number;
-  id: string;
-  active: string;
-  onSelect: (id: string) => void;
-}) {
-  const is = active === id;
-  return (
-    <g className="cursor-pointer" onClick={() => onSelect(id)}>
-      <circle cx={cx} cy={cy} r={is ? 11 : 9} fill="var(--color-bg)" opacity="0.9" />
-      <circle
-        cx={cx}
-        cy={cy}
-        r={is ? 7 : 5.5}
-        fill={is ? "var(--color-fg)" : "var(--color-muted)"}
-      />
-    </g>
   );
 }

@@ -1,5 +1,7 @@
 # `settlement-006` Operations, Live Registry Check & Owner-S3 Adjudication (`anagen`)
 
+> **Archived wave note:** The body below captures the frozen `checkpoint/settlement-006-2026-12-02` wave snapshot; subsequent live `docs/` and v2 script updates are reflected in `## Verification` below.
+
 Personal hobby and learning project, developed with substantial assistance from AI coding tools.
 This note, the live read-only `2026-12-02` ClinicalTrials.gov API v2 snapshot, the emitted
 `settlement-006` operations contribution (`operations-contribution/4`), and the non-authorizing
@@ -101,12 +103,18 @@ cited to upgrade `evidence_depth`, clinical trial phases, or human hair-regrowth
 
 ## Verification
 
+`examples/settlement-006/owner-s3-worksheet.json` is an archived wave snapshot frozen at
+`checkpoint/settlement-006-2026-12-02` (decoupled from subsequent live `docs/` and `scripts/`
+edits; omit `--repo-root .` on archived worksheet validation outside that checkpoint tag). Live
+`audit-catalog-freshness.mjs` exits `2` once any tracked review exceeds 90 days unless
+`--as-of YYYY-MM-DD` is passed. Verify the current repository and preserved contribution artifact with:
+
 ```bash
-node scripts/audit-catalog-freshness.mjs --check --as-of 2026-12-02 --out examples/settlement-005/catalog-freshness-audit.json
-node scripts/emit-settlement-006.mjs --check
+node scripts/audit-catalog-freshness.mjs
 python3 -B scripts/settlement_006_contract.py validate-scenario examples/settlement-006/scenario.json
 python3 -B scripts/settlement_006_contract.py validate-contribution examples/settlement-006/operations-contribution.json --scenario examples/settlement-006/scenario.json --repo-root .
-python3 -B scripts/settlement_006_contract.py validate-worksheet examples/settlement-006/owner-s3-worksheet.json --repo-root .
+python3 -B scripts/settlement_006_contract.py validate-worksheet examples/settlement-006/owner-s3-worksheet.json
 npm test
 npm run typecheck
+npm run lint
 ```

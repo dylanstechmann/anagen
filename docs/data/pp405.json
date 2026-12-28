@@ -1,0 +1,62 @@
+{
+  "id": "pp405",
+  "name": "PP405",
+  "sponsor": "Pelage Pharmaceuticals / UCLA",
+  "org": "Pelage Pharmaceuticals (UCLA lineage)",
+  "phase": "Phase 2a complete; AWAKEN Phase 2/3 recruiting (~600 men, Norwood IV–V)",
+  "year": "2025–2026",
+  "mechanism": "Topical mitochondrial pyruvate carrier inhibitor. Hair-follicle stem cells run a metabolic switch; forcing lactate production is the published reactivation thesis aimed at dormant bulge stem cells rather than androgens.",
+  "signal": "Phase 2a (78 subjects, 0.05% gel for 4 weeks) met primary safety with no systemic absorption detected and reported early density increases at week 8. AWAKEN Phase 2/3 (NCT07819435, ~600 men, Norwood IV–V) dosed its first patient in October 2026; AWAKEN explicitly enrolls Norwood IV–V, not completely bald scalps.",
+  "why": "If the dormant-organ model holds, this tests rescue of follicles current anti-androgens leave behind. Early Phase 2a dosing was short; AWAKEN confirmatory efficacy data are not yet reported.",
+  "horizon": "rescue",
+  "status": "recruiting",
+  "sourceStatus": "sponsor Phase 2a readout + October 2026 AWAKEN dosing press release + NCT07819435 cited 2026-11-12; no peer-reviewed Phase 2/3 efficacy report",
+  "registryIds": [
+    {
+      "study": "AWAKEN",
+      "id": "NCT07819435",
+      "url": "https://clinicaltrials.gov/study/NCT07819435"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "AWAKEN",
+      "phase": "Phase 2/3",
+      "status": "recruiting",
+      "sourceDate": "2026-11-12",
+      "outcome": "First patient dosed October 2026 (~600 men, Norwood IV–V; explicitly not fully-bald scalps); prior unlinked Phase 2a signal summarized in signal/outcomes"
+    }
+  ],
+  "outcomes": {
+    "phase2a": {
+      "n": 78,
+      "durationWeeks": 4,
+      "dose": "0.05% gel"
+    },
+    "awaken": {
+      "design": "Phase 2/3",
+      "targetN": 600,
+      "population": "Norwood IV–V"
+    }
+  },
+  "comparison": {
+    "target": "Mitochondrial Pyruvate Carrier (MPC1)",
+    "timeline": "AWAKEN Phase 2/3 (NCT07819435) first patient dosed October 2026.",
+    "limits": "Requires surviving bulge stem cells; Phase 2a was short 4-week dosing; AWAKEN enrolls Norwood IV–V, explicitly not completely bald scalps."
+  },
+  "review": {
+    "date": "2026-11-12",
+    "sources": [
+      {
+        "label": "Pelage AWAKEN release, Oct 2026",
+        "url": "https://pelagepharma.com/press-releases/pp405-awaken-trial-first-patient-dosed/",
+        "sourceDate": "2026-10"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT07819435",
+        "url": "https://clinicaltrials.gov/study/NCT07819435",
+        "sourceDate": "2026-11-12"
+      }
+    ]
+  }
+}

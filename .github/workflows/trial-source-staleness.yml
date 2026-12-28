@@ -8,13 +8,18 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: trial-source-staleness
+  cancel-in-progress: true
+
 jobs:
   review-age:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Generate review-age report
-        run: node scripts/source-staleness.mjs >> "$GITHUB_STEP_SUMMARY"
+        run: node scripts/source-staleness.mjs

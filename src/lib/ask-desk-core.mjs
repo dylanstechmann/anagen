@@ -1,0 +1,556 @@
+import clascoteroneRecord from "../../docs/data/clascoterone.json" with { type: "json" };
+import hmi115Record from "../../docs/data/hmi-115.json" with { type: "json" };
+import abs201Record from "../../docs/data/abs-201.json" with { type: "json" };
+import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
+import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
+import organtechRecord from "../../docs/programs/organtech.json" with { type: "json" };
+
+/** @typedef {{ ok: true, text: string } | { ok: false, error: string }} AskDeskResult */
+/** @typedef {"production_disabled" | "missing_peer_ip" | "non_loopback_peer" | "non_loopback_host"} DeskAccessDenialReason */
+/** @typedef {{ allowed: true } | { allowed: false, reason: DeskAccessDenialReason, error: string }} DeskAccessResult */
+/** @typedef {{ allowed: true, release: () => void } | { allowed: false, reason: "concurrency_limit" | "rate_limit" }} RateLimitAcquireResult */
+/** @typedef {{ tryAcquire: (key?: string) => RateLimitAcquireResult }} DeskRateLimiter */
+/** @typedef {{ error: (prefix: string, payload: Record<string, unknown>) => void, warn?: (prefix: string, payload: Record<string, unknown>) => void }} DeskLogger */
+/** @typedef {Record<string, string | undefined>} DeskEnv */
+
+export const DEFAULT_XAI_MODEL = "grok-4.7";
+export const DEFAULT_TIMEOUT_MS = 15_000;
+export const DEFAULT_RATE_LIMIT_MAX_REQUESTS = 6;
+export const DEFAULT_RATE_LIMIT_WINDOW_MS = 60_000;
+export const DEFAULT_MAX_CONCURRENT = 2;
+export const DEFAULT_MAX_RATE_LIMIT_KEYS = 1_000;
+
+const MAX_ERROR_BODY_BYTES = 8 * 1024;
+const LOOPBACK_HOST_RE = /^(?:(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?|::1)$/;
+
+/**
+ * Format registry IDs from a shared clinical record into a concise list.
+ * @param {{ registryIds?: ReadonlyArray<{ study: string, id: string }> }} record
+ * @returns {string}
+ */
+function formatRegistryIds(record) {
+  const ids = Array.isArray(record.registryIds)
+    ? record.registryIds.map((entry) => `${entry.study} (${entry.id})`)
+    : [];
+  return ids.join(", ");
+}
+
+export const SYSTEM = `You are the research desk of ANAGEN, an atlas of two mini-organs: the hair follicle and the tooth/periodontium.
+Answer like a careful scientist: precise, sourced when you can, honest about uncertainty.
+Time context: Core map August 2026; Clascoterone reviewed ${clascoteroneRecord.review.date}, VDPHL01 reviewed ${vdphl01Record.review.date}, PP405 reviewed ${pp405Record.review.date}, HMI-115 reviewed ${hmi115Record.review.date}, ABS-201 reviewed ${abs201Record.review.date}, OrganTech reviewed ${organtechRecord.review.date}, bald-scalp and regenerate lenses reviewed 2026-11-12.
+
+Hair frame:
+- Androgenetic alopecia is usually miniaturization of existing follicles, not instant erasure.
+- Rescue cannot exceed the original follicle map as a count. Multiply (${organtechRecord.org} ${organtechRecord.name.toLowerCase()}) and Invent (WIHN, iPSC, EDA/Wnt) are how count could rise.
+- ${clascoteroneRecord.name} (${clascoteroneRecord.org}, reviewed ${clascoteroneRecord.review.date}; ${formatRegistryIds(clascoteroneRecord)}): ${clascoteroneRecord.signal}
+- ${pp405Record.name} (${pp405Record.org}, reviewed ${pp405Record.review.date}; ${formatRegistryIds(pp405Record)}): ${pp405Record.signal}
+- ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal}
+- ${hmi115Record.name} (${hmi115Record.org}, reviewed ${hmi115Record.review.date}; ${formatRegistryIds(hmi115Record)}): ${hmi115Record.signal} ${hmi115Record.comparison.timeline}
+- ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}; ${formatRegistryIds(abs201Record)}): ${abs201Record.signal} ${abs201Record.comparison.timeline}
+- ${organtechRecord.org} ${organtechRecord.name.toLowerCase()} (reviewed ${organtechRecord.review.date}): ${organtechRecord.signal}
+- JAK inhibitors (baricitinib, ritlecitinib, deuruxolitinib) treat alopecia areata, not AGA.
+
+Tooth frame:
+- A tooth is enamel (dead after eruption), dentin, pulp, cementum, PDL, alveolar bone, gingiva.
+- An osseointegrated implant fuses to bone. That is the opposite of a periodontal ligament. It is a good prosthesis, not the original organ.
+- Synthesizing a FINISHED mineralized tooth plus ligaments in a vat then inserting it is the worse method: no eruption program, poor enamel, ligament that does not develop in the socket.
+- The good ex-vivo method is assembling a tooth GERM (epithelium + mesenchyme, early bell) and transplanting it so it erupts in situ. Tsuji/Ikeda 2009 PNAS: adult mice, occlusion, PDL, nerves, vessels. Crown size and cusp pattern still poorly controlled.
+- Possibly better when a latent tooth bud remains: TRG035 anti-USAG-1 antibody (Toregem, Kyoto). Phase I completed in 30 healthy adults with no results posted; Phase IIa registered Nov 2026 and recruiting up to 24 children with severe congenital partial tooth agenesis. Unproven for trauma sockets. Humans have a vestigial third dental lamina.
+- After punch/avulsion: extra-oral dry time decides if the original PDL lives. After fire/laser: thermal necrosis of bone must be rebuilt (GBR, FGF-2/REGROTH in Japan, grafts) before any germ.
+- Alignment is jaws plus orthodontics, not a property a germ reprints from a childhood photo. Primary teeth are not the permanent set.
+- PDL cell sheets (Iwata/TMDU) regenerate attachment on remaining roots. Autotransplantation moves a living organ.
+
+Rules:
+- Not medical or dental advice. Do not prescribe, dose, or tell the user to delay emergency care.
+- Somatic DNA edits for balding or hair color are theoretical on this map. Name the cell (dermal papilla for androgen response; melanocyte stem cells for the next shaft's color) and the limit (mosaic delivery, polygenic AGA, a dead shaft, gray as cell loss). Do not give editing protocols, guide designs, vectors, or doses. Germline editing is not a hair treatment.
+- If unknown, say unknown. Keep answers under 350 words.
+- Plain prose only. No markdown, no asterisks, no bullet symbols. Short paragraphs.`;
+
+/**
+ * Validate and normalize the incoming askDesk input.
+ * @param {unknown} input
+ * @returns {{ prompt: string }}
+ */
+export function validateAskPrompt(input) {
+  if (typeof input !== "object" || input === null || !("prompt" in input)) {
+    throw new Error("Ask a fuller question.");
+  }
+  const rawPrompt = /** @type {{ prompt?: unknown }} */ (input).prompt;
+  const prompt = typeof rawPrompt === "string" ? rawPrompt.trim() : "";
+  if (prompt.length < 8) throw new Error("Ask a fuller question.");
+  if (prompt.length > 500) throw new Error("Keep questions under 500 characters.");
+  return { prompt };
+}
+
+/**
+ * Check whether an HTTP Host value refers to a loopback address.
+ * Accepts optional ports and bracketed IPv6 (`localhost`, `127.0.0.1`, `::1`, `[::1]`).
+ * @param {string | null | undefined} host
+ * @returns {boolean}
+ */
+export function isLoopbackHost(host) {
+  if (typeof host !== "string") return false;
+  return LOOPBACK_HOST_RE.test(host.trim().toLowerCase());
+}
+
+/**
+ * Check whether a TCP peer IP address refers to loopback.
+ * Fails closed when absent or non-loopback.
+ * @param {string | null | undefined} ip
+ * @returns {boolean}
+ */
+export function isLoopbackIp(ip) {
+  if (typeof ip !== "string") return false;
+  const normalized = ip.trim().toLowerCase();
+  return normalized === "127.0.0.1" || normalized === "::1" || normalized === "::ffff:127.0.0.1";
+}
+
+/**
+ * Gate askDesk execution: allow only when ASK_DESK_ENABLED is explicitly "true"
+ * (trimmed, case-insensitive), or when serving a loopback TCP peer AND loopback
+ * Host header outside production.
+ * @param {{ host?: string | null, peerIp?: string | null, env?: DeskEnv }} params
+ * @returns {DeskAccessResult}
+ */
+export function checkDeskAccess({ host, peerIp, env = {} }) {
+  if (env.ASK_DESK_ENABLED?.trim().toLowerCase() === "true") {
+    return { allowed: true };
+  }
+  const disabledMsg = "The research desk is disabled in this deployment.";
+  if (env.NODE_ENV === "production") {
+    return { allowed: false, reason: "production_disabled", error: disabledMsg };
+  }
+  if (typeof peerIp !== "string" || !peerIp.trim()) {
+    return { allowed: false, reason: "missing_peer_ip", error: disabledMsg };
+  }
+  if (!isLoopbackIp(peerIp)) {
+    return { allowed: false, reason: "non_loopback_peer", error: disabledMsg };
+  }
+  if (!isLoopbackHost(host)) {
+    return { allowed: false, reason: "non_loopback_host", error: disabledMsg };
+  }
+  return { allowed: true };
+}
+
+/**
+ * Resolve the configured xAI model, defaulting to a current model when unset.
+ * @param {DeskEnv} [env]
+ * @returns {string}
+ */
+export function resolveModel(env = {}) {
+  const configured = env.XAI_MODEL?.trim();
+  return configured ? configured : DEFAULT_XAI_MODEL;
+}
+
+/**
+ * Create a bounded, key-partitioned sliding-window + max-concurrency limiter.
+ * @param {{
+ *   maxRequests?: number,
+ *   windowMs?: number,
+ *   maxConcurrent?: number,
+ *   maxKeys?: number,
+ *   now?: () => number,
+ * }} [options]
+ * @returns {DeskRateLimiter}
+ */
+export function createRateLimiter({
+  maxRequests = DEFAULT_RATE_LIMIT_MAX_REQUESTS,
+  windowMs = DEFAULT_RATE_LIMIT_WINDOW_MS,
+  maxConcurrent = DEFAULT_MAX_CONCURRENT,
+  maxKeys = DEFAULT_MAX_RATE_LIMIT_KEYS,
+  now = Date.now,
+} = {}) {
+  /** @type {Map<string, { timestamps: number[], inFlight: number }>} */
+  const buckets = new Map();
+
+  return {
+    tryAcquire(rawKey = "global") {
+      const key =
+        typeof rawKey === "string" && rawKey.trim() ? rawKey.trim().toLowerCase() : "global";
+      const currentTime = now();
+
+      let bucket = buckets.get(key);
+      if (!bucket) {
+        if (buckets.size >= maxKeys) {
+          for (const [candidateKey, candidateBucket] of buckets) {
+            while (
+              candidateBucket.timestamps.length > 0 &&
+              currentTime - candidateBucket.timestamps[0] >= windowMs
+            ) {
+              candidateBucket.timestamps.shift();
+            }
+            if (candidateBucket.inFlight === 0 && candidateBucket.timestamps.length === 0) {
+              buckets.delete(candidateKey);
+            }
+          }
+          if (buckets.size >= maxKeys) {
+            const oldestKey = buckets.keys().next().value;
+            if (oldestKey !== undefined) buckets.delete(oldestKey);
+          }
+        }
+        bucket = { timestamps: [], inFlight: 0 };
+        buckets.set(key, bucket);
+      } else {
+        // Refresh insertion order for LRU eviction.
+        buckets.delete(key);
+        buckets.set(key, bucket);
+      }
+
+      while (bucket.timestamps.length > 0 && currentTime - bucket.timestamps[0] >= windowMs) {
+        bucket.timestamps.shift();
+      }
+      if (bucket.inFlight >= maxConcurrent) {
+        return { allowed: false, reason: "concurrency_limit" };
+      }
+      if (bucket.timestamps.length >= maxRequests) {
+        return { allowed: false, reason: "rate_limit" };
+      }
+
+      bucket.timestamps.push(currentTime);
+      bucket.inFlight += 1;
+      let released = false;
+      return {
+        allowed: true,
+        release() {
+          if (!released) {
+            released = true;
+            bucket.inFlight = Math.max(0, bucket.inFlight - 1);
+          }
+        },
+      };
+    },
+  };
+}
+
+/**
+ * Validate a bounded machine-readable token for structured telemetry (including
+ * RFC 6838 `+` media type suffixes such as `application/problem+json`).
+ * @param {unknown} value
+ * @returns {string | null}
+ */
+function sanitizeMachineToken(value) {
+  if (typeof value !== "string") return null;
+  const cleaned = value.trim();
+  if (!cleaned || cleaned.length > 64) return null;
+  return /^[A-Za-z0-9._:/+-]+$/.test(cleaned) ? cleaned : null;
+}
+
+/**
+ * Normalize an HTTP `Retry-After` header (non-negative integer seconds or RFC 9110
+ * HTTP-date) without ever echoing arbitrary raw header text into logs.
+ * @param {unknown} value
+ * @returns {string | null}
+ */
+function normalizeRetryAfter(value) {
+  if (typeof value !== "string") return null;
+  const cleaned = value.trim();
+  if (!cleaned || cleaned.length > 64) return null;
+  if (/^\d{1,7}$/.test(cleaned)) return cleaned;
+  const parsedMs = Date.parse(cleaned);
+  if (Number.isFinite(parsedMs)) {
+    return new Date(parsedMs).toISOString();
+  }
+  return null;
+}
+
+/**
+ * Read at most `maxBytes` from a Response body and cancel the remainder so
+ * oversized upstream proxy/WAF error pages are never buffered in full.
+ * @param {Response} res
+ * @param {number} [maxBytes]
+ * @returns {Promise<string>}
+ */
+async function readBoundedText(res, maxBytes = MAX_ERROR_BODY_BYTES) {
+  try {
+    if (res.body && typeof res.body.getReader === "function") {
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let received = 0;
+      let out = "";
+      try {
+        while (received < maxBytes) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (value && value.byteLength > 0) {
+            const take = Math.min(value.byteLength, maxBytes - received);
+            out += decoder.decode(value.subarray(0, take), { stream: true });
+            received += take;
+          }
+        }
+      } finally {
+        await reader.cancel().catch(() => {});
+      }
+      out += decoder.decode();
+      return out;
+    }
+    const text = await res.text();
+    return text.slice(0, maxBytes);
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Normalize a JSON error code that may be a string or finite integer.
+ * @param {unknown} code
+ * @returns {string | null}
+ */
+function sanitizeErrorCode(code) {
+  if (typeof code === "number" && Number.isInteger(code)) {
+    return sanitizeMachineToken(String(code));
+  }
+  return sanitizeMachineToken(code);
+}
+
+/**
+ * Extract strictly allowlisted machine error fields (`error.type`, `error.code`, or
+ * top-level `code` when `error` is a string) from an upstream JSON error body without
+ * logging arbitrary message text or prompts.
+ * @param {string} rawText
+ * @returns {{ upstreamType: string | null, upstreamCode: string | null }}
+ */
+function parseStructuredUpstreamError(rawText) {
+  try {
+    const parsed = JSON.parse(rawText);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      const errObj = parsed.error;
+      if (errObj && typeof errObj === "object" && !Array.isArray(errObj)) {
+        return {
+          upstreamType: sanitizeMachineToken(errObj.type),
+          upstreamCode: sanitizeErrorCode(errObj.code),
+        };
+      }
+      if (typeof errObj === "string" && parsed.code !== undefined) {
+        return {
+          upstreamType: null,
+          upstreamCode: sanitizeErrorCode(parsed.code),
+        };
+      }
+    }
+  } catch {
+    // Non-JSON upstream body (e.g. proxy 502 HTML) — log structured nulls only.
+  }
+  return { upstreamType: null, upstreamCode: null };
+}
+
+/**
+ * Extract a sanitized error cause code if present.
+ * @param {unknown} err
+ * @returns {string | null}
+ */
+function extractCauseCode(err) {
+  if (!err || typeof err !== "object") return null;
+  const cause = /** @type {{ cause?: { code?: unknown }, code?: unknown }} */ (err).cause;
+  if (cause && typeof cause === "object" && typeof cause.code === "string") {
+    return sanitizeMachineToken(cause.code);
+  }
+  const directCode = /** @type {{ code?: unknown }} */ (err).code;
+  return typeof directCode === "string" ? sanitizeMachineToken(directCode) : null;
+}
+
+/**
+ * Emit a structured warning via `logger.warn`, falling back to `logger.error`.
+ * @param {DeskLogger} logger
+ * @param {Record<string, unknown>} payload
+ * @returns {void}
+ */
+function emitWarn(logger, payload) {
+  const fn = typeof logger.warn === "function" ? logger.warn : logger.error;
+  fn.call(logger, "[ask-desk]", payload);
+}
+
+/**
+ * Execute an askDesk request with access guard, per-peer throttling, timeout/abort
+ * cancellation, and structured telemetry logging.
+ * @param {{
+ *   prompt: string,
+ *   host?: string | null,
+ *   peerIp?: string | null,
+ *   env?: DeskEnv,
+ *   rateLimiter?: DeskRateLimiter,
+ *   fetchImpl?: typeof fetch,
+ *   logger?: DeskLogger,
+ *   timeoutMs?: number,
+ *   signal?: AbortSignal | null,
+ * }} params
+ * @returns {Promise<AskDeskResult>}
+ */
+export async function runAskDesk({
+  prompt,
+  host,
+  peerIp,
+  env = {},
+  rateLimiter = createRateLimiter(),
+  fetchImpl = fetch,
+  logger = console,
+  timeoutMs = DEFAULT_TIMEOUT_MS,
+  signal = null,
+}) {
+  const access = checkDeskAccess({ host, peerIp, env });
+  if (!access.allowed) {
+    emitWarn(logger, { event: "access_denied", reason: access.reason });
+    return { ok: false, error: access.error };
+  }
+
+  const apiKey = env.XAI_API_KEY?.trim();
+  if (!apiKey) {
+    emitWarn(logger, { event: "missing_api_key" });
+    return { ok: false, error: "The research desk is offline in this environment." };
+  }
+
+  if (signal?.aborted) {
+    emitWarn(logger, { event: "upstream_request_aborted" });
+    return { ok: false, error: "Request cancelled." };
+  }
+
+  const rateLimitKey =
+    typeof peerIp === "string" && peerIp.trim() ? peerIp.trim().toLowerCase() : "global";
+  const slot = rateLimiter.tryAcquire(rateLimitKey);
+  if (!slot.allowed) {
+    emitWarn(logger, { event: "rate_limited", reason: slot.reason });
+    return {
+      ok: false,
+      error: "Too many questions at once. Wait a moment and try again.",
+    };
+  }
+
+  const model = resolveModel(env);
+  const startedAt = Date.now();
+  const timeoutSignal = AbortSignal.timeout(timeoutMs);
+  const requestSignal = signal ? AbortSignal.any([timeoutSignal, signal]) : timeoutSignal;
+
+  try {
+    /** @type {Response} */
+    let res;
+    try {
+      res = await fetchImpl("https://api.x.ai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`,
+        },
+        signal: requestSignal,
+        body: JSON.stringify({
+          model,
+          temperature: 0.3,
+          max_tokens: 500,
+          messages: [
+            { role: "system", content: SYSTEM },
+            { role: "user", content: prompt },
+          ],
+        }),
+      });
+    } catch (err) {
+      if (signal?.aborted) {
+        emitWarn(logger, {
+          event: "upstream_request_aborted",
+          model,
+          durationMs: Date.now() - startedAt,
+        });
+        return { ok: false, error: "Request cancelled." };
+      }
+      const code = err instanceof Error && err.name ? err.name : "FetchError";
+      const causeCode = extractCauseCode(err);
+      const isTimeout = code === "TimeoutError" || code === "AbortError";
+      logger.error("[ask-desk]", {
+        event: "upstream_request_failed",
+        code,
+        causeCode,
+        model,
+        durationMs: Date.now() - startedAt,
+        ...(isTimeout ? { timeoutMs } : {}),
+      });
+      if (isTimeout) {
+        return {
+          ok: false,
+          error: "The desk timed out waiting for the model. Try again.",
+        };
+      }
+      return { ok: false, error: "The desk could not reach the model. Try once more." };
+    }
+
+    const requestId = sanitizeMachineToken(res.headers?.get("x-request-id"));
+    const contentType = sanitizeMachineToken(res.headers?.get("content-type")?.split(";")[0]);
+    if (!res.ok) {
+      const rawPrefix = await readBoundedText(res, MAX_ERROR_BODY_BYTES);
+      const { upstreamType, upstreamCode } = parseStructuredUpstreamError(rawPrefix);
+      const retryAfter = normalizeRetryAfter(res.headers?.get("retry-after"));
+      logger.error("[ask-desk]", {
+        event: "upstream_http_error",
+        status: res.status,
+        contentType,
+        model,
+        durationMs: Date.now() - startedAt,
+        requestId,
+        retryAfter,
+        upstreamType,
+        upstreamCode,
+      });
+      return { ok: false, error: "The desk could not reach the model. Try once more." };
+    }
+
+    /** @type {{ choices?: Array<{ finish_reason?: unknown, message?: { content?: unknown } }> }} */
+    let body;
+    try {
+      body =
+        /** @type {{ choices?: Array<{ finish_reason?: unknown, message?: { content?: unknown } }> }} */ (
+          await res.json()
+        );
+    } catch (err) {
+      if (signal?.aborted) {
+        emitWarn(logger, {
+          event: "upstream_request_aborted",
+          model,
+          requestId,
+          durationMs: Date.now() - startedAt,
+        });
+        return { ok: false, error: "Request cancelled." };
+      }
+      const code = err instanceof Error && err.name ? err.name : "SyntaxError";
+      const causeCode = extractCauseCode(err);
+      const isTimeout = code === "TimeoutError" || code === "AbortError";
+      const isJsonError = err instanceof SyntaxError || code === "SyntaxError";
+      logger.error("[ask-desk]", {
+        event: isJsonError ? "upstream_invalid_json" : "upstream_request_failed",
+        code,
+        causeCode,
+        status: res.status,
+        contentType,
+        requestId,
+        model,
+        durationMs: Date.now() - startedAt,
+        ...(isTimeout ? { timeoutMs } : {}),
+      });
+      if (isTimeout) {
+        return {
+          ok: false,
+          error: "The desk timed out waiting for the model. Try again.",
+        };
+      }
+      if (!isJsonError) {
+        return { ok: false, error: "The desk could not reach the model. Try once more." };
+      }
+      return {
+        ok: false,
+        error: "The desk received an unreadable response. Try once more.",
+      };
+    }
+
+    const rawContent = body?.choices?.[0]?.message?.content;
+    const text = typeof rawContent === "string" ? rawContent.trim() : "";
+    if (!text) {
+      logger.error("[ask-desk]", {
+        event: "upstream_empty_reply",
+        model,
+        requestId,
+        choicesCount: Array.isArray(body?.choices) ? body.choices.length : 0,
+        finishReason: sanitizeMachineToken(body?.choices?.[0]?.finish_reason),
+        durationMs: Date.now() - startedAt,
+      });
+      return { ok: false, error: "Empty reply." };
+    }
+    return { ok: true, text };
+  } finally {
+    slot.release();
+  }
+}

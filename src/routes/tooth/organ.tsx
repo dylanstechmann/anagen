@@ -9,7 +9,7 @@ function ToothOrgan() {
     <>
       <PageHead
         kicker="Tooth · Organ"
-        title="A tooth is six tissues pretending to be one."
+        title="A tooth is seven tissues pretending to be one."
         lede="Enamel, dentin, pulp, cementum, periodontal ligament, bone, gingiva. Trauma picks which of them die. Restoration has to name the dead ones or it is just cosmetics."
       />
       <ToothAnatomy />

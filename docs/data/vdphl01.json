@@ -3,16 +3,17 @@
   "name": "VDPHL01",
   "sponsor": "Veradermics",
   "org": "Veradermics",
-  "phase": "Study 302 positive topline (Phase 2/3); confirmatory Phase 3 Study 304 readout planned",
-  "year": "April–August 2026",
+  "phase": "Phase 2/3 Study 302 and Phase 3 Study 304: sponsor topline reported",
+  "year": "April–November 2026",
   "mechanism": "Extended-release oral minoxidil formulation.",
-  "signal": "In Study 302 (519 men; six-month topline), the sponsor reported co-primary objective non-vellus target-area hair-count changes of +30.3/+33.0 hairs/cm² for once-/twice-daily arms versus +7.3 for placebo, and co-primary AAIRS ‘improved’/‘much improved’ responses of 48.4%/62.9% versus 13.4%. The often-quoted 79.3%/86.0% versus 35.6% is the secondary patient-reported ‘any improvement’ endpoint, not hair density. As of its August 2026 update, the sponsor anticipated confirmatory Phase 3 Study 304 topline data in 2H26; no Study 304 result or approval is claimed here.",
-  "why": "A sponsor-reported six-month signal in men, with patient-reported and objective hair-count outcomes kept distinct. This record does not establish durability, independent replication, or approval.",
+  "signal": "In Study 304 Part A (536 men), the sponsor reported six-month co-primary results for the once-daily, twice-daily, and placebo arms: non-vellus target-area hair-count gains of +28.6/+36.4/+6.6 hairs/cm² and AAIRS ‘improved’/‘much improved’ responses of 55.7%/68.7%/15.0%. The secondary ‘any improvement’ result (78.8%/85.0%/35.3%) is patient-reported hair coverage, not hair density. Study 302 Part A (519 men) used the same six-month co-primary measures. Its Part B reported 12-month on-treatment follow-up after the placebo group crossed over at Month 6.",
+  "why": "Study 304 adds a second six-month placebo-controlled signal in men. The Study 302 extension had no concurrent placebo group and does not establish durability after stopping treatment. These sponsor toplines do not establish regulatory approval.",
   "horizon": "rescue",
   "status": "results-reported",
-  "sourceStatus": "sponsor-reported topline; no peer-reviewed report is linked in this record",
-  "population": "Study 302: men with mild-to-moderate pattern hair loss",
-  "followUp": "Six-month topline",
+  "sourceStatus": "sponsor-reported topline; neither study had results posted on ClinicalTrials.gov on the review date; no peer-reviewed report is linked in this record",
+  "population": "Men with mild-to-moderate pattern hair loss; sponsor-reported enrollment of 519 in Study 302 and 536 in Study 304",
+  "followUp": "Six-month placebo-controlled topline (Studies 302 and 304 Part A); 12-month on-treatment follow-up (Study 302 Part B)",
+  "denominatorScope": "Study 302 Part A",
   "denominators": {
     "onceDaily": 171,
     "twiceDaily": 175,
@@ -29,59 +30,107 @@
       "phase": "Phase 2/3",
       "status": "results-reported",
       "sourceDate": "2026-04-27",
-      "outcome": "Positive six-month topline reported by sponsor"
+      "outcome": "Part A: sponsor-reported six-month placebo-controlled topline in 519 men"
     },
     {
       "study": "304",
       "phase": "Phase 3",
-      "status": "planned",
-      "sourceDate": "2026-08-11",
-      "outcome": "Sponsor anticipated confirmatory topline data in the second half of 2026; no result is recorded here"
+      "status": "results-reported",
+      "sourceDate": "2026-10-19",
+      "outcome": "Part A: sponsor reported both six-month co-primary endpoints met versus placebo in 536 men"
+    },
+    {
+      "study": "302",
+      "phase": "Phase 2/3",
+      "status": "results-reported",
+      "sourceDate": "2026-11-09",
+      "outcome": "Part B: sponsor-reported 12-month on-treatment follow-up; placebo crossed over after Month 6"
     }
   ],
   "outcomes": {
     "objectiveHairCount": {
+      "study": "302",
+      "part": "A",
       "type": "co-primary",
       "endpoint": "Mean change in non-vellus target-area hair count at Month 6",
       "values": { "onceDaily": 30.3, "twiceDaily": 33.0, "placebo": 7.3 },
       "unit": "hairs/cm²"
     },
     "patientReportedImproved": {
+      "study": "302",
+      "part": "A",
       "type": "co-primary",
       "endpoint": "AAIRS response of improved or much improved at Month 6",
       "values": { "onceDailyPercent": 48.4, "twiceDailyPercent": 62.9, "placeboPercent": 13.4 },
       "unit": "percent"
     },
     "patientReportedAnyImprovement": {
+      "study": "302",
+      "part": "A",
       "type": "secondary",
       "endpoint": "AAIRS response including a little improved, improved, or much improved at Month 6",
       "values": { "onceDailyPercent": 79.3, "twiceDailyPercent": 86.0, "placeboPercent": 35.6 },
       "unit": "percent",
       "interpretation": "Patient-reported hair coverage; not an objective hair-density or hair-count result"
+    },
+    "study304PartA": {
+      "denominators": { "onceDaily": 178, "twiceDaily": 177, "placebo": 181, "total": 536 },
+      "objectiveHairCount": {
+        "type": "co-primary",
+        "endpoint": "Mean change in non-vellus target-area hair count at Month 6",
+        "values": { "onceDaily": 28.6, "twiceDaily": 36.4, "placebo": 6.6 },
+        "unit": "hairs/cm²"
+      },
+      "patientReportedImproved": {
+        "type": "co-primary",
+        "endpoint": "AAIRS response of improved or much improved at Month 6",
+        "values": { "onceDailyPercent": 55.7, "twiceDailyPercent": 68.7, "placeboPercent": 15.0 },
+        "unit": "percent"
+      },
+      "patientReportedAnyImprovement": {
+        "type": "secondary",
+        "endpoint": "AAIRS response including a little improved, improved, or much improved at Month 6",
+        "values": { "onceDailyPercent": 78.8, "twiceDailyPercent": 85.0, "placeboPercent": 35.3 },
+        "unit": "percent",
+        "interpretation": "Patient-reported hair coverage; not an objective hair-density or hair-count result"
+      }
+    },
+    "study302PartB": {
+      "objectiveHairCount": {
+        "endpoint": "Change from baseline in non-vellus target-area hair count at Month 12 in the continued-treatment groups",
+        "values": { "onceDaily": 29.7, "twiceDaily": 43.9 },
+        "unit": "hairs/cm²"
+      },
+      "interpretation": "The original placebo group crossed over at Month 6; there was no concurrent placebo group or off-treatment follow-up at Month 12."
     }
   },
   "comparison": {
     "target": "Minoxidil formulation; clinical outcome record",
-    "timeline": "As of the sponsor’s August 11, 2026 update, confirmatory Phase 3 Study 304 topline data were expected in 2H26.",
-    "limits": "Sponsor topline data; Study 302 evaluated men at six months. Study 304 confirmation, durability, independent replication, and regulatory approval are not established by these sources."
+    "timeline": "Sponsor toplines: Study 302 Part A on April 27, Study 304 Part A on October 19, and Study 302 Part B on November 9, 2026.",
+    "limits": "Sponsor topline data in men, not independent replication or regulatory approval. The 12-month extension had no concurrent placebo group; it does not establish off-treatment durability."
   },
   "review": {
-    "date": "2026-10-03",
+    "date": "2026-12-27",
     "sources": [
       {
-        "label": "Study 302 topline release",
+        "label": "Study 302 Part A: six-month sponsor topline",
         "url": "https://ir.veradermics.com/news-releases/news-release-details/veradermics-oral-vdphl01-achieved-early-consistent-and-robust",
         "sourceDate": "2026-04-27"
       },
       {
-        "label": "Study 302 presentation",
-        "url": "https://ir.veradermics.com/static-files/11e390e1-936f-4c55-abad-ed8e2df25870",
-        "sourceDate": "2026-04"
+        "label": "Study 304 Part A: six-month sponsor topline (SEC exhibit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1827635/000182763526000036/exhibit991datarelease101926.htm",
+        "sourceDate": "2026-10-19"
       },
       {
-        "label": "Q2 clinical update",
-        "url": "https://ir.veradermics.com/news-releases/news-release-details/veradermics-reports-second-quarter-2026-financial-results-and",
-        "sourceDate": "2026-08-11"
+        "label": "Study 304 Part A: sponsor results slides and arm sizes (SEC exhibit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1827635/000182763526000036/a304acallslidesfinal130a.htm",
+        "sourceDate": "2026-10-19"
+      },
+      {
+        "label": "Study 302 Part B: 12-month sponsor topline (SEC exhibit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001827635/000182763526000038/exhibit991datarelease11926.htm",
+        "sourceDate": "2026-11-09"
       }
     ]
   }

@@ -1,0 +1,33 @@
+{
+  "id": "organtech",
+  "name": "Follicle germ reconstitution",
+  "compareName": "Follicle Germ Reconstitution",
+  "org": "OrganTech / Takashi Tsuji",
+  "sponsor": "OrganTech / Takashi Tsuji (RIKEN)",
+  "phase": "Preclinical; preparing for clinical research",
+  "statusLabel": "preclinical",
+  "year": "2026+",
+  "horizon": "multiply",
+  "mechanism": "Bioengineered hair-follicle germs from epithelial and mesenchymal cells, now with a third accessory mesenchymal population (PDGFRα+/Sca1+/CD34-high) for full-size cycling follicles. Claim: one follicle expanded into 50–100.",
+  "signal": "Preclinical only: full-size cycling follicles shown in mice (Toyoshima et al, BBRC 2026); the official pipeline page still describes humanization and preparation for clinical research with no confirmed first-in-human date.",
+  "why": "The multiply horizon. Donor supply ceases to be a hard cap if bioengineered germs take, pattern, and cycle in humans.",
+  "comparison": {
+    "target": "Epithelial-Mesenchymal Germ Reconstitution",
+    "evidence": "Preclinical validation in mice demonstrating full-size cycling follicles when adding a third accessory mesenchymal population; humanization and clinical research preparation remain ongoing.",
+    "limits": "Passaged dermal papilla cells lose inductive identity rapidly; automated clinical-scale micro-assembly and human confirmation remain unestablished. Unapproved; no confirmed first-in-human date.",
+    "timeline": "Preparing for clinical research; no confirmed first-in-human date."
+  },
+  "review": {
+    "date": "2026-11-12",
+    "sources": [
+      {
+        "label": "OrganTech pipeline page",
+        "url": "https://www.organ-tech.jp/en/business/hair_regeneration.html"
+      },
+      {
+        "label": "Toyoshima et al, BBRC 2026",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41762869/"
+      }
+    ]
+  }
+}

@@ -3,16 +3,21 @@
 // Contract with SandboxInternal.CapturePreviewThumbnail: exit 0 only after the
 // PNG is written; the service treats any non-zero exit as a gated skip and does
 // not download the file.
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { checkedOutputPath, checkedUrl } from "./browser-guard.mjs";
 
-// The service always passes a loopback URL and a /tmp path; the checks keep that
-// true when the script is invoked by hand.
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+// The service always passes a loopback URL and a tmpdir path; the checks keep
+// that true when the script is invoked by hand.
 const url = checkedUrl(process.argv[2] || "http://127.0.0.1:8080/");
-const outPng = checkedOutputPath(process.argv[3] || "/tmp/preview-thumbnail.png", [
-  "/tmp",
-  "/workspace",
-]);
+const outPng = checkedOutputPath(
+  process.argv[3] || join(tmpdir(), "preview-thumbnail.png"),
+  [tmpdir(), REPO_ROOT],
+);
 const timeoutMs = Number(process.env.PREVIEW_THUMBNAIL_TIMEOUT_MS || 45000);
 
 const browser = await chromium.launch({

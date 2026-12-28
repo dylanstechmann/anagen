@@ -279,7 +279,7 @@ test("baselineComparison fails closed on malformed or wrong-shape baselines", ()
 test("parseSmokeArgs defaults", () => {
   assert.deepEqual(parseSmokeArgs([], {}), {
     url: "http://127.0.0.1:8080/",
-    outPng: "/workspace/screenshots/app-builder-preview.png",
+    outPng: join(TEMPLATE_ROOT, "screenshots", "app-builder-preview.png"),
     baseline: "",
   });
 });
@@ -373,14 +373,20 @@ test("exitCodeFor: no viewport data is a failure", () => {
 
 test("browser-smoke wires the guard and verdict helpers", () => {
   const src = readFileSync(join(TEMPLATE_ROOT, "scripts/browser-smoke.mjs"), "utf8");
+  const verdictSrc = readFileSync(join(TEMPLATE_ROOT, "scripts/browser-smoke-verdict.mjs"), "utf8");
+  const hostPathNeedle = ["", "workspace"].join("/");
+  assert.ok(!src.includes(hostPathNeedle), "browser-smoke.mjs must not hardcode /workspace");
+  assert.ok(!verdictSrc.includes(hostPathNeedle), "browser-smoke-verdict.mjs must not hardcode /workspace");
+
   assert.match(src, /from "\.\/browser-guard\.mjs"/);
   assert.match(src, /from "\.\/browser-smoke-verdict\.mjs"/);
+  assert.match(src, /const ALLOWED_DIRS = \[REPO_ROOT\]/);
   assert.match(src, /const args = parseSmokeArgs\(process\.argv\.slice\(2\), process\.env\)/);
   assert.match(src, /const url = checkedUrl\(args\.url\)/);
-  assert.match(src, /const outPng = checkedOutputPath\(args\.outPng, \["\/workspace"\]\)/);
-  assert.match(src, /const mobilePng = checkedOutputPath\(derived\.mobilePng, \["\/workspace"\]\)/);
-  assert.match(src, /const outJson = checkedOutputPath\(derived\.verdictJson, \["\/workspace"\]/);
-  assert.match(src, /checkedOutputPath\(realpathSync\(args\.baseline\), \["\/workspace"\]/);
+  assert.match(src, /const outPng = checkedOutputPath\(args\.outPng, ALLOWED_DIRS\)/);
+  assert.match(src, /const mobilePng = checkedOutputPath\(derived\.mobilePng, ALLOWED_DIRS\)/);
+  assert.match(src, /const outJson = checkedOutputPath\(derived\.verdictJson, ALLOWED_DIRS/);
+  assert.match(src, /checkedOutputPath\(realpathSync\(args\.baseline\), ALLOWED_DIRS/);
   assert.match(src, /baselinePath === outJson/);
   assert.match(src, /normalizedBodyTextHash\(/);
   assert.match(src, /bodyTextPrefix\(/);

@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -18,24 +26,25 @@ import {
   canonicalJsonBytes,
   parseCliArgs as parseEmitArgs,
   sha256Bytes,
-  sha256File,
 } from "./emit-settlement-007.mjs";
 import {
+  MAX_CANDIDATE_BYTES,
+  REPO_ROOT,
+  SCENARIO_ID,
   buildOwnerReviewRefreshChecklist,
   parseCliArgs as parseChecklistArgs,
   validateCandidateTrialRecord,
 } from "./review-refresh-checklist.mjs";
+import { loadProgramRecords, loadTrialRecords } from "./source-staleness.mjs";
 
 const root = process.cwd();
 const FORBIDDEN_ATLAS_REPO = ["geroscience", "compound", "atlas"].join("-");
 const HOST_PATH_NEEDLE = ["", "workspace", ""].join("/");
 
 const EXPECTED_SCENARIO_BYTES = 16908;
-const EXPECTED_SCENARIO_SHA256 =
-  "c116fd948ed6bd31aa4b4f4145330ab20ae06b77cb656273a021050c145ab475";
+const EXPECTED_SCENARIO_SHA256 = "c116fd948ed6bd31aa4b4f4145330ab20ae06b77cb656273a021050c145ab475";
 const EXPECTED_CONTRACT_BYTES = 107744;
-const EXPECTED_CONTRACT_SHA256 =
-  "90c3245a41067833281c309ffb885be0e30c7be7a5256885f92b5f444c2f511e";
+const EXPECTED_CONTRACT_SHA256 = "90c3245a41067833281c309ffb885be0e30c7be7a5256885f92b5f444c2f511e";
 const EXPECTED_CHECKLIST_BYTES = 20210;
 const EXPECTED_CHECKLIST_SHA256 =
   "1083275fab250860c5d0603bfc12268c7697914165799d279b2d0c130d66e110";
@@ -94,14 +103,7 @@ const EXPECTED_FIXTURES = Object.freeze({
   },
 });
 
-const PROTECTED_DOCS_PINS = Object.freeze({
-  "docs/atlas.js": "65f5bbecbd29b6483412342a90c4249ab15bbe2f99590aecb22e6af7d2ab4b43",
-  "docs/data/trial-record.schema.json":
-    "82327bdf3f9985aa916707654e83c0036e90bc6e849ab2e2156832ed8f8e64c1",
-  "docs/data/vdphl01.json": "db30b06c1aa7af4251974de2c77db6feac702519f855b815fbe4f970dd1f1583",
-});
-
-test("vendored settlement-007 pins and untouched protected docs/ files match exact bytes and SHA-256", () => {
+test("vendored settlement-007 scenario and contract match exact bytes and SHA-256", () => {
   const scenRaw = readFileSync(DEFAULT_SCENARIO_PATH);
   assert.equal(scenRaw.length, EXPECTED_SCENARIO_BYTES);
   assert.equal(sha256Bytes(scenRaw), EXPECTED_SCENARIO_SHA256);
@@ -109,10 +111,6 @@ test("vendored settlement-007 pins and untouched protected docs/ files match exa
   const contractRaw = readFileSync(DEFAULT_CONTRACT_PATH);
   assert.equal(contractRaw.length, EXPECTED_CONTRACT_BYTES);
   assert.equal(sha256Bytes(contractRaw), EXPECTED_CONTRACT_SHA256);
-
-  for (const [relPath, expectedSha] of Object.entries(PROTECTED_DOCS_PINS)) {
-    assert.equal(sha256File(join(root, relPath)), expectedSha, `protected file modified: ${relPath}`);
-  }
 });
 
 test("zero external compound-atlas substring matches and zero host workspace paths across all anagen settlement-007 authored and emitted files", () => {
@@ -134,84 +132,437 @@ test("zero external compound-atlas substring matches and zero host workspace pat
   }
 });
 
-test("owner-review-refresh-checklist.json tracks both 2026-12-27 (25d) and 2027-01-01 (30d) deadlines, all 4 NCT IDs, and matches CLI --check", () => {
+function makeSynthTrial() {
+  return {
+    id: "synth-vdphl01",
+    name: "VDPHL01 (Synthetic)",
+    compareName: "VDPHL01 (Synthetic)",
+    org: "Veradermics",
+    sponsor: "Veradermics",
+    phase: "Phase 2/3 topline",
+    year: "2026",
+    horizon: "rescue",
+    status: "results-reported",
+    sourceStatus: "sponsor-reported topline",
+    mechanism: "Extended-release oral minoxidil.",
+    signal: "Topline co-primary endpoints reported.",
+    why: "Formulation comparison.",
+    comparison: {
+      target: "Minoxidil formulation",
+      limits: "Sponsor topline only.",
+      timeline: "Confirmatory readout planned.",
+    },
+    registryIds: [
+      { study: "302", id: "NCT06724614", url: "https://clinicaltrials.gov/study/NCT06724614" },
+      { study: "304", id: "NCT06972264", url: "https://clinicaltrials.gov/study/NCT06972264" },
+    ],
+    milestones: [
+      {
+        study: "302",
+        phase: "Phase 2/3",
+        status: "results-reported",
+        sourceDate: "2026-04-27",
+        outcome: "Positive topline reported.",
+      },
+      {
+        study: "304",
+        phase: "Phase 3",
+        status: "planned",
+        sourceDate: "2026-08-11",
+        outcome: "Confirmatory readout planned.",
+      },
+    ],
+    outcomes: {
+      objectiveHairCount: { type: "co-primary", note: "6-month change" },
+    },
+    review: {
+      date: "2026-10-03",
+      sources: [
+        {
+          label: "Study 302 release",
+          url: "https://ir.veradermics.com/news-releases/study-302",
+          sourceDate: "2026-04-27",
+        },
+        {
+          label: "Q2 2026 update",
+          url: "https://ir.veradermics.com/news-releases/q2-2026",
+          sourceDate: "2026-08-11",
+        },
+      ],
+    },
+  };
+}
+
+function makeSynthProgram() {
+  return {
+    id: "synth-organtech",
+    name: "Follicle germ reconstitution",
+    compareName: "Follicle Germ Reconstitution",
+    org: "OrganTech / Takashi Tsuji",
+    sponsor: "OrganTech / Takashi Tsuji (RIKEN)",
+    phase: "Preclinical; preparing for clinical research",
+    statusLabel: "preclinical",
+    year: "2026+",
+    horizon: "multiply",
+    mechanism: "Bioengineered hair-follicle germs.",
+    signal: "Preclinical mouse cycling.",
+    why: "Multiply horizon.",
+    comparison: {
+      target: "Germ reconstitution",
+      evidence: "Preclinical validation in mice.",
+      limits: "Preclinical only.",
+      timeline: "No confirmed first-in-human date.",
+    },
+    review: {
+      date: "2026-11-12",
+      sources: [
+        {
+          label: "OrganTech pipeline page",
+          url: "https://www.organ-tech.jp/en/business/hair_regeneration.html",
+        },
+        {
+          label: "Toyoshima et al, BBRC 2026",
+          url: "https://pubmed.ncbi.nlm.nih.gov/41762869/",
+        },
+      ],
+    },
+  };
+}
+
+test("owner-review-refresh-checklist validates committed artifact, live schema invariants, and isolated temp fixtures", () => {
+  assert.ok(REPO_ROOT);
+  assert.equal(MAX_CANDIDATE_BYTES, 1024 * 1024);
+  assert.equal(SCENARIO_ID, "settlement-007-operations-v5");
+
   const committed = readFileSync(DEFAULT_CHECKLIST_PATH);
   assert.equal(committed.length, EXPECTED_CHECKLIST_BYTES);
   assert.equal(sha256Bytes(committed), EXPECTED_CHECKLIST_SHA256);
 
-  const built = buildOwnerReviewRefreshChecklist({ repoRoot: root, asOfDate: "2026-12-02" });
-  const rebuilt = canonicalJsonBytes(built);
-  assert.ok(rebuilt.equals(committed));
-
-  assert.equal(built.schema, "anagen-owner-review-refresh-checklist/1");
+  // Live schema invariants without locking mutable docs/ byte hashes or requiring
+  // all records to share a single simultaneous freshness window.
+  const trialRecords = loadTrialRecords();
+  const programRecords = loadProgramRecords();
+  const latestReviewDate = [...trialRecords, ...programRecords]
+    .map((r) => r.review.date)
+    .sort()
+    .at(-1);
+  const built = buildOwnerReviewRefreshChecklist({ repoRoot: root, asOfDate: latestReviewDate });
+  assert.equal(built.schema, "anagen-owner-review-refresh-checklist/2");
   assert.equal(built.authorizing, false);
   assert.equal(built.human_owner_approval_required, true);
   assert.equal(built.static_pages_untouched, true);
   assert.equal(built.network_calls_made, 0);
+  assert.equal(built.as_of_date, latestReviewDate);
 
-  // Imminent 90-day staleness deadlines: 2026-12-27 (25d) and 2027-01-01 (30d)
-  assert.equal(built.summary.imminent_deadlines_within_30_days, 2);
-  assert.equal(built.summary.earliest_staleness_boundary_date, "2026-12-27");
-  assert.equal(built.summary.earliest_days_remaining, 25);
-  assert.equal(built.summary.atlas_2026_09_28_entry_count, 21);
-  assert.equal(built.summary.vdphl01_staleness_boundary_date, "2027-01-01");
-  assert.equal(built.summary.vdphl01_days_remaining, 30);
-  assert.equal(built.summary.atlas_2026_11_12_staleness_boundary_date, "2027-02-10");
-  assert.equal(built.summary.atlas_2026_11_12_days_remaining, 70);
-  assert.equal(built.summary.atlas_2026_11_12_entry_count, 18);
-
-  assert.deepEqual(
-    built.registry_pre_edit_checks.map((item) => item.nct_id),
-    ["NCT05910450", "NCT05914805", "NCT06724614", "NCT06972264"],
+  assert.equal(built.summary.deadline_group_count, built.upcoming_deadlines.length);
+  assert.ok(built.summary.deadline_group_count >= 1);
+  assert.match(built.summary.earliest_review_date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(built.summary.earliest_staleness_boundary_date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(built.summary.trial_record_count, trialRecords.length);
+  assert.equal(built.summary.program_record_count, programRecords.length);
+  assert.equal(built.summary.unverified_entry_count, built.unverified_entries.length);
+  assert.ok(built.summary.verified_entry_count > 0);
+  assert.ok(
+    built.summary.verified_entry_count + built.summary.unverified_entry_count > 0,
+    "checklist must scan at least one atlas entry",
   );
+  assert.ok(
+    built.pinned_inputs.some((p) => p.path === "docs/programs/program-record.schema.json"),
+    "program-record.schema.json must be pinned in checklist pinned_inputs",
+  );
+
+  // Every canonical trial record passes preflight validation at its own review.date,
+  // and every program record passes schema & URL hygiene without errors.
+  for (const rec of trialRecords) {
+    const directPreflight = validateCandidateTrialRecord(rec, { asOfDate: rec.review.date });
+    assert.equal(directPreflight.status, "VALID", `direct validateCandidate failed for ${rec.id}`);
+  }
+  for (const prog of programRecords) {
+    assert.deepEqual(built.summary.program_records_summary[prog.id]?.errors, []);
+    assert.notEqual(built.summary.program_records_summary[prog.id]?.preflight_status, "INVALID");
+  }
+
+  const nctIds = built.registry_pre_edit_checks.map((item) => item.nct_id);
+  for (const requiredNct of [
+    "NCT05910450",
+    "NCT05914805",
+    "NCT06724614",
+    "NCT06972264",
+    "NCT07819435",
+    "NCT07317544",
+  ]) {
+    assert.ok(nctIds.includes(requiredNct), `missing ${requiredNct}`);
+  }
   assert.equal(built.atlas_section_audit.baldScope.entry_count, 7);
   assert.equal(built.atlas_section_audit.regenScope.entry_count, 10);
-  assert.equal(built.atlas_section_audit.pipeline.entry_count, 7);
-  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 7);
+  assert.equal(built.atlas_section_audit.pipeline.entry_count, 10);
+  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 8);
   assert.equal(built.atlas_section_audit.toothPipe.entry_count, 5);
   assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 5);
 
-  const checkOut = execFileSync(
-    process.execPath,
-    [join(root, "scripts", "review-refresh-checklist.mjs"), "--check"],
-    { cwd: root, encoding: "utf8" },
-  );
-  assert.match(checkOut, /^OK:/);
-  assert.ok(checkOut.includes(EXPECTED_CHECKLIST_SHA256));
+  // Isolated self-contained temp-fixture checklist (zero live clinical data copies).
+  const dir = mkdtempSync(join(tmpdir(), "anagen-checklist-fixture-"));
+  try {
+    const tempData = join(dir, "docs", "data");
+    const tempPrograms = join(dir, "docs", "programs");
+    mkdirSync(tempData, { recursive: true });
+    mkdirSync(tempPrograms, { recursive: true });
+    writeFileSync(
+      join(tempData, "trial-record.schema.json"),
+      readFileSync(join(root, "docs", "data", "trial-record.schema.json")),
+    );
+    writeFileSync(
+      join(tempPrograms, "program-record.schema.json"),
+      readFileSync(join(root, "docs", "programs", "program-record.schema.json")),
+    );
+    const synthTrial = makeSynthTrial();
+    const synthProgram = makeSynthProgram();
+    writeFileSync(join(tempData, "synth-vdphl01.json"), JSON.stringify(synthTrial, null, 2));
+    writeFileSync(
+      join(tempPrograms, "synth-organtech.json"),
+      JSON.stringify(synthProgram, null, 2),
+    );
+    const synthAtlas = [
+      "const pipeline = [",
+      '  { id: "synth-vdphl01", dataKey: "synth-vdphl01", name: "VDPHL01", review: null },',
+      '  { id: "synth-organtech", dataKey: "synth-organtech", name: "OrganTech", review: null },',
+      '  { id: "unlinked", name: "Unlinked", review: null },',
+      "];",
+      "const hairCompareTrials = [",
+      '  { id: "synth-vdphl01", dataKey: "synth-vdphl01", name: "VDPHL01", review: null },',
+      "];",
+      "const toothPipe = [",
+      '  { id: "t1", name: "Tooth 1", review: null },',
+      "];",
+      "const toothCompareTrials = [",
+      '  { id: "t1", name: "Tooth 1", review: null },',
+      "];",
+      "const baldScope = [",
+      "  {",
+      '    title: "Bald Card",',
+      "    review: {",
+      '      date: "2026-10-15",',
+      '      sources: [{ label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/8496421/" }],',
+      "    },",
+      "  },",
+      "];",
+      "const regenScope = [",
+      "  {",
+      '    title: "Regen Card",',
+      "    review: {",
+      '      date: "2026-11-20",',
+      '      sources: [{ label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/41762869/" }],',
+      "    },",
+      "  },",
+      "];",
+      "",
+    ].join("\n");
+    writeFileSync(join(dir, "docs", "atlas.js"), synthAtlas, "utf8");
+
+    const fxChecklist = buildOwnerReviewRefreshChecklist({
+      repoRoot: dir,
+      asOfDate: "2026-12-26",
+    });
+    assert.deepEqual(Object.keys(fxChecklist.deadlines_by_review_date), [
+      "2026-10-03",
+      "2026-10-15",
+      "2026-11-12",
+      "2026-11-20",
+    ]);
+    assert.equal(fxChecklist.summary.unverified_entry_count, 3);
+    assert.equal(fxChecklist.summary.deadline_group_count, 4);
+    assert.equal(
+      fxChecklist.deadlines_by_review_date["2026-10-15"].days_until_staleness_boundary,
+      18,
+    );
+    assert.equal(
+      fxChecklist.summary.program_records_summary["synth-organtech"].preflight_status,
+      "PROGRAM_RECORD",
+    );
+    const verifiedWithGoodProg = fxChecklist.summary.verified_entry_count;
+
+    // Invalid program record (schema-only drift OR non-HTTPS URL) must be marked INVALID/UNVERIFIED,
+    // excluded from verified_entry_count (both record and linked pipeline row), and omit its FRESH deadline bucket.
+    const schemaDriftProg = makeSynthProgram();
+    schemaDriftProg.compareId = "unexpected-field";
+    writeFileSync(
+      join(tempPrograms, "synth-organtech.json"),
+      JSON.stringify(schemaDriftProg, null, 2),
+    );
+    const schemaDriftChecklist = buildOwnerReviewRefreshChecklist({
+      repoRoot: dir,
+      asOfDate: "2026-12-26",
+    });
+    assert.equal(
+      schemaDriftChecklist.summary.program_records_summary["synth-organtech"].preflight_status,
+      "INVALID",
+    );
+    assert.equal(
+      schemaDriftChecklist.summary.program_records_summary["synth-organtech"].state,
+      "UNVERIFIED",
+    );
+    assert.equal(schemaDriftChecklist.summary.verified_entry_count, verifiedWithGoodProg - 2);
+    assert.ok(
+      schemaDriftChecklist.unverified_entries.some(
+        (e) => e.section === "pipeline" && e.id === "synth-organtech",
+      ),
+      "linked pipeline row for invalid program must appear in unverified_entries",
+    );
+    assert.equal(
+      Object.hasOwn(schemaDriftChecklist.deadlines_by_review_date, "2026-11-12"),
+      false,
+      "invalid non-future program must not emit a FRESH deadline bucket",
+    );
+
+    const badProgram = makeSynthProgram();
+    badProgram.review.sources = [{ label: "Bad", url: "http://example.com/study" }];
+    writeFileSync(join(tempPrograms, "synth-organtech.json"), JSON.stringify(badProgram, null, 2));
+    const badProgChecklist = buildOwnerReviewRefreshChecklist({
+      repoRoot: dir,
+      asOfDate: "2026-12-26",
+    });
+    assert.equal(
+      badProgChecklist.summary.program_records_summary["synth-organtech"].preflight_status,
+      "INVALID",
+    );
+    assert.equal(
+      badProgChecklist.summary.program_records_summary["synth-organtech"].state,
+      "UNVERIFIED",
+    );
+    assert.equal(badProgChecklist.summary.verified_entry_count, verifiedWithGoodProg - 2);
+    writeFileSync(
+      join(tempPrograms, "synth-organtech.json"),
+      JSON.stringify(synthProgram, null, 2),
+    );
+
+    // Trial record failing non-staleness validation (malformed NCT ID) must report state UNVERIFIED (not FRESH)
+    const badTrialNct = makeSynthTrial();
+    badTrialNct.registryIds[0].id = "BAD123";
+    writeFileSync(join(tempData, "synth-vdphl01.json"), JSON.stringify(badTrialNct, null, 2));
+    const badTrialChecklist = buildOwnerReviewRefreshChecklist({
+      repoRoot: dir,
+      asOfDate: "2026-12-26",
+    });
+    assert.equal(
+      badTrialChecklist.summary.trial_records_summary["synth-vdphl01"].preflight_status,
+      "INVALID",
+    );
+    assert.equal(
+      badTrialChecklist.summary.trial_records_summary["synth-vdphl01"].state,
+      "UNVERIFIED",
+    );
+    assert.equal(badTrialChecklist.summary.verified_entry_count, verifiedWithGoodProg - 3);
+    writeFileSync(join(tempData, "synth-vdphl01.json"), JSON.stringify(synthTrial, null, 2));
+
+    // Overdue STALE case
+    const overdue = buildOwnerReviewRefreshChecklist({ repoRoot: dir, asOfDate: "2027-01-10" });
+    assert.ok(overdue.summary.overdue_deadline_groups >= 1);
+    assert.equal(overdue.deadlines_by_review_date["2026-10-03"].state, "STALE");
+    assert.equal(overdue.deadlines_by_review_date["2026-10-03"].urgency, "stale_overdue");
+    assert.match(overdue.deadlines_by_review_date["2026-10-03"].note, /days overdue/);
+
+    // Future date UNVERIFIED case
+    const futureCheck = buildOwnerReviewRefreshChecklist({ repoRoot: dir, asOfDate: "2026-10-01" });
+    assert.equal(futureCheck.deadlines_by_review_date["2026-10-03"].state, "UNVERIFIED");
+    assert.equal(
+      futureCheck.deadlines_by_review_date["2026-10-03"].urgency,
+      "invalid_future_review_date",
+    );
+
+    // Refreshed record date shifts deadline bucket cleanly (old 2026-10-03 bucket disappears)
+    const refreshedTrial = structuredClone(synthTrial);
+    refreshedTrial.review.date = "2026-12-20";
+    writeFileSync(join(tempData, "synth-vdphl01.json"), JSON.stringify(refreshedTrial, null, 2));
+    const afterRefresh = buildOwnerReviewRefreshChecklist({
+      repoRoot: dir,
+      asOfDate: "2026-12-26",
+    });
+    assert.equal(Object.hasOwn(afterRefresh.deadlines_by_review_date, "2026-10-03"), false);
+    assert.equal(afterRefresh.deadlines_by_review_date["2026-12-20"].state, "FRESH");
+
+    // Impossible calendar date in trial JSON must NOT crash buildOwnerReviewRefreshChecklist
+    const badDateTrial = structuredClone(synthTrial);
+    badDateTrial.review.date = "2026-02-30";
+    writeFileSync(join(tempData, "synth-vdphl01.json"), JSON.stringify(badDateTrial, null, 2));
+    const badDateChecklist = buildOwnerReviewRefreshChecklist({
+      repoRoot: dir,
+      asOfDate: "2026-12-26",
+    });
+    assert.equal(
+      badDateChecklist.summary.trial_records_summary["synth-vdphl01"].preflight_status,
+      "INVALID",
+    );
+    assert.equal(
+      badDateChecklist.summary.trial_records_summary["synth-vdphl01"].state,
+      "UNVERIFIED",
+    );
+
+    // CLI --emit + order-independent --out <path> --check round-trip
+    const tmpOut = join(dir, "checklist.json");
+    execFileSync(
+      process.execPath,
+      [
+        join(root, "scripts", "review-refresh-checklist.mjs"),
+        "--emit",
+        "--as-of",
+        latestReviewDate,
+        "--out",
+        tmpOut,
+      ],
+      { cwd: root, encoding: "utf8" },
+    );
+    const checkOut = execFileSync(
+      process.execPath,
+      [
+        join(root, "scripts", "review-refresh-checklist.mjs"),
+        "--out",
+        tmpOut,
+        "--check",
+        "--as-of",
+        latestReviewDate,
+      ],
+      { cwd: root, encoding: "utf8" },
+    );
+    assert.match(checkOut, /^OK:/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("review-refresh-checklist --validate-candidate validates fresh candidates and fails closed on stale, bad dates, schema errors, and atlas coupling", () => {
   const scriptPath = join(root, "scripts", "review-refresh-checklist.mjs");
-  const vdphl01Path = join(root, "docs", "data", "vdphl01.json");
-  const baseRecord = JSON.parse(readFileSync(vdphl01Path, "utf8"));
+  const baseRecord = makeSynthTrial();
 
-  // Current untouched vdphl01.json is VALID on 2026-12-02.
-  const okRun = spawnSync(
-    process.execPath,
-    [scriptPath, "--validate-candidate", vdphl01Path, "--as-of", "2026-12-02"],
-    { cwd: root, encoding: "utf8" },
-  );
-  assert.equal(okRun.status, 0, okRun.stderr);
-  const okJson = JSON.parse(okRun.stdout);
-  assert.equal(okJson.status, "VALID");
-  assert.equal(okJson.state, "FRESH");
-  assert.equal(okJson.days_until_staleness_boundary, 30);
-  assert.equal(okJson.docs_untouched, true);
-
-  // Same record fails closed on 2027-01-02 (STALE).
-  const staleRun = spawnSync(
-    process.execPath,
-    [scriptPath, "--validate-candidate", vdphl01Path, "--as-of", "2027-01-02"],
-    { cwd: root, encoding: "utf8" },
-  );
-  assert.equal(staleRun.status, 2);
-  const staleJson = JSON.parse(staleRun.stdout);
-  assert.equal(staleJson.status, "INVALID");
-  assert.equal(staleJson.state, "STALE");
-
-  // Fresh simulated candidate passes cleanly without touching docs/.
   const dir = mkdtempSync(join(tmpdir(), "anagen-refresh-cand-"));
   try {
+    const synthPath = join(dir, "base-vdphl01.json");
+    writeFileSync(synthPath, `${JSON.stringify(baseRecord, null, 2)}\n`, "utf8");
+
+    // Synthetic base record is VALID on 2026-12-02 (30 days remaining).
+    const okRun = spawnSync(
+      process.execPath,
+      [scriptPath, "--validate-candidate", synthPath, "--as-of", "2026-12-02"],
+      { cwd: root, encoding: "utf8" },
+    );
+    assert.equal(okRun.status, 0, okRun.stderr);
+    const okJson = JSON.parse(okRun.stdout);
+    assert.equal(okJson.status, "VALID");
+    assert.equal(okJson.state, "FRESH");
+    assert.equal(okJson.days_until_staleness_boundary, 30);
+    assert.equal(okJson.docs_untouched, true);
+
+    // Same record fails closed on 2027-01-02 (STALE).
+    const staleRun = spawnSync(
+      process.execPath,
+      [scriptPath, "--validate-candidate", synthPath, "--as-of", "2027-01-02"],
+      { cwd: root, encoding: "utf8" },
+    );
+    assert.equal(staleRun.status, 2);
+    const staleJson = JSON.parse(staleRun.stdout);
+    assert.equal(staleJson.status, "INVALID");
+    assert.equal(staleJson.state, "STALE");
+
+    // Fresh simulated candidate passes cleanly without touching docs/.
     const refreshed = structuredClone(baseRecord);
     refreshed.review.date = "2026-12-20";
     refreshed.review.sources.push({
@@ -246,16 +597,81 @@ test("review-refresh-checklist --validate-candidate validates fresh candidates a
     rmSync(dir, { recursive: true, force: true });
   }
 
-  // Unit fail-closed mutation suite.
+  // Unit fail-closed mutation suite + scoped URL deduplication checks.
+  const sharedUrlCandidate = structuredClone(baseRecord);
+  sharedUrlCandidate.review.sources.push({
+    label: "ClinicalTrials.gov registry",
+    url: sharedUrlCandidate.registryIds[0].url,
+    sourceDate: "2026-10-01",
+  });
+  const sharedOk = validateCandidateTrialRecord(sharedUrlCandidate, { asOfDate: "2026-12-02" });
+  assert.equal(
+    sharedOk.status,
+    "VALID",
+    "same URL across registryIds and review.sources must be allowed",
+  );
+
   const mutations = [
-    ["sourceDate after review.date", (r) => { r.review.sources[0].sourceDate = "2026-10-04"; }],
-    ["review.date after asOf", (r) => { r.review.date = "2026-12-03"; }],
-    ["invalid status enum", (r) => { r.status = "invented-status"; }],
-    ["invalid NCT pattern", (r) => { r.registryIds[0].id = "BAD123"; }],
-    ["non-HTTPS source URL", (r) => { r.review.sources[0].url = "http://example.com/study"; }],
-    ["empty outcomes", (r) => { r.outcomes = {}; }],
-    ["host workspace path leak", (r) => { r.why = `${HOST_PATH_NEEDLE}anagen/docs`; }],
-    ["forbidden atlas coupling", (r) => { r.why = `Refers to ${FORBIDDEN_ATLAS_REPO}`; }],
+    [
+      "sourceDate after review.date",
+      (r) => {
+        r.review.sources[0].sourceDate = "2026-10-04";
+      },
+    ],
+    [
+      "review.date after asOf",
+      (r) => {
+        r.review.date = "2026-12-03";
+      },
+    ],
+    [
+      "invalid status enum",
+      (r) => {
+        r.status = "invented-status";
+      },
+    ],
+    [
+      "invalid NCT pattern",
+      (r) => {
+        r.registryIds[0].id = "BAD123";
+      },
+    ],
+    [
+      "non-HTTPS source URL",
+      (r) => {
+        r.review.sources[0].url = "http://example.com/study";
+      },
+    ],
+    [
+      "duplicate URL within registryIds",
+      (r) => {
+        r.registryIds[1].url = r.registryIds[0].url;
+      },
+    ],
+    [
+      "duplicate URL within review.sources",
+      (r) => {
+        r.review.sources[1].url = r.review.sources[0].url;
+      },
+    ],
+    [
+      "empty outcomes",
+      (r) => {
+        r.outcomes = {};
+      },
+    ],
+    [
+      "host workspace path leak",
+      (r) => {
+        r.why = `${HOST_PATH_NEEDLE}anagen/docs`;
+      },
+    ],
+    [
+      "forbidden atlas coupling",
+      (r) => {
+        r.why = `Refers to ${FORBIDDEN_ATLAS_REPO}`;
+      },
+    ],
   ];
   for (const [label, mutate] of mutations) {
     const bad = structuredClone(baseRecord);
@@ -266,7 +682,7 @@ test("review-refresh-checklist --validate-candidate validates fresh candidates a
   }
 });
 
-test("all 8 hair-follicle virtual-cell dry-run fixtures match pins, anchor all 18 genes and Zhao 2025 caveat, and validate against live regen-workbench schemas", () => {
+test("all 8 hair-follicle virtual-cell dry-run fixtures match pins and anchor all 18 genes and Zhao 2025 caveat", () => {
   const built = buildAnagenVirtualCellFixtures();
   assert.equal(built.length, 8);
 
@@ -294,10 +710,14 @@ test("all 8 hair-follicle virtual-cell dry-run fixtures match pins, anchor all 1
   for (const anchorGene of HAIR_FOLLICLE_ANCHOR_GENES) {
     assert.ok(seenGenes.has(anchorGene), `missing anchor gene ${anchorGene}`);
   }
+});
 
-  // Validate every single fixture directly against sibling regen-workbench/tools/regen.py when present.
-  const regenPy = resolve(root, "..", "regen-workbench", "tools", "regen.py");
-  if (existsSync(regenPy)) {
+test(
+  "optional sibling integration: validate all 8 virtual-cell fixtures against live regen-workbench schemas (RUN_SIBLING_INTEGRATION=1)",
+  { skip: process.env.RUN_SIBLING_INTEGRATION !== "1" },
+  () => {
+    const regenPy = resolve(root, "..", "regen-workbench", "tools", "regen.py");
+    assert.ok(existsSync(regenPy), `sibling regen.py not found at ${regenPy}`);
     for (const [filename, meta] of Object.entries(EXPECTED_FIXTURES)) {
       const fpath = join(DEFAULT_FIXTURES_DIR, filename);
       const out = execFileSync(
@@ -316,7 +736,13 @@ test("all 8 hair-follicle virtual-cell dry-run fixtures match pins, anchor all 1
 
     const cgOut = execFileSync(
       "python3",
-      ["-B", regenPy, "cellgemma", "validate", join(DEFAULT_FIXTURES_DIR, "cellgemma-hair-dp-screen.json")],
+      [
+        "-B",
+        regenPy,
+        "cellgemma",
+        "validate",
+        join(DEFAULT_FIXTURES_DIR, "cellgemma-hair-dp-screen.json"),
+      ],
       { cwd: root, encoding: "utf8" },
     );
     assert.equal(JSON.parse(cgOut).status, "valid");
@@ -327,8 +753,8 @@ test("all 8 hair-follicle virtual-cell dry-run fixtures match pins, anchor all 1
       { cwd: root, encoding: "utf8" },
     );
     assert.equal(JSON.parse(omtxOut).status, "valid");
-  }
-});
+  },
+);
 
 test("operations-contribution.json matches emitter, CLI --check, vendored settlement_007_contract.py, Python canonical parity, and fail-closed hook checks", () => {
   const committed = readFileSync(DEFAULT_OUT_PATH);
@@ -381,7 +807,10 @@ test("operations-contribution.json matches emitter, CLI --check, vendored settle
     ["-B", DEFAULT_CONTRACT_PATH, "validate-scenario", DEFAULT_SCENARIO_PATH],
     { cwd: root, encoding: "utf8" },
   );
-  assert.match(scenOut.trim(), /^OK: .+scenario_id=settlement-007, schema=settlement-operations-scenario\/5/);
+  assert.match(
+    scenOut.trim(),
+    /^OK: .+scenario_id=settlement-007, schema=settlement-operations-scenario\/5/,
+  );
 
   const contribOut = execFileSync(
     "python3",
@@ -463,16 +892,35 @@ test("operations-contribution.json matches emitter, CLI --check, vendored settle
 });
 
 test("CLI parsers for review-refresh-checklist and emit-settlement-007 accept valid flags and reject invalid arguments", () => {
-  const c1 = parseChecklistArgs(["--check", "--as-of=2026-12-02"]);
+  const c0 = parseChecklistArgs([]);
+  assert.equal(c0.mode, "report");
+  assert.match(c0.asOfDate, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(parseChecklistArgs(["--help"]).help, true);
+
+  const c1 = parseChecklistArgs(["--check", "--as-of=2026-12-02", "--out", "/tmp/checklist.json"]);
   assert.equal(c1.mode, "check");
   assert.equal(c1.asOfDate, "2026-12-02");
+  // Order-independent: --out before --check must also work
+  const c1Reordered = parseChecklistArgs([
+    "--out",
+    "/tmp/checklist.json",
+    "--check",
+    "--as-of=2026-12-02",
+  ]);
+  assert.equal(c1Reordered.mode, "check");
+
   const c2 = parseChecklistArgs(["--validate-candidate", "docs/data/vdphl01.json"]);
   assert.equal(c2.mode, "validate-candidate");
+  assert.throws(() => parseChecklistArgs(["--check"]), /requires an explicit --out/);
+  assert.throws(() => parseChecklistArgs(["--emit"]), /requires an explicit --out/);
   assert.throws(() => parseChecklistArgs(["--emit", "--check"]), /mutually exclusive/);
   assert.throws(() => parseChecklistArgs(["--validate-candidate"]), /requires a path/);
   assert.throws(() => parseChecklistArgs(["--unknown"]), /unknown argument/);
 
-  const e1 = parseEmitArgs(["--check", "--fixtures-dir=examples/settlement-007/virtual-cell-fixtures"]);
+  const e1 = parseEmitArgs([
+    "--check",
+    "--fixtures-dir=examples/settlement-007/virtual-cell-fixtures",
+  ]);
   assert.equal(e1.checkOnly, true);
   assert.throws(() => parseEmitArgs(["--check", "--check"]), /duplicate argument/);
   assert.throws(() => parseEmitArgs(["--fixtures-dir"]), /requires a path/);

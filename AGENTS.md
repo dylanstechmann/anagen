@@ -22,13 +22,14 @@ Trial status was described as “as of August 2026.” Do not leave that sentenc
 npm ci --include=dev --include=optional
 npm test
 npm run typecheck
+npm run lint
 ```
 
-Use `npm ci --include=dev --include=optional` for a clean, lockfile-faithful, platform-specific install. `npm run build` chains `npm run db:migrate`, so prefer `npm test`, `npm run typecheck`, or `npm run build:dev` when validating without database migrations (or static `docs/` checks for Pages-only work). Do not add a heavy framework to force a test.
+Use `npm ci --include=dev --include=optional` for a clean, lockfile-faithful, platform-specific install. `npm run build` and `npm run build:dev` invoke Vite directly with no database setup or migrations; static `docs/` edits can also be validated with `npm test`, `npm run lint`, and `node scripts/source-staleness.mjs`. Do not add a heavy framework to force a test.
 
 ## Improve, in this order
 
-1. Stamp a “reviewed on YYYY-MM-DD” next to any trial row you touch, with the URL you actually opened.
+1. Edit structured clinical trial records in `docs/data/*.json` (preclinical/non-registry programs in `docs/programs/*.json`), stamp `"reviewed on YYYY-MM-DD"` with the URL you actually opened, and preflight trial edits offline with `node scripts/review-refresh-checklist.mjs --validate-candidate <path>`. For `dataKey`-backed entries in `docs/atlas.js`, JSON records are the source of truth at runtime and in audits.
 2. Keep phone layout working. Do not break `docs/` as the Pages target.
 3. One content fix per session, not a redesign.
 

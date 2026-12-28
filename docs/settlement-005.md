@@ -1,5 +1,7 @@
 # `settlement-005` Operations, Freshness Audit & Longevity Contribution (`anagen`)
 
+> **Archived wave note:** The body below captures the frozen `checkpoint/settlement-005-2026-12-02` wave snapshot; subsequent live `docs/` and v2 script updates are reflected in `## Verification` below.
+
 Personal hobby and learning project, developed with substantial assistance from AI coding tools.
 This note, the offline catalog provenance and freshness audit, and the emitted `settlement-005`
 operations contribution are agent-run synthetic records; owner review is pending.
@@ -93,10 +95,16 @@ Zero coupling or dependency on `geroscience-compound-atlas`, and zero dependenci
 
 ## Verification
 
+`examples/settlement-005/catalog-freshness-audit.json` is an archived v1 wave snapshot frozen at
+`checkpoint/settlement-005-2026-12-02` (decoupled from subsequent live `docs/` edits). Live
+`audit-catalog-freshness.mjs` exits `2` once any tracked review exceeds 90 days unless
+`--as-of YYYY-MM-DD` is passed. Verify the current repository and preserved contribution artifact with:
+
 ```bash
-node scripts/audit-catalog-freshness.mjs --check --as-of 2026-12-02 --out examples/settlement-005/catalog-freshness-audit.json
+node scripts/audit-catalog-freshness.mjs
 node scripts/emit-settlement-005.mjs --check --scenario examples/settlement-005/scenario.json --out examples/settlement-005/operations-contribution.json
 python3 -B scripts/settlement_005_contract.py validate-contribution examples/settlement-005/operations-contribution.json --scenario examples/settlement-005/scenario.json --repo-root .
 npm test
 npm run typecheck
+npm run lint
 ```

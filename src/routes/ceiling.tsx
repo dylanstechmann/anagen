@@ -28,7 +28,7 @@ function CeilingPage() {
         />
         <Figure
           k={`~${packing.geometricCap}`}
-          u="FU / cm² cap"
+          u="hairs / cm² cap"
           d="A geometric guess before follicles crowd their own blood supply. Not a measured human maximum."
         />
       </section>

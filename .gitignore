@@ -1,18 +1,19 @@
 node_modules
 .vercel
 .tanstack
+.nitro
 dist
 screenshots
 artifacts
+__pycache__/
+*.pyc
 .env
 .env.*
 !.env.example
 *.log
 .DS_Store
-AGENTS.md
 startup.sh
 .node_modules.lock
 
-# Grok workspace internals (keep the auth flag)
+# Grok workspace internals
 .grok/*
-!.grok/app-env.json

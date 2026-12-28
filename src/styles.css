@@ -6,7 +6,7 @@
   --color-raised: #1a1a1f;
   --color-fg: #f4f4f5;
   --color-muted: #a1a1aa;
-  --color-faint: #71717a;
+  --color-faint: #92929c;
   --color-border: #27272a;
   --color-accent: #e4e4e7;
   --color-accent-fg: #09090b;
@@ -26,10 +26,18 @@
 
 @layer base {
   html {
+    color-scheme: dark;
+    scroll-padding-top: 10rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--color-bg);
     color: var(--color-fg);
+  }
+
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 5rem;
+    }
   }
 
   body {
@@ -44,6 +52,16 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
   }
 
   h1,

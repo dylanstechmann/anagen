@@ -5,7 +5,8 @@ export const toothHorizons = [
     title: "Rescue",
     kicker: "Keep the organ if the organ is still there",
     body: "A punched or burned tooth is not automatically gone. Pulp can be vital. Periodontal ligament can be salvageable for minutes to hours after avulsion. Gingiva scars instead of vanishing. Rescue is endodontics, reimplantation, regenerative pulp protocols, and periodontal regeneration of what remains.",
-    limit: "Enamel does not remodel. A necrotic socket and a dead jawbone will not host a new germ.",
+    limit:
+      "Enamel does not remodel. A necrotic socket and a dead jawbone will not host a new germ.",
   },
   {
     id: "replace",
@@ -21,7 +22,8 @@ export const toothHorizons = [
     title: "Reconstitute",
     kicker: "A germ, not a finished tooth in a vat",
     body: "The good version of ‘grow me a tooth’ is epithelial plus mesenchymal cells assembled into a tooth germ, briefly cultured, then transplanted into a prepared socket so it erupts in situ. Ligament, cementum, bone, vessels, and nerves form because development is allowed to finish in the jaw. A fully mineralized tooth built on a bench and screwed in is a decorative implant.",
-    limit: "Crown shape, size, and cusp pattern are still poorly controlled. Adult human odontogenic epithelium is scarce. Thermal injury to the alveolus must be rebuilt first.",
+    limit:
+      "Crown shape, size, and cusp pattern are still poorly controlled. Adult human odontogenic epithelium is scarce. Thermal injury to the alveolus must be rebuilt first.",
   },
 ] as const;
 
@@ -45,6 +47,11 @@ export const toothAnatomy = [
     id: "pdl",
     name: "Periodontal ligament",
     fact: "The reason a tooth is not an implant. A thin, innervated, vascular sling from cementum to alveolar bone. It senses load, remodels bone, and lets a tooth move. Dry it for an hour after avulsion and it dies. Ankylosis follows: bone fuses to root, then resorbs it. This is the tissue you actually want synthesized — but it has to form in a socket, not in a dish.",
+  },
+  {
+    id: "cementum",
+    name: "Cementum",
+    fact: "A thin calcified layer covering the root surface, anchoring the periodontal ligament fibers to the tooth. Destroyed root cementum does not regenerate reliably without rebuilding the developmental attachment apparatus.",
   },
   {
     id: "bone",
@@ -117,7 +124,8 @@ export const toothTreatments = [
     mechanism:
       "Titanium fused to bone. Sometimes a ‘bio-hybrid’ coating of ligament cells is attempted in research. The clinical object is still ankylosis by design.",
     can: "Chew. Look like a tooth from the outside. Last years to decades.",
-    cannot: "Feel like a tooth. Move like a tooth. Remodel like a tooth. Be the tooth you were born with.",
+    cannot:
+      "Feel like a tooth. Move like a tooth. Remodel like a tooth. Be the tooth you were born with.",
   },
   {
     id: "ortho",
@@ -133,20 +141,37 @@ export const toothTreatments = [
 
 export const toothPipeline = [
   {
-    id: "toregem",
+    id: "trg035",
     name: "TRG035 — anti-USAG-1 antibody",
     org: "Toregem BioPharma / Kyoto (Katsu Takahashi)",
-    phase: "Phase I done → Phase IIa 2026",
+    phase: "Phase I completed; Phase IIa recruiting",
     year: "2024–2026",
     mechanism:
       "USAG-1 (SOSTDC1) antagonizes BMP and Wnt during tooth development. Neutralize it and a suppressed tooth bud can complete. Mice grew missing and even supernumerary teeth. Humans keep a vestigial third dental lamina after the permanent set.",
     signal:
-      "Phase I safety in adults. June 2026: moving to Phase II in severe congenital hypodontia (six or more missing permanent teeth), after ~$29M total funding. First target is congenital agenesis, not a punched adult socket.",
+      "Phase I (jRCT2051240154): single IV dose in 30 healthy adults, primary outcome safety; registry status Complete, no results posted. Phase IIa (jRCT2011260061): PMDA completed CTN review 17 Aug 2026; registry status Recruiting, up to 24 children with severe congenital partial tooth agenesis, primary outcome at least one growing tooth germ at Week 32. First target is congenital agenesis, not a punched adult socket.",
     why: "If the latent program is still there, this is better than growing an organ in a dish. A drug. No ex-vivo assembly. Unproven for trauma where the bud and the socket are both gone.",
     verdict: "Better method — when a bud exists.",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "jRCT2051240154, TRG035 Phase I",
+          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
+        },
+        {
+          label: "jRCT2011260061, TRG035 Phase IIa",
+          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2011260061",
+        },
+        {
+          label: "Toregem press release, 17 Aug 2026",
+          url: "https://toregem.co.jp/en/archives/10459",
+        },
+      ],
+    },
   },
   {
-    id: "tsuji-tooth",
+    id: "bioengineered-tooth-germ",
     name: "Bioengineered tooth germ",
     org: "Tsuji / OrganTech",
     phase: "Preclinical; translation intended",
@@ -157,9 +182,18 @@ export const toothPipeline = [
       "Proof that a germ, not a finished tooth, is the unit of reconstitution. Tsuji noted the erupted crowns were smaller and that cusp pattern, width, and A–P / B–L polarity are not yet controllable in the dish. Same group is also the hair-germ program.",
     why: "This is the correct reading of ‘synthesize teeth and ligaments ex vivo.’ You synthesize the germ. The ligament is grown in the jaw.",
     verdict: "The good ex-vivo method.",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Ikeda 2009, PNAS 106:13475-13480",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720406/",
+        },
+      ],
+    },
   },
   {
-    id: "pdl-sheets",
+    id: "pdl-cell-sheets",
     name: "Autologous PDL cell sheets",
     org: "TMDU / Iwata",
     phase: "Human safety/efficacy series",
@@ -170,22 +204,44 @@ export const toothPipeline = [
       "Ten-patient study: clinical and radiographic improvement. Not a tooth factory. A ligament factory for teeth that still exist.",
     why: "If the punch loosened teeth but left roots, this is closer to original than an implant.",
     verdict: "Gums and ligament, not a new tooth.",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Iwata 2018, Regen Ther 9:38-44 (PubMed)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/30525074/",
+        },
+      ],
+    },
   },
   {
-    id: "fgf2",
+    id: "regroth",
     name: "FGF-2 (trafermin, REGROTH)",
     org: "Kaken — Japan approval",
-    phase: "Approved in Japan",
+    phase: "Approved in Japan (2016–)",
     year: "2016–",
     mechanism:
       "0.3% recombinant FGF-2 in a periodontal defect after flap surgery. Stimulates PDL and bone fill.",
     signal:
-      "Phase II/III: more bone height than vehicle. Not available as a US indication.",
+      "Phase III randomized trials: placebo-controlled and non-inferiority vs enamel matrix derivative. Approved in Japan 2016. Not available as a US indication.",
     why: "A real regenerative drug for the socket wall and attachment. Prerequisite tissue, not a crown.",
     verdict: "Frame, not the painting.",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Kitamura 2016, J Bone Miner Res 31:806-814 (PubMed)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/26547659/",
+        },
+        {
+          label: "Mikami 2022, Regen Ther 21:271-276",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
+        },
+      ],
+    },
   },
   {
-    id: "ipsc-tooth",
+    id: "ipsc-tooth-organoid",
     name: "iPSC tooth organoids",
     org: "Academic",
     phase: "Preclinical",
@@ -196,6 +252,19 @@ export const toothPipeline = [
       "Organoids and chimeric germs in animals. No Phase 3. Tumor and patterning risk identical to other iPSC organs.",
     why: "How you get a germ when you no longer have a tooth bud to harvest.",
     verdict: "The cell-source answer.",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Cai 2013, Cell Regen 2:6",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4230506/",
+        },
+        {
+          label: "Kim 2023, Front Cell Dev Biol 11:1164811",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10339106/",
+        },
+      ],
+    },
   },
 ] as const;
 

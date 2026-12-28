@@ -1,0 +1,85 @@
+{
+  "id": "clascoterone",
+  "name": "Clascoterone 5% solution",
+  "sponsor": "Cosmo Pharmaceuticals",
+  "org": "Cosmo Pharmaceuticals",
+  "phase": "Phase 3 completed in registry; sponsor topline reported",
+  "year": "2025–2026",
+  "mechanism": "Topical androgen-receptor antagonist designed to inhibit androgen signaling in scalp follicles. The same active ingredient is used in a separate acne formulation.",
+  "signal": "ClinicalTrials.gov lists both SCALP studies as completed (1,465 participants combined), with no results posted. Cosmo reports six-month target-area hair-count gains. Among six-month responders who entered the extension, Cosmo reports a 2.39× improvement in target-area hair count at Month 12 for those who continued clascoterone versus those switched to vehicle.",
+  "why": "The trials measured hair-count changes in men with mild-to-moderate pattern hair loss, not the creation of new follicles. The sponsor described preparations for filings, not a submission or approval.",
+  "horizon": "rescue",
+  "status": "completed",
+  "sourceStatus": "Phase 3 status verified in registry; efficacy readouts are sponsor-reported. No registry results or peer-reviewed report are linked.",
+  "registryIds": [
+    {
+      "study": "SCALP-1",
+      "id": "NCT05910450",
+      "url": "https://clinicaltrials.gov/study/NCT05910450"
+    },
+    {
+      "study": "SCALP-2",
+      "id": "NCT05914805",
+      "url": "https://clinicaltrials.gov/study/NCT05914805"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "SCALP-2",
+      "phase": "Phase 3",
+      "status": "completed",
+      "sourceDate": "2025-12-22",
+      "outcome": "Completed on 2025-07-16 with 762 actual participants; no results posted on ClinicalTrials.gov."
+    },
+    {
+      "study": "SCALP-1",
+      "phase": "Phase 3",
+      "status": "completed",
+      "sourceDate": "2026-06-08",
+      "outcome": "Completed on 2026-01-26 with 703 actual participants; no results posted on ClinicalTrials.gov."
+    }
+  ],
+  "outcomes": {
+    "scalp1And2Pooled": {
+      "enrollment": 1465,
+      "scalp1": 703,
+      "scalp2": 762,
+      "note": "Combined registry enrollment is not the denominator for the Month 12 comparison. The extension separately re-randomized six-month responders to continued treatment or vehicle; the 2.39× comparison is sponsor-reported."
+    }
+  },
+  "comparison": {
+    "target": "Androgen receptor (AR)",
+    "timeline": "In April 2026 Cosmo planned a US filing for early 2027. Its July 2026 update still described US and EU filings as in preparation; neither release establishes a submission or approval.",
+    "limits": "The Month 12 comparison applies only to the six-month responders who entered the extension, not all enrollees. It does not show new follicle creation or outcomes beyond Month 12."
+  },
+  "review": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label": "SCALP-1 registry",
+        "url": "https://clinicaltrials.gov/study/NCT05910450",
+        "sourceDate": "2026-06-08"
+      },
+      {
+        "label": "SCALP-2 registry",
+        "url": "https://clinicaltrials.gov/study/NCT05914805",
+        "sourceDate": "2025-12-22"
+      },
+      {
+        "label": "Cosmo six-month sponsor topline",
+        "url": "https://www.cosmohealthconfidence.com/news/11029858-breezula-phase-iii-results",
+        "sourceDate": "2025-12-03"
+      },
+      {
+        "label": "Cosmo 12-month sponsor topline",
+        "url": "https://www.cosmohealthconfidence.com/news/98958067-clascoterone-12-month-safety-results-ende",
+        "sourceDate": "2026-04-15"
+      },
+      {
+        "label": "Cosmo filing-preparation update",
+        "url": "https://www.cosmohealthconfidence.com/news/64300770-h1-2026",
+        "sourceDate": "2026-07-23"
+      }
+    ]
+  }
+}

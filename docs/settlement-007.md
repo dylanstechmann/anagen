@@ -1,5 +1,7 @@
 # `settlement-007` Pre-2027 Review-Refresh Preflight, Hair-Follicle Virtual-Cell Fixtures & Contribution v5 (`anagen`)
 
+> **Archived wave note:** The body below captures the frozen `checkpoint/settlement-007-2026-12-02` wave snapshot; subsequent live `docs/` and v2 script updates are reflected in `## Verification` below.
+
 Personal hobby and learning project, developed with substantial assistance from AI coding tools.
 This note, the offline pre-2027 owner review refresh checklist
 (`examples/settlement-007/owner-review-refresh-checklist.json`), the eight offline hair-follicle /
@@ -84,12 +86,20 @@ pending empirical `longevity_links` (`E3_in_vivo_model` and `E2_target_engagemen
 
 ## Verification
 
+`examples/settlement-007/owner-review-refresh-checklist.json` is an archived v1 wave snapshot
+frozen at `checkpoint/settlement-007-2026-12-02` (decoupled from subsequent live `docs/` edits).
+Note that `--validate-candidate` exits `2` once a record exceeds 90 days old unless
+`--as-of YYYY-MM-DD` is passed. Verify the current repository and preserved contribution artifact with:
+
 ```bash
-node scripts/review-refresh-checklist.mjs --check
-node scripts/review-refresh-checklist.mjs --validate-candidate docs/data/vdphl01.json --as-of 2026-12-02
+node scripts/review-refresh-checklist.mjs
+node scripts/review-refresh-checklist.mjs --validate-candidate docs/data/vdphl01.json
 node scripts/emit-settlement-007.mjs --check
 python3 -B scripts/settlement_007_contract.py validate-scenario examples/settlement-007/scenario.json
 python3 -B scripts/settlement_007_contract.py validate-contribution examples/settlement-007/operations-contribution.json --scenario examples/settlement-007/scenario.json --repo-root .
 npm test
 npm run typecheck
+npm run lint
+# Optional cross-repo virtual-cell check (requires sibling ../regen-workbench):
+RUN_SIBLING_INTEGRATION=1 npm test
 ```

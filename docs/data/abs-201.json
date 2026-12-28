@@ -1,0 +1,88 @@
+{
+  "id": "abs-201",
+  "name": "ABS-201",
+  "sponsor": "Absci",
+  "org": "Absci",
+  "phase": "Phase 1/2a recruiting; interim proof-of-concept reported",
+  "year": "2025–2027",
+  "mechanism": "AI-designed monoclonal antibody against the prolactin receptor (PRLR). Sponsor reports it shifts the hair cycle toward anagen and reduces shedding; in a mouse hair-regrowth model it outperformed topical minoxidil.",
+  "signal": "Sponsor-reported interim Phase 2a data from the ongoing HEADLINE trial, blinded at participant level: the lowest-dose cohort (300 mg subcutaneous) showed placebo-adjusted mean increases of 30.6 non-vellus hairs/cm² in target-area hair count and 52.3 total hairs/cm² at 26 weeks. Higher-dose cohorts showed trends at earlier time points. No treatment-related serious adverse events were reported; full 26-week data expected Q2 2027.",
+  "why": "PRLR blockade is a separate endocrine route from DHT and targets the same receptor class as HMI-115; the interim signal is company-reported and needs the full readout to establish durability and dose response.",
+  "horizon": "rescue",
+  "status": "recruiting",
+  "sourceStatus": "ClinicalTrials.gov lists the HEADLINE trial (NCT07317544) as recruiting, with no results posted; interim safety and efficacy figures are sponsor-reported and remain blinded at participant level.",
+  "registryIds": [
+    {
+      "study": "HEADLINE",
+      "id": "NCT07317544",
+      "url": "https://clinicaltrials.gov/study/NCT07317544"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "HEADLINE",
+      "phase": "Phase 1",
+      "status": "recruiting",
+      "sourceDate": "2026-06-24",
+      "outcome": "Interim blinded Phase 1 SAD data from 32 healthy participants: no serious adverse events reported, estimated half-life at least 65 days, and the trial advanced to subcutaneous MAD in androgenetic alopecia; study ongoing."
+    },
+    {
+      "study": "HEADLINE",
+      "phase": "Phase 2a",
+      "status": "recruiting",
+      "sourceDate": "2026-12-15",
+      "outcome": "Sponsor-reported interim proof-of-concept data: 300 mg subcutaneous cohort showed placebo-adjusted mean increases of 30.6 non-vellus hairs/cm² and 52.3 total hairs/cm² at 26 weeks; higher-dose cohorts showed trends at earlier time points; full 26-week data expected Q2 2027."
+    }
+  ],
+  "outcomes": {
+    "phase1Sad": {
+      "enrollment": 32,
+      "halfLifeDaysAtLeast": 65,
+      "note": "Interim blinded aggregate data across four single ascending dose cohorts (150, 450, 900, 1800 mg IV); no serious adverse events reported."
+    },
+    "interimPhase2a": {
+      "cohort": "300 mg subcutaneous",
+      "timepointWeeks": 26,
+      "targetAreaHairCountNonVellus": {
+        "placeboAdjustedMeanIncrease": 30.6,
+        "unit": "hairs/cm²"
+      },
+      "totalHairCount": {
+        "placeboAdjustedMeanIncrease": 52.3,
+        "unit": "hairs/cm²"
+      },
+      "interpretation": "Sponsor-reported interim data from an ongoing trial blinded at participant level; higher-dose cohorts showed trends at earlier time points; full 26-week data expected Q2 2027."
+    }
+  },
+  "comparison": {
+    "target": "Prolactin receptor (PRLR)",
+    "evidence": "Sponsor-reported interim Phase 2a data: 300 mg cohort showed placebo-adjusted +30.6 non-vellus hairs/cm² target-area hair count at 26 weeks; full 26-week data expected Q2 2027.",
+    "limits": "Interim data remain blinded at participant level and no results are posted on ClinicalTrials.gov; same PRLR target as HMI-115, with long-term safety and confirmatory efficacy unknown.",
+    "timeline": "Phase 1/2a HEADLINE trial started December 2025 and is recruiting; interim proof-of-concept reported December 2026, full 26-week data expected Q2 2027."
+  },
+  "review": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label": "Absci interim Phase 2a release, 15 Dec 2026",
+        "url": "https://investors.absci.com/news-releases/news-release-details/absci-announces-positive-interim-proof-concept-phase-12a-data/",
+        "sourceDate": "2026-12-15"
+      },
+      {
+        "label": "Absci interim Phase 1 release (SEC 8-K exhibit), 24 Jun 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000118/exhibit991-26x06x23pr.htm",
+        "sourceDate": "2026-06-24"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT07317544",
+        "url": "https://clinicaltrials.gov/study/NCT07317544",
+        "sourceDate": "2026-10-28"
+      },
+      {
+        "label": "Absci ABS-201 program page, 6 Sep 2026",
+        "url": "https://www.absci.com/science/research/abs-201-for-androgenetic-alopecia/",
+        "sourceDate": "2026-09-06"
+      }
+    ]
+  }
+}

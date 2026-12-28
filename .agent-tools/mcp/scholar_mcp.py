@@ -9,6 +9,7 @@ Polite-pool identity comes from EMAIL/CONTACT_EMAIL. No third-party deps.
 """
 import json
 import os
+import re
 import ssl
 import sys
 import urllib.parse
@@ -164,9 +165,15 @@ def core_search(query, limit=8):
     return {"query": query, "total": data.get("totalHits"), "results": out}
 
 
+ORCID_RE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
+
+
 def orcid_record(orcid_id):
-    orcid_id = orcid_id.strip().replace("https://orcid.org/", "")
-    data = _get_json("https://pub.orcid.org/v3.0/%s/record" % orcid_id,
+    orcid_id = re.sub(r"^https?://orcid\.org/", "", str(orcid_id).strip())
+    if not ORCID_RE.fullmatch(orcid_id):
+        raise ValueError("Invalid ORCID iD: expected XXXX-XXXX-XXXX-XXXX")
+    encoded_id = urllib.parse.quote(orcid_id, safe="")
+    data = _get_json("https://pub.orcid.org/v3.0/%s/record" % encoded_id,
                      {"Accept": "application/json"})
     person = data.get("person") or {}
     name = person.get("name") or {}
@@ -190,9 +197,14 @@ def orcid_record(orcid_id):
             "works_listed": len(works), "recent_works": works}
 
 
+DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s?#]+$")
+
+
 def crossref_lookup(doi):
-    doi = doi.strip().replace("https://doi.org/", "")
-    data = _get_json("https://api.crossref.org/works/" + urllib.parse.quote(doi))
+    doi = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(doi).strip())
+    if not DOI_RE.fullmatch(doi) or ".." in doi.split("/"):
+        raise ValueError("Invalid DOI: expected 10.XXXX/suffix")
+    data = _get_json("https://api.crossref.org/works/" + urllib.parse.quote(doi, safe=""))
     m = data.get("message", {})
     return {
         "doi": m.get("DOI"),

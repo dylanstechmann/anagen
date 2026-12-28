@@ -1,9 +1,21 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
-import { AS_OF } from "@/lib/data";
+import { AS_OF_SHORT } from "@/lib/data";
 
-const HAIR_NAV = [
+type NavItem =
+  | {
+      to: "/" | "/biology" | "/stack" | "/pipeline" | "/ceiling" | "/lab" | "/tooth" | "/tooth/organ" | "/tooth/stack" | "/tooth/pipeline" | "/tooth/lab";
+      label: string;
+      search?: undefined;
+    }
+  | {
+      to: "/desk";
+      label: string;
+      search?: { organ?: "hair" | "tooth" };
+    };
+
+const HAIR_NAV: readonly NavItem[] = [
   { to: "/", label: "Atlas" },
   { to: "/biology", label: "Organ" },
   { to: "/stack", label: "Stack" },
@@ -11,16 +23,16 @@ const HAIR_NAV = [
   { to: "/ceiling", label: "Ceiling" },
   { to: "/lab", label: "Lab" },
   { to: "/desk", label: "Desk" },
-] as const;
+];
 
-const TOOTH_NAV = [
+const TOOTH_NAV: readonly NavItem[] = [
   { to: "/tooth", label: "Atlas" },
   { to: "/tooth/organ", label: "Organ" },
   { to: "/tooth/stack", label: "Stack" },
   { to: "/tooth/pipeline", label: "Pipeline" },
   { to: "/tooth/lab", label: "Lab" },
-  { to: "/desk", label: "Desk" },
-] as const;
+  { to: "/desk", search: { organ: "tooth" }, label: "Desk" },
+];
 
 export function AppShell({
   children,
@@ -36,7 +48,7 @@ export function AppShell({
   return (
     <div className="min-h-dvh bg-bg text-fg">
       <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-6">
           <Link
             to="/"
             className="shrink-0 font-display text-xl tracking-tight text-fg"
@@ -46,8 +58,9 @@ export function AppShell({
           <div className="flex shrink-0 rounded-lg border border-border p-0.5">
             <Link
               to="/"
+              aria-current={mode === "hair" ? "true" : undefined}
               className={cn(
-                "rounded-md px-2.5 py-1.5 text-xs font-medium min-h-9 inline-flex items-center",
+                "inline-flex min-h-9 items-center rounded-md px-2.5 py-1.5 text-xs font-medium",
                 mode === "hair" ? "bg-raised text-fg" : "text-muted hover:text-fg",
               )}
             >
@@ -55,8 +68,9 @@ export function AppShell({
             </Link>
             <Link
               to="/tooth"
+              aria-current={mode === "tooth" ? "true" : undefined}
               className={cn(
-                "rounded-md px-2.5 py-1.5 text-xs font-medium min-h-9 inline-flex items-center",
+                "inline-flex min-h-9 items-center rounded-md px-2.5 py-1.5 text-xs font-medium",
                 mode === "tooth" ? "bg-raised text-fg" : "text-muted hover:text-fg",
               )}
             >
@@ -64,7 +78,7 @@ export function AppShell({
             </Link>
           </div>
           <nav
-            className="scroll-hide flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto"
+            className="order-last -my-1 flex w-full min-w-0 flex-wrap items-center gap-0.5 px-1 py-1 sm:order-none sm:w-auto sm:flex-1 sm:flex-nowrap sm:overflow-x-auto"
             aria-label="Atlas"
           >
             {NAV.map((item) => {
@@ -76,6 +90,8 @@ export function AppShell({
                 <Link
                   key={item.to}
                   to={item.to}
+                  search={item.search}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
                     "shrink-0 rounded-md px-2.5 py-2 text-sm transition-colors duration-150",
                     active
@@ -88,12 +104,12 @@ export function AppShell({
               );
             })}
           </nav>
-          <p className="hidden shrink-0 text-xs text-faint tabular-nums sm:block">
-            {AS_OF}
+          <p className="hidden shrink-0 text-xs text-faint tabular-nums xl:block">
+            {mode === "tooth" ? "Core map · Aug 2026" : AS_OF_SHORT}
           </p>
         </div>
       </header>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">{children}</div>
+      <main className="mx-auto max-w-6xl px-4 sm:px-6">{children}</main>
       <footer className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="border-t border-border pt-6 text-sm text-faint">
           {mode === "tooth"

@@ -1,0 +1,102 @@
+{
+  "id": "hmi-115",
+  "name": "HMI-115",
+  "sponsor": "Hope Medicine",
+  "org": "Hope Medicine",
+  "phase": "Phase 2 completed, no results posted; Phase 2b/3 recruiting in China",
+  "year": "2022–2026",
+  "mechanism": "Monoclonal antibody that blocks the prolactin receptor, an endocrine route separate from DHT. In cultured human scalp follicles, prolactin triggered premature catagen.",
+  "signal": "A placebo-controlled Phase 2 trial in 192 men was completed in November 2024; ClinicalTrials.gov shows no posted results. Hope Medicine’s reported hair-count figure comes from an earlier 16-person study with no placebo group: the 12 men gained a mean of 14 non-vellus hairs/cm² over 24 weeks. The release gives no figure for the four women.",
+  "why": "Diversifies beyond anti-androgens, which matters if androgen blockade plateaus. Without a placebo comparison, the early gain does not show how much was due to the antibody.",
+  "horizon": "rescue",
+  "status": "recruiting",
+  "sourceStatus": "Trial status checked in ClinicalTrials.gov and China’s drug-trial registry; neither posts results. The hair-count figure is sponsor-reported. In August 2026 Hope Medicine said drug-level and receptor-occupancy data from its hair trials had never been made public.",
+  "registryIds": [
+    {
+      "study": "HMI-115AG201",
+      "id": "NCT06118866",
+      "url": "https://clinicaltrials.gov/study/NCT06118866"
+    },
+    {
+      "study": "HMI-115102",
+      "id": "NCT05324293",
+      "url": "https://clinicaltrials.gov/study/NCT05324293"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "HMI-115102",
+      "phase": "Phase 1b",
+      "status": "completed",
+      "sourceDate": "2024-09-19",
+      "outcome": "Open-label Phase 1b study in Australia completed on 2023-09-11 with 16 actual participants; no results posted on ClinicalTrials.gov."
+    },
+    {
+      "study": "HMI-115AG201",
+      "phase": "Phase 2",
+      "status": "completed",
+      "sourceDate": "2025-06-04",
+      "outcome": "Randomized, placebo-controlled Phase 2 study in men in China completed on 2024-11-28 with 192 actual participants; no results posted on ClinicalTrials.gov."
+    },
+    {
+      "study": "HMI-115AGA202",
+      "phase": "Phase 2b/3",
+      "status": "recruiting",
+      "sourceDate": "2026-10-21",
+      "outcome": "24-week randomized, placebo-controlled study in men (CTR20261971). China’s registry lists 1 of 160 planned participants as enrolled and says only the Phase 2b part is running."
+    }
+  ],
+  "outcomes": {
+    "phase1bOpenLabel": {
+      "denominators": { "men": 12, "women": 4, "total": 16 },
+      "endpoint": "Mean change from baseline in non-vellus target-area hair count after 24 weeks, men only",
+      "value": 14,
+      "unit": "hairs/cm²",
+      "interpretation": "Sponsor-reported from an open-label study with no placebo group; the release gives no figure for the four women."
+    },
+    "phase2": {
+      "enrollment": 192,
+      "note": "Completed placebo-controlled study in men; no results posted on the review date."
+    }
+  },
+  "comparison": {
+    "target": "Prolactin receptor (PRLR)",
+    "timeline": "Phase 2 was completed in November 2024. The Phase 2b/3 trial enrolled its first participant in June 2026; China’s registry gives no completion date.",
+    "limits": "A systemic injected antibody. No linked source reports its effect against placebo, results in women, endocrine effects beyond 24 weeks, or a comparison with 5-alpha-reductase inhibitors."
+  },
+  "review": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label": "Phase 2 registry",
+        "url": "https://clinicaltrials.gov/study/NCT06118866",
+        "sourceDate": "2025-06-04"
+      },
+      {
+        "label": "Phase 1b registry",
+        "url": "https://clinicaltrials.gov/study/NCT05324293",
+        "sourceDate": "2024-09-19"
+      },
+      {
+        "label": "Phase 2b/3 registry, China (in Chinese)",
+        "url": "https://www.chinadrugtrials.org.cn/clinicaltrials.searchlistdetail.dhtml?id=a19e894616bf495aaebc053eebaf9980",
+        "sourceDate": "2026-10-21"
+      },
+      {
+        "label": "Hope Medicine Phase 1b release",
+        "url": "https://www.hopemedinc.com/company-release-37",
+        "sourceDate": "2024-01-15"
+      },
+      {
+        "label": "Hope Medicine notice on undisclosed data",
+        "url": "https://www.hopemedinc.com/company-release-52",
+        "sourceDate": "2026-08-25"
+      },
+      {
+        "label": "Prolactin in cultured human follicles",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16507890/",
+        "sourceDate": "2006-03"
+      }
+    ]
+  }
+}

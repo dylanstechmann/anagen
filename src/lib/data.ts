@@ -1,8 +1,14 @@
+import clascoteroneRecord from "../../docs/data/clascoterone.json";
+import hmi115Record from "../../docs/data/hmi-115.json";
+import abs201Record from "../../docs/data/abs-201.json";
+import pp405Record from "../../docs/data/pp405.json";
 import vdphl01Record from "../../docs/data/vdphl01.json";
+import organtechRecord from "../../docs/programs/organtech.json";
 
 export type Horizon = "rescue" | "multiply" | "invent";
 export type Evidence =
   | "fda"
+  | "standard"
   | "offlabel"
   | "cleared"
   | "phase3"
@@ -12,14 +18,21 @@ export type Evidence =
   | "theoretical";
 
 export type TrialStatus =
-  | "planned"
-  | "authorized"
-  | "recruiting"
-  | "completed"
-  | "results-reported"
-  | "approved";
+  "planned" | "authorized" | "recruiting" | "completed" | "results-reported" | "approved";
 
-export const AS_OF = "Core map · August 2026; VDPHL01 reviewed 2026-10-03";
+const LATEST_REVIEW_DATE = [
+  clascoteroneRecord.review.date,
+  vdphl01Record.review.date,
+  pp405Record.review.date,
+  hmi115Record.review.date,
+  abs201Record.review.date,
+  organtechRecord.review.date,
+]
+  .sort()
+  .at(-1)!;
+
+export const AS_OF = `Core map · August 2026; Clascoterone ${clascoteroneRecord.review.date} · VDPHL01 ${vdphl01Record.review.date} · PP405 ${pp405Record.review.date} · HMI-115 ${hmi115Record.review.date} · ABS-201 ${abs201Record.review.date} · OrganTech ${organtechRecord.review.date}`;
+export const AS_OF_SHORT = `Updated ${LATEST_REVIEW_DATE}`;
 
 export const horizons: {
   id: Horizon;
@@ -43,7 +56,8 @@ export const horizons: {
     title: "Multiply",
     kicker: "One follicle into many",
     body: "Hair cloning is not sci-fi branding. It is epithelial–mesenchymal reconstitution: take a follicle, expand the inductive cells, and rebuild germs. Takashi Tsuji’s method reports 50–100 follicles from one. That is how you stop playing zero-sum with the occipital donor.",
-    limit: "Still your genome, still your androgen receptors, still a delivery problem. Not approved. First-in-human aimed around late 2026.",
+    limit:
+      "Still your genome, still your androgen receptors, still a delivery problem. Not approved. Preclinical; preparing for clinical research with no confirmed first-in-human date.",
   },
   {
     id: "invent",
@@ -51,7 +65,8 @@ export const horizons: {
     title: "Invent",
     kicker: "De novo organs after birth",
     body: "Humans lay down their scalp follicle map in utero, roughly weeks 9–14. After that, new follicles do not appear — except in rare wound-induced neogenesis, and in theory via iPSC organoids or forced placode programs (Wnt, EDA/EDAR, Shh). Invention is how you exceed the original endowment. Thicker than it ever was, as a count, not a memory.",
-    limit: "No clinical path yet. Geometry, blood supply, and cancer-safe Wnt control are the real ceilings.",
+    limit:
+      "No clinical path yet. Geometry, blood supply, and cancer-safe Wnt control are the real ceilings.",
   },
 ];
 
@@ -146,7 +161,8 @@ export const treatments: Treatment[] = [
     mechanism:
       "Type II 5α-reductase inhibitor. Cuts circulating DHT ~70% and scalp DHT ~60%. Removes the ligand that miniaturizes genetically susceptible follicles.",
     can: "Halt most AGA progression in men. Partial regrowth on vertex more than hairline.",
-    cannot: "Help follicles that are gone. Avoid sexual/mood adverse effects in a minority. Treat female-pattern loss the same way.",
+    cannot:
+      "Help follicles that are gone. Avoid sexual/mood adverse effects in a minority. Treat female-pattern loss the same way.",
     note: "Approved 1997. The last new FDA mechanism for male AGA until the current wave.",
   },
   {
@@ -158,7 +174,8 @@ export const treatments: Treatment[] = [
     mechanism:
       "Dual type I + II 5α-reductase blockade. ~90% DHT suppression. Roughly 3× type II potency of finasteride and ~100× on type I.",
     can: "Outperform finasteride on hair count in multiple RCTs. Approved for AGA in Japan, Korea, Taiwan.",
-    cannot: "Erase residual DHT signaling entirely. Longer half-life means a longer tail if you stop.",
+    cannot:
+      "Erase residual DHT signaling entirely. Longer half-life means a longer tail if you stop.",
     note: "Off-label in the US. Stronger pharmacology, not a different philosophy.",
   },
   {
@@ -169,19 +186,21 @@ export const treatments: Treatment[] = [
     mechanism:
       "Systemic KATP opening. Bypasses follicular sulfotransferase. Hypertrichosis is the feature, not only a side effect — existence proof that shafts can exceed a person’s remembered baseline in non-scalp skin.",
     can: "Improve density and caliber when topical fails. Useful in women and men under specialist care.",
-    cannot: "Ignore hemodynamics. Fluid retention, tachycardia, and rare pericardial risk scale with dose — the old Loniten doses are not the hair doses.",
+    cannot:
+      "Ignore hemodynamics. Fluid retention, tachycardia, and rare pericardial risk scale with dose — the old Loniten doses are not the hair doses.",
     note: "Typical studied hair ranges are low milligrams. This atlas does not prescribe.",
   },
   {
     id: "transplant",
     name: "Follicular unit transplant",
     aka: "FUE / FUT",
-    evidence: "fda",
+    evidence: "standard",
     horizon: "rescue",
     mechanism:
       "Donor dominance (Orentreich): occipital follicles keep their androgen resistance after moving. You redistribute a finite organ inventory.",
     can: "Rebuild a hairline and crown with living, cycling follicles. Permanent in the transplanted units.",
-    cannot: "Increase total count. Outrun progressive native loss without medical rescue. Invent density above donor supply.",
+    cannot:
+      "Increase total count. Outrun progressive native loss without medical rescue. Invent density above donor supply.",
     note: "Surgery is logistics. Biology is the bottleneck.",
   },
   {
@@ -241,7 +260,9 @@ export type PipelineItem = {
   signal: string;
   why: string;
   horizon: Horizon;
+  recordKind?: "trial" | "program";
   status?: TrialStatus;
+  statusLabel?: string;
   sourceStatus?: string;
   registryIds?: { study: string; id: string; url: string }[];
   milestones?: {
@@ -254,109 +275,142 @@ export type PipelineItem = {
   review?: { date: string; sources: { label: string; url: string; sourceDate?: string }[] };
 };
 
-const parseTrialStatus = (value: string): TrialStatus => {
+const parseHorizon = (value: string, id: string): Horizon => {
+  const allowed: Horizon[] = ["rescue", "multiply", "invent"];
+  if (!allowed.includes(value as Horizon)) {
+    throw new Error(`Unsupported ${id} horizon: ${value}`);
+  }
+  return value as Horizon;
+};
+
+const parseTrialStatus = (value: string, id: string): TrialStatus => {
   const allowed: TrialStatus[] = [
-    "planned", "authorized", "recruiting", "completed", "results-reported", "approved",
+    "planned",
+    "authorized",
+    "recruiting",
+    "completed",
+    "results-reported",
+    "approved",
   ];
   if (!allowed.includes(value as TrialStatus)) {
-    throw new Error(`Unsupported VDPHL01 trial status: ${value}`);
+    throw new Error(`Unsupported ${id} trial status: ${value}`);
   }
   return value as TrialStatus;
 };
 
-const vdphl01PipelineItem: PipelineItem = {
-  ...vdphl01Record,
-  horizon: vdphl01Record.horizon as Horizon,
-  status: parseTrialStatus(vdphl01Record.status),
-  milestones: vdphl01Record.milestones.map((milestone) => ({
-    ...milestone,
-    status: parseTrialStatus(milestone.status),
-  })),
+type RawPipelineRecordJson = {
+  id: string;
+  name: string;
+  org: string;
+  phase: string;
+  year: string;
+  mechanism: string;
+  signal: string;
+  why: string;
+  horizon: string;
+  status?: string;
+  statusLabel?: string;
+  sourceStatus?: string;
+  registryIds?: { study: string; id: string; url: string }[];
+  milestones?: {
+    study: string;
+    phase: string;
+    status: string;
+    sourceDate: string;
+    outcome: string;
+  }[];
+  review?: { date: string; sources: { label: string; url: string; sourceDate?: string }[] };
 };
 
+function toPipelineItem(
+  record: RawPipelineRecordJson,
+  recordKind: "trial" | "program",
+): PipelineItem {
+  return {
+    id: record.id,
+    name: record.name,
+    org: record.org,
+    phase: record.phase,
+    year: record.year,
+    mechanism: record.mechanism,
+    signal: record.signal,
+    why: record.why,
+    horizon: parseHorizon(record.horizon, record.id),
+    recordKind,
+    ...(record.status ? { status: parseTrialStatus(record.status, record.id) } : {}),
+    ...(record.statusLabel ? { statusLabel: record.statusLabel } : {}),
+    ...(record.sourceStatus ? { sourceStatus: record.sourceStatus } : {}),
+    ...(record.registryIds ? { registryIds: record.registryIds } : {}),
+    ...(record.milestones
+      ? {
+          milestones: record.milestones.map((milestone) => ({
+            ...milestone,
+            status: parseTrialStatus(milestone.status, record.id),
+          })),
+        }
+      : {}),
+    ...(record.review ? { review: record.review } : {}),
+  };
+}
+
 export const pipeline: PipelineItem[] = [
-  {
-    id: "clascoterone",
-    name: "Clascoterone 5% solution",
-    org: "Cosmo Pharmaceuticals",
-    phase: "Phase 3 complete; filings planned",
-    year: "2025–2026",
-    mechanism:
-      "Topical androgen-receptor antagonist. Same molecule as Winlevi 1% for acne, ten times the concentration, aimed at the follicle AR instead of systemic 5AR.",
-    signal:
-      "SCALP-1 and SCALP-2 are listed as completed. Cosmo reports 6-month target-area hair-count gains from 1,465 men and a 2.39× 12-month comparison among extension participants who stayed on drug versus those switched to vehicle. In April 2026, Cosmo said NDA/MAA preparations were under way and planned a US filing for early 2027; this is a plan, not a submission or approval.",
-    why: "First new AGA mechanism at FDA scale in ~30 years if approved. Local AR blockade without castrating serum DHT.",
-    horizon: "rescue",
-    review: {
-      date: "2026-09-28",
-      sources: [
-        { label: "SCALP-1 registry", url: "https://clinicaltrials.gov/study/NCT05910450" },
-        { label: "SCALP-2 registry", url: "https://clinicaltrials.gov/study/NCT05914805" },
-        { label: "Cosmo update", url: "https://www.cosmohealthconfidence.com/news/98958067-clascoterone-12-month-safety-results-ende" },
-      ],
-    },
-  },
-  {
-    id: "pp405",
-    name: "PP405",
-    org: "Pelage Pharmaceuticals (UCLA lineage)",
-    phase: "Phase 3 start 2026",
-    year: "2025–2026",
-    mechanism:
-      "Topical mitochondrial pyruvate carrier inhibitor. Hair-follicle stem cells run a metabolic switch; forcing lactate production is the published reactivation thesis (Christofk / Lowry). Directly aims at dormant HFSCs, not androgens.",
-    signal:
-      "Phase 2a, 78 men and women, 0.05% gel once daily for 4 weeks. Primary safety met; no systemic absorption detected. At week 8, 31% of men with more advanced loss had >20% density increase vs 0% on placebo. Reports of new terminal hair from units that had none. $120M Series B, October 2025 (GV, ARCH).",
-    why: "If the dormant-organ model is right, this is rescue of follicles drugs currently write off. Early, short dosing, secondary efficacy — treat as a signal, not a prescription.",
-    horizon: "rescue",
-  },
-  vdphl01PipelineItem,
-  {
-    id: "organtech",
-    name: "Follicle germ reconstitution",
-    org: "OrganTech / Takashi Tsuji",
-    phase: "First-in-human aimed late 2026",
-    year: "2026+",
-    mechanism:
-      "Bioengineered hair-follicle germs from epithelial and mesenchymal cells. Claim: one follicle expanded into 50–100. Adjacent program in tooth regeneration — same organ-germ logic.",
-    signal:
-      "Decades of mouse and reconstituted-human work. Company has stated an intent to open clinical trials by end of 2026. Not a Phase 3 dataset.",
-    why: "This is the multiply horizon. Donor ceases to be a hard cap if germs take and cycle in humans.",
-    horizon: "multiply",
-  },
-  {
-    id: "hmi115",
-    name: "HMI-115",
-    org: "Hope Medicine",
-    phase: "Phase 2",
-    year: "2024–2026",
-    mechanism:
-      "Monoclonal antibody against the prolactin receptor. Prolactin signaling sits in a less-traveled follicle axis than DHT.",
-    signal: "Early AGA signals in men and women; still a mid-stage bet.",
-    why: "Diversifies beyond anti-androgens. Useful if AR blockade plateaus.",
-    horizon: "rescue",
-  },
+  toPipelineItem(clascoteroneRecord, "trial"),
+  toPipelineItem(pp405Record, "trial"),
+  toPipelineItem(vdphl01Record, "trial"),
+  toPipelineItem(organtechRecord, "program"),
+  toPipelineItem(hmi115Record, "trial"),
+  toPipelineItem(abs201Record, "trial"),
   {
     id: "amp303",
     name: "AMP-303",
     org: "Amplifica",
-    phase: "Early clinical",
-    year: "2025–2026",
+    phase: "First-in-human feasibility study reported",
+    year: "2024–2025",
     mechanism:
-      "Intradermal candidate aimed at dermal sheath cup / inductive mesenchyme — the same neighborhood cloning cares about.",
-    signal: "Limited public efficacy. Mechanism is the reason it is on this list.",
-    why: "If inductive cells can be re-specified in place, you get multiplication without a bioreactor.",
+      "Intradermal injectable for androgenetic alopecia; sponsor reports it stimulates transition of vellus hairs into non-vellus hairs. The 2025 SID poster describes it as a novel polysaccharide.",
+    signal:
+      "Sponsor-reported first-in-human study: randomized, double-blind, placebo-controlled, multicenter, bilateral paired (AMP-303 one side, placebo the other) in men aged 18–45. A significantly higher proportion of subjects showed >15% increase in non-vellus hair count vs placebo at 60 days and >10% at 150 days after one cycle; no severe adverse events reported.",
+    why: "Early sponsor-reported signal from one treatment cycle; confirmation in additional trials is still ahead.",
     horizon: "multiply",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Amplifica press release, 30 Sep 2024",
+          url: "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",
+        },
+        {
+          label: "Amplifica SID poster release, 7 May 2025",
+          url: "https://finance.yahoo.com/news/amplifica-present-positive-clinical-outcomes-130000545.html",
+        },
+      ],
+    },
   },
   {
     id: "et02",
     name: "ET-02",
     org: "Eirion Therapeutics",
-    phase: "Early clinical",
-    year: "2025–2026",
-    mechanism: "Topical small molecule in AGA; non-hormonal positioning.",
-    signal: "Sparse public data. Listed because it is actually in humans, unlike most Twitter molecules.",
-    why: "Pipeline diversity. Not a lead.",
+    phase: "First-in-man trial reported; Phase 2 expected 2027",
+    year: "2025–2027",
+    mechanism:
+      "Topical small molecule; company describes a non-hormonal mechanism that restores normal function to hair-follicle stem cells in age-related hair loss.",
+    signal:
+      "Double-blind, placebo-controlled, dose-ranging first-in-man study of 24 subjects at three U.S. sites: once-daily 5% ET-02 for 4 weeks produced a 6-fold increase in non-vellus hair count vs pooled placebo at week 5, with a dose response; safe and well tolerated. Company expects a six-month Phase 2 trial to begin in 2027.",
+    why: "Topical rescue candidate with a small company-reported signal; Phase 2 has not started.",
     horizon: "rescue",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Eirion press release, 8 Jan 2025",
+          url: "https://www.eirionthera.com/single-post/eirion-therapeutics-announces-potential-breakthrough-treatment-for-hair-loss-based-on-first-in-man-c",
+        },
+        {
+          label: "Eirion press release via BioSpace, 16 Sep 2026",
+          url: "https://www.biospace.com/press-releases/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcn-hair-meeting",
+        },
+      ],
+    },
   },
   {
     id: "wihn",
@@ -370,9 +424,24 @@ export const pipeline: PipelineItem[] = [
       "Proof that the embryonic placode program can rerun after birth. Human WIHN is unreliable; that is the research problem.",
     why: "The existence proof for Invent. Not a clinic you book.",
     horizon: "invent",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        { label: "Ito 2007, Nature (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/17507982/" },
+        { label: "Gay 2013, Nat Med (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/23727932/" },
+        {
+          label: "Nelson 2015, Cell Stem Cell (PubMed)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/26253200/",
+        },
+        {
+          label: "Kim 2019, Nat Commun (PubMed)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/31243280/",
+        },
+      ],
+    },
   },
   {
-    id: "ipsc",
+    id: "ipsc-organoid",
     name: "iPSC follicle organoids",
     org: "Stemson-class approaches",
     phase: "Preclinical",
@@ -383,21 +452,21 @@ export const pipeline: PipelineItem[] = [
       "Stemson Therapeutics pursued this and wound down around 2024. The biology did not become false when the company did.",
     why: "The only path that is truly unlimited. Tumor risk, assembly, and vascularization are why it is slow.",
     horizon: "invent",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Lee 2020, Nature 582:399-404",
+          url: "https://www.nature.com/articles/s41586-020-2352-3",
+        },
+        {
+          label: "Follicle Thought on Stemson shutdown, Dec 2024",
+          url: "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
+        },
+      ],
+    },
   },
 ];
-
-export const norwood = [
-  { stage: 1, label: "I", title: "No recession", visible: 1, dormant: 0.02 },
-  { stage: 2, label: "II", title: "Temporal recession", visible: 0.88, dormant: 0.08 },
-  { stage: 3, label: "III", title: "Deep temples", visible: 0.7, dormant: 0.18 },
-  { stage: 4, label: "IV", title: "Vertex opens", visible: 0.48, dormant: 0.28 },
-  { stage: 5, label: "V", title: "Bridge thinning", visible: 0.32, dormant: 0.3 },
-  { stage: 6, label: "VI", title: "Crown–frontal merge", visible: 0.16, dormant: 0.28 },
-  { stage: 7, label: "VII", title: "Horseshoe", visible: 0.06, dormant: 0.18 },
-] as const;
-
-export const YOUNG_DENSITY = 220;
-export const ROI_CM2 = 100;
 
 export const packing = {
   typicalYoung: 180,
@@ -475,6 +544,7 @@ export const deskPrompts = [
 export function evidenceLabel(e: Evidence) {
   const map: Record<Evidence, string> = {
     fda: "FDA approved / indicated",
+    standard: "Standard of care",
     offlabel: "Off-label, human data",
     cleared: "FDA cleared device",
     phase3: "Phase 3",

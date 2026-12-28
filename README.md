@@ -4,7 +4,7 @@ A research atlas of two mini-organs: the hair follicle and the tooth.
 
 This is a personal hobby and learning project, developed with substantial assistance from AI coding tools.
 
-Hair loss is usually miniaturization, not erasure. A lost tooth is six tissues, not a white gap. This site's core map dates to August 2026; updated trial records show individual review dates and sources. It maps approved approaches, trials, and where reconstitution (a germ, not a cream or a screw) actually sits.
+Hair loss is usually miniaturization, not erasure. A lost tooth is seven tissues, not a white gap. This site maps approved approaches, trials, and where reconstitution (a germ, not a cream or a screw) actually sits. The August 2026 map is a baseline, not an as-of date for every trial; updated records show their own review dates and sources.
 
 Not medical or dental advice.
 
@@ -24,33 +24,81 @@ The Pages site is a static reader of the atlas (hair + tooth). No account. No AP
 - **Mobile Responsiveness**: Fluid typography scaling (`clamp()`), touch-friendly horizontal tab scrolling (`scroll-snap-type: x mandatory`), and adaptive single/dual-column layouts across small screens.
 - **Side-by-Side Trial Comparison**: Interactive trial evaluation panel (`Compare` tab) for both hair and tooth programs:
   - Compares candidates across biological targets, mechanisms of action, clinical trial phases, human evidence, and honest biological limitations.
-  - One-click quick comparison presets (e.g. *Clascoterone vs PP405*, *Rescue vs Multiply*, *TRG035 vs Bioengineered Germ*, *PDL Sheets vs REGROTH*).
-  - VDPHL01 uses a shared structured record with linked primary sources, registries, and its October 3, 2026 review date. Other entries remain visibly unverified until their source support is individually reviewed and linked.
+  - One-click quick comparison presets (e.g. _Clascoterone vs PP405_, _Rescue vs Multiply_, _TRG035 vs Bioengineered Germ_, _PDL Sheets vs REGROTH_).
+  - Consolidated clinical trial records in `docs/data/` (`vdphl01.json`, `clascoterone.json`, `pp405.json`, `hmi-115.json`, `abs-201.json`) and preclinical program records in `docs/programs/` (`organtech.json`) store primary sources, registry identifiers where available, and individual review dates shared across the static reader, React routes, and desk context. Entries without attached primary sources remain visibly unverified.
 - **Bald scalps lens**: disease-stratified verdict for the completely bald scalp — approved JAK-inhibitor data for alopecia totalis/universalis, Norwood VI–VII stem-cell and dropout biology, transplant donor arithmetic, scarring limits, and the neogenesis frontier — every row stamped with sources reviewed 2026-11-12.
 - **Regenerate tab**: the frontier between moving hair and regrowing it — a five-term parity checklist (throughput × take × patterning × maturation × cycling) applied across printed follicle-bearing skin, microfluidic hair germs, human-cell organoids and spheroids, cell therapies, wound neogenesis, and rejuvenation biology — every row stamped with sources reviewed 2026-11-12.
 
 The full TanStack Start app still runs locally:
 
 ```bash
-npm install
+npm ci --include=dev --include=optional
 npm run dev
 ```
 
-Open [http://localhost:8080](http://localhost:8080).
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080) (override dev bind address with `HOST` if needed).
+
+Optional `/desk` environment variables (see `.env.example`):
+
+- `XAI_API_KEY`: enables `/desk` queries against xAI (otherwise `/desk` reports offline).
+- `XAI_MODEL`: overrides the default xAI model (`grok-4.7`).
+- `ASK_DESK_ENABLED=true`: required to enable `/desk` in `NODE_ENV=production` (including `npm run preview`) or for non-loopback peers; outside production, `/desk` automatically allows loopback TCP peers (`127.0.0.1` / `::1`) with a loopback `Host` header, capped at 6 req/min and 2 concurrent requests per peer IP with a 15 s upstream timeout. Note that `/desk` has no built-in user authentication and its rate limiter is per-process in-memory only — before setting `ASK_DESK_ENABLED=true` on a public or multi-instance/serverless deployment (such as Vercel), place it behind upstream auth/edge rate limiting and configure an xAI spend cap.
 
 ### Verification
 
 ```bash
 npm test
 npm run typecheck
+npm run lint
+npm run build:dev
+python3 -B .claude/skills/secrets-guard/scripts/test_scan_secrets.py
+python3 -B .claude/skills/secrets-guard/scripts/scan_secrets.py --worktree
+python3 -B .claude/skills/regen-guardrails/scripts/test_claims_scan.py
+python3 -B .agent-tools/mcp/test_scholar_mcp.py
 node scripts/source-staleness.mjs
+node scripts/audit-catalog-freshness.mjs
+node scripts/review-refresh-checklist.mjs
 ```
 
-The source review-age check covers structured records in `docs/data/`. Invalid,
-future, or impossible dates and incomplete source/milestone metadata report
-`UNVERIFIED`; reviews older than 90 days report `STALE`. It checks local metadata
-and does not certify external source availability or claim support. The legacy
-atlas entries do not yet have complete structured records.
+All three metadata checks default to today's UTC date and support overrides (and exit non-zero — `1` for `source-staleness.mjs`, `2` for `audit-catalog-freshness.mjs` and `--validate-candidate` — once any tracked review exceeds 90 days unless an explicit as-of date is passed):
+
+- `SOURCE_STALENESS_AS_OF=YYYY-MM-DD node scripts/source-staleness.mjs` (zero-dependency Node built-ins) checks structured clinical trial records in `docs/data/` (`vdphl01.json`, `clascoterone.json`, `pp405.json`, `hmi-115.json`, `abs-201.json`) and preclinical program records in `docs/programs/` (`organtech.json`). Invalid, future, or impossible dates and incomplete source/milestone metadata report `UNVERIFIED`; reviews older than 90 days report `STALE`.
+- `node scripts/audit-catalog-freshness.mjs [--as-of YYYY-MM-DD] [--out <path>] [--check --out <path>] [--help]` (v2 schema `anagen-catalog-freshness-audit/2`; requires `devDependencies` from `npm ci --include=dev` for static TypeScript AST parsing; `--check` requires an explicit `--out <path>`) audits opened sources across `docs/atlas.js`, `docs/data/`, and `docs/programs/`.
+- `node scripts/review-refresh-checklist.mjs [--as-of YYYY-MM-DD] [--emit --out <path>] [--check --out <path>] [--validate-candidate <path>] [--help]` (v2 schema `anagen-owner-review-refresh-checklist/2`; requires `devDependencies` from `npm ci --include=dev`; `--emit` and `--check` require an explicit `--out <path>`) summarizes review dates, staleness windows, and unverified entries, and preflight-validates candidate trial JSON files offline.
+- Optional cross-repo virtual-cell fixture check (requires sibling `../regen-workbench`): `RUN_SIBLING_INTEGRATION=1 npm test`.
+
+All three checks inspect local metadata only and do not certify external source availability or claim support.
+
+### Check another AI model's work
+
+Before you hand the project to a different model, save its exact state. Uncommitted and untracked files are included, and your branch, staged changes and files are left alone:
+
+```bash
+npm run scope:save -- before-model
+```
+
+When the model is done, run the command that the save printed:
+
+```bash
+git cat-file -e <hash>:scripts/scope-audit.mjs && git show <hash>:scripts/scope-audit.mjs | node --input-type=module - --baseline <hash>
+```
+
+The save prints the exact command with its commit hash filled in. It is pinned to that hash, so editing the working copy, rewriting the save's ref, or moving the branch cannot redirect it, and if the saved copy is missing it stops instead of falling back. It runs the saved copy of the checker and shows old and new text for:
+
+- removed files, entries, statements, topics, sources, and components dropped from a page
+- rewording that lost a figure, flipped a negation, or added a refusal
+- changed numbers and trial statuses
+- narrowed AI instructions (`AGENTS.md`, skills, and the `/desk` prompt)
+- removed, skipped or weakened tests, checks and CI steps
+
+Useful extras:
+
+- `npm run scope:check -- before-model` is shorter, but compares by name and trusts the working copy of the checker and whatever the ref points at today.
+- `--diff docs/atlas.js` shows one file's full change; `--all` lifts the list limits; `--list` shows your saves.
+- `git restore --source=refs/scope-audit/before-model -- docs/atlas.js` puts one file back.
+- `git update-ref -d refs/scope-audit/before-model` deletes a save.
+
+Findings are prompts for review, not proof of intent, and a clean result is not proof that nothing was weakened. The check cannot tell whether a model did less than you asked, so compare its summary with your request too. Saves stay on this machine unless you push them, and ignored files such as `.env` are never included.
 
 ### Portfolio `settlement-004` contribution (synthetic operations & evidence map)
 
@@ -62,13 +110,26 @@ An AI-assisted synthetic `operations-contribution/2` record for the cross-reposi
 documented in [docs/settlement-004.md](docs/settlement-004.md). It leaves the static atlas reader
 and trial rows untouched and makes no clinical, dental, or therapeutic readiness claim.
 
+Follow-on AI-assisted synthetic settlement waves (`settlement-005` through `settlement-007`) are
+archived historical snapshots under `examples/settlement-005/`, `examples/settlement-006/`, and
+`examples/settlement-007/`, with emitters (`scripts/emit-settlement-005.mjs` through
+`scripts/emit-settlement-007.mjs`), vendored validators (`scripts/settlement_005_contract.py`
+through `scripts/settlement_007_contract.py`), registry snapshot notes
+([docs/registry-check-2026-10-08.md](docs/registry-check-2026-10-08.md),
+[docs/registry-check-2026-12-02.md](docs/registry-check-2026-12-02.md)), and wave summaries
+([docs/settlement-005.md](docs/settlement-005.md), [docs/settlement-006.md](docs/settlement-006.md),
+[docs/settlement-007.md](docs/settlement-007.md)). The archived wave snapshot JSONs
+(`catalog-freshness-audit.json`, `owner-s3-worksheet.json`, `owner-review-refresh-checklist.json`)
+remain pinned to their original checkpoint tags, while `emit-settlement-004..007.mjs --check` and
+the live verification commands above run on current `HEAD`.
+
 ### Related CRISPR & base-editing reference (link-only)
 
 For general CRISPR, DNA base-editing, epigenetic (`CRISPRi`/`CRISPRa`), and RNA-editing trade-offs relevant to androgenetic alopecia (`AR`, `SRD5A2`, Wnt inhibitors `DKK1`/`SFRP1`) and ex vivo engineered dermal papilla / follicle germs, see the sibling [`base-editing-hub` balding & hair-follicles guide](https://github.com/dylanstechmann/base-editing-hub/blob/main/applications/balding-and-hair-follicles.md). Link-only reference; adds no atlas rows or clinical claims.
 
 ## GitHub Pages
 
-Enabled from branch `main`. Root `index.html` forwards to `docs/`, which is the phone-friendly atlas.
+Deployed from branch `main` / `/ (root)` (root `index.html` forwards to `docs/`, which serves the phone-friendly static atlas at `/anagen/docs/`). No GitHub Actions Pages workflow is used — if a repository's **Settings → Pages** source was previously switched to GitHub Actions, set it back to **Deploy from a branch** (`main` / `/ (root)`).
 
 Do not commit API keys.
 
