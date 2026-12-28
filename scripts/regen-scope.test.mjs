@@ -130,5 +130,5 @@ test("existing fixtures are untouched", () => {
   assert.ok(js.includes("const hairCompareTrials"));
   assert.ok(js.includes("no primary source URL is attached to this record."));
   assert.ok(js.includes("4,000-6,500 grafts"));
-  assert.ok(js.includes("82.7% in the first year, decaying to 39.6%"));
+  assert.ok(js.includes("82.7% at 7–12 months and 39.6% at 49–72 months"));
 });

@@ -76,7 +76,7 @@ const treatments = [
     "Rescue",
     "Donor dominance: occipital follicles keep androgen resistance after moving.",
     "Rebuild a hairline with living, cycling follicles.",
-    "Increase total count. Invent density above donor supply.",
+    "Increase total count. Invent density above donor supply. Promise that grafted density holds for life.",
   ],
   [
     "Low-level laser",
@@ -647,11 +647,11 @@ const baldScope = [
   {
     meta: "Triage — the diagnosis decides the route",
     title: "One bare scalp, three different diseases",
-    body: "Complete scalp hair loss has three distinct causes with completely different prospects: alopecia totalis or universalis, where the immune system attacks otherwise-healthy follicles; advanced androgenetic alopecia (Norwood VI–VII), where decades of miniaturization leave follicles dormant and depleted; and primary cicatricial alopecia, where inflammation destroys follicles outright and replaces them with scar tissue. The same bare endpoint hides three different mechanisms, and the honest answer to whether hair can come back depends entirely on which one it is.",
+    body: "Complete scalp hair loss has three distinct causes with completely different prospects: alopecia totalis or universalis, where the immune system attacks otherwise-healthy follicles; advanced androgenetic alopecia (Norwood VI–VII), where years of miniaturization leave follicles dormant and depleted; and primary cicatricial alopecia, where inflammation destroys follicles outright and replaces them with scar tissue. The same bare endpoint hides three different mechanisms, and the honest answer to whether hair can come back depends entirely on which one it is.",
     can: "get a specific diagnosis first — it decides which route back is even on the table",
-    cannot: "treat all three the same way; drugs that work for one do nothing for the others",
+    cannot: "treat all three the same way; a drug that works for one may do nothing for the others",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "Garza 2011, J Clin Invest", url: "https://jci.org/articles/view/44478" },
         {
@@ -659,7 +659,7 @@ const baldScope = [
           url: "https://web.archive.org/web/20220614051142/https://www.fda.gov/news-events/press-announcements/fda-approves-first-systemic-treatment-alopecia-areata",
         },
         {
-          label: "Filbrandt 2013, Semin Cutan Med Surg",
+          label: "Filbrandt 2013, CMAJ",
           url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3855115/",
         },
       ],
@@ -668,50 +668,66 @@ const baldScope = [
   {
     meta: "Alopecia totalis or universalis — the one with an approved drug route",
     title: "Immune-driven total loss has approved JAK inhibitors",
-    body: "When total loss is the severe end of alopecia areata, the follicles are intact but under immune attack, and three JAK inhibitors carry approved labels: baricitinib (2022), ritlecitinib (2023) and deuruxolitinib (2024). The pivotal trials enrolled patients who started essentially bald. In the THRIVE-AA1 complete or near-complete-loss subgroup, the share reaching SALT ≤20 by week 24 went from 20.1% (8 mg) to 29.5% (12 mg), and long-term ritlecitinib data in alopecia totalis or universalis reached SALT ≤20 in 59.6% of patients at month 24 by observed-case counting — 36.1% under the more conservative missing-data counting, so the honest range for the hardest cases runs from about a third to just over half. These are systemic immunosuppressants carrying a boxed warning, and stopping them usually undoes the work: 10–11% of patients relapse within eight weeks, about half by roughly six months, and 80% by week 152, though re-treatment recaptured most patients in the withdrawal cohort. The Stack tab's JAK row tracks this class.",
-    can: "regrow scalp hair in a meaningful share of people who start fully bald, using approved systemic therapy",
+    body: "When total loss is the severe end of alopecia areata, the follicles are intact but under immune attack. Three JAK inhibitors are FDA-approved for severe disease: baricitinib (adults in 2022, ages 12 and up since September 2026), ritlecitinib (2023, ages 12 and up) and deuruxolitinib (2024, adults). The EU approved a fourth, upadacitinib, for ages 12 and up in July 2026; its November 2026 US label does not list alopecia areata. The main trials required at least half the scalp to be bare, so not everyone started fully bald: in THRIVE-AA1, 56% had lost 95% or more. In that group, the share reaching SALT ≤20 (at least 80% scalp coverage) by week 24 was 20.1% (8 mg) to 29.5% (12 mg), against none on placebo; only the 8 mg strength was approved. In long-term ritlecitinib data, 59.6% of people who started with no scalp hair reached SALT ≤20 at month 24 counting only those still being measured, or 36.1% when missing results are filled with each person's last score, so the honest range is about 36% to 60%. These are systemic immunosuppressants carrying a boxed warning, and stopping them usually undoes the work. When 40 people who had regrown hair on baricitinib were switched to placebo, 10–11% lost the benefit within 8 weeks, at least half within 24 weeks and 80% within 100 weeks; restarting brought the response back in 26 of 32. The Stack tab's JAK row tracks this class.",
+    can: "regrow scalp hair in a meaningful share of people with complete or near-complete loss, using approved systemic therapy",
     cannot:
-      "work for everyone — complete-loss patients respond at the lowest rates in every trial — or hold the hair without ongoing treatment",
+      "work for everyone — people with complete loss responded less often than others in the trials cited here — or reliably hold the hair without ongoing treatment",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         {
           label: "King et al, N Engl J Med (BRAVE-AA1/AA2)",
           url: "https://www.nejm.org/doi/full/10.1056/nejmoa2110343",
         },
         {
+          label: "FDA letter extending baricitinib to ages 12 and up, 2026",
+          url: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/207924Orig1s009ltr.pdf",
+        },
+        {
           label: "THRIVE-AA1, J Am Acad Dermatol",
           url: "https://www.jaad.org/article/S0190-9622(24)02550-7/fulltext",
         },
-        {
-          label: "FDA drug trials snapshot, Litfulo",
-          url: "https://www.fda.gov/drugs/development-approval-process-drugs/drug-trials-snapshots/litfulo",
-        },
-        { label: "ALLEGRO-LT, Br J Dermatol", url: "https://doi.org/10.1093/bjd/ljae365" },
         {
           label: "FDA drug trials snapshot, Leqselvi",
           url: "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-leqselvi",
         },
         {
-          label: "JAMA Dermatol withdrawal cohort",
+          label: "Litfulo US label, Dec 2026",
+          url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b2f9446-fb23-4741-b73a-5a2f993733c3",
+        },
+        { label: "ALLEGRO-LT, Br J Dermatol", url: "https://doi.org/10.1093/bjd/ljae365" },
+        {
+          label: "Baricitinib withdrawal study, JAMA Dermatol",
           url: "https://jamanetwork.com/journals/jamadermatology/fullarticle/2822460",
+        },
+        {
+          label: "EMA record for upadacitinib (Rinvoq)",
+          url: "https://www.ema.europa.eu/en/medicines/human/EPAR/rinvoq",
+        },
+        {
+          label: "AbbVie on the EU approval, Jul 2026",
+          url: "https://news.abbvie.com/2026-07-29-AbbVie-Announces-European-Commission-Approval-of-RINVOQ-R-upadacitinib-for-the-Treatment-of-Adults-and-Adolescents-with-Severe-Alopecia-Areata",
+        },
+        {
+          label: "Rinvoq US label, Nov 2026",
+          url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/211675s032lbl.pdf",
         },
       ],
     },
   },
   {
-    meta: "Advanced pattern loss, Norwood VI–VII — decades of miniaturization",
+    meta: "Advanced pattern loss, Norwood VI–VII — years of miniaturization",
     title: "Dormant, depleted, but not all gone",
-    body: "A long-bald pattern scalp is not dead tissue. Garza 2011 showed that bald scalp keeps its hair-follicle stem cells in the bulge, with roughly a tenfold depletion of the CD200+/CD34+ progenitor cells that actually produce hair. Khunkhet 2021 measured Norwood VI–VII scalps carrying follicular structures about 25% below controls, with fewer still after more decades of baldness. Whiting 1993 drew the practical floor: scalps under two follicular structures per square millimeter showed essentially no minoxidil response, while scalps above four per square millimeter regrew in 86% of treated patients. On a decades-bald crown many follicles have slipped below any drug-reachable line, which is why today's approved topical and oral options rarely reconstruct a long-gone hairline. That is absence of evidence, not proof of impossibility — the stem cells persist, so revival stays biologically thinkable even though no current medication has demonstrated it at scale.",
+    body: "A long-bald pattern scalp is not dead tissue. Garza 2011 showed that bald scalp keeps its hair-follicle stem cells in the bulge, with roughly a tenfold depletion of the CD200+/CD34+ progenitor cells they normally give rise to. Khunkhet 2021 shows that the loss is not confined to the crown: biopsies from the back of the scalp, the usual donor area, held about 25% fewer follicles in Norwood VI–VII men than in controls. Counts fell with years of hair loss, but only weakly (r = −0.23), and those men averaged seven to eight years of it, not decades. Whiting 1993 tied minoxidil response to the follicular structures counted in a biopsy: none of 5 patients with fewer than two per square millimeter regrew hair, against 72% of 32 with two to four and 86% of 7 with more than four. None of these studies measured crowns known to have been bald for decades, so how many reachable follicles remain there is unknown, and none shows an approved drug rebuilding a long-gone hairline. That is absence of evidence, not proof of impossibility — the stem cells persist, so revival stays biologically thinkable even though no current medication has demonstrated it at scale.",
     can: "preserve and often partially revive the follicles that are still drug-reachable, especially in earlier-stage loss",
     cannot:
       "promise regrowth from a decades-bald Norwood VI–VII crown with today's creams or pills alone",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "Garza 2011, J Clin Invest", url: "https://jci.org/articles/view/44478" },
         {
-          label: "Khunkhet et al, Front Med 2021",
+          label: "Khunkhet et al, Front Med 2021 (back of the scalp)",
           url: "https://www.frontiersin.org/articles/10.3389/fmed.2021.790597/full",
         },
         {
@@ -724,24 +740,28 @@ const baldScope = [
   {
     meta: "Surgical redistribution — relocation is not restoration",
     title: "Transplant is supply-to-demand math, and supply is small",
-    body: "A transplant never creates hair; it relocates follicles that resist pattern loss from the donor rim into bare zones. The average scalp holds about 50,000 follicular units but only about 12,500 of them sit in the safe permanent donor zone, and practice guidelines put lifetime safe harvest at 4,000-6,500 grafts. A completely bald scalp would need tens of thousands of grafts to approach natural density, so a worst-case Norwood VII rebuild lands around 18% of normal density in the covered area — a visible improvement, never a full head. Long-term take matters too: pooled case-series data put surviving grafts at 82.7% in the first year, decaying to 39.6% over years 4–6, which is why careful surgeons weight density expectations downward.",
-    can: "rebuild a hairline and frontal framing with permanent hair — the only route with a decades-long track record on long-bald skin",
+    body: "A transplant never creates hair; it relocates follicles that resist pattern loss from the donor rim into bare zones. The average scalp holds about 50,000 follicular units but only about 12,500 of them sit in the safe permanent donor zone, and practice guidelines put lifetime safe harvest at 4,000-6,500 grafts. A completely bald scalp would need tens of thousands of grafts to approach natural density, so a worst-case Norwood VII rebuild lands around 18% of normal density in the covered area — a visible improvement, never a full head. Early take is good but not a lifetime guarantee: case series in pattern loss report more than 90% of grafts surviving, mostly over a year or less and without control groups. In the one longer study cited here, a dermatologist compared photos of 112 men at one and four years; transplanted density was unchanged in 9%, slightly lower in 28%, moderately lower in 55% and greatly lower in 8%.",
+    can: "rebuild a hairline and frontal framing with your own donor hair — the only route with a decades-long track record on long-bald skin",
     cannot:
       "reach full density on a fully bald scalp; donor supply caps the result before the first incision",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         {
           label: "Venkataram and Mysore, J Cutan Aesthet Surg",
           url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6371726/",
         },
         {
-          label: "JCASTF practice guidelines",
+          label: "Hair Transplant Practice Guidelines, J Cutan Aesthet Surg",
           url: "https://jcasonline.com/hair-transplant-practice-guidelines/",
         },
         {
-          label: "Graft-survival systematic review, Dermatol Surg",
-          url: "https://doi.org/10.1097/dss.0000000000004707",
+          label: "Du et al 2026, review of punch-graft studies",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077225/",
+        },
+        {
+          label: "Kumaresan 2020, four-year follow-up, J Cutan Aesthet Surg",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8061642/",
         },
       ],
     },
@@ -749,15 +769,19 @@ const baldScope = [
   {
     meta: "Cicatricial alopecia — the hard wall",
     title: "Scarring leaves nothing to revive",
-    body: "In the primary cicatricial alopecias — lichen planopilaris, frontal fibrosing alopecia, discoid lupus, folliculitis decalvans — inflammatory destruction kills the follicle together with its bulge stem-cell niche and replaces both with fibrous tissue. Filbrandt 2013 states the mechanism plainly: the target of destruction is the stem-cell niche itself, so once an area has scarred, its follicles are gone, not dormant. Transplanting into selected scarred areas is possible but the take is poor and unpredictable compared with healthy skin. This is the one form of complete hair loss with no drug route back.",
+    body: "In the primary cicatricial alopecias — lichen planopilaris, frontal fibrosing alopecia, discoid lupus, folliculitis decalvans — inflammatory destruction kills the follicle together with its bulge stem-cell niche and replaces both with fibrous tissue. Filbrandt 2013 states the mechanism plainly: the target of destruction is the stem-cell niche itself, so once an area has scarred, its follicles are gone, not dormant. The same review calls regrowth uncommon, with one exception: recent-onset cutaneous lupus, where early aggressive treatment can bring back a surprising amount. Surgery is generally useful only after the inflammation has been burned out for at least a year, and the grafts fade: across 8 observational studies of 123 patients, survival was 82.7% at 7–12 months and 39.6% at 49–72 months. This is the one form of complete hair loss with no drug route back once the scar has formed.",
     can: "stop active scarring inflammation early and keep the follicles that remain outside the scars",
     cannot: "regrow follicles from established scar — there is nothing left to stimulate",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         {
-          label: "Filbrandt 2013, Semin Cutan Med Surg",
+          label: "Filbrandt 2013, CMAJ",
           url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3855115/",
+        },
+        {
+          label: "Graft survival in primary cicatricial alopecia, Dermatol Surg",
+          url: "https://doi.org/10.1097/dss.0000000000004707",
         },
       ],
     },
@@ -765,12 +789,12 @@ const baldScope = [
   {
     meta: "Neogenesis frontier — growing entirely new follicles",
     title: "Regeneration is in the lab and early trials, not the clinic",
-    body: "The route that would matter most on a completely bald scalp — growing entirely new follicles — is the least mature. Wound-induced hair neogenesis is real in mice (Ito 2007, Wnt-dependent de novo follicles forming in wounded adult skin) but has never been reproduced at scale in humans. iPSC-derived skin organoids grow hair-bearing human skin in a dish (Lee 2020) but are not a tissue-ready clinical product, and the best-funded iPSC hair company, Stemson Therapeutics, shut down in December 2024. HairClone announced company-run autologous follicle-cell testing in March 2026 (volunteers selected, injections still forthcoming, no registered protocol or results posted), and Pelage's PP405 AWAKEN trial (NCT07819435, first patient dosed October 2026, phase 2/3, about 600 men) targets reactivating dormant follicle stem cells — but it enrolls Norwood IV–V, explicitly not fully-bald scalps. The Pipeline tab tracks these threads. As of this review no clinical-stage program has demonstrated regrowth on a follicle-absent pattern-bald scalp; a realistic window for neogenesis reaching long-bald human scalps is the 2030s.",
-    can: "watch the real clinical threads — AWAKEN, HairClone's pilot, organoid research — and re-check this tab every season",
+    body: "The route that would matter most on a completely bald scalp — growing entirely new follicles — is the least mature. Wound-induced hair neogenesis is real in mice (Ito 2007, Wnt-dependent de novo follicles forming in wounded adult skin) but has never been reproduced at scale in humans. iPSC-derived skin organoids grow hair-bearing human skin in a dish (Lee 2020) but are not a tissue-ready clinical product, and one company built on iPSC follicles, Stemson Therapeutics, shut down in December 2024. HairClone went from selecting volunteers in March 2026 to injecting men with their own cultured follicle cells. Slides described by a hair-loss blog report more and thicker terminal hair at 12 weeks in all 8 men, seven Norwood III and one Norwood IV, with no control group, no published paper and no ClinicalTrials.gov entry found. Pelage's PP405 AWAKEN trial (NCT07819435, first patient dosed October 2026, phase 2/3, about 600 men) targets reactivating dormant follicle stem cells — but it enrolls Norwood IV–V, explicitly not fully-bald scalps. The Pipeline tab tracks these threads. As of this review no clinical-stage program has demonstrated regrowth on a follicle-absent pattern-bald scalp. Our own estimate, not a sourced forecast, is that neogenesis will not reach long-bald human scalps before the 2030s.",
+    can: "watch the real clinical threads — AWAKEN, HairClone's first patients, organoid research — and re-check this tab every season",
     cannot:
       "claim a working neogenesis option today; nothing in or near the clinic regrows hair where follicles are absent",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "Ito 2007, Nature", url: "https://pubmed.ncbi.nlm.nih.gov/17507982/" },
         {
@@ -790,6 +814,10 @@ const baldScope = [
           url: "https://hairclone.me/newlook/hairclone-begins-clinical-testing/",
         },
         {
+          label: "Hair Loss Cure 2020 on HairClone's slides, Nov 2026",
+          url: "https://www.hairlosscure2020.com/hairclone-autologous-follicle-cell-therapy/",
+        },
+        {
           label: "Follicle Thought, Dec 2024",
           url: "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
         },
@@ -799,21 +827,25 @@ const baldScope = [
   {
     meta: "Honest gaps — where the evidence thins out",
     title: "What nobody can promise",
-    body: "Dormant versus gone: whether a decades-bald pattern scalp still holds revivable miniaturized follicles or has lost them outright is contested in the literature, and the answer for one scalp requires biopsy and hair counts, not theory. Counting rules change headlines: the favorable 59.6% month-24 figure for totalis and universalis is the observed-case reading, while counting dropouts as failures yields 36.1%. The long-term graft-survival numbers rest on 123 patients across 8 case series, not randomized cohorts. And fully-bald scalps are minority subgroups in every trial, so individual odds on a 30-year-bald crown are extrapolation rather than measurement.",
+    body: "Dormant versus gone: whether a decades-bald pattern scalp still holds revivable miniaturized follicles or has lost them outright is not settled by the studies cited here, and the answer for one scalp requires biopsy and hair counts, not theory. The 25% drop in follicles cited for Norwood VI–VII was measured at the back of the scalp, not on the bald crown. Counting rules change headlines: the favorable 59.6% month-24 figure for totalis and universalis counts only people still being measured, while carrying each missing person's last score forward yields 36.1%. The graft survival that falls to 39.6% comes from 123 patients with scarring alopecia across 8 observational studies, and it does not describe transplants for pattern loss. And the most advanced pattern loss is barely studied: all 12 drug trials in this atlas's dated records that state a Norwood range stop at stage V, and a Japanese cell-injection trial that allowed stage VI enrolled two such men. Odds on a 30-year-bald crown are extrapolation rather than measurement.",
     can: "say which numbers are stamped, which are favorable readings, and where the base of evidence narrows",
     cannot:
       "guarantee counts, survival rates or regrowth odds on the exact scalps the trials studied least",
     review: {
-      date: "2026-11-12",
+      date: "2026-12-28",
       sources: [
         { label: "ALLEGRO-LT, Br J Dermatol", url: "https://doi.org/10.1093/bjd/ljae365" },
         {
-          label: "Graft-survival systematic review, Dermatol Surg",
+          label: "Graft survival in primary cicatricial alopecia, Dermatol Surg",
           url: "https://doi.org/10.1097/dss.0000000000004707",
         },
         {
-          label: "Khunkhet et al, Front Med 2021",
+          label: "Khunkhet et al, Front Med 2021 (back of the scalp)",
           url: "https://www.frontiersin.org/articles/10.3389/fmed.2021.790597/full",
+        },
+        {
+          label: "Japan trial registry, jRCTb032200148",
+          url: "https://jrct.mhlw.go.jp/en-latest-detail/jRCTb032200148",
         },
       ],
     },

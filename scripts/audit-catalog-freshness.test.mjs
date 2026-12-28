@@ -105,7 +105,7 @@ test("committed catalog-freshness-audit.json preserves historical artifact pin a
   assert.notEqual(liveAudit.status, "FAIL");
   assert.equal(liveAudit.network_calls_made, 0);
   assert.equal(liveAudit.atlas_opened_scopes.baldScope.card_count, 7);
-  assert.equal(liveAudit.atlas_opened_scopes.baldScope.unique_url_count, 20);
+  assert.equal(liveAudit.atlas_opened_scopes.baldScope.unique_url_count, 28);
   assert.equal(liveAudit.atlas_opened_scopes.regenScope.card_count, 10);
   assert.equal(liveAudit.atlas_opened_scopes.regenScope.unique_url_count, 31);
   assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_json_backed_rows, 10);

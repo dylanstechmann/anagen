@@ -212,10 +212,10 @@ export const treatments: Treatment[] = [
     horizon: "rescue",
     mechanism:
       "Donor dominance (Orentreich): occipital follicles keep their androgen resistance after moving. You redistribute a finite organ inventory.",
-    can: "Rebuild a hairline and crown with living, cycling follicles. Permanent in the transplanted units.",
+    can: "Rebuild a hairline and crown with living, cycling follicles.",
     cannot:
-      "Increase total count. Outrun progressive native loss without medical rescue. Invent density above donor supply.",
-    note: "Surgery is logistics. Biology is the bottleneck.",
+      "Increase total count. Outrun progressive native loss without medical rescue. Invent density above donor supply. Promise that grafted density holds for life.",
+    note: "Surgery is logistics. Biology is the bottleneck. In one study of 112 men, grafted density was unchanged in only 9% between year one and year four (Kumaresan 2020).",
   },
   {
     id: "lllt",
