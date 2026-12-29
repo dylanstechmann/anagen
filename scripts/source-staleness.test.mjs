@@ -34,6 +34,7 @@ test("canonical trial records and program records have valid schemas and auditab
       "hmi-115",
       "kx-826",
       "olx72021",
+      "pdl-integrated-implant",
       "pp405",
       "tdm-105795",
       "vdphl01",

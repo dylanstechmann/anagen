@@ -18,6 +18,9 @@ const kx826 = JSON.parse(readFileSync(join(root, "docs/data/kx-826.json"), "utf8
 const gt20029 = JSON.parse(readFileSync(join(root, "docs/data/gt20029.json"), "utf8"));
 const olx72021 = JSON.parse(readFileSync(join(root, "docs/data/olx72021.json"), "utf8"));
 const tdm105795 = JSON.parse(readFileSync(join(root, "docs/data/tdm-105795.json"), "utf8"));
+const ligamentImplant = JSON.parse(
+  readFileSync(join(root, "docs/data/pdl-integrated-implant.json"), "utf8"),
+);
 const organtech = JSON.parse(readFileSync(join(root, "docs/programs/organtech.json"), "utf8"));
 
 /** Fake fetch for the shared records. `overrides` swaps a file's payload; null makes it a 404. */
@@ -32,6 +35,7 @@ function recordFetch(overrides = {}) {
     "gt20029.json": gt20029,
     "olx72021.json": olx72021,
     "tdm-105795.json": tdm105795,
+    "pdl-integrated-implant.json": ligamentImplant,
     "organtech.json": organtech,
     ...overrides,
   };
@@ -1216,7 +1220,7 @@ test("React and Pages pipeline rows list the same programs with matching review 
   }
 
   const toothPipe = doc.getElementById("tooth-pipe");
-  assert.equal(toothPipe.children.length, 5);
+  assert.equal(toothPipe.children.length, 6);
   assert.equal(toothPipe.textContent.includes("Unverified"), false);
   for (const view of [toothPipe, doc.getElementById("tooth-compare-grid")]) {
     assert.match(view.textContent, /target of 30 healthy/);
@@ -1249,4 +1253,30 @@ test("React and Pages pipeline rows list the same programs with matching review 
     assert.ok(js.includes(url), `Pages atlas missing ${url}`);
     assert.ok(toothDataTs.includes(url), `React tooth pipeline missing ${url}`);
   }
+});
+
+test("the implant record resolves in tooth Pipeline and Compare with its interim human evidence", async () => {
+  const { doc } = bootAtlas({ fetchImpl: recordFetch() });
+  await flushMicrotasks();
+  const { humanPilot } = ligamentImplant.outcomes;
+  assert.equal(humanPilot.targetEnrollment, 6);
+  assert.equal(humanPilot.treatedAtInterim, 4);
+  assert.equal(humanPilot.assessedAtWeek24 + humanPilot.assessedAtWeek18, humanPilot.treatedAtInterim);
+
+  const selector = doc.getElementById("tooth-compare-sel-a");
+  selector.value = ligamentImplant.id;
+  selector.dispatchEvent({ type: "change" });
+  for (const id of ["tooth-pipe", "tooth-compare-grid"]) {
+    const view = doc.getElementById(id);
+    assert.ok(view.textContent.includes(ligamentImplant.signal));
+    assert.ok(view.textContent.includes(ligamentImplant.sourceStatus));
+  }
+
+  const { doc: unavailable } = bootAtlas({
+    fetchImpl: recordFetch({ "pdl-integrated-implant.json": null }),
+  });
+  await flushMicrotasks();
+  assert.match(unavailable.getElementById("tooth-pipe").textContent, /bundled static summaries/);
+  assert.match(unavailable.getElementById("tooth-pipe").textContent, /Interim observations cover four people/);
+  assert.doesNotMatch(unavailable.getElementById("hair-pipe").textContent, /bundled static summaries/);
 });

@@ -4,6 +4,7 @@ import abs201Record from "../../docs/data/abs-201.json" with { type: "json" };
 import gt20029Record from "../../docs/data/gt20029.json" with { type: "json" };
 import kx826Record from "../../docs/data/kx-826.json" with { type: "json" };
 import olx72021Record from "../../docs/data/olx72021.json" with { type: "json" };
+import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json" with { type: "json" };
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
 import tdm105795Record from "../../docs/data/tdm-105795.json" with { type: "json" };
 import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
@@ -63,6 +64,7 @@ Hair frame:
 Tooth frame:
 - A tooth is enamel (dead after eruption), dentin, pulp, cementum, PDL, alveolar bone, gingiva.
 - An osseointegrated implant fuses to bone. That is the opposite of a periodontal ligament. It is a good prosthesis, not the original organ.
+- ${ligamentImplantRecord.name} (${ligamentImplantRecord.org}, reviewed ${ligamentImplantRecord.review.date}, ${formatRegistryIds(ligamentImplantRecord)}, jRCTs022240055). ${ligamentImplantRecord.phase}. ${ligamentImplantRecord.signal} ${ligamentImplantRecord.why} ${ligamentImplantRecord.sourceStatus}
 - Synthesizing a FINISHED mineralized tooth plus ligaments in a vat then inserting it is the worse method: no eruption program, poor enamel, ligament that does not develop in the socket.
 - The good ex-vivo method is assembling a tooth GERM (epithelium + mesenchyme, early bell) and transplanting it so it erupts in situ. Tsuji/Ikeda 2009 PNAS: adult mice, occlusion, PDL, nerves, vessels. Crown size and cusp pattern still poorly controlled.
 - TRG035 is an investigational anti-USAG-1 antibody for congenital tooth agenesis (Toregem, Kyoto, sources reviewed 2026-12-29). Phase I (jRCT2051240154) is complete, with a target of 30 healthy adult men, safety as the primary outcome, and no results posted in the public entry. Phase IIa (jRCT2011260061) is recruiting with a target of 24 children with severe congenital partial tooth agenesis. It measures the proportion with at least one growing tooth germ at week 32. Whether a germ will yield an erupted, functional tooth remains unknown. Use for tooth loss after trauma is unproven.

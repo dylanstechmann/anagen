@@ -1,3 +1,5 @@
+import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json";
+
 export const toothHorizons = [
   {
     id: "rescue",
@@ -173,6 +175,10 @@ export const toothPipeline = [
         },
       ],
     },
+  },
+  {
+    ...ligamentImplantRecord,
+    verdict: "Investigational implant",
   },
   {
     id: "bioengineered-tooth-germ",

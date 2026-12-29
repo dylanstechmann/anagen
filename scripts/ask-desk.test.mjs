@@ -668,6 +668,8 @@ test("SYSTEM prompt dynamically includes canonical trial/program dates and recon
     "Upadacitinib is approved for it in the EU",
     "short of the 50% it planned for",
     "cementum",
+    "NCT07302581",
+    "enrollment closed",
     "no confirmed first-in-human date",
   ]) {
     assert.ok(SYSTEM.includes(token), `SYSTEM prompt missing ${token}`);

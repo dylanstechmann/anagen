@@ -8,6 +8,8 @@ Hair loss is usually miniaturization, not erasure. A lost tooth is seven tissues
 
 Not medical or dental advice.
 
+The [2027 research frontier](docs/research-frontier-2027.md) tracks whole-tooth engineering, a human pilot of a ligament-integrated implant, orthodontic cell research, and the difference between growing more visible hairs and creating new follicles.
+
 ## Use it (phone, tablet, desktop)
 
 **Live:** [https://dylanstechmann.github.io/anagen/](https://dylanstechmann.github.io/anagen/)
@@ -25,7 +27,7 @@ The Pages site is a static reader of the atlas (hair + tooth). No account. No AP
 - **Side-by-Side Trial Comparison**: Interactive trial evaluation panel (`Compare` tab) for both hair and tooth programs:
   - Compares candidates across biological targets, mechanisms of action, clinical trial phases, human evidence, and honest biological limitations.
   - One-click quick comparison presets (e.g. _Clascoterone vs PP405_, _Rescue vs Multiply_, _TRG035 vs Bioengineered Germ_, _PDL Sheets vs REGROTH_).
-  - Consolidated clinical trial records in `docs/data/` (`vdphl01.json`, `clascoterone.json`, `kx-826.json`, `pp405.json`, `hmi-115.json`, `abs-201.json`, `gt20029.json`, `olx72021.json`, `tdm-105795.json`) and preclinical program records in `docs/programs/` (`organtech.json`) store primary sources, registry identifiers where available, and individual review dates shared across the static reader, React routes, and desk context. Entries without attached primary sources remain visibly unverified.
+  - Clinical trial records in `docs/data/` and preclinical program records in `docs/programs/` store primary sources, registry identifiers where available, and individual review dates shared across the static reader, React routes, and desk context. Entries without attached primary sources remain visibly unverified.
 - **Bald scalps lens**: disease-stratified verdict for the completely bald scalp — approved JAK-inhibitor data for alopecia totalis/universalis, Norwood VI–VII stem-cell and dropout biology, transplant donor arithmetic, scarring limits, and the neogenesis frontier — every row stamped with sources reviewed 2026-12-28.
 - **Regenerate tab**: the frontier between moving hair and regrowing it — a five-term parity checklist (throughput × take × patterning × maturation × cycling) applied across printed follicle-bearing skin, microfluidic hair germs, human-cell organoids and spheroids, cell therapies, wound neogenesis, and rejuvenation biology — every row stamped with sources reviewed 2026-12-28.
 
@@ -62,7 +64,7 @@ node scripts/review-refresh-checklist.mjs
 
 All three metadata checks default to today's UTC date and support overrides (and exit non-zero — `1` for `source-staleness.mjs`, `2` for `audit-catalog-freshness.mjs` and `--validate-candidate` — once any tracked review exceeds 90 days unless an explicit as-of date is passed):
 
-- `SOURCE_STALENESS_AS_OF=YYYY-MM-DD node scripts/source-staleness.mjs` (zero-dependency Node built-ins) checks structured clinical trial records in `docs/data/` (`vdphl01.json`, `clascoterone.json`, `kx-826.json`, `pp405.json`, `hmi-115.json`, `abs-201.json`, `gt20029.json`, `olx72021.json`, `tdm-105795.json`) and preclinical program records in `docs/programs/` (`organtech.json`). Invalid, future, or impossible dates and incomplete source/milestone metadata report `UNVERIFIED`; reviews older than 90 days report `STALE`.
+- `SOURCE_STALENESS_AS_OF=YYYY-MM-DD node scripts/source-staleness.mjs` (zero-dependency Node built-ins) checks structured clinical trial records in `docs/data/` and preclinical program records in `docs/programs/`. Invalid, future, or impossible dates and incomplete source or milestone metadata report `UNVERIFIED`. Reviews older than 90 days report `STALE`.
 - `node scripts/audit-catalog-freshness.mjs [--as-of YYYY-MM-DD] [--out <path>] [--check --out <path>] [--help]` (v2 schema `anagen-catalog-freshness-audit/2`; requires `devDependencies` from `npm ci --include=dev` for static TypeScript AST parsing; `--check` requires an explicit `--out <path>`) audits opened sources across `docs/atlas.js`, `docs/data/`, and `docs/programs/`.
 - `node scripts/review-refresh-checklist.mjs [--as-of YYYY-MM-DD] [--emit --out <path>] [--check --out <path>] [--validate-candidate <path>] [--help]` (v2 schema `anagen-owner-review-refresh-checklist/2`; requires `devDependencies` from `npm ci --include=dev`; `--emit` and `--check` require an explicit `--out <path>`) summarizes review dates, staleness windows, and unverified entries, and preflight-validates candidate trial JSON files offline.
 - Optional cross-repo virtual-cell fixture check (requires sibling `../regen-workbench`): `RUN_SIBLING_INTEGRATION=1 npm test`.

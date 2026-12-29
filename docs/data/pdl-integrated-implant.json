@@ -1,0 +1,70 @@
+{
+  "id": "pdl-integrated-implant",
+  "name": "Periodontal ligament-integrated implant",
+  "org": "OrganTech",
+  "sponsor": "OrganTech",
+  "phase": "Exploratory human device study · enrollment closed",
+  "year": "2025–2027 (estimated)",
+  "mechanism": "The investigational implant uses residual periodontal ligament in a fresh extraction socket to support attachment. The pilot covers adults who need a single-rooted tooth extracted and have healthy tissue around the root.",
+  "signal": "The hospital reported four people treated and early signs of integration in all four. At the March 2026 cutoff, three had reached the 24-week assessment and one had reached week 18. The primary outcome is integration with the jaw at week 24, with follow-up through week 48.",
+  "why": "An earlier mouse prototype moved under experimental orthodontic force. The human study measures implant mobility and stability. Whether the implant can be moved orthodontically in people remains unknown.",
+  "status": "results-reported",
+  "sourceStatus": "The October 2026 Japanese registry update lists enrollment closed and follow-up ongoing. The December 2025 ClinicalTrials.gov entry still lists recruiting and a target of six. The hospital interim report gives four treated. ClinicalTrials.gov has no posted results.",
+  "registryIds": [
+    {
+      "study": "OrgT-CPS-001",
+      "id": "NCT07302581",
+      "url": "https://clinicaltrials.gov/study/NCT07302581"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "jRCTs022240055",
+      "phase": "Exploratory device study",
+      "status": "results-reported",
+      "sourceDate": "2026-03-16",
+      "outcome": "Hospital interim report describes four people treated and early signs of integration in all four at 18–24 weeks."
+    }
+  ],
+  "outcomes": {
+    "humanPilot": {
+      "targetEnrollment": 6,
+      "treatedAtInterim": 4,
+      "assessedAtWeek24": 3,
+      "assessedAtWeek18": 1,
+      "primaryEndpoint": "Integration with the jaw at 24 weeks after implantation",
+      "followUpWeeks": 48,
+      "note": "These observations come from a small uncontrolled study. Physiological mobility and sustained orthodontic repositioning are distinct outcomes."
+    }
+  },
+  "comparison": {
+    "target": "Periodontal ligament attachment to a dental implant",
+    "limits": "The pilot requires residual healthy ligament in a fresh socket. Long-term function, use in long-healed gaps, and orthodontic movement in people remain unproven.",
+    "timeline": "The Japanese registry lists enrollment closed and the study ongoing as of 8 October 2026. ClinicalTrials.gov estimates study completion in July 2027."
+  },
+  "review": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "label": "ClinicalTrials.gov protocol and original enrollment target",
+        "url": "https://clinicaltrials.gov/study/NCT07302581",
+        "sourceDate": "2025-12-24"
+      },
+      {
+        "label": "Japan registry jRCTs022240055 (Japanese)",
+        "url": "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCTs022240055",
+        "sourceDate": "2026-10-08"
+      },
+      {
+        "label": "Hospital interim report and follow-up data (Japanese)",
+        "url": "https://www.minamitohoku.or.jp/news.html?id=521",
+        "sourceDate": "2026-03-16"
+      },
+      {
+        "label": "Oshima et al., orthodontic movement of a biohybrid implant in mice",
+        "url": "https://www.nature.com/articles/srep06044",
+        "sourceDate": "2014-08-13"
+      }
+    ]
+  }
+}

@@ -1253,6 +1253,15 @@ const toothPipe = [
     },
   },
   {
+    id: "pdl-integrated-implant",
+    dataKey: "pdl-integrated-implant",
+    name: "Periodontal ligament-integrated implant",
+    org: "OrganTech",
+    phase: "Exploratory human device study · enrollment closed",
+    mechanism: "The pilot uses periodontal ligament left in a fresh extraction socket.",
+    signal: "Interim observations cover four people. Human orthodontic movement remains unproven.",
+  },
+  {
     id: "bioengineered-tooth-germ",
     name: "Bioengineered tooth germ",
     org: "Tsuji / OrganTech",
@@ -1373,6 +1382,19 @@ const toothCompareTrials = [
         },
       ],
     },
+  },
+  {
+    id: "pdl-integrated-implant",
+    dataKey: "pdl-integrated-implant",
+    name: "Periodontal ligament-integrated implant",
+    sponsor: "OrganTech",
+    phase: "Exploratory human device study · enrollment closed",
+    target: "Periodontal ligament attachment",
+    horizon: "II · Replace",
+    mechanism: "The pilot uses periodontal ligament left in a fresh extraction socket.",
+    evidence: "Interim observations cover four people.",
+    limits: "Human orthodontic movement remains unproven.",
+    timeline: "Follow-up ongoing at the October 2026 registry update.",
   },
   {
     id: "bioengineered-tooth-germ",
@@ -1668,21 +1690,22 @@ function renderCards(target, rows) {
   );
 }
 
-function renderHairPipeline(noticeText = null) {
-  const container = document.getElementById("hair-pipe");
+function renderPipeline(containerId, items, noticeText = null) {
+  const container = document.getElementById(containerId);
   if (!container) return;
   const nodes = [];
   if (noticeText) {
     nodes.push(el("p", { className: "notice", role: "status" }, noticeText));
   }
-  for (const item of pipeline) {
+  for (const item of items) {
+    const meta = [item.org, item.phase, item.year].filter(Boolean).join(" · ");
     nodes.push(
       el("article", { className: "panel" }, [
-        el("p", { className: "meta" }, `${item.org} · ${item.phase} · ${item.year}`),
+        el("p", { className: "meta" }, meta),
         el("h2", null, item.name),
         el("p", { className: "muted" }, item.mechanism),
         el("p", { className: "muted" }, item.signal),
-        el("p", { className: "faint" }, item.why),
+        el("p", { className: "faint" }, item.why ?? item.verdict),
         renderReviewNode(item.review),
       ]),
     );
@@ -1722,7 +1745,7 @@ setChildren(
     ]),
   ),
 );
-renderHairPipeline();
+renderPipeline("hair-pipe", pipeline);
 setChildren(
   document.getElementById("hair-bio"),
   [].concat(
@@ -1803,19 +1826,7 @@ setChildren(
     ]),
   ),
 );
-setChildren(
-  document.getElementById("tooth-pipe"),
-  toothPipe.map((item) =>
-    el("article", { className: "panel" }, [
-      el("p", { className: "meta" }, `${item.org} · ${item.phase}`),
-      el("h2", null, item.name),
-      el("p", { className: "muted" }, item.mechanism),
-      el("p", { className: "muted" }, item.signal),
-      el("p", { className: "faint" }, item.verdict),
-      renderReviewNode(item.review),
-    ]),
-  ),
-);
+renderPipeline("tooth-pipe", toothPipe);
 setChildren(
   document.getElementById("tooth-org"),
   toothAnatomy.map(([n, f]) =>
@@ -1968,10 +1979,15 @@ const hairCompareController = setupComparison("hair-compare", hairCompareTrials,
   { label: "Tsuji Germ vs iPSC Organoids", a: "tsuji-germ", b: "ipsc-organoid" },
 ]);
 
-setupComparison("tooth-compare", toothCompareTrials, [
+const toothCompareController = setupComparison("tooth-compare", toothCompareTrials, [
   { label: "TRG035 vs Bioengineered Germ", a: "trg035", b: "bioengineered-tooth-germ" },
   { label: "TRG035 vs PDL Cell Sheets", a: "trg035", b: "pdl-cell-sheets" },
   { label: "PDL Sheets vs REGROTH FGF-2", a: "pdl-cell-sheets", b: "regroth" },
+  {
+    label: "Ligament-integrated Implant vs Tooth Germ",
+    a: "pdl-integrated-implant",
+    b: "bioengineered-tooth-germ",
+  },
   {
     label: "Adult Germ vs iPSC Organoids",
     a: "bioengineered-tooth-germ",
@@ -2212,7 +2228,7 @@ async function fetchJsonRecord(relPath) {
   }
 }
 
-function hydrateTrialEntry(record, expectedId) {
+function hydrateTrialEntry(record, expectedId, pipelineItems, compareItems) {
   if (
     !record ||
     typeof record !== "object" ||
@@ -2224,10 +2240,10 @@ function hydrateTrialEntry(record, expectedId) {
     return false;
   }
 
-  const pipeItem = pipeline.find(
+  const pipeItem = pipelineItems.find(
     (item) => typeof item.dataKey === "string" && item.dataKey === record.id,
   );
-  const compareItem = hairCompareTrials.find(
+  const compareItem = compareItems.find(
     (item) => typeof item.dataKey === "string" && item.dataKey === record.id,
   );
   if (!pipeItem && !compareItem) {
@@ -2270,7 +2286,7 @@ function hydrateTrialEntry(record, expectedId) {
   return true;
 }
 
-const SHARED_DATA_RECORDS = [
+const HAIR_DATA_RECORDS = [
   { id: "vdphl01", path: "./data/vdphl01.json" },
   { id: "clascoterone", path: "./data/clascoterone.json" },
   { id: "pp405", path: "./data/pp405.json" },
@@ -2283,23 +2299,27 @@ const SHARED_DATA_RECORDS = [
   { id: "organtech", path: "./programs/organtech.json" },
 ];
 
-async function loadSharedData() {
+const TOOTH_DATA_RECORDS = [
+  { id: "pdl-integrated-implant", path: "./data/pdl-integrated-implant.json" },
+];
+
+async function loadSharedData(records, containerId, pipelineItems, compareItems, compareController) {
   const failures = [];
   let currentNotice = null;
 
   const renderUpdated = () => {
-    renderHairPipeline(currentNotice);
-    if (hairCompareController) {
-      hairCompareController.setNotice(currentNotice);
-      hairCompareController.refresh();
+    renderPipeline(containerId, pipelineItems, currentNotice);
+    if (compareController) {
+      compareController.setNotice(currentNotice);
+      compareController.refresh();
     }
   };
 
   await Promise.allSettled(
-    SHARED_DATA_RECORDS.map(async ({ id, path }) => {
+    records.map(async ({ id, path }) => {
       try {
         const payload = await fetchJsonRecord(path);
-        if (!hydrateTrialEntry(payload, id)) {
+        if (!hydrateTrialEntry(payload, id, pipelineItems, compareItems)) {
           failures.push({
             path,
             reason: `payload did not match expected record id '${id}'`,
@@ -2324,4 +2344,9 @@ async function loadSharedData() {
   }
 }
 
-void loadSharedData();
+void loadSharedData(
+  HAIR_DATA_RECORDS, "hair-pipe", pipeline, hairCompareTrials, hairCompareController,
+);
+void loadSharedData(
+  TOOTH_DATA_RECORDS, "tooth-pipe", toothPipe, toothCompareTrials, toothCompareController,
+);

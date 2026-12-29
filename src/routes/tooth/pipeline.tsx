@@ -12,7 +12,7 @@ function ToothPipeline() {
       <PageHead
         kicker="Tooth · Pipeline"
         title="What is actually in motion."
-        lede="Core map dates to August 2026; each reviewed row below lists its own review date and primary sources."
+        lede="The core map dates to August 2026. Trial and program rows include their individual review dates and primary sources."
       />
       <ol className="relative ml-3 space-y-4 border-l border-border pb-12 sm:ml-4">
         {toothPipeline.map((item) => (
@@ -30,6 +30,9 @@ function ToothPipeline() {
               <p className="mt-4 text-sm leading-relaxed text-muted">{item.mechanism}</p>
               <p className="mt-3 text-sm leading-relaxed text-fg">{item.signal}</p>
               <p className="mt-3 text-sm leading-relaxed text-faint">{item.why}</p>
+              {item.sourceStatus && (
+                <p className="mt-3 text-xs leading-relaxed text-faint">{item.sourceStatus}</p>
+              )}
               <div className="mt-3 text-xs leading-relaxed text-faint">
                 {item.review ? (
                   <>
