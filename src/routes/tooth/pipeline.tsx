@@ -30,7 +30,7 @@ function ToothPipeline() {
               <p className="mt-4 text-sm leading-relaxed text-muted">{item.mechanism}</p>
               <p className="mt-3 text-sm leading-relaxed text-fg">{item.signal}</p>
               <p className="mt-3 text-sm leading-relaxed text-faint">{item.why}</p>
-              {item.sourceStatus && (
+              {"sourceStatus" in item && item.sourceStatus && (
                 <p className="mt-3 text-xs leading-relaxed text-faint">{item.sourceStatus}</p>
               )}
               <div className="mt-3 text-xs leading-relaxed text-faint">
