@@ -955,7 +955,7 @@ const regenScope = [
   {
     meta: "Human-cell engineering — patterning before maturation",
     title: "Early follicle structures and hair shafts in mouse grafts",
-    body: "Kageyama and colleagues combined human iPSC-derived epithelial cells with embryonic mouse support cells and saw hair shafts in mouse grafts. Their separate all-human experiment produced early hair peg-like structures in culture. Siegfried and colleagues observed peg-like structures in patterned human skin constructs. In another study, 50–70 µm human dermal papilla spheroids held 92.95% viability at day 3 and formed shafts in mice at 100–150 spheroids per site (Kang et al).",
+    body: "Kageyama and colleagues combined human iPSC-derived epithelial cells with embryonic mouse support cells and saw hair shafts in mouse grafts. Their separate all-human experiment produced early hair peg-like structures in culture. Siegfried and colleagues observed peg-like structures in patterned human skin constructs and write that 'maturation into fully developed hair follicles remains to be achieved'. In another study, 50–70 µm human dermal papilla spheroids held 92.95% viability at day 3 and formed shafts in mice at 100–150 spheroids per site (Kang et al).",
     can: "build the spatial-patterning and cell-sourcing blocks the five-term checklist needs",
     cannot:
       "claim a mature, pigmented, innervated, repeatedly cycling human follicle from any of these",
