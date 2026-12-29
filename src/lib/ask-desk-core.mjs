@@ -10,6 +10,7 @@ import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json" 
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
 import tdm105795Record from "../../docs/data/tdm-105795.json" with { type: "json" };
 import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
+import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json" with { type: "json" };
 import organtechRecord from "../../docs/programs/organtech.json" with { type: "json" };
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json" with { type: "json" };
 
@@ -61,6 +62,7 @@ Hair frame:
 - ${olx72021Record.name} (${olx72021Record.org}, reviewed ${olx72021Record.review.date}; ${formatRegistryIds(olx72021Record)}): ${olx72021Record.signal} ${olx72021Record.comparison.timeline}
 - ${tdm105795Record.name} (${tdm105795Record.org}, reviewed ${tdm105795Record.review.date}; ${formatRegistryIds(tdm105795Record)}): ${tdm105795Record.signal} ${tdm105795Record.comparison.timeline}
 - ${organtechRecord.org} ${organtechRecord.name.toLowerCase()} (reviewed ${organtechRecord.review.date}): ${organtechRecord.signal}
+- ${ipscOrganoidRecord.name}, reviewed ${ipscOrganoidRecord.review.date}. ${ipscOrganoidRecord.signal} ${ipscOrganoidRecord.why} ${ipscOrganoidRecord.comparison.limits}
 - ${cccaWoundPilotRecord.name} (${cccaWoundPilotRecord.org}, reviewed ${cccaWoundPilotRecord.review.date}, ${formatRegistryIds(cccaWoundPilotRecord)}). ${cccaWoundPilotRecord.signal} ${cccaWoundPilotRecord.why} ${cccaWoundPilotRecord.sourceStatus}
 - Follicle-cell injections: the strongest human data are for Japanese S-DSC cells. A placebo-controlled trial in 65 people found a temporary gain at the lowest dose. A 36-person trial with no comparison group improved photo ratings in 30.0%, short of the 50% it planned for. No report shows new follicles forming.
 - JAK inhibitors treat alopecia areata, not AGA. Baricitinib, ritlecitinib and deuruxolitinib are FDA-approved for severe disease. Upadacitinib is approved for it in the EU (July 2026), but its November 2026 US label does not list it.

@@ -29,6 +29,9 @@ const organtech = JSON.parse(readFileSync(join(root, "docs/programs/organtech.js
 const toothGerm = JSON.parse(
   readFileSync(join(root, "docs/programs/bioengineered-tooth-germ.json"), "utf8"),
 );
+const ipscOrganoid = JSON.parse(
+  readFileSync(join(root, "docs/programs/ipsc-organoid.json"), "utf8"),
+);
 
 /** Fake fetch for the shared records. `overrides` swaps a file's payload; null makes it a 404. */
 function recordFetch(overrides = {}) {
@@ -47,6 +50,7 @@ function recordFetch(overrides = {}) {
     "pdl-integrated-implant.json": ligamentImplant,
     "organtech.json": organtech,
     "bioengineered-tooth-germ.json": toothGerm,
+    "ipsc-organoid.json": ipscOrganoid,
     ...overrides,
   };
   return async (url) => {
@@ -1214,10 +1218,30 @@ test("React and Pages pipeline rows list the same programs with matching review 
       `React pipeline missing ${record} record`,
     );
   }
-  for (const id of ["amp303", "et02", "wihn", "ipsc-organoid"]) {
+  for (const id of ["amp303", "et02", "wihn"]) {
     assert.ok(dataTs.includes(`id: "${id}"`), `React pipeline missing id ${id}`);
   }
   assert.equal(/\bid:\s*"ipsc",/.test(dataTs), false, "React pipeline must use ipsc-organoid");
+  assert.ok(
+    dataTs.includes('import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json"'),
+  );
+  assert.ok(dataTs.includes('toPipelineItem(ipscOrganoidRecord, "program")'));
+  const preset = Array.from(doc.getElementById("hair-compare").querySelectorAll(".preset-btn")).find(
+    (button) => button.dataset.b === ipscOrganoid.id,
+  );
+  assert.ok(preset);
+  preset.dispatchEvent({ type: "click" });
+  const organoidCompare = doc.getElementById("hair-compare-grid").children[1];
+  assert.ok(organoidCompare.textContent.includes(ipscOrganoid.comparison.limits));
+  for (const view of [hairPipe, organoidCompare]) {
+    assert.ok(view.textContent.includes(ipscOrganoid.signal));
+    const links = collectNodes(view)
+      .filter((node) => node.tagName === "A")
+      .map((node) => node.getAttribute("href"));
+    for (const { url } of ipscOrganoid.review.sources) {
+      assert.ok(links.includes(url), `Missing iPSC organoid study ${url}`);
+    }
+  }
 
   const sharedHairUrls = [
     "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",

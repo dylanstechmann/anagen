@@ -341,27 +341,13 @@ const pipeline = [
   },
   {
     id: "ipsc-organoid",
+    dataKey: "ipsc-organoid",
     name: "iPSC follicle organoids",
-    org: "Stemson-class",
-    phase: "Preclinical",
-    year: "-",
-    mechanism: "Reprogram a patient's cells, differentiate lineages, assemble a follicle.",
-    signal:
-      "Stemson wound down around 2024. The biology did not become false when the company did.",
-    why: "The only path that is truly unlimited. Tumor risk and vascularization are why it is slow.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Lee 2020, Nature 582:399-404",
-          url: "https://www.nature.com/articles/s41586-020-2352-3",
-        },
-        {
-          label: "Follicle Thought on Stemson shutdown, Dec 2024",
-          url: "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
-        },
-      ],
-    },
+    org: "Academic research teams",
+    phase: "Preclinical laboratory and mouse studies",
+    mechanism: "Organoids model how skin cells organize into tissue.",
+    signal: "Study findings are in the shared program record.",
+    review: null,
   },
 ];
 
@@ -575,31 +561,17 @@ const hairCompareTrials = [
   },
   {
     id: "ipsc-organoid",
+    dataKey: "ipsc-organoid",
     name: "iPSC Follicle Organoids",
-    sponsor: "Stemson-class / Academic Consortia",
-    phase: "Preclinical",
-    target: "Pluripotent Stem Cell Differentiation",
+    sponsor: "Academic research teams",
+    phase: "Preclinical laboratory and mouse studies",
+    target: "Skin and follicle development from pluripotent stem cells",
     horizon: "III · Invent",
-    mechanism:
-      "Reprogram autologous somatic cells into pluripotency, differentiate into hair follicle dermal papilla and epidermal lineages, self-assemble skin organoids.",
-    evidence:
-      "Skin organoids grown from human iPSCs can generate stratified epidermis with follicle buds and sebaceous glands in immunocompromised mice.",
-    limits:
-      "Oncogenic transformation risk from pluripotent cells, graft disorganization, hair angle control, vascularization, and immense manufacturing cost.",
-    timeline: "Long-range research horizon (>2030 for human clinical translation).",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Lee 2020, Nature 582:399-404",
-          url: "https://www.nature.com/articles/s41586-020-2352-3",
-        },
-        {
-          label: "Follicle Thought on Stemson shutdown, Dec 2024",
-          url: "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
-        },
-      ],
-    },
+    mechanism: "Organoids model how skin cells organize into tissue.",
+    evidence: "Study findings are in the shared program record.",
+    limits: "Long-term graft performance remains under study.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
 ];
 
@@ -982,13 +954,13 @@ const regenScope = [
   },
   {
     meta: "Human-cell engineering — patterning before maturation",
-    title: "Human cells form pegs and spheroids, not mature follicles",
-    body: "The 2025–2026 human-cell results stay one step short of a follicle. Sourcing: human iPSC-derived ectodermal precursors sprouted only with mouse mesenchyme in chimeric organoids (Kageyama et al). Patterning: human keratinocyte–DP spheroids formed peg-like structures in micropatterned collagen, where the authors write that 'maturation into fully developed hair follicles remains to be achieved' (Siegfried et al). Delivery: 50–70 µm human DP spheroids held 92.95% viability at day 3 and made shafts in mice at 100–150 spheroids per site (Kang et al).",
+    title: "Early follicle structures and hair shafts in mouse grafts",
+    body: "Kageyama and colleagues combined human iPSC-derived epithelial cells with embryonic mouse support cells and saw hair shafts in mouse grafts. Their separate all-human experiment produced early hair peg-like structures in culture. Siegfried and colleagues observed peg-like structures in patterned human skin constructs. In another study, 50–70 µm human dermal papilla spheroids held 92.95% viability at day 3 and formed shafts in mice at 100–150 spheroids per site (Kang et al).",
     can: "build the spatial-patterning and cell-sourcing blocks the five-term checklist needs",
     cannot:
       "claim a mature, pigmented, innervated, repeatedly cycling human follicle from any of these",
     review: {
-      date: "2026-12-28",
+      date: "2026-12-29",
       sources: [
         {
           label: "Kageyama et al, ACS Biomater Sci Eng",
@@ -2336,6 +2308,7 @@ const HAIR_DATA_RECORDS = [
   { id: "olx72021", path: "./data/olx72021.json" },
   { id: "tdm-105795", path: "./data/tdm-105795.json" },
   { id: "organtech", path: "./programs/organtech.json" },
+  { id: "ipsc-organoid", path: "./programs/ipsc-organoid.json" },
 ];
 
 const TOOTH_DATA_RECORDS = [

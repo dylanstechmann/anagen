@@ -9,6 +9,7 @@ import olx72021Record from "../../docs/data/olx72021.json";
 import pp405Record from "../../docs/data/pp405.json";
 import tdm105795Record from "../../docs/data/tdm-105795.json";
 import vdphl01Record from "../../docs/data/vdphl01.json";
+import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json";
 import organtechRecord from "../../docs/programs/organtech.json";
 
 export type Horizon = "rescue" | "multiply" | "invent";
@@ -39,6 +40,7 @@ const REVIEW_DATES = [
   olx72021Record,
   tdm105795Record,
   organtechRecord,
+  ipscOrganoidRecord,
 ]
   .map((record) => record.review.date)
   .sort();
@@ -464,32 +466,7 @@ export const pipeline: PipelineItem[] = [
     },
   },
   toPipelineItem(cccaWoundPilotRecord, "trial"),
-  {
-    id: "ipsc-organoid",
-    name: "iPSC follicle organoids",
-    org: "Stemson-class approaches",
-    phase: "Preclinical",
-    year: "—",
-    mechanism:
-      "Reprogram a patient’s cells to pluripotency, differentiate epithelial and dermal lineages, assemble a follicle. In principle unbounded count.",
-    signal:
-      "Stemson Therapeutics pursued this and wound down around 2024. The biology did not become false when the company did.",
-    why: "The only path that is truly unlimited. Tumor risk, assembly, and vascularization are why it is slow.",
-    horizon: "invent",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Lee 2020, Nature 582:399-404",
-          url: "https://www.nature.com/articles/s41586-020-2352-3",
-        },
-        {
-          label: "Follicle Thought on Stemson shutdown, Dec 2024",
-          url: "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
-        },
-      ],
-    },
-  },
+  toPipelineItem(ipscOrganoidRecord, "program"),
 ];
 
 export const packing = {
