@@ -1,6 +1,7 @@
 import clascoteroneRecord from "../../docs/data/clascoterone.json";
 import hmi115Record from "../../docs/data/hmi-115.json";
 import abs201Record from "../../docs/data/abs-201.json";
+import epi001Record from "../../docs/data/epi-001.json";
 import gt20029Record from "../../docs/data/gt20029.json";
 import kx826Record from "../../docs/data/kx-826.json";
 import olx72021Record from "../../docs/data/olx72021.json";
@@ -30,6 +31,7 @@ const REVIEW_DATES = [
   kx826Record,
   pp405Record,
   hmi115Record,
+  epi001Record,
   abs201Record,
   gt20029Record,
   olx72021Record,
@@ -374,6 +376,7 @@ export const pipeline: PipelineItem[] = [
   toPipelineItem(kx826Record, "trial"),
   toPipelineItem(organtechRecord, "program"),
   toPipelineItem(hmi115Record, "trial"),
+  toPipelineItem(epi001Record, "trial"),
   toPipelineItem(abs201Record, "trial"),
   toPipelineItem(gt20029Record, "trial"),
   toPipelineItem(olx72021Record, "trial"),

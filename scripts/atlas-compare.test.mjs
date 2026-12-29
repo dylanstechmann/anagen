@@ -14,6 +14,7 @@ const clascoterone = JSON.parse(readFileSync(join(root, "docs/data/clascoterone.
 const pp405 = JSON.parse(readFileSync(join(root, "docs/data/pp405.json"), "utf8"));
 const hmi115 = JSON.parse(readFileSync(join(root, "docs/data/hmi-115.json"), "utf8"));
 const abs201 = JSON.parse(readFileSync(join(root, "docs/data/abs-201.json"), "utf8"));
+const epi001 = JSON.parse(readFileSync(join(root, "docs/data/epi-001.json"), "utf8"));
 const kx826 = JSON.parse(readFileSync(join(root, "docs/data/kx-826.json"), "utf8"));
 const gt20029 = JSON.parse(readFileSync(join(root, "docs/data/gt20029.json"), "utf8"));
 const olx72021 = JSON.parse(readFileSync(join(root, "docs/data/olx72021.json"), "utf8"));
@@ -31,6 +32,7 @@ function recordFetch(overrides = {}) {
     "pp405.json": pp405,
     "hmi-115.json": hmi115,
     "abs-201.json": abs201,
+    "epi-001.json": epi001,
     "kx-826.json": kx826,
     "gt20029.json": gt20029,
     "olx72021.json": olx72021,
@@ -523,7 +525,7 @@ test("docs/atlas.js renders synchronously without blocking on fetch, hydrates on
   // Immediate synchronous render check before async fetch settles
   assert.equal(doc.getElementById("hair-horizons").children.length, 3);
   assert.equal(doc.getElementById("hair-stack").children.length, 9);
-  assert.equal(doc.getElementById("hair-pipe").children.length, 14);
+  assert.equal(doc.getElementById("hair-pipe").children.length, 15);
   assert.equal(doc.getElementById("hair-compare-grid").children.length, 2);
   assert.equal(doc.getElementById("tooth-compare-grid").children.length, 2);
   assert.equal(doc.getElementById("hair-bald").children.length, 7);
@@ -1135,12 +1137,13 @@ test("Pages show Clascoterone and VDPHL01 results and sources only after their s
   }
 });
 
-test("React and Pages share all 10 canonical JSON records without retracted OrganTech milestone or unverified DNA edit claims", () => {
+test("React and Pages share canonical hair records without retracted OrganTech milestone or unverified DNA edit claims", () => {
   assert.ok(dataTs.includes('import clascoteroneRecord from "../../docs/data/clascoterone.json"'));
   assert.ok(dataTs.includes('import pp405Record from "../../docs/data/pp405.json"'));
   assert.ok(dataTs.includes('import vdphl01Record from "../../docs/data/vdphl01.json"'));
   assert.ok(dataTs.includes('import hmi115Record from "../../docs/data/hmi-115.json"'));
   assert.ok(dataTs.includes('import abs201Record from "../../docs/data/abs-201.json"'));
+  assert.ok(dataTs.includes('import epi001Record from "../../docs/data/epi-001.json"'));
   assert.ok(dataTs.includes('import kx826Record from "../../docs/data/kx-826.json"'));
   assert.ok(dataTs.includes('import gt20029Record from "../../docs/data/gt20029.json"'));
   assert.ok(dataTs.includes('import olx72021Record from "../../docs/data/olx72021.json"'));
@@ -1156,6 +1159,7 @@ test("React and Pages share all 10 canonical JSON records without retracted Orga
   assert.ok(js.includes("./data/pp405.json"));
   assert.ok(js.includes("./data/hmi-115.json"));
   assert.ok(js.includes("./data/abs-201.json"));
+  assert.ok(js.includes("./data/epi-001.json"));
   assert.ok(js.includes("./data/kx-826.json"));
   assert.ok(js.includes("./data/gt20029.json"));
   assert.ok(js.includes("./data/olx72021.json"));
@@ -1179,11 +1183,12 @@ test("React and Pages pipeline rows list the same programs with matching review 
   await flushMicrotasks();
 
   const hairPipe = doc.getElementById("hair-pipe");
-  assert.equal(hairPipe.children.length, 14);
+  assert.equal(hairPipe.children.length, 15);
   const hairPipeText = hairPipe.textContent;
   for (const name of [
     "KX-826",
     "ABS-201",
+    "EPI-001",
     "GT20029",
     "OLX72021",
     "TDM-105795",
@@ -1194,7 +1199,7 @@ test("React and Pages pipeline rows list the same programs with matching review 
   ]) {
     assert.ok(hairPipeText.includes(name), `Pages hair pipeline missing ${name}`);
   }
-  for (const record of ["abs201", "kx826", "gt20029", "olx72021", "tdm105795"]) {
+  for (const record of ["abs201", "epi001", "kx826", "gt20029", "olx72021", "tdm105795"]) {
     assert.ok(
       dataTs.includes(`toPipelineItem(${record}Record, "trial")`),
       `React pipeline missing ${record} record`,
@@ -1253,6 +1258,26 @@ test("React and Pages pipeline rows list the same programs with matching review 
     assert.ok(js.includes(url), `Pages atlas missing ${url}`);
     assert.ok(toothDataTs.includes(url), `React tooth pipeline missing ${url}`);
   }
+});
+
+test("EPI-001 Compare shows the recruited study and planned Phase IIa separately", async () => {
+  const { doc } = bootAtlas({ fetchImpl: recordFetch() });
+  await flushMicrotasks();
+  const compare = doc.getElementById("hair-compare");
+  const preset = Array.from(compare.querySelectorAll(".preset-btn")).find(
+    (button) => button.dataset.a === "epi-001",
+  );
+  assert.ok(preset);
+  preset.dispatchEvent({ type: "click" });
+
+  const card = doc.getElementById("hair-compare-grid").children[0];
+  assert.ok(card.textContent.includes(epi001.signal));
+  assert.ok(card.textContent.includes(epi001.sourceStatus));
+  assert.match(card.textContent, /Epibiotech plans Phase IIa in 2027/);
+  assert.equal(epi001.outcomes.phase1and2a.targetEnrollment, 42);
+  assert.equal(epi001.outcomes.phase1and2a.registryHasResults, false);
+  assert.match(epi001.outcomes.phase1and2a.primaryEndpoint, /toxicities within four weeks/);
+  assert.ok(epi001.outcomes.phase1and2a.secondaryEndpoints.includes("Change from baseline in total hair count"));
 });
 
 test("the implant record resolves in tooth Pipeline and Compare with its interim human evidence", async () => {

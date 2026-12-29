@@ -1,6 +1,7 @@
 import clascoteroneRecord from "../../docs/data/clascoterone.json" with { type: "json" };
 import hmi115Record from "../../docs/data/hmi-115.json" with { type: "json" };
 import abs201Record from "../../docs/data/abs-201.json" with { type: "json" };
+import epi001Record from "../../docs/data/epi-001.json" with { type: "json" };
 import gt20029Record from "../../docs/data/gt20029.json" with { type: "json" };
 import kx826Record from "../../docs/data/kx-826.json" with { type: "json" };
 import olx72021Record from "../../docs/data/olx72021.json" with { type: "json" };
@@ -51,6 +52,7 @@ Hair frame:
 - ${pp405Record.name} (${pp405Record.org}, reviewed ${pp405Record.review.date}; ${formatRegistryIds(pp405Record)}): ${pp405Record.signal}
 - ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal}
 - ${hmi115Record.name} (${hmi115Record.org}, reviewed ${hmi115Record.review.date}; ${formatRegistryIds(hmi115Record)}): ${hmi115Record.signal} ${hmi115Record.comparison.timeline}
+- ${epi001Record.name} (${epi001Record.org}, reviewed ${epi001Record.review.date}, ${formatRegistryIds(epi001Record)}). ${epi001Record.signal} ${epi001Record.why} ${epi001Record.comparison.timeline}
 - ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}; ${formatRegistryIds(abs201Record)}): ${abs201Record.signal} ${abs201Record.comparison.timeline}
 - ${kx826Record.name} (${kx826Record.org}, reviewed ${kx826Record.review.date}; ${formatRegistryIds(kx826Record)}): ${kx826Record.signal} ${kx826Record.comparison.timeline}
 - ${gt20029Record.name} (${gt20029Record.org}, reviewed ${gt20029Record.review.date}; ${formatRegistryIds(gt20029Record)}): ${gt20029Record.signal} ${gt20029Record.comparison.timeline}

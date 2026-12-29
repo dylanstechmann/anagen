@@ -30,6 +30,7 @@ test("canonical trial records and program records have valid schemas and auditab
     [
       "abs-201",
       "clascoterone",
+      "epi-001",
       "gt20029",
       "hmi-115",
       "kx-826",

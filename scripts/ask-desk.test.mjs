@@ -669,6 +669,7 @@ test("SYSTEM prompt dynamically includes canonical trial/program dates and recon
     "short of the 50% it planned for",
     "cementum",
     "NCT07302581",
+    "NCT07618195",
     "enrollment closed",
     "no confirmed first-in-human date",
   ]) {

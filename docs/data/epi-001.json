@@ -1,0 +1,76 @@
+{
+  "id": "epi-001",
+  "name": "EPI-001",
+  "org": "Epibiotech",
+  "sponsor": "Epibiotech",
+  "phase": "Phase I/IIa recruiting · Phase IIa planned",
+  "year": "2026–2029 (ClinicalTrials.gov estimate)",
+  "mechanism": "Investigational cell therapy using cultured dermal papilla cells from the participant's own scalp. The aim is to support growth from existing follicles.",
+  "signal": "Both trial registries list recruitment in South Korea with a target of 42 adults with pattern hair loss. In November 2026, Epibiotech reported first treatment in April and evaluation of the second Phase I group. The planned Phase IIa comparison is randomized, blinded, and placebo-controlled. ClinicalTrials.gov posts no results.",
+  "why": "ClinicalTrials.gov lists a four-week safety endpoint as primary. Hair count and shaft diameter are secondary outcomes. Increases in visible hair can come from growth in existing follicles.",
+  "horizon": "rescue",
+  "status": "recruiting",
+  "sourceStatus": "The registries confirm recruitment and the target enrollment. First treatment and the planned 2027 Phase IIa start come from Epibiotech's November update.",
+  "registryIds": [
+    {
+      "study": "EPI-001-A101",
+      "id": "NCT07618195",
+      "url": "https://clinicaltrials.gov/study/NCT07618195"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "EPI-001-A101",
+      "phase": "Phase I/IIa",
+      "status": "recruiting",
+      "sourceDate": "2026-07-13",
+      "outcome": "The Korean clinical trial portal lists recruitment for 42 adults and describes the product as autologous scalp-derived dermal papilla cells."
+    },
+    {
+      "study": "EPI-001-A101",
+      "phase": "Phase I",
+      "status": "recruiting",
+      "sourceDate": "2026-11-30",
+      "outcome": "The sponsor reported first treatment in April 2026 and evaluation of the second Phase I group. The sponsor planned the Phase IIa portion for 2027."
+    }
+  ],
+  "outcomes": {
+    "phase1and2a": {
+      "targetEnrollment": 42,
+      "registryHasResults": false,
+      "primaryEndpoint": "Incidence of dose-limiting toxicities within four weeks",
+      "secondaryEndpoints": [
+        "Change from baseline in total hair count",
+        "Change from baseline in mean hair shaft diameter",
+        "Photographic assessments and participant-reported improvement"
+      ],
+      "phase1FollowUpWeeks": 24,
+      "phase2aFollowUpWeeks": 48
+    }
+  },
+  "comparison": {
+    "target": "Dermal papilla support for existing follicles",
+    "limits": "The public registry has no hair-count or safety results. Evidence of new follicle formation would require measurements that track follicles themselves.",
+    "timeline": "Epibiotech plans Phase IIa in 2027. ClinicalTrials.gov estimates primary completion in June 2028 and study completion in June 2029. The Korean portal lists a study period through June 2027."
+  },
+  "review": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "label": "ClinicalTrials.gov study design, endpoints and status",
+        "url": "https://clinicaltrials.gov/study/NCT07618195",
+        "sourceDate": "2026-06-01"
+      },
+      {
+        "label": "Korean clinical trial participation portal (Korean)",
+        "url": "https://trialforme.konect.or.kr/clnctest/view.do?clncTestSn=202300991",
+        "sourceDate": "2026-07-13"
+      },
+      {
+        "label": "Epibiotech CEO's November progress report (Korean)",
+        "url": "https://www.sciencetimes.co.kr/nscvrg/view/menu/251?nscvrgSn=262743&searchCategory=223&searchSection=&serlYn=&sersYn=&thisPage=1",
+        "sourceDate": "2026-11-30"
+      }
+    ]
+  }
+}

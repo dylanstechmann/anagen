@@ -10,7 +10,7 @@ function PipelinePage() {
       <PageHead
         kicker="Volume III"
         title="What is actually in humans."
-        lede="These are programs with protocols, phases, and reported clinical outcomes. The August 2026 map is a baseline; each reviewed row carries its own date and sources."
+        lede="Each reviewed program lists its latest study stage, available findings, review date, and sources."
       />
 
       <ol className="relative ml-3 space-y-4 border-l border-border pb-12 sm:ml-4">
