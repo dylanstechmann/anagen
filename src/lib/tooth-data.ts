@@ -1,5 +1,6 @@
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json";
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json";
+import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json";
 
 export const toothHorizons = [
   {
@@ -234,30 +235,8 @@ export const toothPipeline = [
     },
   },
   {
-    id: "ipsc-tooth-organoid",
-    name: "iPSC tooth organoids",
-    org: "Academic",
-    phase: "Preclinical",
-    year: "—",
-    mechanism:
-      "Reprogram a patient’s cells, differentiate odontogenic epithelium and mesenchyme, assemble a germ. Solves the adult epithelial-cell shortage in principle.",
-    signal:
-      "Organoids and chimeric germs in animals. No Phase 3. Tumor and patterning risk identical to other iPSC organs.",
-    why: "How you get a germ when you no longer have a tooth bud to harvest.",
-    verdict: "The cell-source answer.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Cai 2013, Cell Regen 2:6",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4230506/",
-        },
-        {
-          label: "Kim 2023, Front Cell Dev Biol 11:1164811",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10339106/",
-        },
-      ],
-    },
+    ...toothOrganoidRecord,
+    verdict: "Enamel development",
   },
 ] as const;
 

@@ -1341,25 +1341,13 @@ const toothPipe = [
   },
   {
     id: "ipsc-tooth-organoid",
+    dataKey: "ipsc-tooth-organoid",
     name: "iPSC tooth organoids",
-    org: "Academic",
-    phase: "Preclinical",
-    mechanism: "Reprogram a patient's cells, differentiate odontogenic lineages, assemble a germ.",
-    signal: "Organoids and chimeric germs in animals. No Phase 3.",
-    verdict: "The cell-source answer when you no longer have a bud to harvest.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Cai 2013, Cell Regen 2:6",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4230506/",
-        },
-        {
-          label: "Kim 2023, Front Cell Dev Biol 11:1164811",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10339106/",
-        },
-      ],
-    },
+    org: "Academic research teams",
+    phase: "Preclinical laboratory and mouse studies",
+    mechanism: "Organoids model how tooth-forming cells develop.",
+    signal: "Study findings are in the shared program record.",
+    review: null,
   },
 ];
 
@@ -1482,31 +1470,17 @@ const toothCompareTrials = [
   },
   {
     id: "ipsc-tooth-organoid",
+    dataKey: "ipsc-tooth-organoid",
     name: "iPSC Tooth Organoids",
-    sponsor: "Academic Consortia",
-    phase: "Preclinical",
-    target: "Induced Pluripotent Odontogenesis",
+    sponsor: "Academic research teams",
+    phase: "Preclinical laboratory and mouse studies",
+    target: "Enamel-forming cells and early tooth development",
     horizon: "III · Reconstitute",
-    mechanism:
-      "Direct differentiation of human iPSCs into neural crest mesenchymal cells and ameloblast-like epithelium, combining into bioengineered tooth buds.",
-    evidence:
-      "Chimeric germs implanted under mouse kidney capsules formed hard tissues resembling miniature dentin and enamel matrices.",
-    limits:
-      "Efficiency of ameloblast maturation is low; long culture times, teratoma prevention, and precise arch alignment remain unresolved.",
-    timeline: "Early fundamental research; estimated >10 years from clinical application.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Cai 2013, Cell Regen 2:6",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4230506/",
-        },
-        {
-          label: "Kim 2023, Front Cell Dev Biol 11:1164811",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10339106/",
-        },
-      ],
-    },
+    mechanism: "Organoids model how tooth-forming cells develop.",
+    evidence: "Study findings are in the shared program record.",
+    limits: "Performance in a human jaw remains an open question.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
 ];
 
@@ -2314,6 +2288,7 @@ const HAIR_DATA_RECORDS = [
 const TOOTH_DATA_RECORDS = [
   { id: "pdl-integrated-implant", path: "./data/pdl-integrated-implant.json" },
   { id: "bioengineered-tooth-germ", path: "./programs/bioengineered-tooth-germ.json" },
+  { id: "ipsc-tooth-organoid", path: "./programs/ipsc-tooth-organoid.json" },
 ];
 
 async function loadSharedData(records, containerId, pipelineItems, compareItems, compareController) {

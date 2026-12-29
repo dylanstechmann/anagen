@@ -1,0 +1,38 @@
+{
+  "id": "ipsc-tooth-organoid",
+  "name": "iPSC tooth organoids",
+  "compareName": "iPSC Tooth Organoids",
+  "org": "Academic research teams",
+  "phase": "Preclinical laboratory and mouse studies",
+  "statusLabel": "preclinical",
+  "year": "2013–2026",
+  "horizon": "reconstitute",
+  "mechanism": "Researchers use induced pluripotent stem cells (iPSCs) to study how tooth-forming cells develop. These studies focus on the epithelial lineage that produces ameloblasts, the cells that make enamel.",
+  "signal": "In 2013, Cai and colleagues combined human iPSC-derived epithelium with embryonic mouse dental tissue. The mixed-species grafts formed tooth-like structures under the kidney capsule in mice. In 2023, Alghadeer and colleagues used a map of developing human teeth to make early ameloblast organoids and observed mineral deposits in mouse grafts that also contained human dental pulp cells. In 2026, Patni and colleagues observed enamel-like mineral after three weeks in mouse kidney-capsule grafts of human iPSC-derived ameloblast organoids without added dental pulp cells.",
+  "why": "Organoids let researchers study enamel development and disorders such as amelogenesis imperfecta. The 2026 study measured mineral formation in a graft away from the jaw. Enamel repair on an existing tooth and functional whole-tooth replacement each require evidence in the mouth.",
+  "comparison": {
+    "target": "Enamel-forming cells and early tooth development",
+    "limits": "The 2013 tooth-like structures relied on embryonic mouse dental tissue. The 2026 grafts produced mineral deposits. A whole-tooth replacement would also need organized crown and root tissues, attachment in the jaw, eruption, and a functional bite.",
+    "timeline": "Mixed-species tooth-like structures in 2013. Kidney-capsule grafts of human ameloblast organoids with dental pulp cells in 2023 and without added dental pulp cells in 2026."
+  },
+  "review": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "label": "Cai et al., mixed human and mouse tooth-like structures",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4230506/",
+        "sourceDate": "2013-07-30"
+      },
+      {
+        "label": "Alghadeer et al., human tooth cell atlas and ameloblast organoids",
+        "url": "https://www.sciencedirect.com/science/article/pii/S153458072300360X",
+        "sourceDate": "2023-08-14"
+      },
+      {
+        "label": "Patni et al., enamel-like mineral in mouse grafts",
+        "url": "https://www.nature.com/articles/s41368-026-00429-4",
+        "sourceDate": "2026-03-02"
+      }
+    ]
+  }
+}

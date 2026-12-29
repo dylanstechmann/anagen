@@ -13,6 +13,7 @@ import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json" with { type: "json" };
 import organtechRecord from "../../docs/programs/organtech.json" with { type: "json" };
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json" with { type: "json" };
+import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json" with { type: "json" };
 
 /** @typedef {{ ok: true, text: string } | { ok: false, error: string }} AskDeskResult */
 /** @typedef {"production_disabled" | "missing_peer_ip" | "non_loopback_peer" | "non_loopback_host"} DeskAccessDenialReason */
@@ -74,6 +75,7 @@ Tooth frame:
 - ${ligamentImplantRecord.name} (${ligamentImplantRecord.org}, reviewed ${ligamentImplantRecord.review.date}, ${formatRegistryIds(ligamentImplantRecord)}, jRCTs022240055). ${ligamentImplantRecord.phase}. ${ligamentImplantRecord.signal} ${ligamentImplantRecord.why} ${ligamentImplantRecord.sourceStatus}
 - Synthesizing a FINISHED mineralized tooth plus ligaments in a vat then inserting it is the worse method: no eruption program, poor enamel, ligament that does not develop in the socket.
 - ${toothGermRecord.name}, reviewed ${toothGermRecord.review.date}. ${toothGermRecord.mechanism} ${toothGermRecord.signal} ${toothGermRecord.why} ${toothGermRecord.comparison.limits}
+- ${toothOrganoidRecord.name}, reviewed ${toothOrganoidRecord.review.date}. ${toothOrganoidRecord.signal} ${toothOrganoidRecord.why} ${toothOrganoidRecord.comparison.limits}
 - TRG035 is an investigational anti-USAG-1 antibody for congenital tooth agenesis (Toregem, Kyoto, sources reviewed 2026-12-29). Phase I (jRCT2051240154) is complete, with a target of 30 healthy adult men, safety as the primary outcome, and no results posted in the public entry. Phase IIa (jRCT2011260061) is recruiting with a target of 24 children with severe congenital partial tooth agenesis. It measures the proportion with at least one growing tooth germ at week 32. Whether a germ will yield an erupted, functional tooth remains unknown. Use for tooth loss after trauma is unproven.
 - After punch/avulsion: extra-oral dry time decides if the original PDL lives. After fire/laser: thermal necrosis of bone must be rebuilt (GBR, FGF-2/REGROTH in Japan, grafts) before any germ.
 - Alignment is jaws plus orthodontics, not a property a germ reprints from a childhood photo. Primary teeth are not the permanent set.

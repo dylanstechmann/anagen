@@ -29,6 +29,9 @@ const organtech = JSON.parse(readFileSync(join(root, "docs/programs/organtech.js
 const toothGerm = JSON.parse(
   readFileSync(join(root, "docs/programs/bioengineered-tooth-germ.json"), "utf8"),
 );
+const toothOrganoid = JSON.parse(
+  readFileSync(join(root, "docs/programs/ipsc-tooth-organoid.json"), "utf8"),
+);
 const ipscOrganoid = JSON.parse(
   readFileSync(join(root, "docs/programs/ipsc-organoid.json"), "utf8"),
 );
@@ -50,6 +53,7 @@ function recordFetch(overrides = {}) {
     "pdl-integrated-implant.json": ligamentImplant,
     "organtech.json": organtech,
     "bioengineered-tooth-germ.json": toothGerm,
+    "ipsc-tooth-organoid.json": toothOrganoid,
     "ipsc-organoid.json": ipscOrganoid,
     ...overrides,
   };
@@ -1276,7 +1280,27 @@ test("React and Pages pipeline rows list the same programs with matching review 
     toothDataTs.includes('import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json"'),
   );
   assert.ok(toothDataTs.includes("...toothGermRecord"));
-  for (const id of ["trg035", "pdl-cell-sheets", "regroth", "ipsc-tooth-organoid"]) {
+  assert.ok(
+    toothDataTs.includes('import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json"'),
+  );
+  assert.ok(toothDataTs.includes("...toothOrganoidRecord"));
+  const organoidPreset = Array.from(
+    doc.getElementById("tooth-compare").querySelectorAll(".preset-btn"),
+  ).find((button) => button.dataset.b === toothOrganoid.id);
+  assert.ok(organoidPreset);
+  organoidPreset.dispatchEvent({ type: "click" });
+  const toothOrganoidCompare = doc.getElementById("tooth-compare-grid").children[1];
+  assert.ok(toothOrganoidCompare.textContent.includes(toothOrganoid.comparison.limits));
+  for (const view of [toothPipe, toothOrganoidCompare]) {
+    assert.ok(view.textContent.includes(toothOrganoid.signal));
+    const links = collectNodes(view)
+      .filter((node) => node.tagName === "A")
+      .map((node) => node.getAttribute("href"));
+    for (const { url } of toothOrganoid.review.sources) {
+      assert.ok(links.includes(url), `Missing tooth organoid study ${url}`);
+    }
+  }
+  for (const id of ["trg035", "pdl-cell-sheets", "regroth"]) {
     assert.ok(toothDataTs.includes(`id: "${id}"`), `React tooth pipeline missing id ${id}`);
   }
   assert.equal(toothDataTs.includes("Unverified"), false);
@@ -1288,8 +1312,6 @@ test("React and Pages pipeline rows list the same programs with matching review 
     "https://pubmed.ncbi.nlm.nih.gov/30525074/",
     "https://pubmed.ncbi.nlm.nih.gov/26547659/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4230506/",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10339106/",
   ];
   for (const url of toothUrls) {
     assert.ok(js.includes(url), `Pages atlas missing ${url}`);
