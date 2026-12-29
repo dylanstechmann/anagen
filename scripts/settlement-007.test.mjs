@@ -305,6 +305,12 @@ test("owner-review-refresh-checklist validates committed artifact, live schema i
   assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 12);
   assert.equal(built.atlas_section_audit.toothPipe.entry_count, 6);
   assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 6);
+  const implantCheck = built.registry_pre_edit_checks.find((item) => item.nct_id === "NCT07302581");
+  assert.deepEqual(implantCheck.target_sections, [
+    "docs/data/pdl-integrated-implant.json",
+    "docs/atlas.js#toothPipe",
+    "docs/atlas.js#toothCompareTrials",
+  ]);
 
   // Isolated self-contained temp-fixture checklist (zero live clinical data copies).
   const dir = mkdtempSync(join(tmpdir(), "anagen-checklist-fixture-"));
