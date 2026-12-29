@@ -147,25 +147,29 @@ export const toothPipeline = [
     phase: "Phase I completed; Phase IIa recruiting",
     year: "2024–2026",
     mechanism:
-      "USAG-1 (SOSTDC1) antagonizes BMP and Wnt during tooth development. Neutralize it and a suppressed tooth bud can complete. Mice grew missing and even supernumerary teeth. Humans keep a vestigial third dental lamina after the permanent set.",
+      "TRG035 targets USAG-1 (SOSTDC1), an antagonist of BMP and Wnt signaling. In mouse models, antibodies that relieved USAG-1 inhibition of BMP signaling helped arrested tooth germs develop.",
     signal:
-      "Phase I (jRCT2051240154): single IV dose in 30 healthy adults, primary outcome safety; registry status Complete, no results posted. Phase IIa (jRCT2011260061): PMDA completed CTN review 17 Aug 2026; registry status Recruiting, up to 24 children with severe congenital partial tooth agenesis, primary outcome at least one growing tooth germ at Week 32. First target is congenital agenesis, not a punched adult socket.",
-    why: "If the latent program is still there, this is better than growing an organ in a dish. A drug. No ex-vivo assembly. Unproven for trauma where the bud and the socket are both gone.",
-    verdict: "Better method — when a bud exists.",
+      "Phase I (jRCT2051240154) is complete. It targeted 30 healthy adult men and assessed safety as its primary outcome. The public entry has no posted results. Phase IIa (jRCT2011260061) is recruiting with a target of 24 children with severe congenital partial tooth agenesis. Its primary outcome is the proportion with at least one growing tooth germ at week 32.",
+    why: "The Phase IIa endpoint measures early tooth development. Whether a growing tooth germ will yield an erupted, functional tooth remains unknown.",
+    verdict: "Investigational for congenital tooth agenesis. Unproven for tooth loss after trauma.",
     review: {
-      date: "2026-12-28",
+      date: "2026-12-29",
       sources: [
         {
           label: "jRCT2051240154, TRG035 Phase I",
           url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
         },
         {
-          label: "jRCT2011260061, TRG035 Phase IIa",
-          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2011260061",
+          label: "jRCT2011260061, TRG035 Phase IIa (Japanese)",
+          url: "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
         },
         {
           label: "Toregem press release, 17 Aug 2026",
           url: "https://toregem.co.jp/en/archives/10459",
+        },
+        {
+          label: "Murashima-Suginami et al., anti-USAG-1 in animal models (2021)",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
         },
       ],
     },

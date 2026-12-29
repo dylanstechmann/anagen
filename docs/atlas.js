@@ -1226,24 +1226,28 @@ const toothPipe = [
     org: "Toregem / Kyoto",
     phase: "Phase I completed; Phase IIa recruiting",
     mechanism:
-      "Neutralize USAG-1 and a suppressed tooth bud can complete. Mice grew missing and even supernumerary teeth.",
+      "TRG035 targets USAG-1. In mouse models, anti-USAG-1 antibodies restored development of missing teeth and sometimes produced extra teeth.",
     signal:
-      "Phase I: single IV dose in 30 healthy adults, primary outcome safety; registry status Complete, no results posted. Phase IIa in severe congenital partial tooth agenesis: PMDA completed CTN review 17 Aug 2026; registry shows recruiting, 24 children, primary outcome at least one growing tooth germ at Week 32.",
-    verdict: "Better method - when a bud exists. Unproven for a punched adult socket.",
+      "Phase I is complete, with a target of 30 healthy adult men and safety as the primary outcome. The public entry has no posted results. Phase IIa is recruiting with a target of 24 children with severe congenital partial tooth agenesis. It measures the proportion with at least one growing tooth germ at week 32.",
+    verdict: "Investigational for congenital tooth agenesis. Unproven for tooth loss after trauma.",
     review: {
-      date: "2026-12-28",
+      date: "2026-12-29",
       sources: [
         {
           label: "jRCT2051240154, TRG035 Phase I",
           url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
         },
         {
-          label: "jRCT2011260061, TRG035 Phase IIa",
-          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2011260061",
+          label: "jRCT2011260061, TRG035 Phase IIa (Japanese)",
+          url: "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
         },
         {
           label: "Toregem press release, 17 Aug 2026",
           url: "https://toregem.co.jp/en/archives/10459",
+        },
+        {
+          label: "Murashima-Suginami et al., anti-USAG-1 in animal models (2021)",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
         },
       ],
     },
@@ -1341,27 +1345,31 @@ const toothCompareTrials = [
     target: "USAG-1 (BMP/Wnt antagonist)",
     horizon: "III · Reconstitute",
     mechanism:
-      "Neutralizing monoclonal antibody against USAG-1, releasing BMP/Wnt inhibition to allow the suppressed vestigial third dentition dental lamina to complete development.",
+      "TRG035 is an investigational monoclonal antibody against USAG-1. In mouse models, antibodies that relieved USAG-1 inhibition of BMP signaling helped arrested tooth germs develop.",
     evidence:
-      "Phase I (jRCT2051240154): single ascending intravenous dose in 30 healthy men aged 30-65 missing at least one molar; primary outcome safety, registry status Complete, no results posted. Toregem reported 17 Aug 2026 that PMDA completed its CTN investigation for Phase IIa (jRCT2011260061), registered 25 Nov 2026 with status Recruiting: up to 24 children with severe congenital partial tooth agenesis, primary outcome proportion with at least one growing tooth germ at Week 32.",
+      "Phase I (jRCT2051240154) completed a single-dose safety study with a target of 30 healthy men aged 30 to under 65 who were missing at least one molar. The public entry has no posted results. Phase IIa (jRCT2011260061) is recruiting with a target of 24 children with severe congenital partial tooth agenesis. Its primary outcome is the proportion with at least one growing tooth germ at week 32.",
     limits:
-      "Relies on an anatomically present, arrested tooth bud; unproven for acquired tooth loss where the alveolus has undergone complete resorption.",
+      "The Phase IIa endpoint measures early development. Whether a growing tooth germ will yield an erupted, functional tooth remains unknown. Use for acquired tooth loss remains unproven.",
     timeline:
-      "Phase IIa pediatric enrollment ongoing (registered Nov 2026, first enrollment Oct 2026); broader applications post-2030.",
+      "Toregem reported completion of the PMDA trial-notification review on 17 August 2026. Japan’s public trial portal lists the Phase IIa record as registered on 25 November 2026.",
     review: {
-      date: "2026-12-28",
+      date: "2026-12-29",
       sources: [
         {
           label: "jRCT2051240154, TRG035 Phase I",
           url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
         },
         {
-          label: "jRCT2011260061, TRG035 Phase IIa",
-          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2011260061",
+          label: "jRCT2011260061, TRG035 Phase IIa (Japanese)",
+          url: "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
         },
         {
           label: "Toregem press release, 17 Aug 2026",
           url: "https://toregem.co.jp/en/archives/10459",
+        },
+        {
+          label: "Murashima-Suginami et al., anti-USAG-1 in animal models (2021)",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
         },
       ],
     },

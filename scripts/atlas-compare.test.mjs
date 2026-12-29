@@ -1218,6 +1218,11 @@ test("React and Pages pipeline rows list the same programs with matching review 
   const toothPipe = doc.getElementById("tooth-pipe");
   assert.equal(toothPipe.children.length, 5);
   assert.equal(toothPipe.textContent.includes("Unverified"), false);
+  for (const view of [toothPipe, doc.getElementById("tooth-compare-grid")]) {
+    assert.match(view.textContent, /target of 30 healthy/);
+    assert.match(view.textContent, /target of 24 children/);
+    assert.match(view.textContent, /at least one growing tooth germ at week 32/);
+  }
   for (const id of [
     "trg035",
     "bioengineered-tooth-germ",
@@ -1230,8 +1235,9 @@ test("React and Pages pipeline rows list the same programs with matching review 
   assert.equal(toothDataTs.includes("Unverified"), false);
   const toothUrls = [
     "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
-    "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2011260061",
+    "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
     "https://toregem.co.jp/en/archives/10459",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720406/",
     "https://pubmed.ncbi.nlm.nih.gov/30525074/",
     "https://pubmed.ncbi.nlm.nih.gov/26547659/",
