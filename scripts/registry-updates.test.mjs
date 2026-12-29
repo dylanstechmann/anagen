@@ -94,6 +94,41 @@ test("registry report flags entries with no usable stored date", async () => {
   }
 });
 
+test("stored baseline is the newest dated registry source for a study", () => {
+  const sample = record("NCT00000007", "2026-01-05");
+  sample.review.sources.push(
+    {
+      label: "Older",
+      url: "https://clinicaltrials.gov/study/NCT00000007/",
+      sourceDate: "2025-08-01",
+    },
+    { label: "Undated", url: "https://clinicaltrials.gov/study/NCT00000007" },
+    {
+      label: "Newer",
+      url: "https://clinicaltrials.gov/study/NCT00000007",
+      sourceDate: "2026-11-30",
+    },
+  );
+  assert.equal(listRegistryEntries([sample])[0].storedDate, "2026-11-30");
+});
+
+test("malformed registry ids fail closed without requesting the registry", async () => {
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    return ok(study("NCT00000006", "2026-01-05"));
+  };
+  for (const bad of ["NCT1234567", "NCT123456789", "../NCT00000006", "NCT00000006?fields=x"]) {
+    const { results, markdown } = await buildRegistryReport(
+      [record(bad, "2026-01-05")],
+      options(fetchImpl),
+    );
+    assert.equal(results[0].state, "UNREACHABLE");
+    assert.match(markdown, /invalid ClinicalTrials\.gov id/);
+  }
+  assert.equal(calls, 0);
+});
+
 test("registry report retries once and never reports a failed lookup as current", async () => {
   const id = "NCT00000005";
   let calls = 0;
@@ -172,6 +207,17 @@ test("registry check exits non-zero for edited or unreachable entries and writes
     assert.equal(changed.status, 1);
     assert.equal(changed.stdout.match(/\*\*CHANGED\*\*/g).length, 1);
     assert.match(changed.stdout, /\*\*CHANGED\*\* `pp405` AWAKEN \(NCT07819435\)/);
+
+    const unreachable = run(
+      "unreachable",
+      'if (id === "NCT07327359") return new Response("down", { status: 503 });\nconst date = stored[id];',
+    );
+    assert.equal(unreachable.status, 1);
+    assert.equal(unreachable.stdout.match(/\*\*UNREACHABLE\*\*/g).length, 1);
+    assert.match(
+      unreachable.stdout,
+      /\*\*UNREACHABLE\*\* `olx72021` .* \(NCT07327359\) .*HTTP 503/,
+    );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -186,5 +232,12 @@ test("weekly workflow runs the registry check even when the review-age check fai
   assert.match(
     workflow,
     /- name: [^\n]+\n\s+if: \$\{\{ !cancelled\(\) \}\}\n\s+run: node scripts\/registry-updates\.mjs\n/,
+  );
+  // Worst case is two 20 s attempts plus a 3 s retry delay per registry entry.
+  const worstCaseMinutes = (listRegistryEntries(loadTrialRecords()).length * (2 * 20 + 3)) / 60;
+  const timeout = Number(/timeout-minutes:\s*(\d+)/.exec(workflow)?.[1]);
+  assert.ok(
+    timeout >= Math.ceil(worstCaseMinutes),
+    `job timeout (${timeout} min) must cover worst-case sequential lookups (${worstCaseMinutes.toFixed(1)} min)`,
   );
 });

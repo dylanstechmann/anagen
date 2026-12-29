@@ -7,6 +7,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { isMainModule, loadTrialRecords, parseDate } from "./source-staleness.mjs";
 
 const API_BASE = "https://clinicaltrials.gov/api/v2/studies";
+const STUDY_ID = /^NCT\d{8}$/;
 const API_FIELDS = [
   "protocolSection.identificationModule",
   "protocolSection.statusModule",
@@ -42,6 +43,8 @@ export function listRegistryEntries(records) {
 }
 
 async function fetchRegistryStatus(id, { fetchImpl, retryDelayMs, timeoutMs }) {
+  // Never interpolate an unchecked record value into the request URL.
+  if (!STUDY_ID.test(id)) throw new Error(`invalid ClinicalTrials.gov id ${id}`);
   let failure;
   for (let attempt = 1; attempt <= ATTEMPTS; attempt += 1) {
     if (attempt > 1) await delay(retryDelayMs);
