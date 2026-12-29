@@ -1,0 +1,38 @@
+{
+  "id": "bioengineered-tooth-germ",
+  "name": "Bioengineered tooth germ",
+  "compareName": "Bioengineered Tooth Germ",
+  "org": "Academic teams in Japan and at Tufts University",
+  "phase": "Preclinical animal studies",
+  "statusLabel": "preclinical",
+  "year": "2009–2025",
+  "horizon": "reconstitute",
+  "mechanism": "A tooth germ is a developing tooth bud. These studies paired dental epithelium with dental mesenchyme and tested how the resulting construct developed in a jaw.",
+  "signal": "In adult mice, the cusp broke through the gum in 34 of 60 grafts made from embryonic molar cells. The researchers also observed contact with opposing teeth. In young dogs, reconstructed germs from the animals' own developing premolars erupted, and teeth tested under experimental orthodontic force moved. In adult minipigs, imaging detected tooth-like structures in 5 of 8 implants examined at two months and 4 of 8 separate implants examined at four months.",
+  "why": "The mouse and dog studies demonstrated eruption and mechanical responses. The minipig constructs contained human and pig cells and showed periodontal ligament-like tissue on histology. Eruption into a functional bite and long-term performance remain open questions for those constructs.",
+  "comparison": {
+    "target": "Development of an epithelial–mesenchymal tooth germ",
+    "limits": "The mouse and dog studies relied on developing tooth cells. The mouse paper reports smaller crowns and limited control of cusp position. The minipig study assessed tissue formation at harvest. Whether those structures could erupt into a functional bite remains open. An adult human replacement would need a suitable cell source, predictable shape, functional eruption, and durable attachment.",
+    "timeline": "Mouse eruption and tooth contact in 2009, canine eruption and orthodontic movement in 2017, and adult minipig tissue formation in a paper published online in 2024 and in the 2025 journal issue."
+  },
+  "review": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "label": "Ikeda et al., eruption and function in adult mice",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720406/",
+        "sourceDate": "2009-08-03"
+      },
+      {
+        "label": "Ono et al., postnatal canine tooth germs and experimental movement",
+        "url": "https://doi.org/10.1038/srep44522",
+        "sourceDate": "2017-03-16"
+      },
+      {
+        "label": "Zhang and Yelick, tooth-like tissue in adult minipigs",
+        "url": "https://doi.org/10.1093/stcltm/szae076",
+        "sourceDate": "2024-12-27"
+      }
+    ]
+  }
+}

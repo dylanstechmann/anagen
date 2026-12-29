@@ -26,6 +26,9 @@ const ligamentImplant = JSON.parse(
   readFileSync(join(root, "docs/data/pdl-integrated-implant.json"), "utf8"),
 );
 const organtech = JSON.parse(readFileSync(join(root, "docs/programs/organtech.json"), "utf8"));
+const toothGerm = JSON.parse(
+  readFileSync(join(root, "docs/programs/bioengineered-tooth-germ.json"), "utf8"),
+);
 
 /** Fake fetch for the shared records. `overrides` swaps a file's payload; null makes it a 404. */
 function recordFetch(overrides = {}) {
@@ -43,6 +46,7 @@ function recordFetch(overrides = {}) {
     "tdm-105795.json": tdm105795,
     "pdl-integrated-implant.json": ligamentImplant,
     "organtech.json": organtech,
+    "bioengineered-tooth-germ.json": toothGerm,
     ...overrides,
   };
   return async (url) => {
@@ -1236,14 +1240,19 @@ test("React and Pages pipeline rows list the same programs with matching review 
     assert.match(view.textContent, /target of 30 healthy/);
     assert.match(view.textContent, /target of 24 children/);
     assert.match(view.textContent, /at least one growing tooth germ at week 32/);
+    assert.ok(view.textContent.includes(toothGerm.signal));
+    const links = collectNodes(view)
+      .filter((node) => node.tagName === "A")
+      .map((node) => node.getAttribute("href"));
+    for (const { url } of toothGerm.review.sources) {
+      assert.ok(links.includes(url), `Missing whole-tooth study ${url}`);
+    }
   }
-  for (const id of [
-    "trg035",
-    "bioengineered-tooth-germ",
-    "pdl-cell-sheets",
-    "regroth",
-    "ipsc-tooth-organoid",
-  ]) {
+  assert.ok(
+    toothDataTs.includes('import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json"'),
+  );
+  assert.ok(toothDataTs.includes("...toothGermRecord"));
+  for (const id of ["trg035", "pdl-cell-sheets", "regroth", "ipsc-tooth-organoid"]) {
     assert.ok(toothDataTs.includes(`id: "${id}"`), `React tooth pipeline missing id ${id}`);
   }
   assert.equal(toothDataTs.includes("Unverified"), false);
@@ -1252,7 +1261,6 @@ test("React and Pages pipeline rows list the same programs with matching review 
     "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
     "https://toregem.co.jp/en/archives/10459",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720406/",
     "https://pubmed.ncbi.nlm.nih.gov/30525074/",
     "https://pubmed.ncbi.nlm.nih.gov/26547659/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",

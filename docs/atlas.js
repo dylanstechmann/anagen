@@ -1318,22 +1318,13 @@ const toothPipe = [
   },
   {
     id: "bioengineered-tooth-germ",
+    dataKey: "bioengineered-tooth-germ",
     name: "Bioengineered tooth germ",
-    org: "Tsuji / OrganTech",
-    phase: "Preclinical; translation intended",
-    mechanism:
-      "Reconstitute an early-bell germ, organ-culture it, transplant into a bony hole. In adult mice it erupted and formed enamel, dentin, pulp, PDL, cementum, bone, and vessels.",
-    signal: "Proof that a germ, not a finished tooth, is the unit of reconstitution.",
-    verdict: "The good ex-vivo method.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Ikeda 2009, PNAS 106:13475-13480",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720406/",
-        },
-      ],
-    },
+    org: "Academic research",
+    phase: "Preclinical animal studies",
+    mechanism: "A tooth germ is a developing tooth bud.",
+    signal: "Study findings are in the shared program record.",
+    review: null,
   },
   {
     id: "pdl-cell-sheets",
@@ -1453,28 +1444,17 @@ const toothCompareTrials = [
   },
   {
     id: "bioengineered-tooth-germ",
+    dataKey: "bioengineered-tooth-germ",
     name: "Bioengineered Tooth Germ",
-    sponsor: "Takashi Tsuji / OrganTech",
-    phase: "Preclinical translation",
-    target: "Odontogenic Epithelial-Mesenchymal Germ",
+    sponsor: "Academic research",
+    phase: "Preclinical animal studies",
+    target: "Development of an epithelial–mesenchymal tooth germ",
     horizon: "III · Reconstitute",
-    mechanism:
-      "Reconstitute an early-bell stage tooth germ from dissociated dental epithelium and mesenchyme; implant into recipient alveolar socket for in situ eruption.",
-    evidence:
-      "In adult animal models, erupted bioengineered teeth developed genuine enamel, tubular dentin, pulp, cellular cementum, functional PDL, and sensory nerve responsiveness.",
-    limits:
-      "Human adult odontogenic epithelial stem cells are extremely scarce; crown morphology and precise cusp orientation remain difficult to predict.",
-    timeline:
-      "Preclinical optimization; translation timeline dependent on cell sourcing breakthroughs.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Ikeda 2009, PNAS 106:13475-13480",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720406/",
-        },
-      ],
-    },
+    mechanism: "A tooth germ is a developing tooth bud.",
+    evidence: "Study findings are in the shared program record.",
+    limits: "An adult human replacement would need reliable eruption and a stable bite.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
   {
     id: "pdl-cell-sheets",
@@ -2360,6 +2340,7 @@ const HAIR_DATA_RECORDS = [
 
 const TOOTH_DATA_RECORDS = [
   { id: "pdl-integrated-implant", path: "./data/pdl-integrated-implant.json" },
+  { id: "bioengineered-tooth-germ", path: "./programs/bioengineered-tooth-germ.json" },
 ];
 
 async function loadSharedData(records, containerId, pipelineItems, compareItems, compareController) {

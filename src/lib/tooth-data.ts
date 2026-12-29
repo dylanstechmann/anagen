@@ -1,4 +1,5 @@
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json";
+import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json";
 
 export const toothHorizons = [
   {
@@ -181,26 +182,8 @@ export const toothPipeline = [
     verdict: "Investigational implant",
   },
   {
-    id: "bioengineered-tooth-germ",
-    name: "Bioengineered tooth germ",
-    org: "Tsuji / OrganTech",
-    phase: "Preclinical; translation intended",
-    year: "2009–2026",
-    mechanism:
-      "Reconstitute an early-bell germ from epithelial and mesenchymal cells, organ-culture it for days, transplant into a bony hole with correct orientation. In adult mice it erupted, reached occlusion, formed enamel, dentin, pulp, PDL, cementum, bone, and vessels (Ikeda 2009 PNAS; Oshima 2011; autologous large-animal work 2017).",
-    signal:
-      "Proof that a germ, not a finished tooth, is the unit of reconstitution. Tsuji noted the erupted crowns were smaller and that cusp pattern, width, and A–P / B–L polarity are not yet controllable in the dish. Same group is also the hair-germ program.",
-    why: "This is the correct reading of ‘synthesize teeth and ligaments ex vivo.’ You synthesize the germ. The ligament is grown in the jaw.",
-    verdict: "The good ex-vivo method.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Ikeda 2009, PNAS 106:13475-13480",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720406/",
-        },
-      ],
-    },
+    ...toothGermRecord,
+    verdict: "Whole-tooth engineering",
   },
   {
     id: "pdl-cell-sheets",
