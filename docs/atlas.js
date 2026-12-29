@@ -330,6 +330,16 @@ const pipeline = [
     },
   },
   {
+    id: "ccca-wound-pilot",
+    dataKey: "ccca-wound-pilot",
+    name: "CCCA wound-healing pilot",
+    org: "Johns Hopkins University",
+    phase: "Exploratory human study",
+    mechanism: "The study asked whether wound healing could stimulate hair growth in scarring alopecia.",
+    signal: "Participant counts and results appear once the shared record loads.",
+    review: null,
+  },
+  {
     id: "ipsc-organoid",
     name: "iPSC follicle organoids",
     org: "Stemson-class",
@@ -548,6 +558,20 @@ const hairCompareTrials = [
         },
       ],
     },
+  },
+  {
+    id: "ccca-wound-pilot",
+    dataKey: "ccca-wound-pilot",
+    name: "CCCA wound-healing pilot",
+    sponsor: "Johns Hopkins University",
+    phase: "Exploratory human study",
+    target: "Hair growth in scarred scalp",
+    horizon: "III · Invent",
+    mechanism: "The study asked whether wound healing could stimulate hair growth in scarring alopecia.",
+    evidence: "Participant counts and results appear once the shared record loads.",
+    limits: "The outcome counts visible hairs.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
   {
     id: "ipsc-organoid",
@@ -1035,15 +1059,22 @@ const regenScope = [
   },
   {
     meta: "Wound neogenesis — the human reality check",
-    title: "Mouse WIHN does not yet cross to humans",
-    body: "Wound-induced neogenesis is the strongest existence proof that adult skin can rerun the placode program — verteporfin produced regenerative, scar-reduced healing in pigs (Mascharak et al, Sci Transl Med 2025). The human evidence stays tiny: one 2025 single-patient report, and a completed 24-person gentle-wounding pilot (NCT03491267) posting a mean change of 2.6±5.89 hairs among 13 evaluated participants — with no histological proof of new follicles.",
-    can: "hold the gap between mouse neogenesis and human outcome honestly, including the n=1 verteporfin case",
+    title: "A human pilot counted visible hairs in scarred scalp",
+    body: "Mascharak et al. reported reduced scarring in pig wounds. A separate 2025 report described a single human transplant donor site. The Johns Hopkins pilot (NCT03491267) enrolled 24 people with central centrifugal cicatricial alopecia, a form of scarring hair loss. Nineteen started treatment and 13 were analyzed. The registry reported a mean before-and-after increase of 2.6 hairs (SD 5.89). The journal paper reports a separate estimate and says most newly counted hairs were fine or miniaturized. The authors call for histological confirmation of new follicles and an untreated comparison in future studies.",
+    can: "describe the visible hair count in this scarring alopecia pilot and track how many participants contributed to it",
     cannot:
       "claim reliable donor regeneration or unlimited supply from 2.6 hairs and one case report",
     review: {
-      date: "2026-12-28",
+      date: "2026-12-29",
       sources: [
-        { label: "NCT03491267", url: "https://clinicaltrials.gov/study/NCT03491267" },
+        {
+          label: "NCT03491267 results",
+          url: "https://clinicaltrials.gov/study/NCT03491267?tab=results",
+        },
+        {
+          label: "O'Donnell et al., published CCCA pilot (2025)",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277064/",
+        },
         {
           label: "Mascharak et al, Sci Transl Med 2025",
           url: "https://pubmed.ncbi.nlm.nih.gov/39970235/",
@@ -2002,6 +2033,7 @@ const hairCompareController = setupComparison("hair-compare", hairCompareTrials,
   { label: "Topical AR vs Oral Minoxidil", a: "clascoterone", b: "vdphl01" },
   { label: "Tsuji Germ vs iPSC Organoids", a: "tsuji-germ", b: "ipsc-organoid" },
   { label: "EPI-001 vs Follicle Germs", a: "epi-001", b: "tsuji-germ" },
+  { label: "Mouse Neogenesis vs CCCA Pilot", a: "wihn", b: "ccca-wound-pilot" },
 ]);
 
 const toothCompareController = setupComparison("tooth-compare", toothCompareTrials, [
@@ -2317,6 +2349,7 @@ const HAIR_DATA_RECORDS = [
   { id: "pp405", path: "./data/pp405.json" },
   { id: "hmi-115", path: "./data/hmi-115.json" },
   { id: "epi-001", path: "./data/epi-001.json" },
+  { id: "ccca-wound-pilot", path: "./data/ccca-wound-pilot.json" },
   { id: "abs-201", path: "./data/abs-201.json" },
   { id: "kx-826", path: "./data/kx-826.json" },
   { id: "gt20029", path: "./data/gt20029.json" },

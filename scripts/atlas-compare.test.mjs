@@ -11,6 +11,9 @@ const dataTs = readFileSync(join(root, "src/lib/data.ts"), "utf8");
 const toothDataTs = readFileSync(join(root, "src/lib/tooth-data.ts"), "utf8");
 const vdphl01 = JSON.parse(readFileSync(join(root, "docs/data/vdphl01.json"), "utf8"));
 const clascoterone = JSON.parse(readFileSync(join(root, "docs/data/clascoterone.json"), "utf8"));
+const cccaWoundPilot = JSON.parse(
+  readFileSync(join(root, "docs/data/ccca-wound-pilot.json"), "utf8"),
+);
 const pp405 = JSON.parse(readFileSync(join(root, "docs/data/pp405.json"), "utf8"));
 const hmi115 = JSON.parse(readFileSync(join(root, "docs/data/hmi-115.json"), "utf8"));
 const abs201 = JSON.parse(readFileSync(join(root, "docs/data/abs-201.json"), "utf8"));
@@ -29,6 +32,7 @@ function recordFetch(overrides = {}) {
   const payloads = {
     "vdphl01.json": vdphl01,
     "clascoterone.json": clascoterone,
+    "ccca-wound-pilot.json": cccaWoundPilot,
     "pp405.json": pp405,
     "hmi-115.json": hmi115,
     "abs-201.json": abs201,
@@ -525,7 +529,7 @@ test("docs/atlas.js renders synchronously without blocking on fetch, hydrates on
   // Immediate synchronous render check before async fetch settles
   assert.equal(doc.getElementById("hair-horizons").children.length, 3);
   assert.equal(doc.getElementById("hair-stack").children.length, 9);
-  assert.equal(doc.getElementById("hair-pipe").children.length, 15);
+  assert.equal(doc.getElementById("hair-pipe").children.length, 16);
   assert.equal(doc.getElementById("hair-compare-grid").children.length, 2);
   assert.equal(doc.getElementById("tooth-compare-grid").children.length, 2);
   assert.equal(doc.getElementById("hair-bald").children.length, 7);
@@ -1183,12 +1187,13 @@ test("React and Pages pipeline rows list the same programs with matching review 
   await flushMicrotasks();
 
   const hairPipe = doc.getElementById("hair-pipe");
-  assert.equal(hairPipe.children.length, 15);
+  assert.equal(hairPipe.children.length, 16);
   const hairPipeText = hairPipe.textContent;
   for (const name of [
     "KX-826",
     "ABS-201",
     "EPI-001",
+    "CCCA wound-healing pilot",
     "GT20029",
     "OLX72021",
     "TDM-105795",
@@ -1199,7 +1204,7 @@ test("React and Pages pipeline rows list the same programs with matching review 
   ]) {
     assert.ok(hairPipeText.includes(name), `Pages hair pipeline missing ${name}`);
   }
-  for (const record of ["abs201", "epi001", "kx826", "gt20029", "olx72021", "tdm105795"]) {
+  for (const record of ["abs201", "epi001", "cccaWoundPilot", "kx826", "gt20029", "olx72021", "tdm105795"]) {
     assert.ok(
       dataTs.includes(`toPipelineItem(${record}Record, "trial")`),
       `React pipeline missing ${record} record`,
@@ -1258,6 +1263,26 @@ test("React and Pages pipeline rows list the same programs with matching review 
     assert.ok(js.includes(url), `Pages atlas missing ${url}`);
     assert.ok(toothDataTs.includes(url), `React tooth pipeline missing ${url}`);
   }
+});
+
+test("the CCCA pilot shows participant flow and distinguishes registry and journal estimates", async () => {
+  const { doc } = bootAtlas({ fetchImpl: recordFetch() });
+  await flushMicrotasks();
+  const compare = doc.getElementById("hair-compare");
+  const preset = Array.from(compare.querySelectorAll(".preset-btn")).find(
+    (button) => button.dataset.b === "ccca-wound-pilot",
+  );
+  assert.ok(preset);
+  preset.dispatchEvent({ type: "click" });
+  const card = doc.getElementById("hair-compare-grid").children[1];
+  assert.ok(card.textContent.includes(cccaWoundPilot.signal));
+  assert.ok(card.textContent.includes(cccaWoundPilot.sourceStatus));
+
+  const { participantFlow, registryPrimaryOutcome, publishedAnalysis } = cccaWoundPilot.outcomes;
+  assert.equal(participantFlow.enrolled - participantFlow.lostBeforeTreatment, 19);
+  assert.equal(participantFlow.startedTreatment - participantFlow.lostAfterTreatment, 13);
+  assert.equal(registryPrimaryOutcome.meanChangeHairs, 2.6);
+  assert.equal(publishedAnalysis.reportedMeanGainOverNineWeeksHairs, 29.6);
 });
 
 test("EPI-001 Compare shows the recruited study and planned Phase IIa separately", async () => {

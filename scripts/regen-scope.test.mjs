@@ -50,11 +50,11 @@ test("every regen card carries an opened-source stamp", () => {
   }
 });
 
-test("all forty-four opened sources are cited", () => {
+test("all forty-five opened sources are cited", () => {
   const allUrls = regenCards.flatMap((card) => card.review.sources.map((src) => src.url));
-  assert.equal(allUrls.length, 44);
+  assert.equal(allUrls.length, 45);
   const citedUrls = new Set(allUrls);
-  assert.equal(citedUrls.size, 44);
+  assert.equal(citedUrls.size, 45);
   [
     "https://doi.org/10.1097/dss.0000000000004707",
     "https://jcasonline.com/hair-transplant-practice-guidelines/",
@@ -82,7 +82,8 @@ test("all forty-four opened sources are cited", () => {
     "https://www.accessnewswire.com/newsroom/en/biotechnology/replicel-terminates-license-agreement-with-shiseido-678894",
     "https://www.stockwatch.com/News/Item/Z-C!RP-3652041/C/RP",
     "https://www.dnovobio.com/",
-    "https://clinicaltrials.gov/study/NCT03491267",
+    "https://clinicaltrials.gov/study/NCT03491267?tab=results",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277064/",
     "https://pubmed.ncbi.nlm.nih.gov/39970235/",
     "https://clinmedjournals.org/articles/ijdrt/journal-of-dermatology-research-and-therapy-ijdrt-11-131.php",
     "https://pubmed.ncbi.nlm.nih.gov/42698274/",
@@ -111,7 +112,7 @@ test("regeneration numbers match the opened studies", () => {
     "5% GelMA",
     "92.95%",
     "100–150 spheroids",
-    "2.6±5.89",
+    "2.6 hairs (SD 5.89)",
     "67.0%",
     "41.78%",
     "75.16%",

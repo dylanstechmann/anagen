@@ -29,6 +29,7 @@ test("canonical trial records and program records have valid schemas and auditab
     records.map((r) => r.id),
     [
       "abs-201",
+      "ccca-wound-pilot",
       "clascoterone",
       "epi-001",
       "gt20029",

@@ -1,4 +1,5 @@
 import clascoteroneRecord from "../../docs/data/clascoterone.json";
+import cccaWoundPilotRecord from "../../docs/data/ccca-wound-pilot.json";
 import hmi115Record from "../../docs/data/hmi-115.json";
 import abs201Record from "../../docs/data/abs-201.json";
 import epi001Record from "../../docs/data/epi-001.json";
@@ -32,6 +33,7 @@ const REVIEW_DATES = [
   pp405Record,
   hmi115Record,
   epi001Record,
+  cccaWoundPilotRecord,
   abs201Record,
   gt20029Record,
   olx72021Record,
@@ -461,6 +463,7 @@ export const pipeline: PipelineItem[] = [
       ],
     },
   },
+  toPipelineItem(cccaWoundPilotRecord, "trial"),
   {
     id: "ipsc-organoid",
     name: "iPSC follicle organoids",
