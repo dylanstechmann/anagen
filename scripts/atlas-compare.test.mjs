@@ -986,16 +986,26 @@ test("ABS-201 record keeps sponsor-reported interim data apart from recruiting r
   assert.equal(abs201.registryIds[0].id, "NCT07317544");
   assert.equal(abs201.outcomes.phase1Sad.enrollment, 32);
   assert.equal(abs201.outcomes.phase1Sad.halfLifeDaysAtLeast, 65);
-  assert.equal(
-    abs201.outcomes.interimPhase2a.targetAreaHairCountNonVellus.placeboAdjustedMeanIncrease,
-    30.6,
-  );
-  assert.equal(abs201.outcomes.interimPhase2a.totalHairCount.placeboAdjustedMeanIncrease, 52.3);
+  const { headlineRegistry, interimPhase2a } = abs201.outcomes;
+  assert.equal(headlineRegistry.targetEnrollment, 227);
+  assert.equal(headlineRegistry.resultsPosted, false);
+  assert.equal(interimPhase2a.visitDay, 176);
+  assert.deepEqual(interimPhase2a.participantsAtVisit, { treatedMen: 7, pooledPlaceboMen: 2 });
+  const { targetAreaHairCountNonVellus, totalHairCount } = interimPhase2a;
+  assert.equal(targetAreaHairCountNonVellus.placeboAdjustedMeanIncrease, 30.6);
+  assert.equal(totalHairCount.placeboAdjustedMeanIncrease, 52.3);
+  for (const measure of [targetAreaHairCountNonVellus, totalHairCount]) {
+    assert.equal(
+      Number((measure.treatedMeanChange - measure.pooledPlaceboMeanChange).toFixed(1)),
+      measure.placeboAdjustedMeanIncrease,
+    );
+  }
   assert.match(abs201.signal, /Sponsor-reported interim/);
-  assert.match(abs201.signal, /blinded at participant level/);
+  assert.match(abs201.signal, /seven men on 300 mg and two in pooled placebo groups/);
   assert.match(abs201.sourceStatus, /no results posted/);
   assert.match(abs201.comparison.limits, /same PRLR target as HMI-115/);
-  assert.equal(abs201.review.date, "2026-12-28");
+  assert.match(abs201.comparison.limits, /Safety summaries pool active and placebo/);
+  assert.equal(abs201.review.date, "2026-12-30");
 });
 
 test("PP405 record keeps completed Phase 2a results separate from recruiting male and female trials", () => {

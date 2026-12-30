@@ -57,7 +57,7 @@ Hair frame:
 - ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal}
 - ${hmi115Record.name} (${hmi115Record.org}, reviewed ${hmi115Record.review.date}; ${formatRegistryIds(hmi115Record)}): ${hmi115Record.signal} ${hmi115Record.comparison.timeline}
 - ${epi001Record.name} (${epi001Record.org}, reviewed ${epi001Record.review.date}, ${formatRegistryIds(epi001Record)}). ${epi001Record.signal} ${epi001Record.why} ${epi001Record.comparison.timeline}
-- ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}; ${formatRegistryIds(abs201Record)}): ${abs201Record.signal} ${abs201Record.comparison.timeline}
+- ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}, ${formatRegistryIds(abs201Record)}). ${abs201Record.signal} ${abs201Record.why} ${abs201Record.sourceStatus}
 - ${kx826Record.name} (${kx826Record.org}, reviewed ${kx826Record.review.date}; ${formatRegistryIds(kx826Record)}): ${kx826Record.signal} ${kx826Record.comparison.timeline}
 - ${gt20029Record.name} (${gt20029Record.org}, reviewed ${gt20029Record.review.date}; ${formatRegistryIds(gt20029Record)}): ${gt20029Record.signal} ${gt20029Record.comparison.timeline}
 - ${olx72021Record.name} (${olx72021Record.org}, reviewed ${olx72021Record.review.date}; ${formatRegistryIds(olx72021Record)}): ${olx72021Record.signal} ${olx72021Record.comparison.timeline}
