@@ -100,8 +100,13 @@
       },
       {
         "label": "TWP-0001 donor-cell study registry jRCT2090220391",
-        "url": "https://jrct.mhlw.go.jp/en-latest-detail/jRCT2090220391",
+        "url": "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2090220391",
         "sourceDate": "2020-10-23"
+      },
+      {
+        "label": "TWP-0001 UMIN entry with public results fields",
+        "url": "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000039083",
+        "sourceDate": "2019-10-07"
       }
     ]
   }
