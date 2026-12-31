@@ -1,0 +1,51 @@
+# What controlled trials show about pattern hair loss
+
+Sources reviewed on 2026-12-31. This is an AI-assisted research note for Anagen, a personal learning project. The project owner has yet to review the synthesis.
+
+Each result compares groups within a single trial. The studies count different kinds of hair over different scalp areas, follow-up periods, and degrees of hair loss. A ranking of treatment effectiveness would require a direct comparison or an analysis that accounts for those differences. Here, **vehicle** means the same topical formulation without the active drug.
+
+## Established U.S. benchmarks
+
+| Formulation and study population | Hair count and visible change |
+| --- | --- |
+| **Topical minoxidil solution, men.** The 48-week study randomized 393 men with pattern hair loss to 5%, 2%, or vehicle (157, 158, 78). The FDA review describes 139, 142, and 71 men evaluable for efficacy. | Mean non-vellus hair counts in a 1 cm² vertex area rose by **18.6, 12.7, and 3.9**. The 5% group gained 14.7 more hairs/cm² than vehicle (p < 0.001). Patient-rated coverage scores were 62.0, 56.9, and 51.0 on a 100 mm scale where 50 meant no change. [FDA review, study M/7410/0285](https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20834_ROGAINE%20EXTRA%20STRENGTH%20FOR%20MEN%205%25_MEDR.PDF?from=eu#page=25) · [Olsen et al.](https://pubmed.ncbi.nlm.nih.gov/12196747/) |
+| **Topical minoxidil 5% foam, women.** A 24-week trial randomized 404 women with Savin density grades D3–D6 (203 foam, 201 vehicle). The hair-count analysis included 200 and 197. | The adjusted difference was **+9.1 hairs/cm²** versus vehicle (95% confidence interval 5.0 to 13.1). The adjusted difference in patient-rated coverage was +0.69 on a scale from −3 to +3 (95% confidence interval 0.35 to 1.04, 180 and 183 assessed). [Registry results](https://clinicaltrials.gov/study/NCT01226459?tab=results) · [Bergfeld et al.](https://pubmed.ncbi.nlm.nih.gov/27391639/) |
+| **Oral finasteride 1 mg, men.** Two pivotal trials randomized 1,553 men aged 18–41 with mild-to-moderate vertex hair loss. The 12-month hair-count analysis included 679 on finasteride and 672 on placebo. | Mean counts of visible hairs in a 5.1 cm² vertex area rose by **86.0** with finasteride and fell by **21.1** with placebo, a difference of **107.1 hairs in the measured area** (p < 0.001). Independent photo reviewers saw increased hair in 48% of treated men and 7% on placebo. [FDA medical review, table 9.3.3](https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20788_PROPECIA%20TABLETS%2C%201MG_MEDR_P3.PDF#page=1) · [FDA prescribing information, section 14](https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/020788s030lbl.pdf#page=10) |
+
+- **Minoxidil safety and availability.** In the men's study, 7 of 157 on 5% solution, 3 of 158 on 2%, and 0 of 78 on vehicle reported itching. In the women's foam trial, 8 of 203 on minoxidil and 2 of 201 on vehicle stopped the study due to an adverse event. FDA approved the men's 5% solution in 1997 and the women's 5% foam in 2014, both for over-the-counter use. [Men's FDA review](https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20834_ROGAINE%20EXTRA%20STRENGTH%20FOR%20MEN%205%25_MEDR.PDF?from=eu#page=26) · [Women's registry results](https://clinicaltrials.gov/study/NCT01226459?tab=results) · [Men's FDA approval](https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20834_ROGAINE%20EXTRA%20STRENGTH%20FOR%20MEN%205%25_APPROV.PDF#page=2) · [Women's FDA approval](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/021812Orig1s009ltr.pdf)
+- **Finasteride safety, durability, and availability.** Across three FDA-label trials at one year, 36 of 945 on finasteride and 20 of 934 on placebo reported at least one of the listed sexual adverse effects (3.8% and 2.1%). The label also describes loss of the hair-count gain one year after switching to placebo, in 48 men with hair-count data. FDA approved the 1 mg prescription formulation for male pattern hair loss in 1997. [FDA prescribing information, sections 6 and 14](https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/020788s030lbl.pdf) · [FDA approval letter](https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20788_PROPECIA%20TABLETS%2C%201MG_APPROV.PDF#page=2)
+
+## Late-stage studies to watch
+
+### VDPHL01 extended-release oral minoxidil
+
+Veradermics reported the following six-month comparisons in men with mild-to-moderate pattern hair loss. Figures are in the order once daily, twice daily, then placebo. The denominators are randomized group sizes. Month-six observed denominators and confidence intervals are absent from the releases.
+
+| Study | Six-month results reported by Veradermics |
+| --- | --- |
+| **302 Part A, Phase 2/3** (171, 175, 173 men) | Mean non-vellus target-area gains of **30.3, 33.0, and 7.3 hairs/cm²**. Participants who rated coverage improved or much improved on the AAIRS scale accounted for **48.4%, 62.9%, and 13.4%**. [Sponsor slides filed with the SEC](https://www.sec.gov/Archives/edgar/data/1827635/000162828026027354/exhibit992-8xkb.htm) |
+| **304 Part A, Phase 3** (178, 177, 181 men) | Mean non-vellus target-area gains of **28.6, 36.4, and 6.6 hairs/cm²**. Participants who rated coverage improved or much improved accounted for **55.7%, 68.7%, and 15.0%**. [Sponsor slides filed with the SEC](https://www.sec.gov/Archives/edgar/data/1827635/000182763526000036/a304acallslidesfinal130a.htm) |
+
+In Study 304, new or worsened adverse events affected 75 of 178, 76 of 177, and 51 of 181. Adverse events led to discontinuation in 4, 5, and 2 participants. Peripheral edema was reported in 5, 8, and 1. The 12-month extension of Study 302 tracked continued treatment and switched the original placebo group to active treatment at month six. The added value of the extended-release oral formulation versus established minoxidil formulations needs an active comparator. [Study 304 slides, safety](https://www.sec.gov/Archives/edgar/data/1827635/000182763526000036/a304acallslidesfinal130a.htm) · [Study 302 extension and program status](https://www.sec.gov/Archives/edgar/data/1827635/000182763526000041/ex991q326earnings.htm)
+
+ClinicalTrials.gov has no results posted for either male study or the separate trial in women. Veradermics expects Study 306 topline in the first half of 2027. VDPHL01 is investigational for pattern hair loss. [Study 302](https://clinicaltrials.gov/study/NCT06724614) · [Study 304](https://clinicaltrials.gov/study/NCT06972264) · [Women's Study 306](https://clinicaltrials.gov/study/NCT07146022) · [Sponsor timeline](https://www.sec.gov/Archives/edgar/data/1827635/000182763526000041/ex991q326earnings.htm) · [Anagen trial record](data/vdphl01.json)
+
+### Clascoterone 5% scalp solution
+
+The SCALP-2 sponsor summary submitted to the EU registry on December 30 reports six-month results in men with Norwood III vertex through V. The trial randomized 503 to clascoterone and 259 to vehicle, with 421 and 199 completing the first six months. The efficacy analysis included all randomized participants and accounted for missing outcomes.
+
+| SCALP-2 endpoint | Clascoterone compared with vehicle |
+| --- | --- |
+| **Non-vellus target-area count at six months** | Adjusted gains of **9.7 versus 1.8 hairs/cm²**, a difference of **7.9** (p < 0.0001). The two reported analyses using alternative assumptions for missing results gave differences of 6.2 and 8.3 hairs/cm². |
+| **Patient-rated coverage at six months** | Adjusted response of **58.4% versus 47.3%**, a difference of **11.1 percentage points** (p = 0.0068). The sensitivity analyses favored clascoterone, with statistically inconclusive differences. The sponsor selected the coverage question after a blinded questionnaire assessment during the study. |
+| **Adverse events through six months** | New or worsened events in **32.0% versus 29.3%**. Serious events in 1.4% versus 2.3%. Events led to study discontinuation in 2.4% versus 2.3%. |
+
+For the single-blind extension, 396 eligible six-month responders were re-randomized across four treatment sequences, and 315 attended the month-12 visit. The report describes gains of 13.4 hairs/cm² from the original baseline in the group that stayed on clascoterone and 6.0 in the group that switched from clascoterone to vehicle. These are descriptive results in the selected extension population. [SCALP-2 EU trial record and technical results summary](https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2023-504421-39-00) · [Anagen trial record](data/clascoterone.json)
+
+Cosmo reported a hair-count benefit in the other completed trial, SCALP-1 (703 men). The releases give a relative result for that trial, with absolute arm changes and confidence intervals still unavailable there. Evidence in women is separate. An exploratory Phase 2 trial in women reported six-month non-vellus target-area gains of 7.1 with clascoterone 5% (61 analyzed), 9.1 with vehicle (64), and 18.2 with minoxidil 2% (66) in its per-protocol analysis. [SCALP-1 registry](https://clinicaltrials.gov/study/NCT05910450) · [Cosmo topline](https://www.cosmohealthconfidence.com/news/11029858-breezula-phase-iii-results) · [Women's trial results](https://www.clinicaltrialsregister.eu/ctr-search/trial/2019-000950-78/results)
+
+Cosmo's July report planned a U.S. filing in early 2027. The 5% scalp solution is investigational for pattern hair loss. FDA's clascoterone approval covers Winlevi 1% cream for acne. [Cosmo filing guidance](https://www.cosmohealthconfidence.com/halfyear-report-2026) · [FDA approval label for Winlevi](https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/213433s000lbl.pdf)
+
+### PP405
+
+Pelage's week-eight density result comes from an exploratory subgroup of men with more advanced loss whose size the company did not disclose. The 78-person registry report covers safety and drug levels. The ongoing men's and women's trials have week-24 non-vellus hair count as the primary efficacy outcome. Their coverage scores and longer safety data will help put any change in hair count in context. [Phase 2a results](https://clinicaltrials.gov/study/NCT06393452?tab=results) · [Anagen trial record and sponsor disclosure](data/pp405.json)
