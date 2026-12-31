@@ -21,6 +21,7 @@ const epi001 = JSON.parse(readFileSync(join(root, "docs/data/epi-001.json"), "ut
 const kx826 = JSON.parse(readFileSync(join(root, "docs/data/kx-826.json"), "utf8"));
 const gt20029 = JSON.parse(readFileSync(join(root, "docs/data/gt20029.json"), "utf8"));
 const olx72021 = JSON.parse(readFileSync(join(root, "docs/data/olx72021.json"), "utf8"));
+const rls1496 = JSON.parse(readFileSync(join(root, "docs/data/rls-1496.json"), "utf8"));
 const tdm105795 = JSON.parse(readFileSync(join(root, "docs/data/tdm-105795.json"), "utf8"));
 const cellSheets = JSON.parse(readFileSync(join(root, "docs/data/pdl-cell-sheets.json"), "utf8"));
 const ligamentImplant = JSON.parse(
@@ -50,6 +51,7 @@ function recordFetch(overrides = {}) {
     "kx-826.json": kx826,
     "gt20029.json": gt20029,
     "olx72021.json": olx72021,
+    "rls-1496.json": rls1496,
     "tdm-105795.json": tdm105795,
     "pdl-cell-sheets.json": cellSheets,
     "pdl-integrated-implant.json": ligamentImplant,
@@ -543,7 +545,7 @@ test("docs/atlas.js renders synchronously without blocking on fetch, hydrates on
   // Immediate synchronous render check before async fetch settles
   assert.equal(doc.getElementById("hair-horizons").children.length, 3);
   assert.equal(doc.getElementById("hair-stack").children.length, 9);
-  assert.equal(doc.getElementById("hair-pipe").children.length, 16);
+  assert.equal(doc.getElementById("hair-pipe").children.length, 17);
   assert.equal(doc.getElementById("hair-compare-grid").children.length, 2);
   assert.equal(doc.getElementById("tooth-compare-grid").children.length, 2);
   assert.equal(doc.getElementById("hair-bald").children.length, 7);
@@ -1211,7 +1213,7 @@ test("React and Pages pipeline rows list the same programs with matching review 
   await flushMicrotasks();
 
   const hairPipe = doc.getElementById("hair-pipe");
-  assert.equal(hairPipe.children.length, 16);
+  assert.equal(hairPipe.children.length, 17);
   const hairPipeText = hairPipe.textContent;
   for (const name of [
     "KX-826",
@@ -1221,6 +1223,7 @@ test("React and Pages pipeline rows list the same programs with matching review 
     "GT20029",
     "OLX72021",
     "TDM-105795",
+    "RLS-1496",
     "AMP-303",
     "ET-02",
     "Wound-induced neogenesis",
@@ -1242,6 +1245,17 @@ test("React and Pages pipeline rows list the same programs with matching review 
     dataTs.includes('import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json"'),
   );
   assert.ok(dataTs.includes('toPipelineItem(ipscOrganoidRecord, "program")'));
+  assert.ok(dataTs.includes('toPipelineItem(rls1496Record, "trial")'));
+  const picker = doc.getElementById("hair-compare-sel-a");
+  picker.value = rls1496.id;
+  picker.dispatchEvent({ type: "change" });
+  const rubedoCompare = doc.getElementById("hair-compare-grid").children[0];
+  for (const view of [hairPipe, rubedoCompare]) {
+    assert.ok(view.textContent.includes(rls1496.signal));
+    assert.ok(view.textContent.includes(rls1496.sourceStatus));
+    assert.match(view.textContent, /microneedling/);
+    assert.match(view.textContent, /day 29/);
+  }
   const preset = Array.from(doc.getElementById("hair-compare").querySelectorAll(".preset-btn")).find(
     (button) => button.dataset.b === ipscOrganoid.id,
   );

@@ -9,6 +9,7 @@ import olx72021Record from "../../docs/data/olx72021.json" with { type: "json" }
 import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json" with { type: "json" };
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json" with { type: "json" };
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
+import rls1496Record from "../../docs/data/rls-1496.json" with { type: "json" };
 import tdm105795Record from "../../docs/data/tdm-105795.json" with { type: "json" };
 import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json" with { type: "json" };
@@ -63,6 +64,7 @@ Hair frame:
 - ${gt20029Record.name} (${gt20029Record.org}, reviewed ${gt20029Record.review.date}; ${formatRegistryIds(gt20029Record)}): ${gt20029Record.signal} ${gt20029Record.comparison.timeline}
 - ${olx72021Record.name} (${olx72021Record.org}, reviewed ${olx72021Record.review.date}; ${formatRegistryIds(olx72021Record)}): ${olx72021Record.signal} ${olx72021Record.comparison.timeline}
 - ${tdm105795Record.name} (${tdm105795Record.org}, reviewed ${tdm105795Record.review.date}; ${formatRegistryIds(tdm105795Record)}): ${tdm105795Record.signal} ${tdm105795Record.comparison.timeline}
+- ${rls1496Record.name} (${rls1496Record.org}, reviewed ${rls1496Record.review.date}, ${formatRegistryIds(rls1496Record)}). ${rls1496Record.signal} ${rls1496Record.why} ${rls1496Record.sourceStatus}
 - ${organtechRecord.org} ${organtechRecord.name.toLowerCase()} (reviewed ${organtechRecord.review.date}): ${organtechRecord.signal}
 - ${ipscOrganoidRecord.name}, reviewed ${ipscOrganoidRecord.review.date}. ${ipscOrganoidRecord.signal} ${ipscOrganoidRecord.why} ${ipscOrganoidRecord.comparison.limits}
 - ${cccaWoundPilotRecord.name} (${cccaWoundPilotRecord.org}, reviewed ${cccaWoundPilotRecord.review.date}, ${formatRegistryIds(cccaWoundPilotRecord)}). ${cccaWoundPilotRecord.signal} ${cccaWoundPilotRecord.why} ${cccaWoundPilotRecord.sourceStatus}

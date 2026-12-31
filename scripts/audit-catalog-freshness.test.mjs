@@ -108,8 +108,8 @@ test("committed catalog-freshness-audit.json preserves historical artifact pin a
   assert.equal(liveAudit.atlas_opened_scopes.baldScope.unique_url_count, 28);
   assert.equal(liveAudit.atlas_opened_scopes.regenScope.card_count, 10);
   assert.equal(liveAudit.atlas_opened_scopes.regenScope.unique_url_count, 45);
-  assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_json_backed_rows, 13);
-  assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_rows, 16);
+  assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_json_backed_rows, 14);
+  assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_rows, 17);
   assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_static_linked_rows, 3);
   assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_unlinked_rows, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_rows, 6);
@@ -118,7 +118,7 @@ test("committed catalog-freshness-audit.json preserves historical artifact pin a
   assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_unlinked_rows, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.invalid_url_count, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.unresolved_data_key_count, 0);
-  assert.equal(liveAudit.trial_records_freshness.record_count, 13);
+  assert.equal(liveAudit.trial_records_freshness.record_count, 14);
   assert.equal(liveAudit.trial_records_freshness.unverified_count, 0);
   assert.equal(liveAudit.program_records_freshness.record_count, 4);
   assert.equal(liveAudit.program_records_freshness.unverified_count, 0);

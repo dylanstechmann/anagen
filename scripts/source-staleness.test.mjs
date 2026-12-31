@@ -39,6 +39,7 @@ test("canonical trial records and program records have valid schemas and auditab
       "pdl-cell-sheets",
       "pdl-integrated-implant",
       "pp405",
+      "rls-1496",
       "tdm-105795",
       "vdphl01",
     ],

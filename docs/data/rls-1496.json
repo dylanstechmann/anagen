@@ -1,0 +1,73 @@
+{
+  "id": "rls-1496",
+  "name": "RLS-1496",
+  "org": "Rubedo Life Sciences",
+  "phase": "Phase 2 recruiting. Sponsor describes a Phase 2a pilot",
+  "year": "2026–2027 (ClinicalTrials.gov estimate)",
+  "horizon": "rescue",
+  "status": "recruiting",
+  "mechanism": "Investigational topical cream designed to modulate GPX4. Rubedo is testing whether it can improve growth from existing follicles by targeting stressed and senescent cells.",
+  "signal": "The open-label study aims to enroll eight men with pattern hair loss. All participants receive the study cream and microneedling. The primary endpoint is change in non-vellus hair count from baseline to day 29. On December 7, 2026, Rubedo announced that treatment had begun.",
+  "why": "The single study group receives both interventions. A controlled study would be needed to estimate the added effect of the cream. Rubedo reported elongation in cultured follicles and biomarker changes in biopsies from a separate actinic keratosis study.",
+  "sourceStatus": "ClinicalTrials.gov lists the hair-loss study as recruiting and has no results posted. The first treatment and the expected initial readout in the first half of 2027 come from Rubedo's announcement.",
+  "registryIds": [
+    {
+      "study": "RLS-1496-202",
+      "id": "NCT07984119",
+      "url": "https://clinicaltrials.gov/study/NCT07984119"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "RLS-1496-202",
+      "phase": "Phase 2",
+      "status": "recruiting",
+      "sourceDate": "2026-12-11",
+      "outcome": "The registry lists an actual December 2 start, a target of eight men, and one open-label group receiving the cream with microneedling."
+    }
+  ],
+  "outcomes": {
+    "hairLossPilot": {
+      "targetEnrollment": 8,
+      "population": "Men aged 18–50 with Norwood stage 3V pattern hair loss and gray scalp hair",
+      "design": "Open-label, single-group study of the cream with intermittent microneedling",
+      "hasComparator": false,
+      "primaryEndpoint": "Change from baseline in non-vellus hair count measured from scalp images",
+      "primaryEndpointDay": 29,
+      "secondaryOutcomes": ["Non-vellus hair count", "Investigator-rated hair growth", "Non-vellus hair darkness"],
+      "lastFollowUpDay": 113,
+      "estimatedPrimaryCompletion": "2027-04-30",
+      "estimatedStudyCompletion": "2027-07-31",
+      "registryResultsPosted": false
+    },
+    "sponsorReportedContext": {
+      "culturedFollicles": "Rubedo reported elongation of human hair follicles in culture.",
+      "actinicKeratosisBiopsies": "Rubedo reported changes in senescence markers from a retrospective analysis of biopsies collected in a separate trial for actinic keratosis."
+    }
+  },
+  "comparison": {
+    "target": "Glutathione peroxidase 4 (GPX4)",
+    "limits": "This is a before-and-after study of a combined intervention. Cultured follicles and biopsies from an actinic keratosis study provide separate biological evidence. The hair-loss trial's primary endpoint counts visible hairs.",
+    "timeline": "ClinicalTrials.gov estimates primary completion in April 2027 and full study completion in July 2027. Rubedo expects initial data in the first half of 2027."
+  },
+  "review": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "label": "ClinicalTrials.gov study design and outcomes",
+        "url": "https://clinicaltrials.gov/study/NCT07984119",
+        "sourceDate": "2026-12-11"
+      },
+      {
+        "label": "Rubedo first treatment announcement and biopsy analysis",
+        "url": "https://recorderonline.marketminute.com/article/bizwire-2026-12-7-rubedo-life-sciences-doses-first-patient-in-phase-2a-pattern-hair-loss-study-following-confirmatory-human-ex-vivo-results",
+        "sourceDate": "2026-12-07"
+      },
+      {
+        "label": "Rubedo cultured follicle findings",
+        "url": "https://recorderonline.marketminute.com/article/bizwire-2026-9-16-rubedo-life-sciences-announces-clinical-study-to-treat-hair-loss-with-gpx4-modulator-rls-1496-first-human-ex-vivo-evidence-demonstrates-robust-hair-follicle-growth",
+        "sourceDate": "2026-09-16"
+      }
+    ]
+  }
+}

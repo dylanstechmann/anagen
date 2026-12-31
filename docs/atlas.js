@@ -254,6 +254,16 @@ const pipeline = [
     review: null,
   },
   {
+    id: "rls-1496",
+    dataKey: "rls-1496",
+    name: "RLS-1496",
+    org: "Rubedo Life Sciences",
+    phase: "Clinical study",
+    mechanism: "Investigational topical cream designed to modulate GPX4.",
+    signal: "See the shared trial record for study design and status.",
+    review: null,
+  },
+  {
     id: "amp303",
     name: "AMP-303",
     org: "Amplifica",
@@ -512,6 +522,20 @@ const hairCompareTrials = [
     mechanism: "Investigational topical thyroid-hormone-receptor agonist.",
     evidence: "The shared TDM-105795 trial record must load before results can be shown.",
     limits: "This fallback does not verify trial results or approval.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "rls-1496",
+    dataKey: "rls-1496",
+    name: "RLS-1496",
+    sponsor: "Rubedo Life Sciences",
+    phase: "Clinical study",
+    target: "Glutathione peroxidase 4 (GPX4)",
+    horizon: "I · Rescue",
+    mechanism: "Investigational topical cream designed to modulate GPX4.",
+    evidence: "See the shared trial record for study design and status.",
+    limits: "The study follows one group receiving a combined intervention.",
     timeline: "Review date unavailable.",
     review: null,
   },
@@ -1060,13 +1084,12 @@ const regenScope = [
   },
   {
     meta: "Senescence — a tractable quality-control axis",
-    title: "Aging cells can be cleared, but the human leap is unmade",
-    body: "Senescence ties androgen drive to dermal-papilla decline: SFRP2 stabilizes FSTL1 and drives DHT-associated DP senescence (Huang et al, Aging Cell 2026); senolytic D+Q cleared senescent human DP cells and restored inductive function in a mouse reconstitution assay (Pappalardo et al, Aging Cell 2025); and an IGF-1–p53 axis links cycling and pigment decline in mice (Wang et al, Aging Cell 2025). These support senescence as a cell-product release attribute — not yet scalp-directed senolytic therapy. A first small test has begun: Rubedo's RLS-1496, a cream aimed at senescent cells, is in an open-label study planned for 8 men, with the first dosed in December 2026 and no hair results yet (NCT07984119).",
-    can: "position senescence as a disease-modifying readout alongside androgen-pathway activity",
-    cannot:
-      "cite human evidence that clearing senescent cells restores hair — the one trial found here has no results yet",
+    title: "Follicle senescence research reaches an early human study",
+    body: "Huang and colleagues linked androgen exposure to senescence in dermal papilla cells through SFRP2 and FSTL1. Pappalardo and colleagues found that depleting senescent human dermal papilla cells improved their ability to induce hair formation in a mouse assay. Wang and colleagues linked the IGF-1–p53 pathway to changes in cycling and pigment in mice. Rubedo's open-label study aims to enroll eight men and combines RLS-1496 cream with microneedling. The registry lists change in non-vellus hair count at day 29 as the primary endpoint and has no posted hair-loss results.",
+    can: "track which markers change in cells, in animals, and in the clinical pilot",
+    cannot: "estimate the separate effects of the cream and microneedling from a single study group",
     review: {
-      date: "2026-12-28",
+      date: "2026-12-31",
       sources: [
         { label: "Huang et al, Aging Cell 2026", url: "https://pubmed.ncbi.nlm.nih.gov/42698274/" },
         {
@@ -1080,7 +1103,7 @@ const regenScope = [
         { label: "NCT07984119", url: "https://clinicaltrials.gov/study/NCT07984119" },
         {
           label: "Rubedo release, Dec 2026",
-          url: "https://www.morningstar.com/news/business-wire/20261207759502/rubedo-life-sciences-doses-first-patient-in-phase-2a-pattern-hair-loss-study-following-confirmatory-human-ex-vivo-results",
+          url: "https://recorderonline.marketminute.com/article/bizwire-2026-12-7-rubedo-life-sciences-doses-first-patient-in-phase-2a-pattern-hair-loss-study-following-confirmatory-human-ex-vivo-results",
         },
       ],
     },
@@ -2263,6 +2286,7 @@ const HAIR_DATA_RECORDS = [
   { id: "gt20029", path: "./data/gt20029.json" },
   { id: "olx72021", path: "./data/olx72021.json" },
   { id: "tdm-105795", path: "./data/tdm-105795.json" },
+  { id: "rls-1496", path: "./data/rls-1496.json" },
   { id: "organtech", path: "./programs/organtech.json" },
   { id: "ipsc-organoid", path: "./programs/ipsc-organoid.json" },
 ];

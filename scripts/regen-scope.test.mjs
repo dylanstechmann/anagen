@@ -90,7 +90,7 @@ test("all forty-five opened sources are cited", () => {
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709086/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12266755/",
     "https://clinicaltrials.gov/study/NCT07984119",
-    "https://www.morningstar.com/news/business-wire/20261207759502/rubedo-life-sciences-doses-first-patient-in-phase-2a-pattern-hair-loss-study-following-confirmatory-human-ex-vivo-results",
+    "https://recorderonline.marketminute.com/article/bizwire-2026-12-7-rubedo-life-sciences-doses-first-patient-in-phase-2a-pattern-hair-loss-study-following-confirmatory-human-ex-vivo-results",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12960685/",
     "https://pubmed.ncbi.nlm.nih.gov/37118377/",
     "https://www.mdpi.com/1420-3049/29/4/798",
@@ -141,8 +141,9 @@ test("claims corrected against their sources stay corrected", () => {
     for (const mention of mentions) assert.match(mention, /interview/, `${file}: ${mention}`);
   }
 
-  assert.match(card("Senescence").body, /open-label study planned for 8 men/);
-  assert.match(card("Senescence").body, /no hair results yet/);
+  assert.match(card("Senescence").body, /open-label study aims to enroll eight men/);
+  assert.match(card("Senescence").body, /combines RLS-1496 cream with microneedling/);
+  assert.match(card("Senescence").body, /no posted hair-loss results/);
   assert.match(card("Rejuvenation levers").body, /neither is human data/);
   assert.doesNotMatch(
     regenBlock,

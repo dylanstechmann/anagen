@@ -7,6 +7,7 @@ import gt20029Record from "../../docs/data/gt20029.json";
 import kx826Record from "../../docs/data/kx-826.json";
 import olx72021Record from "../../docs/data/olx72021.json";
 import pp405Record from "../../docs/data/pp405.json";
+import rls1496Record from "../../docs/data/rls-1496.json";
 import tdm105795Record from "../../docs/data/tdm-105795.json";
 import vdphl01Record from "../../docs/data/vdphl01.json";
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json";
@@ -39,6 +40,7 @@ const REVIEW_DATES = [
   gt20029Record,
   olx72021Record,
   tdm105795Record,
+  rls1496Record,
   organtechRecord,
   ipscOrganoidRecord,
 ]
@@ -385,6 +387,7 @@ export const pipeline: PipelineItem[] = [
   toPipelineItem(gt20029Record, "trial"),
   toPipelineItem(olx72021Record, "trial"),
   toPipelineItem(tdm105795Record, "trial"),
+  toPipelineItem(rls1496Record, "trial"),
   {
     id: "amp303",
     name: "AMP-303",
