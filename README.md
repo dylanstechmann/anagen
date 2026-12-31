@@ -8,7 +8,7 @@ Hair loss is usually miniaturization, not erasure. A lost tooth is seven tissues
 
 Not medical or dental advice.
 
-The [2027 research frontier](docs/research-frontier-2027.md) tracks whole-tooth engineering, a human pilot of a ligament-integrated implant, orthodontic cell research, and the difference between growing more visible hairs and creating new follicles.
+The [2027 research frontier](docs/research-frontier-2027.md) starts with established outcomes for hair loss, dental repair and replacement, and orthodontics. It tracks the study results that could advance those outcomes.
 
 ## Use it (phone, tablet, desktop)
 
