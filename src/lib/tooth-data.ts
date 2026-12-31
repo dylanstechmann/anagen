@@ -1,3 +1,4 @@
+import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json";
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json";
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json";
 import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json";
@@ -65,7 +66,7 @@ export const toothAnatomy = [
   {
     id: "gingiva",
     name: "Gingiva",
-    fact: "Soft-tissue seal. Thermal injury scars. Recession exposes root. Connective-tissue grafts and, in Japan, FGF-2 (trafermin / REGROTH) and PDL cell sheets are how you rebuild the frame, not how you mint a new tooth.",
+    fact: "Gingiva forms a soft-tissue seal. Thermal injury can leave scars, and recession can expose the root. Studies of PDL cell sheets have focused on periodontal defects around existing teeth.",
   },
 ] as const;
 
@@ -103,12 +104,12 @@ export const toothTreatments = [
   {
     id: "pdl-sheet",
     name: "PDL cell sheets",
-    evidence: "Early human",
+    evidence: "Investigational",
     horizon: "Rescue",
     mechanism:
-      "Autologous periodontal-ligament cells stacked as sheets (Iwata / Okano, Tokyo Medical and Dental) and returned to an infrabony defect, often with a bone filler.",
-    can: "Rebuild ligament-like attachment where a root still exists.",
-    cannot: "Invent a root. Survive in a thermally necrotic bed.",
+      "Human studies tested cell sheets alongside surgery to repair defects around existing roots.",
+    can: "Researchers can measure attachment and bone healing after the combined treatment.",
+    cannot: "Replace a missing tooth.",
   },
   {
     id: "autotransplant",
@@ -187,26 +188,8 @@ export const toothPipeline = [
     verdict: "Whole-tooth engineering",
   },
   {
-    id: "pdl-cell-sheets",
-    name: "Autologous PDL cell sheets",
-    org: "TMDU / Iwata",
-    phase: "Human safety/efficacy series",
-    year: "2018–",
-    mechanism:
-      "Cell-sheet engineering of periodontal ligament cells, transplanted onto remaining roots with β-TCP.",
-    signal:
-      "Ten-patient study: clinical and radiographic improvement. Not a tooth factory. A ligament factory for teeth that still exist.",
-    why: "If the punch loosened teeth but left roots, this is closer to original than an implant.",
-    verdict: "Gums and ligament, not a new tooth.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Iwata 2018, Regen Ther 9:38-44 (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/30525074/",
-        },
-      ],
-    },
+    ...cellSheetRecord,
+    verdict: "Investigational periodontal repair",
   },
   {
     id: "regroth",
@@ -263,7 +246,7 @@ export const methods = [
     id: "hybrid",
     title: "Rebuild the nest, then choose the organ",
     rank: "Required after fire",
-    body: "Thermal and laser injury kill osteocytes, scar gingiva, and can necrose the ridge. A germ in dead bone is a sequestered curiosity. Sequence: debride, revascularize, regenerate bone and soft tissue (GBR, FGF-2, grafts, cell sheets), restore vertical dimension, then germ or implant or autotransplant. Alignment is a later orthodontic problem, not a property the germ invents.",
+    body: "Thermal and laser injury kill osteocytes, scar gingiva, and can necrose the ridge. A germ in dead bone is a sequestered curiosity. Sequence: debride, revascularize, regenerate bone and soft tissue (GBR, FGF-2, grafts), restore vertical dimension, then germ or implant or autotransplant. Alignment is a later orthodontic problem, not a property the germ invents.",
   },
 ] as const;
 

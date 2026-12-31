@@ -22,6 +22,7 @@ const kx826 = JSON.parse(readFileSync(join(root, "docs/data/kx-826.json"), "utf8
 const gt20029 = JSON.parse(readFileSync(join(root, "docs/data/gt20029.json"), "utf8"));
 const olx72021 = JSON.parse(readFileSync(join(root, "docs/data/olx72021.json"), "utf8"));
 const tdm105795 = JSON.parse(readFileSync(join(root, "docs/data/tdm-105795.json"), "utf8"));
+const cellSheets = JSON.parse(readFileSync(join(root, "docs/data/pdl-cell-sheets.json"), "utf8"));
 const ligamentImplant = JSON.parse(
   readFileSync(join(root, "docs/data/pdl-integrated-implant.json"), "utf8"),
 );
@@ -50,6 +51,7 @@ function recordFetch(overrides = {}) {
     "gt20029.json": gt20029,
     "olx72021.json": olx72021,
     "tdm-105795.json": tdm105795,
+    "pdl-cell-sheets.json": cellSheets,
     "pdl-integrated-implant.json": ligamentImplant,
     "organtech.json": organtech,
     "bioengineered-tooth-germ.json": toothGerm,
@@ -1294,23 +1296,30 @@ test("React and Pages pipeline rows list the same programs with matching review 
     toothDataTs.includes('import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json"'),
   );
   assert.ok(toothDataTs.includes("...toothOrganoidRecord"));
-  const organoidPreset = Array.from(
+  assert.ok(
+    toothDataTs.includes('import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json"'),
+  );
+  assert.ok(toothDataTs.includes("...cellSheetRecord"));
+  const toothPresets = Array.from(
     doc.getElementById("tooth-compare").querySelectorAll(".preset-btn"),
-  ).find((button) => button.dataset.b === toothOrganoid.id);
-  assert.ok(organoidPreset);
-  organoidPreset.dispatchEvent({ type: "click" });
-  const toothOrganoidCompare = doc.getElementById("tooth-compare-grid").children[1];
-  assert.ok(toothOrganoidCompare.textContent.includes(toothOrganoid.comparison.limits));
-  for (const view of [toothPipe, toothOrganoidCompare]) {
-    assert.ok(view.textContent.includes(toothOrganoid.signal));
-    const links = collectNodes(view)
-      .filter((node) => node.tagName === "A")
-      .map((node) => node.getAttribute("href"));
-    for (const { url } of toothOrganoid.review.sources) {
-      assert.ok(links.includes(url), `Missing tooth organoid study ${url}`);
+  );
+  for (const record of [toothOrganoid, cellSheets]) {
+    const preset = toothPresets.find((button) => button.dataset.b === record.id);
+    assert.ok(preset, `No comparison preset for ${record.id}`);
+    preset.dispatchEvent({ type: "click" });
+    const compareCard = doc.getElementById("tooth-compare-grid").children[1];
+    assert.ok(compareCard.textContent.includes(record.comparison.limits));
+    for (const view of [toothPipe, compareCard]) {
+      assert.ok(view.textContent.includes(record.signal));
+      const links = collectNodes(view)
+        .filter((node) => node.tagName === "A")
+        .map((node) => node.getAttribute("href"));
+      for (const { url } of record.review.sources) {
+        assert.ok(links.includes(url), `Missing ${record.id} study ${url}`);
+      }
     }
   }
-  for (const id of ["trg035", "pdl-cell-sheets", "regroth"]) {
+  for (const id of ["trg035", "regroth"]) {
     assert.ok(toothDataTs.includes(`id: "${id}"`), `React tooth pipeline missing id ${id}`);
   }
   assert.equal(toothDataTs.includes("Unverified"), false);
@@ -1319,7 +1328,6 @@ test("React and Pages pipeline rows list the same programs with matching review 
     "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
     "https://toregem.co.jp/en/archives/10459",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
-    "https://pubmed.ncbi.nlm.nih.gov/30525074/",
     "https://pubmed.ncbi.nlm.nih.gov/26547659/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
   ];

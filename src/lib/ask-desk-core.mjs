@@ -6,6 +6,7 @@ import epi001Record from "../../docs/data/epi-001.json" with { type: "json" };
 import gt20029Record from "../../docs/data/gt20029.json" with { type: "json" };
 import kx826Record from "../../docs/data/kx-826.json" with { type: "json" };
 import olx72021Record from "../../docs/data/olx72021.json" with { type: "json" };
+import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json" with { type: "json" };
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json" with { type: "json" };
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
 import tdm105795Record from "../../docs/data/tdm-105795.json" with { type: "json" };
@@ -79,7 +80,8 @@ Tooth frame:
 - TRG035 is an investigational anti-USAG-1 antibody for congenital tooth agenesis (Toregem, Kyoto, sources reviewed 2026-12-29). Phase I (jRCT2051240154) is complete, with a target of 30 healthy adult men, safety as the primary outcome, and no results posted in the public entry. Phase IIa (jRCT2011260061) is recruiting with a target of 24 children with severe congenital partial tooth agenesis. It measures the proportion with at least one growing tooth germ at week 32. Whether a germ will yield an erupted, functional tooth remains unknown. Use for tooth loss after trauma is unproven.
 - After punch/avulsion: extra-oral dry time decides if the original PDL lives. After fire/laser: thermal necrosis of bone must be rebuilt (GBR, FGF-2/REGROTH in Japan, grafts) before any germ.
 - Alignment is jaws plus orthodontics, not a property a germ reprints from a childhood photo. Primary teeth are not the permanent set.
-- PDL cell sheets (Iwata/TMDU) regenerate attachment on remaining roots. Autotransplantation moves a living organ.
+- ${cellSheetRecord.name}, reviewed ${cellSheetRecord.review.date}. ${cellSheetRecord.signal} ${cellSheetRecord.why} ${cellSheetRecord.sourceStatus}
+- Autotransplantation moves a living organ.
 
 Rules:
 - Not medical or dental advice. Do not prescribe, dose, or tell the user to delay emergency care.

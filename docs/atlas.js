@@ -1214,11 +1214,11 @@ const toothTreatments = [
   ],
   [
     "PDL cell sheets",
-    "Early human",
+    "Investigational",
     "Rescue",
-    "Autologous periodontal-ligament cells stacked as sheets (Iwata / Okano) and returned to a defect.",
-    "Rebuild ligament-like attachment where a root still exists.",
-    "Invent a root. Survive in thermally necrotic bone.",
+    "Human studies tested cell sheets alongside surgery to repair defects around existing roots.",
+    "Researchers can measure attachment and bone healing after the combined treatment.",
+    "Replace a missing tooth.",
   ],
   [
     "Autotransplantation",
@@ -1300,21 +1300,13 @@ const toothPipe = [
   },
   {
     id: "pdl-cell-sheets",
-    name: "Autologous PDL cell sheets",
-    org: "TMDU / Iwata",
-    phase: "Human series",
-    mechanism: "Cell-sheet engineering of periodontal ligament cells onto remaining roots.",
-    signal: "Ten-patient study: clinical and radiographic improvement.",
-    verdict: "A ligament factory for teeth that still exist.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Iwata 2018, Regen Ther 9:38-44 (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/30525074/",
-        },
-      ],
-    },
+    dataKey: "pdl-cell-sheets",
+    name: "Periodontal ligament cell sheets",
+    org: "Academic research teams",
+    phase: "Early human studies",
+    mechanism: "Researchers studied cell sheets for defects around existing roots.",
+    signal: "Read the shared trial record for study findings.",
+    review: null,
   },
   {
     id: "regroth",
@@ -1418,27 +1410,17 @@ const toothCompareTrials = [
   },
   {
     id: "pdl-cell-sheets",
-    name: "Autologous PDL Cell Sheets",
-    sponsor: "TMDU / Tatsuya Iwata",
-    phase: "Human Clinical Series",
-    target: "Periodontal Ligament Stem Cells (PDLSCs)",
+    dataKey: "pdl-cell-sheets",
+    name: "Periodontal Ligament Cell Sheets",
+    sponsor: "Academic research teams",
+    phase: "Early human studies",
+    target: "Supporting tissue around an existing tooth root",
     horizon: "I · Rescue",
-    mechanism:
-      "Harvest autologous periodontal ligament cells, culture on temperature-responsive dishes into scaffold-free cell sheets, wrap around denuded root surfaces.",
-    evidence:
-      "Ten-patient human clinical trial demonstrated continuous periodontal tissue regeneration, decreased pocket depth, and radiographic bone formation without ankylosis.",
-    limits:
-      "Requires an existing, salvageable natural tooth root; cannot generate a tooth de novo in an edentulous gap.",
-    timeline: "Published human proof-of-concept series; clinical protocols expanding in Japan.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Iwata 2018, Regen Ther 9:38-44 (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/30525074/",
-        },
-      ],
-    },
+    mechanism: "Researchers studied cell sheets for defects around existing roots.",
+    evidence: "Read the shared trial record for study findings.",
+    limits: "The added benefit of cell sheets remains uncertain.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
   {
     id: "regroth",
@@ -2287,6 +2269,7 @@ const HAIR_DATA_RECORDS = [
 
 const TOOTH_DATA_RECORDS = [
   { id: "pdl-integrated-implant", path: "./data/pdl-integrated-implant.json" },
+  { id: "pdl-cell-sheets", path: "./data/pdl-cell-sheets.json" },
   { id: "bioengineered-tooth-germ", path: "./programs/bioengineered-tooth-germ.json" },
   { id: "ipsc-tooth-organoid", path: "./programs/ipsc-tooth-organoid.json" },
 ];
