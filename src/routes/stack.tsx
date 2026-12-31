@@ -45,6 +45,19 @@ function StackPage() {
               </div>
             </dl>
             <p className="mt-4 text-sm text-faint">{t.note}</p>
+            {t.review ? (
+              <p className="mt-2 text-xs leading-relaxed text-faint">
+                Reviewed on {t.review.date} ·{" "}
+                {t.review.sources.map(({ label, url }, index) => (
+                  <span key={url}>
+                    {index > 0 ? ", " : null}
+                    <a className="underline" href={url}>
+                      {label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            ) : null}
           </article>
         ))}
       </div>

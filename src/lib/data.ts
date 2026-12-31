@@ -159,6 +159,7 @@ export type Treatment = {
   can: string;
   cannot: string;
   note: string;
+  review?: { date: string; sources: { label: string; url: string }[] };
 };
 
 export const treatments: Treatment[] = [
@@ -253,10 +254,21 @@ export const treatments: Treatment[] = [
     evidence: "offlabel",
     horizon: "rescue",
     mechanism:
-      "Controlled wounding. Wnt, growth-factor release, and better topical penetration. Related in spirit to wound-induced neogenesis — but cosmetic needling is not full-thickness WIHN.",
-    can: "Boost minoxidil response in small trials.",
-    cannot: "Safely de novo a hairline. Replace drugs.",
-    note: "Technique-sensitive. Infection and scarring are the failure mode.",
+      "Small punctures trigger a local wound-healing response. Studies of microneedling alone have reported mixed short-term results.",
+    can: "Increase hair counts when added to minoxidil in some trials.",
+    cannot: "Count as a proven stand-alone way to slow long-term pattern hair loss.",
+    note: "A 2026 trial of 245 women found no added benefit at 24 weeks with the schedules tested.",
+    review: {
+      date: "2026-12-31",
+      sources: [
+        { label: "Stand-alone studies review", url: "https://pubmed.ncbi.nlm.nih.gov/42522488/" },
+        {
+          label: "Minoxidil combination review",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11890238/",
+        },
+        { label: "2026 randomized trial", url: "https://pubmed.ncbi.nlm.nih.gov/42190753/" },
+      ],
+    },
   },
   {
     id: "jak",

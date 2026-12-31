@@ -544,7 +544,19 @@ test("docs/atlas.js renders synchronously without blocking on fetch, hydrates on
 
   // Immediate synchronous render check before async fetch settles
   assert.equal(doc.getElementById("hair-horizons").children.length, 3);
-  assert.equal(doc.getElementById("hair-stack").children.length, 9);
+  const stack = doc.getElementById("hair-stack");
+  assert.equal(stack.children.length, 9);
+  const needling = Array.from(stack.children).find((card) =>
+    collectNodes(card).some((node) => node.tagName === "H2" && node.textContent === "Microneedling"),
+  );
+  assert.ok(needling);
+  assert.match(needling.textContent, /mixed short-term results/);
+  assert.match(needling.textContent, /245 women found no added benefit/);
+  assert.ok(
+    collectNodes(needling).some((node) =>
+      node.tagName === "A" && node.getAttribute("href") === "https://pubmed.ncbi.nlm.nih.gov/42190753/",
+    ),
+  );
   assert.equal(doc.getElementById("hair-pipe").children.length, 17);
   assert.equal(doc.getElementById("hair-compare-grid").children.length, 2);
   assert.equal(doc.getElementById("tooth-compare-grid").children.length, 2);

@@ -101,9 +101,20 @@ const treatments = [
     "",
     "Off-label",
     "Rescue",
-    "Controlled wounding. Wnt release and better topical penetration.",
-    "Boost minoxidil response in small trials.",
-    "Safely de novo a hairline.",
+    "Small punctures trigger a local wound-healing response. Studies of microneedling alone have reported mixed short-term results.",
+    "Increase hair counts when added to minoxidil in some trials. A 2026 trial of 245 women found no added benefit at 24 weeks with the schedules tested.",
+    "Count as a proven stand-alone way to slow long-term pattern hair loss.",
+    {
+      date: "2026-12-31",
+      sources: [
+        { label: "Stand-alone studies review", url: "https://pubmed.ncbi.nlm.nih.gov/42522488/" },
+        {
+          label: "Minoxidil combination review",
+          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11890238/",
+        },
+        { label: "2026 randomized trial", url: "https://pubmed.ncbi.nlm.nih.gov/42190753/" },
+      ],
+    },
   ],
   [
     "JAK inhibitors",
@@ -1720,7 +1731,7 @@ function renderScopePanels(targetId, items) {
 renderCards(document.getElementById("hair-horizons"), hairHorizons);
 setChildren(
   document.getElementById("hair-stack"),
-  treatments.map(([n, aka, ev, h, m, c, no]) =>
+  treatments.map(([n, aka, ev, h, m, c, no, review]) =>
     el("article", { className: "panel" }, [
       el("p", { className: "meta" }, `${ev} · ${h}`),
       el("h2", null, n),
@@ -1728,6 +1739,7 @@ setChildren(
       el("p", { className: "muted" }, m),
       el("p", { className: "can" }, `Can: ${c}`),
       el("p", { className: "cannot" }, `Cannot: ${no}`),
+      review ? renderReviewNode(review) : null,
     ]),
   ),
 );
