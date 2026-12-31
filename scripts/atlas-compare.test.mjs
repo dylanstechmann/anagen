@@ -1062,11 +1062,16 @@ test("PP405 record keeps completed Phase 2a results separate from recruiting mal
   assert.equal(pp405.outcomes.awakening.targetN, 200);
   assert.equal(pp405.outcomes.awaken.registryStatus, "recruiting");
   assert.equal(pp405.outcomes.awakening.registryStatus, "recruiting");
-  assert.match(pp405.signal, /results posted on ClinicalTrials\.gov since 2026-09-22/);
-  assert.match(pp405.signal, /Neither recruiting trial posts results/);
+  assert.equal(
+    pp405.outcomes.phase2a.randomizedSafetyThroughDay84.pp405.n +
+      pp405.outcomes.phase2a.randomizedSafetyThroughDay84.vehicle.n,
+    pp405.outcomes.phase2a.n,
+  );
+  assert.match(pp405.signal, /Pelage reported/);
+  assert.match(pp405.signal, /no subgroup counts/);
+  assert.match(pp405.sourceStatus, /no hair-growth measures/);
   assert.match(pp405.sourceStatus, /no results posted/);
-  assert.match(pp405.sourceStatus, /no peer-reviewed/);
-  assert.equal(pp405.review.date, "2026-12-28");
+  assert.equal(pp405.review.date, "2026-12-31");
   assert.doesNotMatch(js, /Phase 2a complete; AWAKEN/);
 });
 

@@ -3,14 +3,14 @@
   "name": "PP405",
   "sponsor": "Pelage Pharmaceuticals / UCLA",
   "org": "Pelage Pharmaceuticals (UCLA lineage)",
-  "phase": "Phase 2a completed with registry results posted; AWAKEN Phase 2/3 recruiting (~600 men); AWAKENING Phase 2 recruiting (~200 women)",
+  "phase": "Phase 2a completed with safety and pharmacokinetic results posted. AWAKEN Phase 2/3 (~600 men) and AWAKENING Phase 2 (~200 women) are recruiting.",
   "year": "2024–2028",
-  "mechanism": "Topical mitochondrial pyruvate carrier inhibitor. Hair-follicle stem cells run a metabolic switch; forcing lactate production is the published reactivation thesis aimed at dormant bulge stem cells rather than androgens.",
-  "signal": "Phase 2a (NCT06393452; 78 adults, 0.05% gel for 28 days of blinded treatment) is completed and has results posted on ClinicalTrials.gov since 2026-09-22; the registry primary outcomes are safety measures, and the sponsor's early week-8 density signal remains company-reported. AWAKEN Phase 2/3 (NCT07819435; ~600 men, Norwood IV–V) started 2026-09-21 and is recruiting, with the sponsor reporting first dosing in October 2026. AWAKENING Phase 2 (NCT07907783; ~200 women, 1:1 PP405 0.05% gel or vehicle for 24 weeks) started 2026-11-10 and is recruiting. Neither recruiting trial posts results; estimated primary completion is 2027-12 for AWAKEN and 2027-09 for AWAKENING.",
-  "why": "If the dormant-organ model holds, this tests rescue of follicles current anti-androgens leave behind. Phase 2a used short 28-day blinded dosing, its registry results are safety-primary and no peer-reviewed efficacy report is linked, and the recruiting trials' confirmatory efficacy data are not yet reported.",
+  "mechanism": "Investigational topical mitochondrial pyruvate carrier inhibitor designed to reactivate stem cells in existing hair follicles.",
+  "signal": "Phase 2a randomized 78 adults to 28 days of PP405 or vehicle. The registry reports treatment-emergent adverse events in 22 of 51 on PP405 and 10 of 27 on vehicle through day 84. In a separate exploratory analysis, Pelage reported that at week 8, 31% on PP405 and 0% on vehicle had a greater than 20% gain in hair density among men with more advanced loss. The release gives no subgroup counts.",
+  "why": "AWAKEN and AWAKENING measure change in non-vellus target-area hair count at week 24 versus vehicle. Both also measure participant-rated scalp coverage. The absolute hair-count change, the precision of that estimate, and the coverage ratings will help show how much benefit people can expect.",
   "horizon": "rescue",
   "status": "recruiting",
-  "sourceStatus": "ClinicalTrials.gov lists Phase 2a (NCT06393452) completed with results posted, and AWAKEN (NCT07819435) and AWAKENING (NCT07907783) recruiting with no results posted; Phase 2a and AWAKEN first-dosing figures are sponsor-reported and no peer-reviewed Phase 2/3 efficacy report is linked.",
+  "sourceStatus": "ClinicalTrials.gov first posted Phase 2a safety and pharmacokinetic results on 2026-09-22. The registry results contain no hair-growth measures. Pelage reported the week-8 subgroup separately. AWAKEN and AWAKENING are recruiting with no results posted.",
   "registryIds": [
     {
       "study": "AWAKEN",
@@ -34,21 +34,21 @@
       "phase": "Phase 2",
       "status": "completed",
       "sourceDate": "2026-10-21",
-      "outcome": "Completed on 2025-10-01 with 78 actual participants; results first posted 2026-09-22; registry primary outcomes are safety measures through Day 84."
+      "outcome": "Completed 2025-10-01. During the randomized period, 49 of 51 assigned to PP405 and 25 of 27 assigned to vehicle completed follow-up. A separate open-label extension gave PP405 to 20 former vehicle participants for up to 84 days. Seventeen completed it."
     },
     {
       "study": "AWAKEN",
       "phase": "Phase 2/3",
       "status": "recruiting",
       "sourceDate": "2026-12-09",
-      "outcome": "Started 2026-09-21; estimated enrollment 600 men; estimated primary completion 2027-12; sponsor reported first patient dosed in October 2026; no results posted."
+      "outcome": "Started 2026-09-21, with first dosing announced in October 2026. The trial targets 600 men with Norwood IV–V, with a week-24 primary hair count. The safety extension runs through week 52. The PP405 group continues treatment and the vehicle group is rerandomized to PP405 or vehicle."
     },
     {
       "study": "AWAKENING",
       "phase": "Phase 2",
       "status": "recruiting",
       "sourceDate": "2026-12-17",
-      "outcome": "Started 2026-11-10; estimated enrollment 200 women; randomized 1:1 to PP405 0.05% gel or vehicle for 24 weeks; estimated primary completion 2027-09; no results posted."
+      "outcome": "Started 2026-11-10. The trial targets 200 women with Savin stages I-3 through II-2, randomized 1:1 to PP405 or vehicle for 24 weeks. Its primary outcome is the week-24 hair count change."
     }
   ],
   "outcomes": {
@@ -57,30 +57,57 @@
       "durationWeeks": 4,
       "dose": "0.05% gel",
       "registryResultsFirstPosted": "2026-09-22",
-      "note": "Registry primary outcomes are safety measures through Day 84; the early week-8 density signal is sponsor-reported."
+      "note": "Registry primary outcomes are safety measures. The randomized period monitored adverse events through day 84 following 28 days of treatment.",
+      "randomizedSafetyThroughDay84": {
+        "pp405": { "n": 51, "completed": 49, "withTreatmentEmergentAdverseEvent": 22, "withSeriousEvent": 0 },
+        "vehicle": { "n": 27, "completed": 25, "withTreatmentEmergentAdverseEvent": 10, "withSeriousEvent": 1 },
+        "seriousEventReported": "Upper extremity fracture in the vehicle group"
+      },
+      "openLabelExtension": {
+        "n": 20,
+        "completed": 17,
+        "previousArm": "Vehicle",
+        "treatmentDays": 84,
+        "withTreatmentEmergentAdverseEvent": 8,
+        "withSeriousEvent": 0
+      },
+      "sponsorReportedExploratoryResponse": {
+        "week": 8,
+        "subgroup": "Men with more advanced hair loss",
+        "criterion": "Greater than 20% increase in hair density",
+        "pp405Percent": 31,
+        "vehiclePercent": 0,
+        "note": "The June 2025 sponsor release gives no subgroup counts or confidence interval for this comparison."
+      }
     },
     "awaken": {
       "design": "Phase 2/3",
       "targetN": 600,
       "population": "Norwood IV–V",
+      "primaryOutcome": "Change from baseline in non-vellus target-area hair count at the vertex",
+      "primaryOutcomeWeek": 24,
+      "safetyExtensionThroughWeek": 52,
       "registryStatus": "recruiting",
       "estimatedPrimaryCompletion": "2027-12"
     },
     "awakening": {
       "design": "Phase 2",
       "targetN": 200,
+      "population": "Savin stages I-3 through II-2",
+      "primaryOutcome": "Change from baseline in non-vellus target-area hair count",
+      "primaryOutcomeWeek": 24,
       "registryStatus": "recruiting",
       "estimatedPrimaryCompletion": "2027-09"
     }
   },
   "comparison": {
     "target": "Mitochondrial Pyruvate Carrier (MPC1)",
-    "evidence": "Phase 2a completed in 78 adults with registry results posted; AWAKEN (men) and AWAKENING (women) are recruiting with no results posted.",
-    "timeline": "AWAKEN Phase 2/3 (NCT07819435) started 2026-09-21 and first dosed in October 2026 per the sponsor; AWAKENING Phase 2 (NCT07907783) started 2026-11-10.",
-    "limits": "Requires surviving bulge stem cells; Phase 2a used 28 days of blinded treatment; AWAKEN enrolls Norwood IV–V, explicitly not completely bald scalps; no peer-reviewed Phase 2/3 efficacy report is linked."
+    "evidence": "The 78-person Phase 2a registry results cover safety and pharmacokinetics. Pelage's week-8 density signal comes from an exploratory male subgroup with undisclosed counts.",
+    "timeline": "ClinicalTrials.gov estimates primary completion in September 2027 for AWAKENING and December 2027 for AWAKEN. AWAKEN follows participants through a week-52 safety extension.",
+    "limits": "The intended target is surviving follicles. AWAKEN enrolls men with Norwood IV–V. Both trials compare PP405 with vehicle. AWAKEN keeps the original PP405 group on treatment through week 52, so that extension addresses continued use."
   },
   "review": {
-    "date": "2026-12-28",
+    "date": "2026-12-31",
     "sources": [
       {
         "label": "ClinicalTrials.gov NCT07819435 (AWAKEN)",
@@ -93,14 +120,19 @@
         "sourceDate": "2026-12-17"
       },
       {
-        "label": "ClinicalTrials.gov NCT06393452 (Phase 2a)",
-        "url": "https://clinicaltrials.gov/study/NCT06393452",
+        "label": "ClinicalTrials.gov NCT06393452 (Phase 2a results)",
+        "url": "https://clinicaltrials.gov/study/NCT06393452?tab=results",
         "sourceDate": "2026-10-21"
+      },
+      {
+        "label": "Pelage exploratory Phase 2a hair-density results",
+        "url": "https://pelagepharma.com/press-releases/pelage-pharmaceuticals-announces-positive-phase-2a-clinical-trial-results-for-pp405-in-regenerative-hair-loss-therapy/",
+        "sourceDate": "2025-06-17"
       },
       {
         "label": "Pelage AWAKEN release, Oct 2026",
         "url": "https://pelagepharma.com/press-releases/pp405-awaken-trial-first-patient-dosed/",
-        "sourceDate": "2026-10"
+        "sourceDate": "2026-10-14"
       }
     ]
   }
