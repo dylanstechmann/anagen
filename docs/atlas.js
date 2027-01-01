@@ -1258,9 +1258,9 @@ const toothTreatments = [
     "Autotransplantation",
     "Clinical",
     "Replace",
-    "Move your own tooth - usually a third molar - into the gap.",
-    "A real organ in the real socket. Can erupt and be moved orthodontically.",
-    "Supply an extra tooth you do not have.",
+    "Move a suitable donor tooth from another site in the same person's mouth.",
+    "Replace a missing tooth with a root and a periodontal ligament. Some healed transplants can be moved orthodontically.",
+    "Provide a replacement when there is no suitable donor tooth.",
   ],
   [
     "Osseointegrated implant",
@@ -1435,6 +1435,20 @@ const toothCompareTrials = [
         },
       ],
     },
+  },
+  {
+    id: "tooth-autotransplantation",
+    dataKey: "tooth-autotransplantation",
+    name: "Tooth autotransplantation",
+    sponsor: "Published human dental cohorts",
+    phase: "Clinical option for selected cases",
+    target: "Adult tooth replacement",
+    horizon: "II · Replace",
+    mechanism: "Moves a suitable donor tooth from another site in the same person's mouth.",
+    evidence: "See the shared program record for long-term retention and healing outcomes.",
+    limits: "Requires a suitable donor tooth and recipient site.",
+    timeline: "Used in selected clinical cases.",
+    review: null,
   },
   {
     id: "ipsc-tooth-organoid",
@@ -1790,7 +1804,7 @@ setChildren(
   ),
 );
 
-function setupComparison(containerId, trialList, presets) {
+function setupComparison(containerId, trialList, presets, optionLabel = "Trial") {
   const container = document.getElementById(containerId);
   if (!container) return null;
 
@@ -1837,11 +1851,11 @@ function setupComparison(containerId, trialList, presets) {
 
   const selectors = el("div", { className: "compare-selectors" }, [
     el("div", { className: "select-group" }, [
-      el("label", { for: `${containerId}-sel-a` }, "Trial A"),
+      el("label", { for: `${containerId}-sel-a` }, `${optionLabel} A`),
       selA,
     ]),
     el("div", { className: "select-group" }, [
-      el("label", { for: `${containerId}-sel-b` }, "Trial B"),
+      el("label", { for: `${containerId}-sel-b` }, `${optionLabel} B`),
       selB,
     ]),
   ]);
@@ -1945,7 +1959,12 @@ const toothCompareController = setupComparison("tooth-compare", toothCompareTria
     a: "bioengineered-tooth-germ",
     b: "ipsc-tooth-organoid",
   },
-]);
+  {
+    label: "Donor Tooth vs Bioengineered Germ",
+    a: "tooth-autotransplantation",
+    b: "bioengineered-tooth-germ",
+  },
+], "Option");
 
 function scrollTopWithMotionPreference() {
   const reduceMotion =
@@ -2260,6 +2279,7 @@ const TOOTH_DATA_RECORDS = [
   { id: "pdl-integrated-implant", path: "./data/pdl-integrated-implant.json" },
   { id: "pdl-cell-sheets", path: "./data/pdl-cell-sheets.json" },
   { id: "bioengineered-tooth-germ", path: "./programs/bioengineered-tooth-germ.json" },
+  { id: "tooth-autotransplantation", path: "./programs/tooth-autotransplantation.json" },
   { id: "ipsc-tooth-organoid", path: "./programs/ipsc-tooth-organoid.json" },
 ];
 

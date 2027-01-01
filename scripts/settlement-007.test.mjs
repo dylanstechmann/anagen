@@ -306,7 +306,7 @@ test("owner-review-refresh-checklist validates committed artifact, live schema i
   assert.equal(built.atlas_section_audit.pipeline.entry_count, 17);
   assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 15);
   assert.equal(built.atlas_section_audit.toothPipe.entry_count, 6);
-  assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 6);
+  assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 7);
   const implantCheck = built.registry_pre_edit_checks.find((item) => item.nct_id === "NCT07302581");
   assert.deepEqual(implantCheck.target_sections, [
     "docs/data/pdl-integrated-implant.json",

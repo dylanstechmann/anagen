@@ -1,0 +1,41 @@
+{
+  "id": "tooth-autotransplantation",
+  "name": "Tooth autotransplantation",
+  "org": "Published human dental cohorts",
+  "phase": "Clinical option for selected cases",
+  "year": "2015–2017 studies",
+  "horizon": "replace",
+  "mechanism": "A clinician moves a suitable donor tooth from another site in the same person's mouth. The periodontal ligament on the donor root can heal and reattach in the recipient site.",
+  "signal": "In Yu’s adult cohort, 27 of 29 mature third molars were retained in fresh sockets and 32 of 36 in surgically prepared gaps at a mean follow-up of 9.9 years. In Kokai’s separate study of 100 mature transplants treated orthodontically, 93 were retained and 71 met clinical and radiographic success criteria at a mean follow-up of 5.8 years.",
+  "why": "A retained tooth can still have root resorption or ankylosis, where the root fuses to bone. Measure healthy attachment, bite function, and stable orthodontic movement separately.",
+  "comparison": {
+    "target": "Replacement of a missing tooth with a suitable donor tooth from the same person",
+    "limits": "Requires a usable donor tooth and a suitable recipient site. The studies followed selected patients and give no randomized comparison to conventional implants. The prepared gaps in Yu’s study included prior tooth loss and congenital absence.",
+    "timeline": "Clinical use in selected cases. A clinician assesses healing before any orthodontic movement."
+  },
+  "review": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "label": "Yu et al. · mature molars in fresh and surgically prepared sockets",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28062250/",
+        "sourceDate": "2017-01-03"
+      },
+      {
+        "label": "Yu et al. · full text and cohort retention figures",
+        "url": "https://ss.bjmu.edu.cn/Sites/Uploaded/File/2018/07/176366742277632543759408257.pdf#page=4",
+        "sourceDate": "2017-01-03"
+      },
+      {
+        "label": "Kokai et al. · transplant outcomes after orthodontic treatment",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0889540615010562",
+        "sourceDate": "2015-12"
+      },
+      {
+        "label": "European Society of Endodontology · clinical position statement",
+        "url": "https://doi.org/10.1111/iej.13456",
+        "sourceDate": "2021-05"
+      }
+    ]
+  }
+}

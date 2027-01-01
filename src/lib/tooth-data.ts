@@ -3,6 +3,7 @@ import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json";
 import trg035Record from "../../docs/data/trg035.json";
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json";
 import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json";
+import autotransplantRecord from "../../docs/programs/tooth-autotransplantation.json";
 
 export const toothHorizons = [
   {
@@ -114,13 +115,13 @@ export const toothTreatments = [
   },
   {
     id: "autotransplant",
-    name: "Autotransplantation",
-    evidence: "Clinical",
+    name: autotransplantRecord.name,
+    evidence: autotransplantRecord.phase,
     horizon: "Replace",
-    mechanism:
-      "Move your own tooth — usually a third molar — into the gap. A living PDL comes along if the extraction is gentle.",
-    can: "A real organ in the real socket. Can erupt and be moved orthodontically.",
-    cannot: "Supply an extra tooth you do not have. Copy the exact crown of the lost incisor.",
+    mechanism: autotransplantRecord.mechanism,
+    can: "Replace a missing tooth with a root and a periodontal ligament. Some healed transplants can be moved orthodontically.",
+    cannot: "Provide a replacement when there is no suitable donor tooth.",
+    benchmark: autotransplantRecord,
   },
   {
     id: "implant",

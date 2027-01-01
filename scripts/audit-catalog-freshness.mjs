@@ -566,7 +566,7 @@ export function validateProgramRecordSchema(record, schema) {
     }
   }
   const allowedHorizons = new Set(
-    schema?.properties?.horizon?.enum ?? ["rescue", "multiply", "invent", "reconstitute"],
+    schema?.properties?.horizon?.enum ?? ["rescue", "replace", "multiply", "invent", "reconstitute"],
   );
   if (typeof record.horizon !== "string" || !allowedHorizons.has(record.horizon)) {
     errors.push(`schema.horizon: must be one of [${[...allowedHorizons].join(", ")}]`);

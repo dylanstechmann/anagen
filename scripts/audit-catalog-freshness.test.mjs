@@ -120,7 +120,7 @@ test("committed catalog-freshness-audit.json preserves historical artifact pin a
   assert.equal(liveAudit.atlas_pipeline_summary.unresolved_data_key_count, 0);
   assert.equal(liveAudit.trial_records_freshness.record_count, 15);
   assert.equal(liveAudit.trial_records_freshness.unverified_count, 0);
-  assert.equal(liveAudit.program_records_freshness.record_count, 4);
+  assert.equal(liveAudit.program_records_freshness.record_count, 5);
   assert.equal(liveAudit.program_records_freshness.unverified_count, 0);
   assert.deepEqual(
     liveAudit.program_records_freshness.records.map((record) => record.source_file).sort(),
@@ -129,6 +129,7 @@ test("committed catalog-freshness-audit.json preserves historical artifact pin a
       "docs/programs/ipsc-organoid.json",
       "docs/programs/ipsc-tooth-organoid.json",
       "docs/programs/organtech.json",
+      "docs/programs/tooth-autotransplantation.json",
     ],
   );
   for (const record of liveAudit.program_records_freshness.records) {

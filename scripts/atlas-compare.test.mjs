@@ -35,6 +35,9 @@ const toothGerm = JSON.parse(
 const toothOrganoid = JSON.parse(
   readFileSync(join(root, "docs/programs/ipsc-tooth-organoid.json"), "utf8"),
 );
+const autotransplant = JSON.parse(
+  readFileSync(join(root, "docs/programs/tooth-autotransplantation.json"), "utf8"),
+);
 const ipscOrganoid = JSON.parse(
   readFileSync(join(root, "docs/programs/ipsc-organoid.json"), "utf8"),
 );
@@ -60,6 +63,7 @@ function recordFetch(overrides = {}) {
     "organtech.json": organtech,
     "bioengineered-tooth-germ.json": toothGerm,
     "ipsc-tooth-organoid.json": toothOrganoid,
+    "tooth-autotransplantation.json": autotransplant,
     "ipsc-organoid.json": ipscOrganoid,
     ...overrides,
   };
@@ -1336,6 +1340,25 @@ test("React and Pages pipeline rows list the same programs with matching review 
   assert.ok(toothDataTs.includes("...cellSheetRecord"));
   const toothPresets = Array.from(
     doc.getElementById("tooth-compare").querySelectorAll(".preset-btn"),
+  );
+  const donorPreset = toothPresets.find(
+    (button) => button.dataset.a === autotransplant.id && button.dataset.b === toothGerm.id,
+  );
+  assert.ok(donorPreset);
+  donorPreset.dispatchEvent({ type: "click" });
+  const donorCard = doc.getElementById("tooth-compare-grid").children[0];
+  assert.ok(donorCard.textContent.includes(autotransplant.signal));
+  assert.ok(donorCard.textContent.includes(autotransplant.comparison.limits));
+  const donorLinks = collectNodes(donorCard)
+    .filter((node) => node.tagName === "A")
+    .map((node) => node.getAttribute("href"));
+  for (const { url } of autotransplant.review.sources) {
+    assert.ok(donorLinks.includes(url), `Missing donor tooth study ${url}`);
+  }
+  assert.ok(
+    toothDataTs.includes(
+      'import autotransplantRecord from "../../docs/programs/tooth-autotransplantation.json"',
+    ),
   );
   for (const record of [toothOrganoid, cellSheets]) {
     const preset = toothPresets.find((button) => button.dataset.b === record.id);

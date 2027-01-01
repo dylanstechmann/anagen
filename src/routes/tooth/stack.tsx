@@ -30,6 +30,23 @@ function ToothStack() {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted">{t.mechanism}</p>
+            {"benchmark" in t && (
+              <details className="mt-4 text-sm leading-relaxed text-muted">
+                <summary className="cursor-pointer text-fg">Published outcomes</summary>
+                <p className="mt-2">{t.benchmark.signal}</p>
+                <p className="mt-2">{t.benchmark.why}</p>
+                <p className="mt-2 text-xs">Reviewed on {t.benchmark.review.date}</p>
+                <ul className="mt-2 space-y-1 text-xs">
+                  {t.benchmark.review.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} className="underline">
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
             <dl className="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
                 <dt className="text-xs uppercase tracking-widest text-faint">Can</dt>

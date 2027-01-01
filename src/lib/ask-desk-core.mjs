@@ -17,6 +17,7 @@ import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json" with { t
 import organtechRecord from "../../docs/programs/organtech.json" with { type: "json" };
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json" with { type: "json" };
 import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json" with { type: "json" };
+import autotransplantRecord from "../../docs/programs/tooth-autotransplantation.json" with { type: "json" };
 
 /** @typedef {{ ok: true, text: string } | { ok: false, error: string }} AskDeskResult */
 /** @typedef {"production_disabled" | "missing_peer_ip" | "non_loopback_peer" | "non_loopback_host"} DeskAccessDenialReason */
@@ -84,7 +85,7 @@ Tooth frame:
 - After punch/avulsion: extra-oral dry time decides if the original PDL lives. After fire/laser: thermal necrosis of bone must be rebuilt (GBR, FGF-2/REGROTH in Japan, grafts) before any germ.
 - Alignment is jaws plus orthodontics, not a property a germ reprints from a childhood photo. Primary teeth are not the permanent set.
 - ${cellSheetRecord.name}, reviewed ${cellSheetRecord.review.date}. ${cellSheetRecord.signal} ${cellSheetRecord.why} ${cellSheetRecord.sourceStatus}
-- Autotransplantation moves a living organ.
+- ${autotransplantRecord.name}, reviewed ${autotransplantRecord.review.date}. ${autotransplantRecord.signal} ${autotransplantRecord.why} ${autotransplantRecord.comparison.limits}
 
 Rules:
 - Not medical or dental advice. Do not prescribe, dose, or tell the user to delay emergency care.
