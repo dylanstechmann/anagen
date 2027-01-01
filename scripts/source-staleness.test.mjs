@@ -41,6 +41,7 @@ test("canonical trial records and program records have valid schemas and auditab
       "pp405",
       "rls-1496",
       "tdm-105795",
+      "trg035",
       "vdphl01",
     ],
   );

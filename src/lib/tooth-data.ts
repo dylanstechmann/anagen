@@ -1,5 +1,6 @@
 import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json";
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json";
+import trg035Record from "../../docs/data/trg035.json";
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json";
 import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json";
 
@@ -146,38 +147,8 @@ export const toothTreatments = [
 
 export const toothPipeline = [
   {
-    id: "trg035",
-    name: "TRG035 — anti-USAG-1 antibody",
-    org: "Toregem BioPharma / Kyoto (Katsu Takahashi)",
-    phase: "Phase I completed; Phase IIa recruiting",
-    year: "2024–2026",
-    mechanism:
-      "TRG035 targets USAG-1 (SOSTDC1), an antagonist of BMP and Wnt signaling. In mouse models, antibodies that relieved USAG-1 inhibition of BMP signaling helped arrested tooth germs develop.",
-    signal:
-      "Phase I (jRCT2051240154) is complete. It targeted 30 healthy adult men and assessed safety as its primary outcome. The public entry has no posted results. Phase IIa (jRCT2011260061) is recruiting with a target of 24 children with severe congenital partial tooth agenesis. Its primary outcome is the proportion with at least one growing tooth germ at week 32.",
-    why: "The Phase IIa endpoint measures early tooth development. Whether a growing tooth germ will yield an erupted, functional tooth remains unknown.",
-    verdict: "Investigational for congenital tooth agenesis. Unproven for tooth loss after trauma.",
-    review: {
-      date: "2026-12-29",
-      sources: [
-        {
-          label: "jRCT2051240154, TRG035 Phase I",
-          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
-        },
-        {
-          label: "jRCT2011260061, TRG035 Phase IIa (Japanese)",
-          url: "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
-        },
-        {
-          label: "Toregem press release, 17 Aug 2026",
-          url: "https://toregem.co.jp/en/archives/10459",
-        },
-        {
-          label: "Murashima-Suginami et al., anti-USAG-1 in animal models (2021)",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
-        },
-      ],
-    },
+    ...trg035Record,
+    verdict: "Investigational for congenital tooth agenesis",
   },
   {
     ...ligamentImplantRecord,
@@ -238,9 +209,9 @@ export const methods = [
   },
   {
     id: "usag",
-    title: "Wake a third dentition in place",
-    rank: "Better, if the bud is there",
-    body: "Humans form a vestigial third dental lamina. USAG-1 helps suppress it. TRG035 tries to take the brake off. No surgery of an organ. No dish. First human target is congenital missing teeth, 2026. For a mouth whose sockets were punched and burned, you still need a nest, and you may no longer have a bud in that address.",
+    title: "Develop a congenitally missing tooth",
+    rank: "Investigational",
+    body: trg035Record.why,
   },
   {
     id: "hybrid",

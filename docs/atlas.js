@@ -1210,9 +1210,9 @@ const methods = [
     "Let epithelium and mesenchyme make a germ. Culture it to early bell. Plant it, oriented, in a living bony hole. The organ finishes itself. That is Ikeda/Tsuji.",
   ],
   [
-    "Better, if the bud is there",
-    "Wake a third dentition in place",
-    "Humans form a vestigial third dental lamina. USAG-1 helps suppress it. TRG035 tries to take the brake off. First human target is congenital missing teeth, 2026.",
+    "Investigational",
+    "Develop a congenitally missing tooth",
+    "TRG035 targets USAG-1. The pediatric trial looks for early growth of a tooth germ. Later follow-up would need to establish eruption and function.",
   ],
   [
     "Required after fire",
@@ -1283,35 +1283,12 @@ const toothTreatments = [
 const toothPipe = [
   {
     id: "trg035",
-    name: "TRG035 - anti-USAG-1",
-    org: "Toregem / Kyoto",
-    phase: "Phase I completed; Phase IIa recruiting",
-    mechanism:
-      "TRG035 targets USAG-1. In mouse models, anti-USAG-1 antibodies restored development of missing teeth and sometimes produced extra teeth.",
-    signal:
-      "Phase I is complete, with a target of 30 healthy adult men and safety as the primary outcome. The public entry has no posted results. Phase IIa is recruiting with a target of 24 children with severe congenital partial tooth agenesis. It measures the proportion with at least one growing tooth germ at week 32.",
-    verdict: "Investigational for congenital tooth agenesis. Unproven for tooth loss after trauma.",
-    review: {
-      date: "2026-12-29",
-      sources: [
-        {
-          label: "jRCT2051240154, TRG035 Phase I",
-          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
-        },
-        {
-          label: "jRCT2011260061, TRG035 Phase IIa (Japanese)",
-          url: "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
-        },
-        {
-          label: "Toregem press release, 17 Aug 2026",
-          url: "https://toregem.co.jp/en/archives/10459",
-        },
-        {
-          label: "Murashima-Suginami et al., anti-USAG-1 in animal models (2021)",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
-        },
-      ],
-    },
+    dataKey: "trg035",
+    name: "TRG035 — anti-USAG-1 antibody",
+    org: "Toregem BioPharma",
+    phase: "Investigational",
+    mechanism: "TRG035 targets USAG-1 to study tooth development in congenital tooth agenesis.",
+    signal: "See the shared trial record for the adult safety and pediatric dose-finding studies.",
   },
   {
     id: "pdl-integrated-implant",
@@ -1380,40 +1357,15 @@ const toothPipe = [
 const toothCompareTrials = [
   {
     id: "trg035",
-    name: "TRG035 (Anti-USAG-1)",
-    sponsor: "Toregem Biopharma / Kyoto University",
-    phase: "Phase I completed / Phase IIa recruiting",
-    target: "USAG-1 (BMP/Wnt antagonist)",
+    dataKey: "trg035",
+    name: "TRG035 — anti-USAG-1 antibody",
+    sponsor: "Toregem BioPharma",
+    phase: "Investigational",
+    target: "Congenital tooth agenesis",
     horizon: "III · Reconstitute",
-    mechanism:
-      "TRG035 is an investigational monoclonal antibody against USAG-1. In mouse models, antibodies that relieved USAG-1 inhibition of BMP signaling helped arrested tooth germs develop.",
-    evidence:
-      "Phase I (jRCT2051240154) completed a single-dose safety study with a target of 30 healthy men aged 30 to under 65 who were missing at least one molar. The public entry has no posted results. Phase IIa (jRCT2011260061) is recruiting with a target of 24 children with severe congenital partial tooth agenesis. Its primary outcome is the proportion with at least one growing tooth germ at week 32.",
-    limits:
-      "The Phase IIa endpoint measures early development. Whether a growing tooth germ will yield an erupted, functional tooth remains unknown. Use for acquired tooth loss remains unproven.",
-    timeline:
-      "Toregem reported completion of the PMDA trial-notification review on 17 August 2026. Japan’s public trial portal lists the Phase IIa record as registered on 25 November 2026.",
-    review: {
-      date: "2026-12-29",
-      sources: [
-        {
-          label: "jRCT2051240154, TRG035 Phase I",
-          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
-        },
-        {
-          label: "jRCT2011260061, TRG035 Phase IIa (Japanese)",
-          url: "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
-        },
-        {
-          label: "Toregem press release, 17 Aug 2026",
-          url: "https://toregem.co.jp/en/archives/10459",
-        },
-        {
-          label: "Murashima-Suginami et al., anti-USAG-1 in animal models (2021)",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
-        },
-      ],
-    },
+    mechanism: "TRG035 targets USAG-1.",
+    evidence: "See the shared trial record for study endpoints and status.",
+    limits: "Use for acquired tooth loss remains unproven.",
   },
   {
     id: "pdl-integrated-implant",
@@ -2304,6 +2256,7 @@ const HAIR_DATA_RECORDS = [
 ];
 
 const TOOTH_DATA_RECORDS = [
+  { id: "trg035", path: "./data/trg035.json" },
   { id: "pdl-integrated-implant", path: "./data/pdl-integrated-implant.json" },
   { id: "pdl-cell-sheets", path: "./data/pdl-cell-sheets.json" },
   { id: "bioengineered-tooth-germ", path: "./programs/bioengineered-tooth-germ.json" },

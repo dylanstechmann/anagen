@@ -89,7 +89,7 @@ export function adviseTooth(s) {
       );
     }
     notes.push(
-      "The nest is empty and the bone is alive. An implant will chew. A bioengineered germ is how you get a periodontal ligament, proprioception, and a tooth that can still be moved. A vat-grown mineralized tooth is a custom screw. USAG-1 antibody is only in play if a latent third-dentition bud still exists at that address — unlikely after trauma destroyed the site.",
+      "The nest is empty and the bone is alive. An implant will chew. Whole-tooth germ research aims to produce a tooth with a periodontal ligament. The TRG035 clinical program is studying congenital tooth absence. Its effect on human tooth loss after trauma remains unknown.",
     );
     if (s.gingiva === "recede") {
       notes.push("Receded gingiva still requires soft-tissue augmentation to seal the socket margin.");

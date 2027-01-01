@@ -23,6 +23,7 @@ const gt20029 = JSON.parse(readFileSync(join(root, "docs/data/gt20029.json"), "u
 const olx72021 = JSON.parse(readFileSync(join(root, "docs/data/olx72021.json"), "utf8"));
 const rls1496 = JSON.parse(readFileSync(join(root, "docs/data/rls-1496.json"), "utf8"));
 const tdm105795 = JSON.parse(readFileSync(join(root, "docs/data/tdm-105795.json"), "utf8"));
+const trg035 = JSON.parse(readFileSync(join(root, "docs/data/trg035.json"), "utf8"));
 const cellSheets = JSON.parse(readFileSync(join(root, "docs/data/pdl-cell-sheets.json"), "utf8"));
 const ligamentImplant = JSON.parse(
   readFileSync(join(root, "docs/data/pdl-integrated-implant.json"), "utf8"),
@@ -53,6 +54,7 @@ function recordFetch(overrides = {}) {
     "olx72021.json": olx72021,
     "rls-1496.json": rls1496,
     "tdm-105795.json": tdm105795,
+    "trg035.json": trg035,
     "pdl-cell-sheets.json": cellSheets,
     "pdl-integrated-implant.json": ligamentImplant,
     "organtech.json": organtech,
@@ -1311,12 +1313,13 @@ test("React and Pages pipeline rows list the same programs with matching review 
     assert.match(view.textContent, /target of 30 healthy/);
     assert.match(view.textContent, /target of 24 children/);
     assert.match(view.textContent, /at least one growing tooth germ at week 32/);
+    assert.ok(view.textContent.includes(trg035.sourceStatus));
     assert.ok(view.textContent.includes(toothGerm.signal));
     const links = collectNodes(view)
       .filter((node) => node.tagName === "A")
       .map((node) => node.getAttribute("href"));
-    for (const { url } of toothGerm.review.sources) {
-      assert.ok(links.includes(url), `Missing whole-tooth study ${url}`);
+    for (const { url } of [...trg035.review.sources, ...toothGerm.review.sources]) {
+      assert.ok(links.includes(url), `Missing whole-tooth evidence source ${url}`);
     }
   }
   assert.ok(
@@ -1350,15 +1353,11 @@ test("React and Pages pipeline rows list the same programs with matching review 
       }
     }
   }
-  for (const id of ["trg035", "regroth"]) {
-    assert.ok(toothDataTs.includes(`id: "${id}"`), `React tooth pipeline missing id ${id}`);
-  }
+  assert.ok(toothDataTs.includes('import trg035Record from "../../docs/data/trg035.json"'));
+  assert.ok(toothDataTs.includes("...trg035Record"));
+  assert.ok(toothDataTs.includes('id: "regroth"'), "React tooth pipeline missing REGROTH");
   assert.equal(toothDataTs.includes("Unverified"), false);
   const toothUrls = [
-    "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
-    "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
-    "https://toregem.co.jp/en/archives/10459",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7880588/",
     "https://pubmed.ncbi.nlm.nih.gov/26547659/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
   ];
