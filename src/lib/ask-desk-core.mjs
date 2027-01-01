@@ -58,7 +58,7 @@ Hair frame:
 - Rescue cannot exceed the original follicle map as a count. Multiply (${organtechRecord.org} ${organtechRecord.name.toLowerCase()}) and Invent (WIHN, iPSC, EDA/Wnt) are how count could rise.
 - ${clascoteroneRecord.name} (${clascoteroneRecord.org}, reviewed ${clascoteroneRecord.review.date}; ${formatRegistryIds(clascoteroneRecord)}): ${clascoteroneRecord.signal}
 - ${pp405Record.name} (${pp405Record.org}, reviewed ${pp405Record.review.date}; ${formatRegistryIds(pp405Record)}): ${pp405Record.signal}
-- ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal}
+- ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal} ${vdphl01Record.why} ${vdphl01Record.sourceStatus}
 - ${hmi115Record.name} (${hmi115Record.org}, reviewed ${hmi115Record.review.date}; ${formatRegistryIds(hmi115Record)}): ${hmi115Record.signal} ${hmi115Record.comparison.timeline}
 - ${epi001Record.name} (${epi001Record.org}, reviewed ${epi001Record.review.date}, ${formatRegistryIds(epi001Record)}). ${epi001Record.signal} ${epi001Record.why} ${epi001Record.comparison.timeline}
 - ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}, ${formatRegistryIds(abs201Record)}). ${abs201Record.signal} ${abs201Record.why} ${abs201Record.sourceStatus}

@@ -899,7 +899,7 @@ test("docs/atlas.js neutralizes XSS payloads, rejects http:// and javascript: UR
   assert.match(doc.getElementById("hair-compare-grid").textContent, /<script>alert\(2\)<\/script>/);
 });
 
-test("VDPHL01 record separates six-month trial readouts from the crossover extension", () => {
+test("VDPHL01 record distinguishes controlled, open-label, and crossover evidence", () => {
   const allowedStatuses = trialSchema.properties.status.enum;
   assert.ok(allowedStatuses.includes(vdphl01.status));
   for (const st of [
@@ -917,6 +917,7 @@ test("VDPHL01 record separates six-month trial readouts from the crossover exten
     vdphl01.milestones.map(({ study, status, sourceDate }) => [study, status, sourceDate]),
     [
       ["302", "results-reported", "2026-04-27"],
+      ["207", "results-reported", "2026-07-15"],
       ["304", "results-reported", "2026-10-19"],
       ["302", "results-reported", "2026-11-09"],
     ],
@@ -930,6 +931,8 @@ test("VDPHL01 record separates six-month trial readouts from the crossover exten
   );
   assert.equal(vdphl01.registryIds.find((trial) => trial.study === "302").id, "NCT06724614");
   assert.equal(vdphl01.registryIds.find((trial) => trial.study === "304").id, "NCT06972264");
+  assert.equal(vdphl01.registryIds.find((trial) => trial.study === "207").id, "NCT06527365");
+  assert.equal(vdphl01.registryIds.find((trial) => trial.study === "306").id, "NCT07146022");
   for (const source of vdphl01.review.sources) {
     assert.ok(source.label);
     assert.equal(new URL(source.url).protocol, "https:");
@@ -945,7 +948,7 @@ test("VDPHL01 record separates six-month trial readouts from the crossover exten
   assert.match(vdphl01.outcomes.patientReportedAnyImprovement.interpretation, /not an objective/);
   assert.match(vdphl01.signal, /not hair density/);
 
-  const { study304PartA, study302PartB } = vdphl01.outcomes;
+  const { study304PartA, study302PartB, study207Women, study306Women } = vdphl01.outcomes;
   assert.deepEqual(study304PartA.denominators, {
     onceDaily: 178,
     twiceDaily: 177,
@@ -967,6 +970,15 @@ test("VDPHL01 record separates six-month trial readouts from the crossover exten
   assert.equal(study304PartA.patientReportedAnyImprovement.type, "secondary");
   assert.match(study302PartB.interpretation, /no concurrent placebo group/);
   assert.equal(Object.hasOwn(study302PartB.objectiveHairCount.values, "placebo"), false);
+  assert.equal(study207Women.timepointMonths, 6);
+  assert.equal(study207Women.registryPrimaryEndpointMonth, 12);
+  assert.deepEqual(study207Women.objectiveHairCount.values, { onceDaily: 22.7, twiceDaily: 23.3 });
+  assert.equal(study207Women.safety.n, 28);
+  assert.equal(study207Women.safety.withHypertrichosis, 6);
+  assert.equal(study207Women.safety.discontinuedDueToAdverseEvent, 1);
+  assert.equal(study306Women.registryEstimatedEnrollment, 552);
+  assert.equal(study306Women.sponsorReportedEnrollment, 556);
+  assert.equal(study306Women.registryResultsPosted, false);
 });
 
 test("HMI-115 record keeps the completed, unreported Phase 2 apart from the uncontrolled Phase 1b figure", () => {
