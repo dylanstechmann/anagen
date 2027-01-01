@@ -1,0 +1,355 @@
+{
+  "inputs": {
+    "GSE36169_series_matrix.txt.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE36nnn/GSE36169/matrix/GSE36169_series_matrix.txt.gz",
+      "sha256": "da4efd58a749132d6d381f7b84fcb533d48ef5f190ef39ad6bf91eaef6be200a"
+    },
+    "GSE90594_series_matrix.txt.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE90nnn/GSE90594/matrix/GSE90594_series_matrix.txt.gz",
+      "sha256": "8fe423213a4bfbf27d1e0c7ae7eff24382e3dfd1bd6fd4bed98a183e4457d79e"
+    },
+    "GSE78722_series_matrix.txt.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE78nnn/GSE78722/matrix/GSE78722_series_matrix.txt.gz",
+      "sha256": "0c77eaf17f3dec77e72801ad3573ac8d92c81a0e08a7896da65b441cfbc5f80c"
+    },
+    "GSE101451_RAW.tar": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE101nnn/GSE101451/suppl/GSE101451_RAW.tar",
+      "sha256": "373a7c29921cf11d9ca0e116621b43bb59d015d7447dfa743e621be6835a8f95"
+    },
+    "GPL96.platform.soft": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL96&targ=self&form=text&view=full",
+      "sha256": "34e01f9a175dc3927f8bd0f8301b164dcb6540ba26ffa360540ae597a360752c"
+    },
+    "GPL17077.platform.soft": {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL17077&targ=self&form=text&view=full",
+      "sha256": "af4ee11e8a775a1b9c21e4cd24cf58cdf545029ab830252ac38bf50db7340766"
+    }
+  },
+  "GSE78722": {
+    "contrast": "Plucked vertex versus occipital hair roots within the same donor",
+    "platform": "GPL17077",
+    "pairs": [
+      {
+        "reference": "GSM2074699",
+        "affected": "GSM2074693"
+      },
+      {
+        "reference": "GSM2074700",
+        "affected": "GSM2074694"
+      },
+      {
+        "reference": "GSM2074701",
+        "affected": "GSM2074695"
+      },
+      {
+        "reference": "GSM2074702",
+        "affected": "GSM2074696"
+      },
+      {
+        "reference": "GSM2074703",
+        "affected": "GSM2074697"
+      },
+      {
+        "reference": "GSM2074704",
+        "affected": "GSM2074698"
+      }
+    ],
+    "probes": [
+      {
+        "gene": "MPC1",
+        "probe": "A_23_P110961",
+        "median_log2_difference": -0.071,
+        "pairs_higher_affected": 2,
+        "leave_one_out_median_range": [
+          -0.087,
+          -0.055
+        ],
+        "paired_log2_differences": [
+          -0.308,
+          0.081,
+          0.117,
+          -0.087,
+          -0.145,
+          -0.055
+        ]
+      },
+      {
+        "gene": "LDHA",
+        "probe": "A_23_P47565",
+        "median_log2_difference": -0.013,
+        "pairs_higher_affected": 3,
+        "leave_one_out_median_range": [
+          -0.03,
+          0.004
+        ],
+        "paired_log2_differences": [
+          -0.03,
+          0.137,
+          0.004,
+          -0.056,
+          0.161,
+          -0.101
+        ]
+      },
+      {
+        "gene": "MPC2",
+        "probe": "A_23_P114929",
+        "median_log2_difference": 0.192,
+        "pairs_higher_affected": 5,
+        "leave_one_out_median_range": [
+          0.182,
+          0.202
+        ],
+        "paired_log2_differences": [
+          -1.002,
+          0.182,
+          0.315,
+          0.227,
+          0.202,
+          0.066
+        ]
+      },
+      {
+        "gene": "MPC1",
+        "probe": "A_33_P3242873",
+        "median_log2_difference": 0.0835,
+        "pairs_higher_affected": 3,
+        "leave_one_out_median_range": [
+          -0.104,
+          0.271
+        ],
+        "paired_log2_differences": [
+          -0.157,
+          0.331,
+          0.293,
+          0.271,
+          -0.167,
+          -0.104
+        ]
+      },
+      {
+        "gene": "LDHA",
+        "probe": "A_32_P44568",
+        "median_log2_difference": -0.041,
+        "pairs_higher_affected": 2,
+        "leave_one_out_median_range": [
+          -0.061,
+          -0.021
+        ],
+        "paired_log2_differences": [
+          -0.061,
+          0.18,
+          -0.021,
+          -0.222,
+          0.187,
+          -0.107
+        ]
+      }
+    ]
+  },
+  "GSE101451": {
+    "contrast": "One deposited library per site and follicle compartment",
+    "compartments": {
+      "bulb": {
+        "reference_member": "GSM2703813_ANBL.txt.gz",
+        "affected_member": "GSM2703811_ABBL.txt.gz",
+        "genes": [
+          {
+            "gene": "LDHA",
+            "ensembl_id": "ENSG00000134333",
+            "balding_vertex_fpkm": 261.1345825,
+            "non_balding_occipital_fpkm": 325.2071204
+          },
+          {
+            "gene": "MPC1",
+            "ensembl_id": "ENSG00000060762",
+            "balding_vertex_fpkm": 33.08824807,
+            "non_balding_occipital_fpkm": 31.50180696
+          },
+          {
+            "gene": "MPC2",
+            "ensembl_id": "ENSG00000143158",
+            "balding_vertex_fpkm": 39.2738,
+            "non_balding_occipital_fpkm": 41.440505
+          }
+        ]
+      },
+      "bulge": {
+        "reference_member": "GSM2703814_ANBG.txt.gz",
+        "affected_member": "GSM2703812_ABBG.txt.gz",
+        "genes": [
+          {
+            "gene": "LDHA",
+            "ensembl_id": "ENSG00000134333",
+            "balding_vertex_fpkm": 208.3496425,
+            "non_balding_occipital_fpkm": 246.0191184
+          },
+          {
+            "gene": "MPC1",
+            "ensembl_id": "ENSG00000060762",
+            "balding_vertex_fpkm": 32.67247896,
+            "non_balding_occipital_fpkm": 34.24521404
+          },
+          {
+            "gene": "MPC2",
+            "ensembl_id": "ENSG00000143158",
+            "balding_vertex_fpkm": 53.9362,
+            "non_balding_occipital_fpkm": 65.4624
+          }
+        ]
+      }
+    }
+  },
+  "GSE36169": {
+    "contrast": "Bald versus haired scalp within the same donor",
+    "platform": "GPL96",
+    "pairs": [
+      {
+        "reference": "GSM882149",
+        "affected": "GSM882150"
+      },
+      {
+        "reference": "GSM882151",
+        "affected": "GSM882152"
+      },
+      {
+        "reference": "GSM882153",
+        "affected": "GSM882154"
+      },
+      {
+        "reference": "GSM882155",
+        "affected": "GSM882156"
+      },
+      {
+        "reference": "GSM882157",
+        "affected": "GSM882158"
+      }
+    ],
+    "probes": [
+      {
+        "gene": "LDHA",
+        "probe": "200650_s_at",
+        "median_log2_difference": 0.189354,
+        "pairs_higher_affected": 5,
+        "leave_one_out_median_range": [
+          0.145525,
+          0.194408
+        ],
+        "paired_log2_differences": [
+          0.189354,
+          0.199463,
+          0.026729,
+          0.101697,
+          0.295543
+        ]
+      },
+      {
+        "gene": "MPC2",
+        "probe": "202427_s_at",
+        "median_log2_difference": 0.076653,
+        "pairs_higher_affected": 4,
+        "leave_one_out_median_range": [
+          0.065518,
+          0.26802
+        ],
+        "paired_log2_differences": [
+          0.999262,
+          0.459388,
+          -0.332977,
+          0.076653,
+          0.054384
+        ]
+      },
+      {
+        "gene": "MPC1",
+        "probe": "218024_at",
+        "median_log2_difference": 0.200982,
+        "pairs_higher_affected": 3,
+        "leave_one_out_median_range": [
+          0.033369,
+          0.272465
+        ],
+        "paired_log2_differences": [
+          0.80459,
+          0.343947,
+          -0.134243,
+          -0.176301,
+          0.200982
+        ]
+      }
+    ]
+  },
+  "GSE90594": {
+    "contrast": "Vertex scalp in AGA cases versus healthy controls",
+    "platform": "GPL17077",
+    "case_accessions": [
+      "GSM2407372",
+      "GSM2407373",
+      "GSM2407374",
+      "GSM2407375",
+      "GSM2407376",
+      "GSM2407377",
+      "GSM2407378",
+      "GSM2407379",
+      "GSM2407380",
+      "GSM2407381",
+      "GSM2407382",
+      "GSM2407383",
+      "GSM2407384",
+      "GSM2407385"
+    ],
+    "control_accessions": [
+      "GSM2407386",
+      "GSM2407387",
+      "GSM2407388",
+      "GSM2407389",
+      "GSM2407390",
+      "GSM2407391",
+      "GSM2407392",
+      "GSM2407393",
+      "GSM2407394",
+      "GSM2407395",
+      "GSM2407396",
+      "GSM2407397",
+      "GSM2407398",
+      "GSM2407399"
+    ],
+    "probes": [
+      {
+        "gene": "MPC1",
+        "probe": "A_23_P110961",
+        "median_case_log2_intensity": 12.224,
+        "median_control_log2_intensity": 12.0,
+        "case_minus_control_log2_intensity": 0.224
+      },
+      {
+        "gene": "LDHA",
+        "probe": "A_23_P47565",
+        "median_case_log2_intensity": 14.1615,
+        "median_control_log2_intensity": 14.039,
+        "case_minus_control_log2_intensity": 0.1225
+      },
+      {
+        "gene": "MPC2",
+        "probe": "A_23_P114929",
+        "median_case_log2_intensity": 12.7575,
+        "median_control_log2_intensity": 12.5795,
+        "case_minus_control_log2_intensity": 0.178
+      },
+      {
+        "gene": "MPC1",
+        "probe": "A_33_P3242873",
+        "median_case_log2_intensity": 8.72,
+        "median_control_log2_intensity": 8.665,
+        "case_minus_control_log2_intensity": 0.055
+      },
+      {
+        "gene": "LDHA",
+        "probe": "A_32_P44568",
+        "median_case_log2_intensity": 11.9485,
+        "median_control_log2_intensity": 11.9,
+        "case_minus_control_log2_intensity": 0.0485
+      }
+    ]
+  }
+}

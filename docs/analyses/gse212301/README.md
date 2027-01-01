@@ -8,6 +8,8 @@ Analyzed on 2027-01-01 by an AI agent for Anagen, a personal learning project. T
 
 The samples came from ten men with androgenetic alopecia. Each pair compares an affected vertex sample with an occipital sample from the same donor. Scalp site and follicle state vary together in this design, and the count matrices summarize whole samples. These results describe site-associated RNA abundance in this cohort. The activity of LDHA and the mitochondrial pyruvate carrier, expression in specific cell types, and response to PP405 are separate questions. [GEO sample records](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE212301&targ=gsm&form=text&view=brief) · [PP405 clinical evidence](../../data/pp405.json)
 
+The [independent follow-up](../scalp-marker-check/README.md) found mixed LDHA directions across tissue preparations. Both LDHA probe medians were slightly lower at the vertex in six paired plucked-root samples.
+
 | Marker | Higher in vertex | Median log₂ ratio | Median range after omitting one donor |
 | --- | ---: | ---: | ---: |
 | AL136131.3 | 8/10 | +0.770 | +0.741 to +0.799 |
