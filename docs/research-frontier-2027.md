@@ -6,6 +6,8 @@ Priorities reviewed on 2026-12-31.
 
 The [pattern hair loss evidence comparison](hair-loss-evidence-2027.md) puts the established treatment benchmarks and late-stage studies in one place, with separate measures for hair counts, scalp coverage, safety, and U.S. authorization.
 
+The [dental and orthodontic evidence plan](dental-evidence-plan-2027.md) benchmarks existing care and sets out what would justify a controlled implant study or further work on whole-tooth replacement.
+
 ## Established outcomes in people
 
 - **Slow pattern hair loss or improve coverage.** Trials show that topical minoxidil improves hair counts and coverage. Oral finasteride improves hair counts and slows further loss in men with pattern hair loss. Hair transplantation can restore coverage in selected cases using follicles from a donor area. [Minoxidil trial](https://pubmed.ncbi.nlm.nih.gov/12196747/) · [Finasteride clinical studies and prescribing information](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f904709-65aa-44ce-b144-b4c8a0416e36) · [American Academy of Dermatology](https://www.aad.org/public/diseases/hair-loss/treatment/male-pattern-hair-loss-treatment)
