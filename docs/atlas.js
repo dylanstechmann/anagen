@@ -65,9 +65,9 @@ const treatments = [
     "",
     "Off-label",
     "Rescue",
-    "Systemic KATP opening. Bypasses follicular sulfotransferase.",
-    "Improve density when topical fails, under specialist care.",
-    "Ignore hemodynamics. This atlas does not prescribe.",
+    "Swallowed minoxidil produces systemic exposure. U.S. tablets are labeled for severe hypertension.",
+    "Increase hair density in some people. See the comparison for the 24-week randomized studies.",
+    "Establish a benefit over topical minoxidil from the available trials.",
   ],
   [
     "Follicular unit transplant",
@@ -547,6 +547,20 @@ const hairCompareTrials = [
     mechanism: "Investigational topical cream designed to modulate GPX4.",
     evidence: "See the shared trial record for study design and status.",
     limits: "The study follows one group receiving a combined intervention.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "oral-minoxidil",
+    dataKey: "oral-minoxidil",
+    name: "Conventional oral minoxidil",
+    sponsor: "Published randomized studies",
+    phase: "U.S. off-label for hair loss",
+    target: "Oral versus topical minoxidil",
+    horizon: "I · Rescue",
+    mechanism: "Conventional swallowed minoxidil.",
+    evidence: "Head-to-head trial results appear once the shared record loads.",
+    limits: "The studies compared conventional oral and topical formulations.",
     timeline: "Review date unavailable.",
     review: null,
   },
@@ -1804,7 +1818,7 @@ setChildren(
   ),
 );
 
-function setupComparison(containerId, trialList, presets, optionLabel = "Trial") {
+function setupComparison(containerId, trialList, presets) {
   const container = document.getElementById(containerId);
   if (!container) return null;
 
@@ -1851,11 +1865,11 @@ function setupComparison(containerId, trialList, presets, optionLabel = "Trial")
 
   const selectors = el("div", { className: "compare-selectors" }, [
     el("div", { className: "select-group" }, [
-      el("label", { for: `${containerId}-sel-a` }, `${optionLabel} A`),
+      el("label", { for: `${containerId}-sel-a` }, "Option A"),
       selA,
     ]),
     el("div", { className: "select-group" }, [
-      el("label", { for: `${containerId}-sel-b` }, `${optionLabel} B`),
+      el("label", { for: `${containerId}-sel-b` }, "Option B"),
       selB,
     ]),
   ]);
@@ -1939,7 +1953,8 @@ function setupComparison(containerId, trialList, presets, optionLabel = "Trial")
 const hairCompareController = setupComparison("hair-compare", hairCompareTrials, [
   { label: "Clascoterone vs PP405", a: "clascoterone", b: "pp405" },
   { label: "Rescue vs Multiply (PP405 vs Tsuji)", a: "pp405", b: "tsuji-germ" },
-  { label: "Topical AR vs Oral Minoxidil", a: "clascoterone", b: "vdphl01" },
+  { label: "Clascoterone vs VDPHL01", a: "clascoterone", b: "vdphl01" },
+  { label: "Conventional Oral Minoxidil vs VDPHL01", a: "oral-minoxidil", b: "vdphl01" },
   { label: "Tsuji Germ vs iPSC Organoids", a: "tsuji-germ", b: "ipsc-organoid" },
   { label: "EPI-001 vs Follicle Germs", a: "epi-001", b: "tsuji-germ" },
   { label: "Mouse Neogenesis vs CCCA Pilot", a: "wihn", b: "ccca-wound-pilot" },
@@ -1964,7 +1979,7 @@ const toothCompareController = setupComparison("tooth-compare", toothCompareTria
     a: "tooth-autotransplantation",
     b: "bioengineered-tooth-germ",
   },
-], "Option");
+]);
 
 function scrollTopWithMotionPreference() {
   const reduceMotion =
@@ -2259,6 +2274,7 @@ function hydrateTrialEntry(record, expectedId, pipelineItems, compareItems) {
 
 const HAIR_DATA_RECORDS = [
   { id: "vdphl01", path: "./data/vdphl01.json" },
+  { id: "oral-minoxidil", path: "./data/oral-minoxidil.json" },
   { id: "clascoterone", path: "./data/clascoterone.json" },
   { id: "pp405", path: "./data/pp405.json" },
   { id: "hmi-115", path: "./data/hmi-115.json" },

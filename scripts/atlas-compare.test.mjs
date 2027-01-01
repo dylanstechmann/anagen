@@ -10,6 +10,7 @@ const js = readFileSync(join(root, "docs/atlas.js"), "utf8");
 const dataTs = readFileSync(join(root, "src/lib/data.ts"), "utf8");
 const toothDataTs = readFileSync(join(root, "src/lib/tooth-data.ts"), "utf8");
 const vdphl01 = JSON.parse(readFileSync(join(root, "docs/data/vdphl01.json"), "utf8"));
+const oralMinoxidil = JSON.parse(readFileSync(join(root, "docs/data/oral-minoxidil.json"), "utf8"));
 const clascoterone = JSON.parse(readFileSync(join(root, "docs/data/clascoterone.json"), "utf8"));
 const cccaWoundPilot = JSON.parse(
   readFileSync(join(root, "docs/data/ccca-wound-pilot.json"), "utf8"),
@@ -46,6 +47,7 @@ const ipscOrganoid = JSON.parse(
 function recordFetch(overrides = {}) {
   const payloads = {
     "vdphl01.json": vdphl01,
+    "oral-minoxidil.json": oralMinoxidil,
     "clascoterone.json": clascoterone,
     "ccca-wound-pilot.json": cccaWoundPilot,
     "pp405.json": pp405,
@@ -1199,6 +1201,21 @@ test("Pages show Clascoterone and VDPHL01 results and sources only after their s
         );
       }
     }
+  }
+  const oralPreset = Array.from(compare.querySelectorAll(".preset-btn")).find(
+    (button) => button.dataset.a === oralMinoxidil.id && button.dataset.b === vdphl01.id,
+  );
+  assert.ok(oralPreset);
+  oralPreset.dispatchEvent({ type: "click" });
+  const [oralCard, extendedReleaseCard] = doc.getElementById("hair-compare-grid").children;
+  assert.ok(oralCard.textContent.includes(oralMinoxidil.signal));
+  assert.ok(oralCard.textContent.includes(oralMinoxidil.comparison.limits));
+  assert.ok(extendedReleaseCard.textContent.includes(vdphl01.signal));
+  const oralLinks = collectNodes(oralCard)
+    .filter((node) => node.tagName === "A")
+    .map((node) => node.getAttribute("href"));
+  for (const { url } of oralMinoxidil.review.sources) {
+    assert.ok(oralLinks.includes(url), `Missing oral minoxidil trial source ${url}`);
   }
 });
 

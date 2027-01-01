@@ -1,0 +1,154 @@
+{
+  "id": "oral-minoxidil",
+  "name": "Conventional oral minoxidil",
+  "org": "Published randomized studies",
+  "phase": "U.S. off-label for hair loss · comparative trial results",
+  "year": "2020–2026",
+  "horizon": "rescue",
+  "mechanism": "Swallowed minoxidil produces systemic exposure. The head-to-head studies used topical minoxidil as an active comparator.",
+  "signal": "At 24 weeks in Penha’s study in men, the reported oral-minus-topical differences in terminal hair density were +3.1 hairs/cm² at the front and +23.4 at the crown. The confidence intervals included zero. In Ramos’s study in women, total hair density rose 12.0% with oral and 7.2% with topical minoxidil. The difference was uncertain (p = 0.09).",
+  "why": "Unwanted hair growth was reported in 22 of 45 on oral treatment versus 11 of 45 on topical in the men’s study, and in 7 of 26 versus 1 of 26 in the women’s study. Small, short studies leave longer-term and uncommon harms uncertain.",
+  "status": "results-reported",
+  "sourceStatus": "U.S. minoxidil tablets are labeled for severe hypertension that has resisted other treatments. Hair loss use is off-label. The larger women’s trial, NCT05888922, ended in the EU registry with no results posted there or on ClinicalTrials.gov.",
+  "registryIds": [
+    {
+      "study": "P22112a",
+      "id": "NCT05888922",
+      "url": "https://clinicaltrials.gov/study/NCT05888922"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "Ramos et al.",
+      "phase": "Randomized comparative study",
+      "status": "results-reported",
+      "sourceDate": "2019-08-29",
+      "outcome": "Published the 24-week oral-versus-topical comparison in women."
+    },
+    {
+      "study": "Penha et al.",
+      "phase": "Randomized comparative study",
+      "status": "results-reported",
+      "sourceDate": "2024-04-10",
+      "outcome": "Published the 24-week comparison of frontal and crown hair density in men."
+    },
+    {
+      "study": "P22112a",
+      "phase": "Phase 3",
+      "status": "completed",
+      "sourceDate": "2026-11-19",
+      "outcome": "The EU registry records the end of the trial. No outcome summary was posted at review."
+    }
+  ],
+  "outcomes": {
+    "penhaMen": {
+      "design": "Randomized, double-blind comparison of two active formulations with matching placebos",
+      "population": "Men aged 18–55 with Norwood–Hamilton grades 3V to 5V",
+      "randomized": { "oral": 45, "topical": 45 },
+      "withWeek24Data": { "oral": 33, "topical": 35 },
+      "oralRegimen": "5 mg daily",
+      "topicalRegimen": "5% solution twice daily",
+      "primaryOutcome": "Change in terminal hair density from baseline to week 24",
+      "reportedOralMinusTopicalHairsPerCm2": {
+        "frontal": { "estimate": 3.1, "ci95": [-18.2, 21.5] },
+        "vertex": { "estimate": 23.4, "ci95": [-0.3, 43.0] }
+      },
+      "safetyCounts": {
+        "oral": { "n": 45, "hypertrichosis": 22, "headache": 6, "scalpEczema": 1, "lowerLimbEdema": 1 },
+        "topical": { "n": 45, "hypertrichosis": 11, "headache": 1, "scalpEczema": 7, "lowerLimbEdema": 0 }
+      },
+      "note": "The efficacy table excludes 22 randomized participants who did not complete follow-up."
+    },
+    "ramosWomen": {
+      "design": "Randomized open-label comparison with blinded hair counting",
+      "population": "Women aged 18–65 with Sinclair grades II–IV",
+      "randomized": { "oral": 26, "topical": 26 },
+      "completedTotal": 50,
+      "oralRegimen": "1 mg daily",
+      "topicalRegimen": "5% solution once daily",
+      "primaryOutcome": "Change in total target-area hair density at week 24",
+      "totalDensityPercentChange": {
+        "oral": { "estimate": 12.0, "ci95": [8.0, 16.1] },
+        "topical": { "estimate": 7.2, "ci95": [1.5, 12.9] },
+        "betweenGroupP": 0.09
+      },
+      "safetyCounts": {
+        "oral": { "n": 26, "hypertrichosis": 7, "pretibialEdema": 1, "scalpItching": 0 },
+        "topical": { "n": 26, "hypertrichosis": 1, "pretibialEdema": 0, "scalpItching": 5 }
+      }
+    },
+    "chaudhryMixedCohort": {
+      "design": "Randomized blinded comparison in men and women using different doses by sex",
+      "analysis": "Pooled results for 90 of 100 randomized participants who completed 24 weeks",
+      "primaryOutcome": "At least mild improvement on the global photographic assessment scale at 24 weeks",
+      "photographicResponsePercent": {
+        "oral": 67.4,
+        "topical": 72.7,
+        "oralMinusTopicalPercentagePoints": -5.3,
+        "ci95PercentagePoints": [-22.0, 12.0]
+      },
+      "note": "The paper reports two active groups whereas its ClinicalTrials.gov entry lists four groups. The public record does not explain that difference."
+    },
+    "p22112aWomen": {
+      "design": "Randomized, masked comparison of oral minoxidil, topical minoxidil, and double placebo",
+      "registryEstimatedEnrollment": 520,
+      "oralRegimen": "1 mg daily",
+      "topicalRegimen": "2% solution twice daily",
+      "primaryOutcome": "Change in non-vellus target-area hair count at week 24",
+      "comparisons": { "vsTopical": "Noninferiority", "vsDoublePlacebo": "Superiority" },
+      "euRegistryStatus": "Ended on 2026-11-05",
+      "usRegistryStatus": "Active, not recruiting as posted 2026-11-02",
+      "resultsPosted": false
+    }
+  },
+  "comparison": {
+    "target": "Conventional oral minoxidil versus active topical treatment",
+    "limits": "The direct trials leave both superiority and equivalence uncertain. Their results cannot isolate a benefit of extended release. That needs a head-to-head comparison with conventional minoxidil and comparable follow-up.",
+    "timeline": "Published 24-week studies in men and women. The larger placebo- and active-controlled trial in women ended in the EU in November 2026 with no public readout at review."
+  },
+  "review": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "label": "Penha et al. · 24-week randomized trial in men, Tables 2–3",
+        "url": "https://jamanetwork.com/journals/jamadermatology/fullarticle/2817326",
+        "sourceDate": "2024-04-10"
+      },
+      {
+        "label": "Ramos et al. · 24-week randomized trial in women",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31473295/",
+        "sourceDate": "2019-08-29"
+      },
+      {
+        "label": "Ramos · study methods and results in the UNESP thesis",
+        "url": "https://repositorio.unesp.br/entities/publication/219263e3-82ca-4810-89ae-b3c08a8e723c",
+        "sourceDate": "2019-10-17"
+      },
+      {
+        "label": "Chaudhry et al. · mixed-cohort photographic response at week 24",
+        "url": "https://doi.org/10.1111/jocd.71198",
+        "sourceDate": "2026-09-21"
+      },
+      {
+        "label": "Chaudhry study registration · four planned study arms",
+        "url": "https://clinicaltrials.gov/study/NCT07273799",
+        "sourceDate": "2025-12-10"
+      },
+      {
+        "label": "U.S. minoxidil tablet label · indication and boxed warning",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0354a7f5-5917-44dc-9963-411104008cb5",
+        "sourceDate": "2026-12-17"
+      },
+      {
+        "label": "P22112a · ClinicalTrials.gov study and estimated enrollment",
+        "url": "https://clinicaltrials.gov/study/NCT05888922",
+        "sourceDate": "2026-11-02"
+      },
+      {
+        "label": "P22112a · EU trial status and end date",
+        "url": "https://euclinicaltrials.eu/ctis-public/view/2023-503383-17-01?lang=en",
+        "sourceDate": "2026-11-19"
+      }
+    ]
+  }
+}

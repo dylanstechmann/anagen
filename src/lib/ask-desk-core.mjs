@@ -6,6 +6,7 @@ import epi001Record from "../../docs/data/epi-001.json" with { type: "json" };
 import gt20029Record from "../../docs/data/gt20029.json" with { type: "json" };
 import kx826Record from "../../docs/data/kx-826.json" with { type: "json" };
 import olx72021Record from "../../docs/data/olx72021.json" with { type: "json" };
+import oralMinoxidilRecord from "../../docs/data/oral-minoxidil.json" with { type: "json" };
 import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json" with { type: "json" };
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json" with { type: "json" };
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
@@ -59,6 +60,7 @@ Hair frame:
 - ${clascoteroneRecord.name} (${clascoteroneRecord.org}, reviewed ${clascoteroneRecord.review.date}; ${formatRegistryIds(clascoteroneRecord)}): ${clascoteroneRecord.signal}
 - ${pp405Record.name} (${pp405Record.org}, reviewed ${pp405Record.review.date}; ${formatRegistryIds(pp405Record)}): ${pp405Record.signal}
 - ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal} ${vdphl01Record.why} ${vdphl01Record.sourceStatus}
+- ${oralMinoxidilRecord.name}, reviewed ${oralMinoxidilRecord.review.date}. ${oralMinoxidilRecord.signal} ${oralMinoxidilRecord.why} ${oralMinoxidilRecord.sourceStatus} ${oralMinoxidilRecord.comparison.limits}
 - ${hmi115Record.name} (${hmi115Record.org}, reviewed ${hmi115Record.review.date}; ${formatRegistryIds(hmi115Record)}): ${hmi115Record.signal} ${hmi115Record.comparison.timeline}
 - ${epi001Record.name} (${epi001Record.org}, reviewed ${epi001Record.review.date}, ${formatRegistryIds(epi001Record)}). ${epi001Record.signal} ${epi001Record.why} ${epi001Record.comparison.timeline}
 - ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}, ${formatRegistryIds(abs201Record)}). ${abs201Record.signal} ${abs201Record.why} ${abs201Record.sourceStatus}

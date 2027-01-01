@@ -6,6 +6,7 @@ import epi001Record from "../../docs/data/epi-001.json";
 import gt20029Record from "../../docs/data/gt20029.json";
 import kx826Record from "../../docs/data/kx-826.json";
 import olx72021Record from "../../docs/data/olx72021.json";
+import oralMinoxidilRecord from "../../docs/data/oral-minoxidil.json";
 import pp405Record from "../../docs/data/pp405.json";
 import rls1496Record from "../../docs/data/rls-1496.json";
 import tdm105795Record from "../../docs/data/tdm-105795.json";
@@ -206,12 +207,11 @@ export const treatments: Treatment[] = [
     name: "Low-dose oral minoxidil",
     evidence: "offlabel",
     horizon: "rescue",
-    mechanism:
-      "Systemic KATP opening. Bypasses follicular sulfotransferase. Hypertrichosis is the feature, not only a side effect — existence proof that shafts can exceed a person’s remembered baseline in non-scalp skin.",
-    can: "Improve density and caliber when topical fails. Useful in women and men under specialist care.",
-    cannot:
-      "Ignore hemodynamics. Fluid retention, tachycardia, and rare pericardial risk scale with dose — the old Loniten doses are not the hair doses.",
-    note: "Typical studied hair ranges are low milligrams. This atlas does not prescribe.",
+    mechanism: oralMinoxidilRecord.mechanism,
+    can: oralMinoxidilRecord.signal,
+    cannot: oralMinoxidilRecord.comparison.limits,
+    note: oralMinoxidilRecord.why,
+    review: oralMinoxidilRecord.review,
   },
   {
     id: "transplant",

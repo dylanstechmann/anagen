@@ -36,6 +36,7 @@ test("canonical trial records and program records have valid schemas and auditab
       "hmi-115",
       "kx-826",
       "olx72021",
+      "oral-minoxidil",
       "pdl-cell-sheets",
       "pdl-integrated-implant",
       "pp405",
