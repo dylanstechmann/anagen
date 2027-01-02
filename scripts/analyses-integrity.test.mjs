@@ -25,6 +25,8 @@ const ANALYSES = [
     dir: "gse327337",
     json: "library-qc.json",
     svg: "genes-per-barcode.svg",
+    extraJsons: ["pdl-markers.json"],
+    extraSvgs: ["pdl-markers.svg"],
   },
   {
     dir: "gse184749",
@@ -61,7 +63,13 @@ function collectSha256Fields(value, label, found = []) {
     for (const [key, nested] of Object.entries(value)) {
       const nextLabel = `${label}.${key}`;
       if (key === "sha256" || key.endsWith("_sha256")) {
-        found.push({ label: nextLabel, value: nested });
+        if (nested && typeof nested === "object" && !Array.isArray(nested)) {
+          for (const [subKey, subVal] of Object.entries(nested)) {
+            found.push({ label: `${nextLabel}.${subKey}`, value: subVal });
+          }
+        } else {
+          found.push({ label: nextLabel, value: nested });
+        }
       } else {
         collectSha256Fields(nested, nextLabel, found);
       }
@@ -91,39 +99,57 @@ function extractRelativeMarkdownLinks(markdown) {
   return links;
 }
 
-test("all five docs/analyses/* JSON artifacts parse cleanly, stay compact (< 30 KiB), have finite stats, and pin valid SHA-256 receipts", () => {
+test("all docs/analyses/* JSON artifacts parse cleanly, stay compact (< 30 KiB), have finite stats, and pin valid SHA-256 receipts", () => {
   for (const entry of ANALYSES) {
-    const jsonPath = join(root, "docs/analyses", entry.dir, entry.json);
-    assert.ok(existsSync(jsonPath), `Missing JSON artifact: ${jsonPath}`);
+    const jsonNames = [entry.json, ...(entry.extraJsons ?? [])];
+    for (const jsonName of jsonNames) {
+      const jsonPath = join(root, "docs/analyses", entry.dir, jsonName);
+      assert.ok(existsSync(jsonPath), `Missing JSON artifact: ${jsonPath}`);
 
-    const bytes = statSync(jsonPath).size;
-    assert.ok(
-      bytes > 0 && bytes < MAX_JSON_BYTES,
-      `${entry.dir}/${entry.json} must be < 30 KiB, got ${bytes} bytes`,
-    );
+      const bytes = statSync(jsonPath).size;
+      assert.ok(
+        bytes > 0 && bytes < MAX_JSON_BYTES,
+        `${entry.dir}/${jsonName} must be < 30 KiB, got ${bytes} bytes`,
+      );
 
-    const parsed = JSON.parse(readFileSync(jsonPath, "utf8"));
-    assertFiniteNumbers(parsed, `${entry.dir}/${entry.json}`);
+      const parsed = JSON.parse(readFileSync(jsonPath, "utf8"));
+      assertFiniteNumbers(parsed, `${entry.dir}/${jsonName}`);
 
-    const shaFields = collectSha256Fields(parsed, `${entry.dir}/${entry.json}`);
-    assert.ok(shaFields.length > 0, `${entry.dir}/${entry.json} must include SHA-256 receipt(s)`);
-    for (const field of shaFields) {
-      assert.equal(typeof field.value, "string", `${field.label} must be a string`);
-      assert.match(field.value, SHA256_RE, `${field.label} is not a 64-hex SHA-256 digest`);
+      const shaFields = collectSha256Fields(parsed, `${entry.dir}/${jsonName}`);
+      assert.ok(shaFields.length > 0, `${entry.dir}/${jsonName} must include SHA-256 receipt(s)`);
+      for (const field of shaFields) {
+        assert.equal(typeof field.value, "string", `${field.label} must be a string`);
+        assert.match(field.value, SHA256_RE, `${field.label} is not a 64-hex SHA-256 digest`);
+      }
     }
   }
+
+  // Verify GSE327337 pdl-markers.json archive SHA-256 matches library-qc.json exactly
+  const qcJson = JSON.parse(
+    readFileSync(join(root, "docs/analyses/gse327337/library-qc.json"), "utf8"),
+  );
+  const pdlJson = JSON.parse(
+    readFileSync(join(root, "docs/analyses/gse327337/pdl-markers.json"), "utf8"),
+  );
+  assert.equal(
+    pdlJson.archive?.sha256,
+    qcJson.archive_sha256,
+    "gse327337/pdl-markers.json archive.sha256 must match library-qc.json archive_sha256",
+  );
 });
 
 test("all expected docs/analyses/* SVG figures exist and are well-formed", () => {
   for (const entry of ANALYSES) {
-    if (!entry.svg) continue;
-    const svgPath = join(root, "docs/analyses", entry.dir, entry.svg);
-    assert.ok(existsSync(svgPath), `Missing SVG artifact: ${svgPath}`);
-    const svg = readFileSync(svgPath, "utf8");
-    assert.match(svg, /^<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
-    assert.match(svg, /<\/svg>\s*$/);
-    assert.match(svg, /<title\b[^>]*>[^<]+<\/title>/);
-    assert.doesNotMatch(svg, /\b(?:NaN|Infinity|undefined)\b/);
+    const svgNames = [entry.svg, ...(entry.extraSvgs ?? [])].filter(Boolean);
+    for (const svgName of svgNames) {
+      const svgPath = join(root, "docs/analyses", entry.dir, svgName);
+      assert.ok(existsSync(svgPath), `Missing SVG artifact: ${svgPath}`);
+      const svg = readFileSync(svgPath, "utf8");
+      assert.match(svg, /^<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+      assert.match(svg, /<\/svg>\s*$/);
+      assert.match(svg, /<title\b[^>]*>[^<]+<\/title>/);
+      assert.doesNotMatch(svg, /\b(?:NaN|Infinity|undefined)\b/);
+    }
   }
 });
 
@@ -143,9 +169,11 @@ test("all five docs/analyses/*/README.md files exist with AI-assisted and non-cl
       /\b(?:not clinical proof|descriptive|personal (?:hobby and )?learning project)\b/i,
       `${entry.dir}/README.md must include descriptive / non-clinical framing`,
     );
-    assert.ok(text.includes(entry.json), `${entry.dir}/README.md should reference ${entry.json}`);
-    if (entry.svg) {
-      assert.ok(text.includes(entry.svg), `${entry.dir}/README.md should reference ${entry.svg}`);
+    for (const jsonName of [entry.json, ...(entry.extraJsons ?? [])]) {
+      assert.ok(text.includes(jsonName), `${entry.dir}/README.md should reference ${jsonName}`);
+    }
+    for (const svgName of [entry.svg, ...(entry.extraSvgs ?? [])].filter(Boolean)) {
+      assert.ok(text.includes(svgName), `${entry.dir}/README.md should reference ${svgName}`);
     }
 
     const baseDir = dirname(readmePath);
@@ -203,6 +231,11 @@ test("README.md and docs/research-frontier-2027.md link all five analysis direct
     "data/regroth.json",
     "programs/periodontal-regeneration.json",
     "programs/conventional-dental-implant.json",
+    "data/wihn.json",
+    "data/amp-303.json",
+    "data/et-02.json",
+    "data/sdsc-cell-therapy.json",
+    "programs/orthodontic-retention.json",
   ]) {
     assert.ok(
       frontierLinks.includes(benchmarkLink),

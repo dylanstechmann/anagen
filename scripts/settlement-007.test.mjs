@@ -304,17 +304,24 @@ test("owner-review-refresh-checklist validates committed artifact, live schema i
     "NCT00734708",
     "NCT00199290",
     "NCT01015404",
+    "NCT01286649",
   ]) {
     assert.ok(nctIds.includes(requiredNct), `missing ${requiredNct}`);
   }
-  assert.equal(built.summary.trial_record_count, 22);
-  assert.equal(built.summary.program_record_count, 8);
+  assert.equal(built.registry_pre_edit_checks.length, 34);
+  assert.equal(built.summary.trial_record_count, 26);
+  assert.equal(built.summary.program_record_count, 9);
   assert.equal(built.atlas_section_audit.baldScope.entry_count, 7);
   assert.equal(built.atlas_section_audit.regenScope.entry_count, 10);
   assert.equal(built.atlas_section_audit.pipeline.entry_count, 17);
-  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 24);
+  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 25);
   assert.equal(built.atlas_section_audit.toothPipe.entry_count, 6);
-  assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 9);
+  assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 10);
+  const sdscCheck = built.registry_pre_edit_checks.find((item) => item.nct_id === "NCT01286649");
+  assert.deepEqual(sdscCheck.target_sections, [
+    "docs/data/sdsc-cell-therapy.json",
+    "docs/atlas.js#hairCompareTrials",
+  ]);
   const implantCheck = built.registry_pre_edit_checks.find((item) => item.nct_id === "NCT07302581");
   assert.deepEqual(implantCheck.target_sections, [
     "docs/data/pdl-integrated-implant.json",

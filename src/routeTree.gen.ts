@@ -12,12 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BiologyRouteImport } from './routes/biology'
 import { Route as CeilingRouteImport } from './routes/ceiling'
+import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DeskRouteImport } from './routes/desk'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as PipelineRouteImport } from './routes/pipeline'
 import { Route as StackRouteImport } from './routes/stack'
 import { Route as ToothRouteRouteImport } from './routes/tooth/route'
 import { Route as ToothIndexRouteImport } from './routes/tooth/index'
+import { Route as ToothCompareRouteImport } from './routes/tooth/compare'
 import { Route as ToothLabRouteImport } from './routes/tooth/lab'
 import { Route as ToothOrganRouteImport } from './routes/tooth/organ'
 import { Route as ToothPipelineRouteImport } from './routes/tooth/pipeline'
@@ -36,6 +38,11 @@ const BiologyRoute = BiologyRouteImport.update({
 const CeilingRoute = CeilingRouteImport.update({
   id: '/ceiling',
   path: '/ceiling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeskRoute = DeskRouteImport.update({
@@ -68,6 +75,11 @@ const ToothIndexRoute = ToothIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ToothRouteRoute,
 } as any)
+const ToothCompareRoute = ToothCompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => ToothRouteRoute,
+} as any)
 const ToothLabRoute = ToothLabRouteImport.update({
   id: '/lab',
   path: '/lab',
@@ -94,10 +106,12 @@ export interface FileRoutesByFullPath {
   '/tooth': typeof ToothRouteRouteWithChildren
   '/biology': typeof BiologyRoute
   '/ceiling': typeof CeilingRoute
+  '/compare': typeof CompareRoute
   '/desk': typeof DeskRoute
   '/lab': typeof LabRoute
   '/pipeline': typeof PipelineRoute
   '/stack': typeof StackRoute
+  '/tooth/compare': typeof ToothCompareRoute
   '/tooth/lab': typeof ToothLabRoute
   '/tooth/organ': typeof ToothOrganRoute
   '/tooth/pipeline': typeof ToothPipelineRoute
@@ -108,10 +122,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/biology': typeof BiologyRoute
   '/ceiling': typeof CeilingRoute
+  '/compare': typeof CompareRoute
   '/desk': typeof DeskRoute
   '/lab': typeof LabRoute
   '/pipeline': typeof PipelineRoute
   '/stack': typeof StackRoute
+  '/tooth/compare': typeof ToothCompareRoute
   '/tooth/lab': typeof ToothLabRoute
   '/tooth/organ': typeof ToothOrganRoute
   '/tooth/pipeline': typeof ToothPipelineRoute
@@ -124,10 +140,12 @@ export interface FileRoutesById {
   '/tooth': typeof ToothRouteRouteWithChildren
   '/biology': typeof BiologyRoute
   '/ceiling': typeof CeilingRoute
+  '/compare': typeof CompareRoute
   '/desk': typeof DeskRoute
   '/lab': typeof LabRoute
   '/pipeline': typeof PipelineRoute
   '/stack': typeof StackRoute
+  '/tooth/compare': typeof ToothCompareRoute
   '/tooth/lab': typeof ToothLabRoute
   '/tooth/organ': typeof ToothOrganRoute
   '/tooth/pipeline': typeof ToothPipelineRoute
@@ -141,10 +159,12 @@ export interface FileRouteTypes {
     | '/tooth'
     | '/biology'
     | '/ceiling'
+    | '/compare'
     | '/desk'
     | '/lab'
     | '/pipeline'
     | '/stack'
+    | '/tooth/compare'
     | '/tooth/lab'
     | '/tooth/organ'
     | '/tooth/pipeline'
@@ -155,10 +175,12 @@ export interface FileRouteTypes {
     | '/'
     | '/biology'
     | '/ceiling'
+    | '/compare'
     | '/desk'
     | '/lab'
     | '/pipeline'
     | '/stack'
+    | '/tooth/compare'
     | '/tooth/lab'
     | '/tooth/organ'
     | '/tooth/pipeline'
@@ -170,10 +192,12 @@ export interface FileRouteTypes {
     | '/tooth'
     | '/biology'
     | '/ceiling'
+    | '/compare'
     | '/desk'
     | '/lab'
     | '/pipeline'
     | '/stack'
+    | '/tooth/compare'
     | '/tooth/lab'
     | '/tooth/organ'
     | '/tooth/pipeline'
@@ -186,6 +210,7 @@ export interface RootRouteChildren {
   ToothRouteRoute: typeof ToothRouteRouteWithChildren
   BiologyRoute: typeof BiologyRoute
   CeilingRoute: typeof CeilingRoute
+  CompareRoute: typeof CompareRoute
   DeskRoute: typeof DeskRoute
   LabRoute: typeof LabRoute
   PipelineRoute: typeof PipelineRoute
@@ -213,6 +238,13 @@ declare module '@tanstack/react-router' {
       path: '/ceiling'
       fullPath: '/ceiling'
       preLoaderRoute: typeof CeilingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/desk': {
@@ -257,6 +289,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToothIndexRouteImport
       parentRoute: typeof ToothRouteRoute
     }
+    '/tooth/compare': {
+      id: '/tooth/compare'
+      path: '/compare'
+      fullPath: '/tooth/compare'
+      preLoaderRoute: typeof ToothCompareRouteImport
+      parentRoute: typeof ToothRouteRoute
+    }
     '/tooth/lab': {
       id: '/tooth/lab'
       path: '/lab'
@@ -289,6 +328,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface ToothRouteRouteChildren {
+  ToothCompareRoute: typeof ToothCompareRoute
   ToothLabRoute: typeof ToothLabRoute
   ToothOrganRoute: typeof ToothOrganRoute
   ToothPipelineRoute: typeof ToothPipelineRoute
@@ -297,6 +337,7 @@ interface ToothRouteRouteChildren {
 }
 
 const ToothRouteRouteChildren: ToothRouteRouteChildren = {
+  ToothCompareRoute: ToothCompareRoute,
   ToothLabRoute: ToothLabRoute,
   ToothOrganRoute: ToothOrganRoute,
   ToothPipelineRoute: ToothPipelineRoute,
@@ -313,6 +354,7 @@ const rootRouteChildren: RootRouteChildren = {
   ToothRouteRoute: ToothRouteRouteWithChildren,
   BiologyRoute: BiologyRoute,
   CeilingRoute: CeilingRoute,
+  CompareRoute: CompareRoute,
   DeskRoute: DeskRoute,
   LabRoute: LabRoute,
   PipelineRoute: PipelineRoute,

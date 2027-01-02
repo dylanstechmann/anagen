@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import vm from "node:vm";
+import { adviseTooth as srcAdviseTooth } from "../src/lib/tooth-advice.mjs";
 
 const root = process.cwd();
 const html = readFileSync(join(root, "docs/index.html"), "utf8");
@@ -35,6 +36,12 @@ const gt20029 = JSON.parse(readFileSync(join(root, "docs/data/gt20029.json"), "u
 const olx72021 = JSON.parse(readFileSync(join(root, "docs/data/olx72021.json"), "utf8"));
 const rls1496 = JSON.parse(readFileSync(join(root, "docs/data/rls-1496.json"), "utf8"));
 const tdm105795 = JSON.parse(readFileSync(join(root, "docs/data/tdm-105795.json"), "utf8"));
+const amp303 = JSON.parse(readFileSync(join(root, "docs/data/amp-303.json"), "utf8"));
+const et02 = JSON.parse(readFileSync(join(root, "docs/data/et-02.json"), "utf8"));
+const sdscCellTherapy = JSON.parse(
+  readFileSync(join(root, "docs/data/sdsc-cell-therapy.json"), "utf8"),
+);
+const wihn = JSON.parse(readFileSync(join(root, "docs/data/wihn.json"), "utf8"));
 const trg035 = JSON.parse(readFileSync(join(root, "docs/data/trg035.json"), "utf8"));
 const regroth = JSON.parse(readFileSync(join(root, "docs/data/regroth.json"), "utf8"));
 const cellSheets = JSON.parse(readFileSync(join(root, "docs/data/pdl-cell-sheets.json"), "utf8"));
@@ -53,6 +60,9 @@ const toothOrganoid = JSON.parse(
 );
 const autotransplant = JSON.parse(
   readFileSync(join(root, "docs/programs/tooth-autotransplantation.json"), "utf8"),
+);
+const orthodonticRetention = JSON.parse(
+  readFileSync(join(root, "docs/programs/orthodontic-retention.json"), "utf8"),
 );
 const periodontalRegen = JSON.parse(
   readFileSync(join(root, "docs/programs/periodontal-regeneration.json"), "utf8"),
@@ -86,6 +96,10 @@ function recordFetch(overrides = {}) {
     "olx72021.json": olx72021,
     "rls-1496.json": rls1496,
     "tdm-105795.json": tdm105795,
+    "amp-303.json": amp303,
+    "et-02.json": et02,
+    "sdsc-cell-therapy.json": sdscCellTherapy,
+    "wihn.json": wihn,
     "trg035.json": trg035,
     "regroth.json": regroth,
     "pdl-cell-sheets.json": cellSheets,
@@ -94,6 +108,7 @@ function recordFetch(overrides = {}) {
     "bioengineered-tooth-germ.json": toothGerm,
     "ipsc-tooth-organoid.json": toothOrganoid,
     "tooth-autotransplantation.json": autotransplant,
+    "orthodontic-retention.json": orthodonticRetention,
     "periodontal-regeneration.json": periodontalRegen,
     "conventional-dental-implant.json": conventionalImplant,
     "ipsc-organoid.json": ipscOrganoid,
@@ -430,6 +445,7 @@ function createFakeDom() {
     ["pipeline", "tooth-pipe"],
     ["compare", "tooth-compare"],
     ["organ", "tooth-org"],
+    ["lab", "tooth-lab"],
     ["trauma", "tooth-trauma"],
   ]) {
     const sec = add(tooth, "section", {
@@ -528,6 +544,7 @@ function bootAtlas({ fetchImpl, savedTheme = null, prefersLight = false, initial
     scrollCalls,
     activeTimers,
     warnings,
+    testHooks: sandbox.__anagenTestHooks,
   };
 }
 
@@ -830,8 +847,9 @@ test("docs/atlas.js hydrates every shared JSON record, handles tabs, keyboard, h
   const wihnCard = doc.getElementById("hair-compare-grid").children[0].textContent;
   assert.match(wihnCard, /WIHN/);
   assert.doesNotMatch(wihnCard, /Unverified/);
-  assert.ok(wihnCard.includes("Reviewed on 2026-12-28"));
-  assert.match(wihnCard, /Ito 2007, Nature \(PubMed\)/);
+  assert.ok(wihnCard.includes(`Reviewed on ${wihn.review.date}`));
+  assert.match(wihnCard, /PMID 17507982/);
+  assert.match(wihnCard, /ccca-wound-pilot\.json/);
 
   selA.value = "abs-201";
   selA.dispatchEvent({ type: "change" });
@@ -1182,9 +1200,27 @@ test("KX-826 record keeps the failed first Phase 3 beside the positive one and d
 
 test("GT20029, OLX72021 and TDM-105795 records state what their trials did not show", () => {
   assert.equal(gt20029.outcomes.phase2.n, 180);
+  assert.equal(gt20029.outcomes.phase2.sitesInChina, 12);
   assert.equal(Object.keys(gt20029.outcomes.phase2.pVersusMatchingPlacebo).length, 2);
-  assert.match(gt20029.signal, /Two of the four active regimens/);
-  assert.match(gt20029.comparison.limits, /1\.0% once daily, was not one of the two/);
+  assert.match(gt20029.signal, /Two of the four active schedules beat their matching placebo/);
+  assert.match(
+    gt20029.comparison.limits,
+    /The strongest schedule \(1\.0% once daily\) did not beat matching placebo/,
+  );
+  const gtHkex = gt20029.outcomes.phase2.sponsorHkexDisclosedTopline;
+  assert.equal(gtHkex.strength0_5OnceDaily.changeFromBaselineHairsPerCm2, 16.8);
+  assert.equal(gtHkex.strength0_5OnceDaily.differenceVsMatchingPlaceboHairsPerCm2, 6.69);
+  assert.equal(gtHkex.strength1_0TwiceWeekly.changeFromBaselineHairsPerCm2, 11.94);
+  assert.equal(gtHkex.strength1_0TwiceWeekly.differenceVsMatchingPlaceboHairsPerCm2, 7.36);
+  assert.equal(gtHkex.recommendedPhase3Dose, "1.0% twice weekly");
+  assert.equal(gtHkex.sexualAdverseEventsObserved, 0);
+  assert.ok(
+    gt20029.review.sources.some(
+      (s) =>
+        s.url === "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0421/2024042100021.pdf" &&
+        s.sourceDate === "2024-04-21",
+    ),
+  );
 
   assert.equal(olx72021.status, "recruiting");
   assert.match(olx72021.signal, /^No human hair-count result has been reported\./);
@@ -1311,6 +1347,10 @@ test("React and Pages share canonical hair records without retracted OrganTech m
   assert.ok(dataTs.includes('import gt20029Record from "../../docs/data/gt20029.json"'));
   assert.ok(dataTs.includes('import olx72021Record from "../../docs/data/olx72021.json"'));
   assert.ok(dataTs.includes('import tdm105795Record from "../../docs/data/tdm-105795.json"'));
+  assert.ok(dataTs.includes('import amp303Record from "../../docs/data/amp-303.json"'));
+  assert.ok(dataTs.includes('import et02Record from "../../docs/data/et-02.json"'));
+  assert.ok(dataTs.includes('import sdscCellTherapyRecord from "../../docs/data/sdsc-cell-therapy.json"'));
+  assert.ok(dataTs.includes('import wihnRecord from "../../docs/data/wihn.json"'));
   assert.ok(dataTs.includes('import organtechRecord from "../../docs/programs/organtech.json"'));
   assert.equal(dataTs.includes("First-in-human aimed"), false);
   assert.equal(dataTs.includes("First-in-human targeted"), false);
@@ -1327,7 +1367,12 @@ test("React and Pages share canonical hair records without retracted OrganTech m
   assert.ok(js.includes("./data/gt20029.json"));
   assert.ok(js.includes("./data/olx72021.json"));
   assert.ok(js.includes("./data/tdm-105795.json"));
+  assert.ok(js.includes("./data/amp-303.json"));
+  assert.ok(js.includes("./data/et-02.json"));
+  assert.ok(js.includes("./data/sdsc-cell-therapy.json"));
+  assert.ok(js.includes("./data/wihn.json"));
   assert.ok(js.includes("./programs/organtech.json"));
+  assert.ok(js.includes("./programs/orthodontic-retention.json"));
   assert.match(html, /Reviewed rows list their own dates and primary sources\./);
   assert.doesNotMatch(html, /(?:Clascoterone|VDPHL01) reviewed \d{4}-\d{2}-\d{2}/);
 
@@ -1359,19 +1404,39 @@ test("React and Pages pipeline rows list the same programs with matching review 
     "RLS-1496",
     "AMP-303",
     "ET-02",
-    "Wound-induced neogenesis",
+    "Wound-induced hair follicle neogenesis (WIHN)",
     "iPSC follicle organoids",
   ]) {
     assert.ok(hairPipeText.includes(name), `Pages hair pipeline missing ${name}`);
   }
-  for (const record of ["abs201", "epi001", "cccaWoundPilot", "kx826", "gt20029", "olx72021", "tdm105795"]) {
+  for (const record of [
+    "abs201",
+    "epi001",
+    "cccaWoundPilot",
+    "kx826",
+    "gt20029",
+    "olx72021",
+    "tdm105795",
+    "amp303",
+    "et02",
+    "wihn",
+  ]) {
     assert.ok(
       dataTs.includes(`toPipelineItem(${record}Record, "trial")`),
       `React pipeline missing ${record} record`,
     );
   }
-  for (const id of ["amp303", "et02", "wihn"]) {
-    assert.ok(dataTs.includes(`id: "${id}"`), `React pipeline missing id ${id}`);
+  assert.ok(
+    dataTs.includes('toPipelineItem(\n  sdscCellTherapyRecord,\n  "trial",\n)') ||
+      dataTs.includes('toPipelineItem(sdscCellTherapyRecord, "trial")'),
+    "React data must wire sdscCellTherapyRecord",
+  );
+  for (const legacyId of ["amp303", "et02"]) {
+    assert.equal(
+      dataTs.includes(`id: "${legacyId}"`),
+      false,
+      `React pipeline must not retain legacy inline id ${legacyId}`,
+    );
   }
   assert.equal(/\bid:\s*"ipsc",/.test(dataTs), false, "React pipeline must use ipsc-organoid");
   assert.ok(
@@ -1406,18 +1471,14 @@ test("React and Pages pipeline rows list the same programs with matching review 
     }
   }
 
-  const sharedHairUrls = [
-    "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",
-    "https://finance.yahoo.com/news/amplifica-present-positive-clinical-outcomes-130000545.html",
-    "https://www.eirionthera.com/single-post/eirion-therapeutics-announces-potential-breakthrough-treatment-for-hair-loss-based-on-first-in-man-c",
-    "https://www.biospace.com/press-releases/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcn-hair-meeting",
-    "https://pubmed.ncbi.nlm.nih.gov/23727932/",
-    "https://pubmed.ncbi.nlm.nih.gov/26253200/",
-    "https://pubmed.ncbi.nlm.nih.gov/31243280/",
-  ];
-  for (const url of sharedHairUrls) {
-    assert.ok(js.includes(url), `Pages atlas missing ${url}`);
-    assert.ok(dataTs.includes(url), `React hair data missing ${url}`);
+  // Hydrated hair-pipe renders every canonical primary source URL for AMP-303, ET-02, and WIHN
+  const hairPipeLinks = collectNodes(hairPipe)
+    .filter((node) => node.tagName === "A")
+    .map((node) => node.getAttribute("href"));
+  for (const record of [amp303, et02, wihn]) {
+    for (const { url } of record.review.sources) {
+      assert.ok(hairPipeLinks.includes(url), `Pages hair pipeline missing ${record.id} source ${url}`);
+    }
   }
 
   const toothPipe = doc.getElementById("tooth-pipe");
@@ -1623,8 +1684,8 @@ test("Wave 1/2 benchmark records hydrate Hair/Tooth Stack and Compare with full 
 
   assert.equal(doc.getElementById("hair-compare-notice").children.length, 0);
   assert.equal(doc.getElementById("tooth-compare-notice").children.length, 0);
-  assert.equal(doc.getElementById("hair-compare-sel-a").children.length, 24);
-  assert.equal(doc.getElementById("tooth-compare-sel-a").children.length, 9);
+  assert.equal(doc.getElementById("hair-compare-sel-a").children.length, 25);
+  assert.equal(doc.getElementById("tooth-compare-sel-a").children.length, 10);
 
   // Enriched Wave 1 trial fields (VDPHL01 Study 304 safety, oral-minoxidil NCT07273799, clascoterone Phase 2 women)
   const study304Safety = vdphl01.outcomes.study304PartA.safety;
@@ -1676,13 +1737,18 @@ test("Wave 1/2 benchmark records hydrate Hair/Tooth Stack and Compare with full 
     }
   }
 
-  // Tooth Stack hydrates all 4 JSON-backed cards with primary sources
+  // Tooth Stack hydrates all 5 JSON-backed cards with primary sources
+  assert.ok(
+    toothDataTs.includes('docs/programs/orthodontic-retention.json"'),
+    "src/lib/tooth-data.ts missing orthodontic-retention.json",
+  );
   const toothStack = doc.getElementById("tooth-stack");
   for (const [heading, record] of [
     ["Periodontal regeneration", periodontalRegen],
     ["PDL cell sheets", cellSheets],
     ["Autotransplantation", autotransplant],
     ["Osseointegrated implant", conventionalImplant],
+    ["Orthodontics / orthognathic", orthodonticRetention],
   ]) {
     const card = Array.from(toothStack.children).find((el) =>
       collectNodes(el).some((n) => n.tagName === "H2" && n.textContent === heading),
@@ -1775,6 +1841,7 @@ test("Compare Swap A/B, same-item guard, order-insensitive presets, hash deep-li
     ["dutasteride", "oral-finasteride"],
     ["clascoterone", "kx-826"],
     ["hmi-115", "abs-201"],
+    ["epi-001", "sdsc-cell-therapy"],
   ]) {
     const btn = hairPresets.find((p) => p.dataset.a === a && p.dataset.b === b);
     assert.ok(btn, `Missing Hair Quick Pair ${a} vs ${b}`);
@@ -1805,7 +1872,7 @@ test("Compare Swap A/B, same-item guard, order-insensitive presets, hash deep-li
   );
   assert.match(
     deepBoot.doc.getElementById("regen-review-copy").textContent,
-    /Cards reviewed 2026-12-28–2026-12-31/,
+    /Cards reviewed 2026-12-28–2027-01-02/,
   );
 
   const hubGuides = deepBoot.doc.getElementById("evidence-hub-guides");
@@ -1820,6 +1887,8 @@ test("Compare Swap A/B, same-item guard, order-insensitive presets, hash deep-li
     "./analyses/scalp-marker-check/README.md",
     "./analyses/gse129611/README.md",
     "./analyses/gse327337/README.md",
+    "./analyses/gse327337/pdl-markers.svg",
+    "./analyses/gse327337/pdl-markers.json",
     "./analyses/gse184749/README.md",
   ]) {
     assert.ok(
@@ -1831,4 +1900,227 @@ test("Compare Swap A/B, same-item guard, order-insensitive presets, hash deep-li
   }
   assert.ok(html.includes('id="evidence-hub"'));
   assert.match(html, /agent-run.*not clinical proof/i);
+});
+
+test("Wave settlement-008c records (WIHN, AMP-303, ET-02, S-DSC, orthodontic retention) enforce evidence boundaries across Pipeline and Compare", async () => {
+  // Structured evidence-boundary invariants
+  assert.equal(wihn.registryIds.length, 0);
+  assert.equal(wihn.outcomes.follicaMaleOptimization2019.histologicalNeogenesisConfirmed, false);
+  assert.equal(wihn.outcomes.burnsSennaFemalePilot2020.histologicalNeogenesisConfirmed, false);
+  assert.match(wihn.outcomes.clinicalStatusAndScopeBoundary.pureTech2025Form20FClassification, /Inactive/i);
+  assert.match(wihn.outcomes.clinicalStatusAndScopeBoundary.scarringAlopeciaDistinction, /ccca-wound-pilot\.json/);
+  assert.ok(wihn.review.sources.some((s) => s.url === "https://pubmed.ncbi.nlm.nih.gov/17507982/"));
+
+  assert.equal(amp303.registryIds.length, 0);
+  assert.equal(amp303.outcomes.firstInHumanFeasibility.enrollmentDisclosed, false);
+  assert.equal(amp303.outcomes.firstInHumanFeasibility.absoluteHairCountsDisclosed, false);
+  assert.match(amp303.outcomes.firstInHumanFeasibility.disclosedFormulationClass, /Polysaccharide/);
+  assert.equal(amp303.outcomes.corporateAndPipelineStatus.seriesBAmountUsdMillions, 26);
+  assert.ok(amp303.review.sources.some((s) => s.url === "https://pubmed.ncbi.nlm.nih.gov/37344645/"));
+
+  assert.equal(et02.registryIds.length, 0);
+  assert.equal(et02.outcomes.firstInHumanStudy.participantsTotal, 24);
+  assert.equal(et02.outcomes.firstInHumanStudy.treatmentDurationWeeks, 4);
+  assert.equal(et02.outcomes.firstInHumanStudy.finalAssessmentWeek, 5);
+  assert.equal(et02.outcomes.firstInHumanStudy.absoluteCountsAndPValuesDisclosed, false);
+  assert.match(et02.outcomes.firstInHumanStudy.analysisNote, /combined both arms as the placebo comparator/);
+
+  assert.deepEqual(
+    sdscCellTherapy.registryIds.map((r) => r.id),
+    ["NCT01286649"],
+  );
+  assert.equal(sdscCellTherapy.outcomes.tsuboi2020DoseFinding.injectedParticipants.total, 65);
+  assert.equal(sdscCellTherapy.outcomes.harada2023And2026SingleArm.participants, 36);
+  assert.equal(sdscCellTherapy.outcomes.japanRegulatoryProvision2024.pmdaDrugMarketingApproval, false);
+  assert.match(sdscCellTherapy.why, /Act on the Safety of Regenerative Medicine/);
+  assert.ok(
+    sdscCellTherapy.review.sources.some(
+      (s) => s.url === "https://www.toho-u.ac.jp/press/2024_index/20240628-1381.html",
+    ),
+  );
+
+  assert.match(orthodonticRetention.signal, /47 RCTs, 4,377 participants/);
+  assert.match(orthodonticRetention.comparison.limits, /low to very low certainty/);
+  for (const url of [
+    "https://pubmed.ncbi.nlm.nih.gov/32950336/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10202160/",
+    "https://pubmed.ncbi.nlm.nih.gov/38226739/",
+    "https://doi.org/10.1111/ocr.12753",
+    "https://www.nhs.uk/tests-and-treatments/braces/",
+  ]) {
+    assert.ok(
+      orthodonticRetention.review.sources.some((s) => s.url === url),
+      `orthodontic-retention missing source ${url}`,
+    );
+  }
+
+  // Full hydration in static Pages Compare + Quick Pairs
+  const { doc } = bootAtlas({ fetchImpl: recordFetch() });
+  await flushMicrotasks();
+
+  const hairSelA = doc.getElementById("hair-compare-sel-a");
+  for (const record of [wihn, amp303, et02, sdscCellTherapy]) {
+    hairSelA.value = record.id;
+    hairSelA.dispatchEvent({ type: "change" });
+    const card = doc.getElementById("hair-compare-grid").children[0];
+    assert.ok(card.textContent.includes(record.comparison.evidence), `${record.id} missing evidence`);
+    assert.ok(card.textContent.includes(record.comparison.limits), `${record.id} missing limits`);
+    assert.ok(card.textContent.includes(`Reviewed on ${record.review.date}`));
+    const links = collectNodes(card)
+      .filter((n) => n.tagName === "A")
+      .map((n) => n.getAttribute("href"));
+    for (const { url } of [...record.review.sources, ...record.registryIds]) {
+      assert.ok(links.includes(url), `${record.id} Compare card missing link ${url}`);
+    }
+  }
+
+  const toothPresets = Array.from(
+    doc.getElementById("tooth-compare").querySelectorAll(".preset-btn"),
+  );
+  const orthoPreset = toothPresets.find(
+    (b) => b.dataset.a === "pdl-integrated-implant" && b.dataset.b === "orthodontic-retention",
+  );
+  assert.ok(orthoPreset, "Missing Ligament-integrated Implant vs Orthodontic Retention preset");
+  orthoPreset.dispatchEvent({ type: "click" });
+  const orthoCard = doc.getElementById("tooth-compare-grid").children[1];
+  assert.ok(orthoCard.textContent.includes(orthodonticRetention.comparison.evidence));
+  assert.ok(orthoCard.textContent.includes(orthodonticRetention.comparison.limits));
+  const orthoLinks = collectNodes(orthoCard)
+    .filter((n) => n.tagName === "A")
+    .map((n) => n.getAttribute("href"));
+  for (const { url } of orthodonticRetention.review.sources) {
+    assert.ok(orthoLinks.includes(url), `Orthodontic Compare card missing link ${url}`);
+  }
+});
+
+test("Hair Myths parity (7 myths incl. follicleEditMyths) and grouped Hair Biology headings match React atlas", async () => {
+  const { doc } = bootAtlas({ fetchImpl: recordFetch() });
+  await flushMicrotasks();
+
+  const mythsEl = doc.getElementById("hair-myths");
+  assert.equal(mythsEl.children.length, 7, "Hair Myths must include 5 core + 2 follicleEditMyths");
+  const mythHeadings = collectNodes(mythsEl)
+    .filter((n) => n.tagName === "H2")
+    .map((n) => n.textContent);
+  assert.ok(mythHeadings.includes("Edit the follicle DNA and balding stops."));
+  assert.ok(mythHeadings.includes("Edit a color gene and the hair changes."));
+  assert.equal(mythsEl.textContent.includes("gRNA"), false);
+  assert.equal(mythsEl.textContent.includes("Cas9"), false);
+
+  const bioEl = doc.getElementById("hair-bio");
+  const groupHeads = bioEl.querySelectorAll(".bio-group-head");
+  assert.equal(groupHeads.length, 5);
+  assert.ok(groupHeads.every((h) => h.tagName === "H2"));
+  assert.deepEqual(
+    groupHeads.map((h) => h.textContent),
+    [
+      "Follicle anatomy",
+      "The cycle is the product",
+      "Mechanisms & limits",
+      "Key pathways & genes",
+      "Follicle DNA edits (theoretical limits)",
+    ],
+  );
+  const bioCardHeadings = collectNodes(bioEl)
+    .filter((n) => n.tagName === "H3")
+    .map((n) => n.textContent);
+  assert.ok(bioCardHeadings.includes("Miniaturization"));
+  assert.ok(bioCardHeadings.includes("The embryonic cap"));
+  assert.ok(bioCardHeadings.includes("Stop pattern balding"));
+  assert.ok(bioCardHeadings.includes("Change hair color"));
+});
+
+test("Static Tooth Lab (#tooth/lab) renders presets/controls, updates live readout, and matches src/lib/tooth-advice.mjs across all 243 (3^5) tissue states", async () => {
+  assert.ok(html.includes('id="tooth-panel-lab"'), "docs/index.html missing #tooth-panel-lab");
+  assert.ok(html.includes('id="tooth-lab"'), "docs/index.html missing #tooth-lab");
+
+  const boot = bootAtlas({
+    fetchImpl: recordFetch(),
+    initialHash: "#tooth/lab",
+  });
+  await flushMicrotasks();
+
+  const { doc, testHooks } = boot;
+  assert.ok(testHooks && typeof testHooks.adviseTooth === "function", "missing __anagenTestHooks");
+  assert.equal(doc.getElementById("tooth").classList.contains("hidden"), false);
+  assert.equal(doc.getElementById("tooth-panel-lab").classList.contains("hidden"), false);
+  assert.equal(doc.getElementById("tooth-tab-lab").getAttribute("aria-selected"), "true");
+  assert.equal(doc.getElementById("tooth-tabs").querySelectorAll('[role="tab"]').length, 8);
+
+  const labEl = doc.getElementById("tooth-lab");
+  const presetBtns = labEl.querySelectorAll(".preset-btn");
+  const fieldsets = labEl.querySelectorAll("fieldset");
+  const optionBtns = labEl.querySelectorAll(".tooth-opt-btn");
+  assert.equal(presetBtns.length, 6);
+  assert.equal(fieldsets.length, 5);
+  assert.equal(optionBtns.length, 15);
+  assert.equal(presetBtns[0].getAttribute("aria-pressed"), "true");
+
+  // Every scenario preset updates the live DOM readout identically to src/lib/tooth-advice.mjs
+  for (let i = 0; i < testHooks.toothLabPresets.length; i += 1) {
+    const preset = testHooks.toothLabPresets[i];
+    presetBtns[i].dispatchEvent({ type: "click" });
+    assert.equal(presetBtns[i].getAttribute("aria-pressed"), "true");
+    const expected = srcAdviseTooth(preset.state);
+    assert.equal(doc.getElementById("tooth-lab-title").textContent, expected.title);
+    assert.equal(doc.getElementById("tooth-lab-body").textContent, expected.body);
+    assert.equal(doc.getElementById("tooth-lab-path").textContent, expected.path);
+    assert.equal(doc.getElementById("tooth-lab-germ").textContent, expected.germ);
+    assert.equal(doc.getElementById("tooth-lab-original").textContent, expected.original);
+  }
+
+  // Individual tissue button clicks update state and flag contradictory empty-socket inputs live
+  const clickOption = (tissue, option) => {
+    const btn = optionBtns.find((b) => b.dataset.tissue === tissue && b.dataset.option === option);
+    assert.ok(btn, `missing tooth lab option button ${tissue}=${option}`);
+    btn.dispatchEvent({ type: "click" });
+    assert.equal(btn.getAttribute("aria-pressed"), "true");
+  };
+  clickOption("enamel", "ok");
+  clickOption("pulp", "na");
+  clickOption("pdl", "ok");
+  clickOption("bone", "ok");
+  clickOption("gingiva", "recede");
+  const customExpected = srcAdviseTooth({
+    enamel: "ok",
+    pulp: "na",
+    pdl: "ok",
+    bone: "ok",
+    gingiva: "recede",
+  });
+  assert.equal(doc.getElementById("tooth-lab-title").textContent, customExpected.title);
+  assert.equal(doc.getElementById("tooth-lab-body").textContent, customExpected.body);
+  assert.match(doc.getElementById("tooth-lab-body").textContent, /Contradictory inputs flagged/);
+  assert.match(doc.getElementById("tooth-lab-body").textContent, /Receded gingiva/);
+  assert.equal(doc.getElementById("tooth-lab-path").textContent, customExpected.path);
+
+  // Exhaustive 243-state (3^5) parity check between docs/atlas.js and src/lib/tooth-advice.mjs
+  const opts = testHooks.toothTissueOptions;
+  let checked = 0;
+  for (const enamel of opts.enamel) {
+    for (const pulp of opts.pulp) {
+      for (const pdl of opts.pdl) {
+        for (const bone of opts.bone) {
+          for (const gingiva of opts.gingiva) {
+            const state = {
+              enamel: enamel.id,
+              pulp: pulp.id,
+              pdl: pdl.id,
+              bone: bone.id,
+              gingiva: gingiva.id,
+            };
+            const docsResult = { ...testHooks.adviseTooth(state) };
+            const srcResult = srcAdviseTooth(state);
+            assert.deepEqual(
+              docsResult,
+              srcResult,
+              `Tooth Lab parity mismatch for ${JSON.stringify(state)}`,
+            );
+            checked += 1;
+          }
+        }
+      }
+    }
+  }
+  assert.equal(checked, 243);
 });

@@ -1,10 +1,12 @@
-import clascoteroneRecord from "../../docs/data/clascoterone.json" with { type: "json" };
-import cccaWoundPilotRecord from "../../docs/data/ccca-wound-pilot.json" with { type: "json" };
-import dutasterideRecord from "../../docs/data/dutasteride.json" with { type: "json" };
-import hmi115Record from "../../docs/data/hmi-115.json" with { type: "json" };
 import abs201Record from "../../docs/data/abs-201.json" with { type: "json" };
+import amp303Record from "../../docs/data/amp-303.json" with { type: "json" };
+import cccaWoundPilotRecord from "../../docs/data/ccca-wound-pilot.json" with { type: "json" };
+import clascoteroneRecord from "../../docs/data/clascoterone.json" with { type: "json" };
+import dutasterideRecord from "../../docs/data/dutasteride.json" with { type: "json" };
 import epi001Record from "../../docs/data/epi-001.json" with { type: "json" };
+import et02Record from "../../docs/data/et-02.json" with { type: "json" };
 import gt20029Record from "../../docs/data/gt20029.json" with { type: "json" };
+import hmi115Record from "../../docs/data/hmi-115.json" with { type: "json" };
 import kx826Record from "../../docs/data/kx-826.json" with { type: "json" };
 import microneedlingRecord from "../../docs/data/microneedling.json" with { type: "json" };
 import olx72021Record from "../../docs/data/olx72021.json" with { type: "json" };
@@ -15,17 +17,20 @@ import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json" 
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
 import regrothRecord from "../../docs/data/regroth.json" with { type: "json" };
 import rls1496Record from "../../docs/data/rls-1496.json" with { type: "json" };
+import sdscCellTherapyRecord from "../../docs/data/sdsc-cell-therapy.json" with { type: "json" };
 import tdm105795Record from "../../docs/data/tdm-105795.json" with { type: "json" };
 import topicalFinasterideRecord from "../../docs/data/topical-finasteride.json" with { type: "json" };
 import topicalMinoxidilRecord from "../../docs/data/topical-minoxidil.json" with { type: "json" };
 import trg035Record from "../../docs/data/trg035.json" with { type: "json" };
 import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
+import wihnRecord from "../../docs/data/wihn.json" with { type: "json" };
 import hairTransplantRecord from "../../docs/programs/hair-transplant.json" with { type: "json" };
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json" with { type: "json" };
 import organtechRecord from "../../docs/programs/organtech.json" with { type: "json" };
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json" with { type: "json" };
 import conventionalImplantRecord from "../../docs/programs/conventional-dental-implant.json" with { type: "json" };
 import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json" with { type: "json" };
+import orthodonticRetentionRecord from "../../docs/programs/orthodontic-retention.json" with { type: "json" };
 import periodontalRegenRecord from "../../docs/programs/periodontal-regeneration.json" with { type: "json" };
 import autotransplantRecord from "../../docs/programs/tooth-autotransplantation.json" with { type: "json" };
 
@@ -78,6 +83,10 @@ const HAIR_LATEST_DATE = [
   olx72021Record,
   tdm105795Record,
   rls1496Record,
+  amp303Record,
+  et02Record,
+  sdscCellTherapyRecord,
+  wihnRecord,
   cccaWoundPilotRecord,
   organtechRecord,
   ipscOrganoidRecord,
@@ -94,6 +103,7 @@ const TOOTH_LATEST_DATE = [
   toothGermRecord,
   toothOrganoidRecord,
   autotransplantRecord,
+  orthodonticRetentionRecord,
   periodontalRegenRecord,
   conventionalImplantRecord,
 ]
@@ -125,10 +135,13 @@ Hair frame:
 - ${olx72021Record.name} (${olx72021Record.org}, reviewed ${olx72021Record.review.date}; ${formatRegistryIds(olx72021Record)}): ${olx72021Record.signal} ${olx72021Record.comparison.timeline}
 - ${tdm105795Record.name} (${tdm105795Record.org}, reviewed ${tdm105795Record.review.date}; ${formatRegistryIds(tdm105795Record)}): ${tdm105795Record.signal} ${tdm105795Record.comparison.timeline}
 - ${rls1496Record.name} (${rls1496Record.org}, reviewed ${rls1496Record.review.date}, ${formatRegistryIds(rls1496Record)}). ${rls1496Record.signal} ${rls1496Record.why} ${rls1496Record.sourceStatus}
+- ${amp303Record.name} (${amp303Record.org}, reviewed ${amp303Record.review.date}): ${amp303Record.comparison.evidence} ${amp303Record.comparison.limits}
+- ${et02Record.name} (${et02Record.org}, reviewed ${et02Record.review.date}): ${et02Record.comparison.evidence} ${et02Record.comparison.limits}
+- ${wihnRecord.name} (reviewed ${wihnRecord.review.date}): ${wihnRecord.comparison.evidence} ${wihnRecord.comparison.limits}
 - ${organtechRecord.org} ${organtechRecord.name.toLowerCase()} (reviewed ${organtechRecord.review.date}): ${organtechRecord.signal}
 - ${ipscOrganoidRecord.name}, reviewed ${ipscOrganoidRecord.review.date}. ${ipscOrganoidRecord.signal} ${ipscOrganoidRecord.why} ${ipscOrganoidRecord.comparison.limits}
 - ${cccaWoundPilotRecord.name} (${cccaWoundPilotRecord.org}, reviewed ${cccaWoundPilotRecord.review.date}, ${formatRegistryIds(cccaWoundPilotRecord)}). ${cccaWoundPilotRecord.signal} ${cccaWoundPilotRecord.why} ${cccaWoundPilotRecord.sourceStatus}
-- Follicle-cell injections: the strongest human data are for Japanese S-DSC cells. A placebo-controlled trial in 65 people found a temporary gain at the lowest dose. A 36-person trial with no comparison group improved photo ratings in 30.0%, short of the 50% it planned for. No report shows new follicles forming.
+- ${sdscCellTherapyRecord.name} (reviewed ${sdscCellTherapyRecord.review.date}; ${formatRegistryIds(sdscCellTherapyRecord)}): Follicle-cell injections have the largest human dataset for Japanese S-DSC cells. A 36-person uncontrolled study improved photo ratings in 30.0%, short of the 50% it planned for, and no report shows new follicles forming. ${sdscCellTherapyRecord.comparison.evidence} ${sdscCellTherapyRecord.comparison.limits}
 - JAK inhibitors treat alopecia areata, not AGA. Baricitinib, ritlecitinib and deuruxolitinib are FDA-approved for severe disease. Upadacitinib is approved for it in the EU (July 2026), but its November 2026 US label does not list it.
 - ${hairTransplantRecord.name}, reviewed ${hairTransplantRecord.review.date}: Transplants move follicles and do not add any. ${hairTransplantRecord.signal} ${hairTransplantRecord.comparison.limits}
 
@@ -146,12 +159,13 @@ Tooth frame:
 - Alignment is jaws plus orthodontics, not a property a germ reprints from a childhood photo. Primary teeth are not the permanent set.
 - ${cellSheetRecord.name}, reviewed ${cellSheetRecord.review.date}. ${cellSheetRecord.signal} ${cellSheetRecord.why} ${cellSheetRecord.sourceStatus}
 - ${autotransplantRecord.name}, reviewed ${autotransplantRecord.review.date}. ${autotransplantRecord.signal} ${autotransplantRecord.why} ${autotransplantRecord.comparison.limits}
+- ${orthodonticRetentionRecord.name}, reviewed ${orthodonticRetentionRecord.review.date}. ${orthodonticRetentionRecord.comparison.evidence} ${orthodonticRetentionRecord.why} ${orthodonticRetentionRecord.comparison.limits}
 
 Public dataset reanalyses (agent-run public-dataset reanalysis; not clinical proof):
 - GSE212301 (docs/analyses/gse212301/README.md): 10 donor-matched AGA vertex vs occipital bulk RNA-seq pairs; LDHA higher in vertex in 10/10 pairs while MPC2 split 5/10 with leave-one-out range crossing zero.
 - Scalp marker cross-cohort check (docs/analyses/scalp-marker-check/README.md): across GSE78722, GSE101451, GSE36169, and GSE90594, LDHA rises in whole-scalp AGA biopsies but not in plucked roots or microdissected bulb/bulge.
 - GSE129611 adult human scalp scRNA-seq compartment check (docs/analyses/gse129611/README.md): across 5,555 QC cells (Takahashi 2020), LDHA is higher in interfollicular epidermis and non-follicular cells than in bulge/matrix, offering a compositional explanation for bulk biopsy LDHA shifts; SRD5A2 is absent from the deposited matrices.
-- GSE327337 human PDL orthodontic scRNA-seq QC (docs/analyses/gse327337/README.md): archive hash and per-library summary across 77,638 deposited barcodes (1 library per condition).
+- GSE327337 human PDL orthodontic scRNA-seq QC and mechanobiology reanalysis (docs/analyses/gse327337/README.md, library-qc.json, pdl-markers.json): archive hash and QC across 77,638 deposited barcodes (62,409 QC cells with >=200 genes and <=20% mitochondrial reads across 8 canonical compartments; 43,167 cells with >=1,000 UMIs depth-sensitivity check). PDL fibroblasts (8,462 cells) express POSTN, COL1A1, COL3A1, and CTSK, while myeloid and PDL fibroblast PTGS2 peaks in the Pressure day 3 library; because each condition has n = 1 library with no donor IDs and Tension day 7 has the lowest depth (median 778 genes / 1,166 UMIs post-QC), condition shifts are confounded with batch, composition, and depth and are descriptive only.
 - GSE184749 human tooth development and iPSC ameloblast differentiation reanalysis (docs/analyses/gse184749/README.md): across 8,232 fetal epithelial and 17,510 mesenchymal cells plus Day 0 vs Day 16 iPSC bulk counts, early odontogenic transcripts (AMBN, MSX1, SOSTDC1) rise at Day 16 while secretory enamel genes prominent in fetal ameloblasts (AMELX, ENAM, MMP20) remain near zero.
 
 Rules:

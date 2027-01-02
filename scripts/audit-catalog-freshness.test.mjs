@@ -108,19 +108,36 @@ test("committed catalog-freshness-audit.json preserves historical artifact pin a
   assert.equal(liveAudit.atlas_opened_scopes.baldScope.unique_url_count, 28);
   assert.equal(liveAudit.atlas_opened_scopes.regenScope.card_count, 10);
   assert.equal(liveAudit.atlas_opened_scopes.regenScope.unique_url_count, 45);
-  assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_json_backed_rows, 14);
+  assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_json_backed_rows, 17);
   assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_rows, 17);
-  assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_static_linked_rows, 3);
+  assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_static_linked_rows, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_unlinked_rows, 0);
+  assert.equal(liveAudit.atlas_pipeline_summary.hair_compare_rows, 25);
+  assert.equal(liveAudit.atlas_pipeline_summary.hair_compare_json_backed_rows, 25);
   assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_rows, 6);
   assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_json_backed_rows, 6);
   assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_static_linked_rows, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_unlinked_rows, 0);
+  assert.equal(liveAudit.atlas_pipeline_summary.tooth_compare_rows, 10);
+  assert.equal(liveAudit.atlas_pipeline_summary.tooth_compare_json_backed_rows, 10);
   assert.equal(liveAudit.atlas_pipeline_summary.invalid_url_count, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.unresolved_data_key_count, 0);
-  assert.equal(liveAudit.trial_records_freshness.record_count, 22);
+  assert.equal(liveAudit.trial_records_freshness.record_count, 26);
   assert.equal(liveAudit.trial_records_freshness.unverified_count, 0);
-  assert.equal(liveAudit.program_records_freshness.record_count, 8);
+  for (const trialFile of [
+    "docs/data/amp-303.json",
+    "docs/data/et-02.json",
+    "docs/data/sdsc-cell-therapy.json",
+    "docs/data/wihn.json",
+  ]) {
+    const rec = liveAudit.trial_records_freshness.records.find(
+      (item) => item.source_file === trialFile,
+    );
+    assert.ok(rec, `missing audited trial record ${trialFile}`);
+    assert.equal(rec.schema_error_count, 0);
+    assert.equal(rec.invalid_url_count, 0);
+  }
+  assert.equal(liveAudit.program_records_freshness.record_count, 9);
   assert.equal(liveAudit.program_records_freshness.unverified_count, 0);
   assert.deepEqual(
     liveAudit.program_records_freshness.records.map((record) => record.source_file).sort(),
@@ -131,6 +148,7 @@ test("committed catalog-freshness-audit.json preserves historical artifact pin a
       "docs/programs/ipsc-organoid.json",
       "docs/programs/ipsc-tooth-organoid.json",
       "docs/programs/organtech.json",
+      "docs/programs/orthodontic-retention.json",
       "docs/programs/periodontal-regeneration.json",
       "docs/programs/tooth-autotransplantation.json",
     ],

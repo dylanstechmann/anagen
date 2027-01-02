@@ -29,10 +29,12 @@ test("canonical trial records and program records have valid schemas and auditab
     records.map((r) => r.id),
     [
       "abs-201",
+      "amp-303",
       "ccca-wound-pilot",
       "clascoterone",
       "dutasteride",
       "epi-001",
+      "et-02",
       "gt20029",
       "hmi-115",
       "kx-826",
@@ -45,11 +47,13 @@ test("canonical trial records and program records have valid schemas and auditab
       "pp405",
       "regroth",
       "rls-1496",
+      "sdsc-cell-therapy",
       "tdm-105795",
       "topical-finasteride",
       "topical-minoxidil",
       "trg035",
       "vdphl01",
+      "wihn",
     ],
   );
   assert.deepEqual(
@@ -61,6 +65,7 @@ test("canonical trial records and program records have valid schemas and auditab
       "ipsc-organoid",
       "ipsc-tooth-organoid",
       "organtech",
+      "orthodontic-retention",
       "periodontal-regeneration",
       "tooth-autotransplantation",
     ],
@@ -393,7 +398,12 @@ test("CLI runs cleanly via symlink, writes GITHUB_STEP_SUMMARY once, and exits 1
     assert.match(run.stdout, /`oral-finasteride` \(trial\)/);
     assert.match(run.stdout, /`microneedling` \(trial\)/);
     assert.match(run.stdout, /`regroth` \(trial\)/);
+    assert.match(run.stdout, /`amp-303` \(trial\)/);
+    assert.match(run.stdout, /`et-02` \(trial\)/);
+    assert.match(run.stdout, /`sdsc-cell-therapy` \(trial\)/);
+    assert.match(run.stdout, /`wihn` \(trial\)/);
     assert.match(run.stdout, /`organtech` \(program\)/);
+    assert.match(run.stdout, /`orthodontic-retention` \(program\)/);
     assert.match(run.stdout, /`hair-transplant` \(program\)/);
     assert.match(run.stdout, /`periodontal-regeneration` \(program\)/);
     assert.match(run.stdout, /`conventional-dental-implant` \(program\)/);

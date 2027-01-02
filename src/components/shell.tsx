@@ -6,7 +6,20 @@ import { TOOTH_AS_OF_SHORT } from "@/lib/tooth-data";
 
 type NavItem =
   | {
-      to: "/" | "/biology" | "/stack" | "/pipeline" | "/ceiling" | "/lab" | "/tooth" | "/tooth/organ" | "/tooth/stack" | "/tooth/pipeline" | "/tooth/lab";
+      to:
+        | "/"
+        | "/biology"
+        | "/stack"
+        | "/pipeline"
+        | "/compare"
+        | "/ceiling"
+        | "/lab"
+        | "/tooth"
+        | "/tooth/organ"
+        | "/tooth/stack"
+        | "/tooth/pipeline"
+        | "/tooth/compare"
+        | "/tooth/lab";
       label: string;
       search?: undefined;
     }
@@ -21,6 +34,7 @@ const HAIR_NAV: readonly NavItem[] = [
   { to: "/biology", label: "Organ" },
   { to: "/stack", label: "Stack" },
   { to: "/pipeline", label: "Pipeline" },
+  { to: "/compare", label: "Compare" },
   { to: "/ceiling", label: "Ceiling" },
   { to: "/lab", label: "Lab" },
   { to: "/desk", label: "Desk" },
@@ -31,6 +45,7 @@ const TOOTH_NAV: readonly NavItem[] = [
   { to: "/tooth/organ", label: "Organ" },
   { to: "/tooth/stack", label: "Stack" },
   { to: "/tooth/pipeline", label: "Pipeline" },
+  { to: "/tooth/compare", label: "Compare" },
   { to: "/tooth/lab", label: "Lab" },
   { to: "/desk", search: { organ: "tooth" }, label: "Desk" },
 ];
@@ -79,7 +94,7 @@ export function AppShell({
             </Link>
           </div>
           <nav
-            className="order-last -mx-1 flex w-full min-w-0 flex-nowrap items-center gap-1 overflow-x-auto px-1 py-0.5 sm:order-none sm:mx-0 sm:w-auto sm:flex-1 sm:py-1"
+            className="scroll-hide order-last -mx-1 flex w-full min-w-0 flex-nowrap items-center gap-1 overflow-x-auto px-1 py-0.5 sm:order-none sm:mx-0 sm:w-auto sm:flex-1 sm:py-1"
             aria-label="Atlas"
           >
             {NAV.map((item) => {

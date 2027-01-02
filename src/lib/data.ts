@@ -1,6 +1,8 @@
+import amp303Record from "../../docs/data/amp-303.json";
 import clascoteroneRecord from "../../docs/data/clascoterone.json";
 import cccaWoundPilotRecord from "../../docs/data/ccca-wound-pilot.json";
 import dutasterideRecord from "../../docs/data/dutasteride.json";
+import et02Record from "../../docs/data/et-02.json";
 import hmi115Record from "../../docs/data/hmi-115.json";
 import abs201Record from "../../docs/data/abs-201.json";
 import epi001Record from "../../docs/data/epi-001.json";
@@ -12,10 +14,12 @@ import oralFinasterideRecord from "../../docs/data/oral-finasteride.json";
 import oralMinoxidilRecord from "../../docs/data/oral-minoxidil.json";
 import pp405Record from "../../docs/data/pp405.json";
 import rls1496Record from "../../docs/data/rls-1496.json";
+import sdscCellTherapyRecord from "../../docs/data/sdsc-cell-therapy.json";
 import tdm105795Record from "../../docs/data/tdm-105795.json";
 import topicalFinasterideRecord from "../../docs/data/topical-finasteride.json";
 import topicalMinoxidilRecord from "../../docs/data/topical-minoxidil.json";
 import vdphl01Record from "../../docs/data/vdphl01.json";
+import wihnRecord from "../../docs/data/wihn.json";
 import hairTransplantRecord from "../../docs/programs/hair-transplant.json";
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json";
 import organtechRecord from "../../docs/programs/organtech.json";
@@ -49,6 +53,10 @@ const REVIEW_DATES = [
   olx72021Record,
   tdm105795Record,
   rls1496Record,
+  amp303Record,
+  et02Record,
+  sdscCellTherapyRecord,
+  wihnRecord,
   oralMinoxidilRecord,
   dutasterideRecord,
   topicalFinasterideRecord,
@@ -417,89 +425,17 @@ export const pipeline: PipelineItem[] = [
   toPipelineItem(olx72021Record, "trial"),
   toPipelineItem(tdm105795Record, "trial"),
   toPipelineItem(rls1496Record, "trial"),
-  {
-    id: "amp303",
-    name: "AMP-303",
-    org: "Amplifica",
-    phase: "First-in-human feasibility study reported",
-    year: "2024–2025",
-    mechanism:
-      "Intradermal injectable for androgenetic alopecia; sponsor reports it stimulates transition of vellus hairs into non-vellus hairs. The 2025 SID poster describes it as a novel polysaccharide.",
-    signal:
-      "Sponsor-reported first-in-human study: randomized, double-blind, placebo-controlled, multicenter, bilateral paired (AMP-303 one side, placebo the other) in men aged 18–45. A significantly higher proportion of subjects showed >15% increase in non-vellus hair count vs placebo at 60 days and >10% at 150 days after one cycle; no severe adverse events reported.",
-    why: "Early sponsor-reported signal from one treatment cycle; confirmation in additional trials is still ahead.",
-    horizon: "rescue",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Amplifica press release, 30 Sep 2024",
-          url: "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",
-        },
-        {
-          label: "Amplifica SID poster release, 7 May 2025",
-          url: "https://finance.yahoo.com/news/amplifica-present-positive-clinical-outcomes-130000545.html",
-        },
-      ],
-    },
-  },
-  {
-    id: "et02",
-    name: "ET-02",
-    org: "Eirion Therapeutics",
-    phase: "First-in-man trial reported; Phase 2 expected 2027",
-    year: "2025–2027",
-    mechanism:
-      "Topical small molecule; company describes a non-hormonal mechanism that restores normal function to hair-follicle stem cells in age-related hair loss.",
-    signal:
-      "Double-blind, placebo-controlled, dose-ranging first-in-man study of 24 subjects at three U.S. sites: once-daily 5% ET-02 for 4 weeks produced a 6-fold increase in non-vellus hair count vs pooled placebo at week 5, with a dose response; safe and well tolerated. Company expects a six-month Phase 2 trial to begin in 2027.",
-    why: "Topical rescue candidate with a small company-reported signal; Phase 2 has not started.",
-    horizon: "rescue",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Eirion press release, 8 Jan 2025",
-          url: "https://www.eirionthera.com/single-post/eirion-therapeutics-announces-potential-breakthrough-treatment-for-hair-loss-based-on-first-in-man-c",
-        },
-        {
-          label: "Eirion press release via BioSpace, 16 Sep 2026",
-          url: "https://www.biospace.com/press-releases/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcn-hair-meeting",
-        },
-      ],
-    },
-  },
-  {
-    id: "wihn",
-    name: "Wound-induced neogenesis",
-    org: "Academic (Ito 2007 → present)",
-    phase: "Preclinical / translational",
-    year: "—",
-    mechanism:
-      "Large full-thickness wounds in mice regenerate de novo follicles via epidermal Wnt, Fgf9 from γδ T cells, Shh, IL-6/STAT3, and TLR3–retinoic acid. Adult humans usually scar instead.",
-    signal:
-      "Proof that the embryonic placode program can rerun after birth. Human WIHN is unreliable; that is the research problem.",
-    why: "The existence proof for Invent. Not a clinic you book.",
-    horizon: "invent",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        { label: "Ito 2007, Nature (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/17507982/" },
-        { label: "Gay 2013, Nat Med (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/23727932/" },
-        {
-          label: "Nelson 2015, Cell Stem Cell (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/26253200/",
-        },
-        {
-          label: "Kim 2019, Nat Commun (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/31243280/",
-        },
-      ],
-    },
-  },
+  toPipelineItem(amp303Record, "trial"),
+  toPipelineItem(et02Record, "trial"),
+  toPipelineItem(wihnRecord, "trial"),
   toPipelineItem(cccaWoundPilotRecord, "trial"),
   toPipelineItem(ipscOrganoidRecord, "program"),
 ];
+
+export const sdscCellTherapyBenchmark: PipelineItem = toPipelineItem(
+  sdscCellTherapyRecord,
+  "trial",
+);
 
 export const packing = {
   typicalYoung: 180,

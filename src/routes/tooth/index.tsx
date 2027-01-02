@@ -141,8 +141,10 @@ function ToothHome() {
               <ul className="mt-2.5 space-y-2 text-sm text-muted">
                 <li>
                   <code className="font-mono text-xs text-fg">docs/analyses/gse327337/README.md</code>{" "}
-                  — Human PDL orthodontic scRNA-seq library QC check (77,638 deposited barcodes
-                  across 5 pressure/tension libraries).
+                  — Human PDL orthodontic scRNA-seq library QC (77,638 deposited barcodes) and
+                  compartment-stratified mechanobiology marker reanalysis (62,409 QC cells across 8
+                  canonical compartments with ≥1,000-UMI depth-sensitivity check; descriptive{" "}
+                  <span className="whitespace-nowrap">n = 1</span> library per condition).
                 </li>
                 <li>
                   <code className="font-mono text-xs text-fg">docs/analyses/gse184749/README.md</code>{" "}
@@ -154,7 +156,10 @@ function ToothHome() {
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
             <Button asChild variant="outline" size="sm">
-              <Link to="/tooth/stack">Compare clinical benchmarks</Link>
+              <Link to="/tooth/compare">Compare side by side</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/tooth/stack">Review clinical benchmarks</Link>
             </Button>
             <Button asChild variant="outline" size="sm">
               <Link to="/tooth/pipeline">Inspect dental pipeline</Link>

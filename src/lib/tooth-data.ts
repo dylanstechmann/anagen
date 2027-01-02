@@ -5,6 +5,7 @@ import trg035Record from "../../docs/data/trg035.json";
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json";
 import conventionalImplantRecord from "../../docs/programs/conventional-dental-implant.json";
 import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json";
+import orthodonticRetentionRecord from "../../docs/programs/orthodontic-retention.json";
 import periodontalRegenRecord from "../../docs/programs/periodontal-regeneration.json";
 import autotransplantRecord from "../../docs/programs/tooth-autotransplantation.json";
 
@@ -16,6 +17,7 @@ const TOOTH_REVIEW_DATES = [
   toothGermRecord,
   toothOrganoidRecord,
   autotransplantRecord,
+  orthodonticRetentionRecord,
   periodontalRegenRecord,
   conventionalImplantRecord,
 ]
@@ -212,15 +214,18 @@ export const toothTreatments: readonly ToothTreatment[] = [
   },
   {
     id: "ortho",
-    name: "Orthodontics / orthognathic",
-    evidence: "Standard of care",
+    name: orthodonticRetentionRecord.name,
+    evidence: orthodonticRetentionRecord.phase,
     horizon: "Rescue",
-    mechanism:
-      "Alignment is not a property of enamel. It is arch form, jaw relationship, and time. Trauma can fracture teeth and also change the skeleton they sit in.",
-    can: "Restore a bite among whatever organs remain or are added.",
-    cannot: "Be skipped just because a bioengineered tooth has pretty cusps.",
+    mechanism: orthodonticRetentionRecord.mechanism,
+    can: "Restore alignment and occlusion among natural teeth with intact periodontal ligaments, and stabilize positions with ongoing retention.",
+    cannot:
+      "Move ankylosed osseointegrated implants or be skipped just because a bioengineered tooth has pretty cusps.",
+    benchmark: orthodonticRetentionRecord,
   },
 ];
+
+export const orthodonticRetentionBenchmark: ToothBenchmarkRecord = orthodonticRetentionRecord;
 
 export const toothPipeline: readonly ToothPipelineItem[] = [
   {
