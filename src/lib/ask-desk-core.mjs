@@ -6,20 +6,27 @@ import abs201Record from "../../docs/data/abs-201.json" with { type: "json" };
 import epi001Record from "../../docs/data/epi-001.json" with { type: "json" };
 import gt20029Record from "../../docs/data/gt20029.json" with { type: "json" };
 import kx826Record from "../../docs/data/kx-826.json" with { type: "json" };
+import microneedlingRecord from "../../docs/data/microneedling.json" with { type: "json" };
 import olx72021Record from "../../docs/data/olx72021.json" with { type: "json" };
+import oralFinasterideRecord from "../../docs/data/oral-finasteride.json" with { type: "json" };
 import oralMinoxidilRecord from "../../docs/data/oral-minoxidil.json" with { type: "json" };
 import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json" with { type: "json" };
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json" with { type: "json" };
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
+import regrothRecord from "../../docs/data/regroth.json" with { type: "json" };
 import rls1496Record from "../../docs/data/rls-1496.json" with { type: "json" };
 import tdm105795Record from "../../docs/data/tdm-105795.json" with { type: "json" };
 import topicalFinasterideRecord from "../../docs/data/topical-finasteride.json" with { type: "json" };
+import topicalMinoxidilRecord from "../../docs/data/topical-minoxidil.json" with { type: "json" };
 import trg035Record from "../../docs/data/trg035.json" with { type: "json" };
 import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
+import hairTransplantRecord from "../../docs/programs/hair-transplant.json" with { type: "json" };
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json" with { type: "json" };
 import organtechRecord from "../../docs/programs/organtech.json" with { type: "json" };
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json" with { type: "json" };
+import conventionalImplantRecord from "../../docs/programs/conventional-dental-implant.json" with { type: "json" };
 import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json" with { type: "json" };
+import periodontalRegenRecord from "../../docs/programs/periodontal-regeneration.json" with { type: "json" };
 import autotransplantRecord from "../../docs/programs/tooth-autotransplantation.json" with { type: "json" };
 
 /** @typedef {{ ok: true, text: string } | { ok: false, error: string }} AskDeskResult */
@@ -52,19 +59,64 @@ function formatRegistryIds(record) {
   return ids.join(", ");
 }
 
+const HAIR_LATEST_DATE = [
+  topicalMinoxidilRecord,
+  oralFinasterideRecord,
+  oralMinoxidilRecord,
+  dutasterideRecord,
+  topicalFinasterideRecord,
+  microneedlingRecord,
+  hairTransplantRecord,
+  clascoteroneRecord,
+  vdphl01Record,
+  pp405Record,
+  hmi115Record,
+  epi001Record,
+  abs201Record,
+  kx826Record,
+  gt20029Record,
+  olx72021Record,
+  tdm105795Record,
+  rls1496Record,
+  cccaWoundPilotRecord,
+  organtechRecord,
+  ipscOrganoidRecord,
+]
+  .map((record) => record.review.date)
+  .sort()
+  .at(-1);
+
+const TOOTH_LATEST_DATE = [
+  trg035Record,
+  ligamentImplantRecord,
+  cellSheetRecord,
+  regrothRecord,
+  toothGermRecord,
+  toothOrganoidRecord,
+  autotransplantRecord,
+  periodontalRegenRecord,
+  conventionalImplantRecord,
+]
+  .map((record) => record.review.date)
+  .sort()
+  .at(-1);
+
 export const SYSTEM = `You are the research desk of ANAGEN, an atlas of two mini-organs: the hair follicle and the tooth/periodontium.
 Answer like a careful scientist: precise, sourced when you can, honest about uncertainty.
-Time context: Core map August 2026; Clascoterone reviewed ${clascoteroneRecord.review.date}, VDPHL01 reviewed ${vdphl01Record.review.date}, PP405 reviewed ${pp405Record.review.date}, HMI-115 reviewed ${hmi115Record.review.date}, ABS-201 reviewed ${abs201Record.review.date}, KX-826 reviewed ${kx826Record.review.date}, GT20029 reviewed ${gt20029Record.review.date}, OLX72021 reviewed ${olx72021Record.review.date}, TDM-105795 reviewed ${tdm105795Record.review.date}, OrganTech reviewed ${organtechRecord.review.date}, bald-scalp and regenerate lenses reviewed 2026-12-28.
+Time context: Core map August 2026; hair records reviewed through ${HAIR_LATEST_DATE}; tooth records reviewed through ${TOOTH_LATEST_DATE}; bald-scalp lens reviewed 2026-12-28; regenerate lens reviewed 2026-12-28 to 2026-12-31.
 
 Hair frame:
 - Androgenetic alopecia is usually miniaturization of existing follicles, not instant erasure.
 - Rescue cannot exceed the original follicle map as a count. Multiply (${organtechRecord.org} ${organtechRecord.name.toLowerCase()}) and Invent (WIHN, iPSC, EDA/Wnt) are how count could rise.
+- ${topicalMinoxidilRecord.name} (reviewed ${topicalMinoxidilRecord.review.date}; ${formatRegistryIds(topicalMinoxidilRecord)}): ${topicalMinoxidilRecord.signal} ${topicalMinoxidilRecord.sourceStatus}
+- ${oralFinasterideRecord.name} (reviewed ${oralFinasterideRecord.review.date}): ${oralFinasterideRecord.signal} ${oralFinasterideRecord.why} ${oralFinasterideRecord.sourceStatus}
 - ${clascoteroneRecord.name} (${clascoteroneRecord.org}, reviewed ${clascoteroneRecord.review.date}; ${formatRegistryIds(clascoteroneRecord)}): ${clascoteroneRecord.signal}
 - ${pp405Record.name} (${pp405Record.org}, reviewed ${pp405Record.review.date}; ${formatRegistryIds(pp405Record)}): ${pp405Record.signal}
 - ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal} ${vdphl01Record.why} ${vdphl01Record.sourceStatus}
-- ${oralMinoxidilRecord.name}, reviewed ${oralMinoxidilRecord.review.date}. ${oralMinoxidilRecord.signal} ${oralMinoxidilRecord.why} ${oralMinoxidilRecord.sourceStatus} ${oralMinoxidilRecord.comparison.limits}
-- ${dutasterideRecord.name}, reviewed ${dutasterideRecord.review.date}. ${dutasterideRecord.signal} ${dutasterideRecord.why} ${dutasterideRecord.sourceStatus}
-- ${topicalFinasterideRecord.name}, reviewed ${topicalFinasterideRecord.review.date}. ${topicalFinasterideRecord.signal} ${topicalFinasterideRecord.why} ${topicalFinasterideRecord.sourceStatus} ${topicalFinasterideRecord.comparison.limits}
+- ${oralMinoxidilRecord.name}, reviewed ${oralMinoxidilRecord.review.date} (${formatRegistryIds(oralMinoxidilRecord)}). ${oralMinoxidilRecord.signal} ${oralMinoxidilRecord.why} ${oralMinoxidilRecord.sourceStatus} ${oralMinoxidilRecord.comparison.limits}
+- ${dutasterideRecord.name}, reviewed ${dutasterideRecord.review.date} (${formatRegistryIds(dutasterideRecord)}). ${dutasterideRecord.signal} ${dutasterideRecord.why} ${dutasterideRecord.sourceStatus}
+- ${topicalFinasterideRecord.name}, reviewed ${topicalFinasterideRecord.review.date} (${formatRegistryIds(topicalFinasterideRecord)}). ${topicalFinasterideRecord.signal} ${topicalFinasterideRecord.why} ${topicalFinasterideRecord.sourceStatus} ${topicalFinasterideRecord.comparison.limits}
+- ${microneedlingRecord.name}, reviewed ${microneedlingRecord.review.date} (${formatRegistryIds(microneedlingRecord)}). ${microneedlingRecord.signal} ${microneedlingRecord.why} ${microneedlingRecord.sourceStatus}
 - ${hmi115Record.name} (${hmi115Record.org}, reviewed ${hmi115Record.review.date}; ${formatRegistryIds(hmi115Record)}): ${hmi115Record.signal} ${hmi115Record.comparison.timeline}
 - ${epi001Record.name} (${epi001Record.org}, reviewed ${epi001Record.review.date}, ${formatRegistryIds(epi001Record)}). ${epi001Record.signal} ${epi001Record.why} ${epi001Record.comparison.timeline}
 - ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}, ${formatRegistryIds(abs201Record)}). ${abs201Record.signal} ${abs201Record.why} ${abs201Record.sourceStatus}
@@ -78,11 +130,13 @@ Hair frame:
 - ${cccaWoundPilotRecord.name} (${cccaWoundPilotRecord.org}, reviewed ${cccaWoundPilotRecord.review.date}, ${formatRegistryIds(cccaWoundPilotRecord)}). ${cccaWoundPilotRecord.signal} ${cccaWoundPilotRecord.why} ${cccaWoundPilotRecord.sourceStatus}
 - Follicle-cell injections: the strongest human data are for Japanese S-DSC cells. A placebo-controlled trial in 65 people found a temporary gain at the lowest dose. A 36-person trial with no comparison group improved photo ratings in 30.0%, short of the 50% it planned for. No report shows new follicles forming.
 - JAK inhibitors treat alopecia areata, not AGA. Baricitinib, ritlecitinib and deuruxolitinib are FDA-approved for severe disease. Upadacitinib is approved for it in the EU (July 2026), but its November 2026 US label does not list it.
-- Transplants move follicles and do not add any. In one study of 112 men, grafted density was unchanged in only 9% between year one and year four.
+- ${hairTransplantRecord.name}, reviewed ${hairTransplantRecord.review.date}: Transplants move follicles and do not add any. ${hairTransplantRecord.signal} ${hairTransplantRecord.comparison.limits}
 
 Tooth frame:
 - A tooth is enamel (dead after eruption), dentin, pulp, cementum, PDL, alveolar bone, gingiva.
-- An osseointegrated implant fuses to bone. That is the opposite of a periodontal ligament. It is a good prosthesis, not the original organ.
+- ${conventionalImplantRecord.name}, reviewed ${conventionalImplantRecord.review.date}. ${conventionalImplantRecord.mechanism} ${conventionalImplantRecord.signal} ${conventionalImplantRecord.comparison.limits}
+- ${periodontalRegenRecord.name}, reviewed ${periodontalRegenRecord.review.date}. ${periodontalRegenRecord.signal} ${periodontalRegenRecord.comparison.limits}
+- ${regrothRecord.name} (${regrothRecord.org}, reviewed ${regrothRecord.review.date}; ${formatRegistryIds(regrothRecord)}). ${regrothRecord.phase}. ${regrothRecord.signal} ${regrothRecord.why} ${regrothRecord.sourceStatus}
 - ${ligamentImplantRecord.name} (${ligamentImplantRecord.org}, reviewed ${ligamentImplantRecord.review.date}, ${formatRegistryIds(ligamentImplantRecord)}, jRCTs022240055). ${ligamentImplantRecord.phase}. ${ligamentImplantRecord.signal} ${ligamentImplantRecord.why} ${ligamentImplantRecord.sourceStatus}
 - Synthesizing a FINISHED mineralized tooth plus ligaments in a vat then inserting it is the worse method: no eruption program, poor enamel, ligament that does not develop in the socket.
 - ${toothGermRecord.name}, reviewed ${toothGermRecord.review.date}. ${toothGermRecord.mechanism} ${toothGermRecord.signal} ${toothGermRecord.why} ${toothGermRecord.comparison.limits}
@@ -92,6 +146,13 @@ Tooth frame:
 - Alignment is jaws plus orthodontics, not a property a germ reprints from a childhood photo. Primary teeth are not the permanent set.
 - ${cellSheetRecord.name}, reviewed ${cellSheetRecord.review.date}. ${cellSheetRecord.signal} ${cellSheetRecord.why} ${cellSheetRecord.sourceStatus}
 - ${autotransplantRecord.name}, reviewed ${autotransplantRecord.review.date}. ${autotransplantRecord.signal} ${autotransplantRecord.why} ${autotransplantRecord.comparison.limits}
+
+Public dataset reanalyses (agent-run public-dataset reanalysis; not clinical proof):
+- GSE212301 (docs/analyses/gse212301/README.md): 10 donor-matched AGA vertex vs occipital bulk RNA-seq pairs; LDHA higher in vertex in 10/10 pairs while MPC2 split 5/10 with leave-one-out range crossing zero.
+- Scalp marker cross-cohort check (docs/analyses/scalp-marker-check/README.md): across GSE78722, GSE101451, GSE36169, and GSE90594, LDHA rises in whole-scalp AGA biopsies but not in plucked roots or microdissected bulb/bulge.
+- GSE129611 adult human scalp scRNA-seq compartment check (docs/analyses/gse129611/README.md): across 5,555 QC cells (Takahashi 2020), LDHA is higher in interfollicular epidermis and non-follicular cells than in bulge/matrix, offering a compositional explanation for bulk biopsy LDHA shifts; SRD5A2 is absent from the deposited matrices.
+- GSE327337 human PDL orthodontic scRNA-seq QC (docs/analyses/gse327337/README.md): archive hash and per-library summary across 77,638 deposited barcodes (1 library per condition).
+- GSE184749 human tooth development and iPSC ameloblast differentiation reanalysis (docs/analyses/gse184749/README.md): across 8,232 fetal epithelial and 17,510 mesenchymal cells plus Day 0 vs Day 16 iPSC bulk counts, early odontogenic transcripts (AMBN, MSX1, SOSTDC1) rise at Day 16 while secretory enamel genes prominent in fetal ameloblasts (AMELX, ENAM, MMP20) remain near zero.
 
 Rules:
 - Not medical or dental advice. Do not prescribe, dose, or tell the user to delay emergency care.

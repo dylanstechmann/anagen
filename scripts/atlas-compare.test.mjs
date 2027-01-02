@@ -10,11 +10,18 @@ const js = readFileSync(join(root, "docs/atlas.js"), "utf8");
 const dataTs = readFileSync(join(root, "src/lib/data.ts"), "utf8");
 const toothDataTs = readFileSync(join(root, "src/lib/tooth-data.ts"), "utf8");
 const vdphl01 = JSON.parse(readFileSync(join(root, "docs/data/vdphl01.json"), "utf8"));
+const topicalMinoxidil = JSON.parse(
+  readFileSync(join(root, "docs/data/topical-minoxidil.json"), "utf8"),
+);
+const oralFinasteride = JSON.parse(
+  readFileSync(join(root, "docs/data/oral-finasteride.json"), "utf8"),
+);
 const oralMinoxidil = JSON.parse(readFileSync(join(root, "docs/data/oral-minoxidil.json"), "utf8"));
 const dutasteride = JSON.parse(readFileSync(join(root, "docs/data/dutasteride.json"), "utf8"));
 const topicalFinasteride = JSON.parse(
   readFileSync(join(root, "docs/data/topical-finasteride.json"), "utf8"),
 );
+const microneedling = JSON.parse(readFileSync(join(root, "docs/data/microneedling.json"), "utf8"));
 const clascoterone = JSON.parse(readFileSync(join(root, "docs/data/clascoterone.json"), "utf8"));
 const cccaWoundPilot = JSON.parse(
   readFileSync(join(root, "docs/data/ccca-wound-pilot.json"), "utf8"),
@@ -29,9 +36,13 @@ const olx72021 = JSON.parse(readFileSync(join(root, "docs/data/olx72021.json"), 
 const rls1496 = JSON.parse(readFileSync(join(root, "docs/data/rls-1496.json"), "utf8"));
 const tdm105795 = JSON.parse(readFileSync(join(root, "docs/data/tdm-105795.json"), "utf8"));
 const trg035 = JSON.parse(readFileSync(join(root, "docs/data/trg035.json"), "utf8"));
+const regroth = JSON.parse(readFileSync(join(root, "docs/data/regroth.json"), "utf8"));
 const cellSheets = JSON.parse(readFileSync(join(root, "docs/data/pdl-cell-sheets.json"), "utf8"));
 const ligamentImplant = JSON.parse(
   readFileSync(join(root, "docs/data/pdl-integrated-implant.json"), "utf8"),
+);
+const hairTransplant = JSON.parse(
+  readFileSync(join(root, "docs/programs/hair-transplant.json"), "utf8"),
 );
 const organtech = JSON.parse(readFileSync(join(root, "docs/programs/organtech.json"), "utf8"));
 const toothGerm = JSON.parse(
@@ -43,6 +54,12 @@ const toothOrganoid = JSON.parse(
 const autotransplant = JSON.parse(
   readFileSync(join(root, "docs/programs/tooth-autotransplantation.json"), "utf8"),
 );
+const periodontalRegen = JSON.parse(
+  readFileSync(join(root, "docs/programs/periodontal-regeneration.json"), "utf8"),
+);
+const conventionalImplant = JSON.parse(
+  readFileSync(join(root, "docs/programs/conventional-dental-implant.json"), "utf8"),
+);
 const ipscOrganoid = JSON.parse(
   readFileSync(join(root, "docs/programs/ipsc-organoid.json"), "utf8"),
 );
@@ -51,9 +68,13 @@ const ipscOrganoid = JSON.parse(
 function recordFetch(overrides = {}) {
   const payloads = {
     "vdphl01.json": vdphl01,
+    "topical-minoxidil.json": topicalMinoxidil,
+    "oral-finasteride.json": oralFinasteride,
     "oral-minoxidil.json": oralMinoxidil,
     "dutasteride.json": dutasteride,
     "topical-finasteride.json": topicalFinasteride,
+    "microneedling.json": microneedling,
+    "hair-transplant.json": hairTransplant,
     "clascoterone.json": clascoterone,
     "ccca-wound-pilot.json": cccaWoundPilot,
     "pp405.json": pp405,
@@ -66,12 +87,15 @@ function recordFetch(overrides = {}) {
     "rls-1496.json": rls1496,
     "tdm-105795.json": tdm105795,
     "trg035.json": trg035,
+    "regroth.json": regroth,
     "pdl-cell-sheets.json": cellSheets,
     "pdl-integrated-implant.json": ligamentImplant,
     "organtech.json": organtech,
     "bioengineered-tooth-germ.json": toothGerm,
     "ipsc-tooth-organoid.json": toothOrganoid,
     "tooth-autotransplantation.json": autotransplant,
+    "periodontal-regeneration.json": periodontalRegen,
+    "conventional-dental-implant.json": conventionalImplant,
     "ipsc-organoid.json": ipscOrganoid,
     ...overrides,
   };
@@ -381,6 +405,8 @@ function createFakeDom() {
       "data-panel": panelKey,
       class: panelKey === "home" ? "" : "hidden",
     });
+    if (panelKey === "home") add(sec, "p", { id: "hair-hero-kicker", class: "kicker" });
+    if (panelKey === "regen") add(sec, "span", { id: "regen-review-copy" });
     add(sec, "div", { id: childId });
   }
   const labSec = add(hair, "section", {
@@ -411,8 +437,13 @@ function createFakeDom() {
       "data-panel": panelKey,
       class: panelKey === "home" ? "" : "hidden",
     });
+    if (panelKey === "home") add(sec, "p", { id: "tooth-hero-kicker", class: "kicker" });
     add(sec, "div", { id: childId });
   }
+
+  const evidenceHub = add(body, "section", { id: "evidence-hub", class: "evidence-hub" });
+  add(evidenceHub, "div", { id: "evidence-hub-guides", class: "hub-grid hub-guides" });
+  add(evidenceHub, "div", { id: "evidence-hub-analyses", class: "hub-grid hub-analyses" });
 
   add(body, "button", { id: "dock-top", type: "button" });
 
@@ -888,9 +919,21 @@ test("docs/atlas.js neutralizes XSS payloads, rejects http:// and javascript: UR
 
   const links = allNodes.filter((n) => n.tagName === "A");
   assert.ok(links.length > 0);
-  for (const a of links) {
+  const externalLinks = links.filter((a) => !a.classList.contains("hub-link"));
+  const hubLinks = links.filter((a) => a.classList.contains("hub-link"));
+  assert.ok(externalLinks.length > 0);
+  assert.ok(hubLinks.length > 0);
+  for (const a of externalLinks) {
     const href = a.getAttribute("href");
     assert.ok(href && href.startsWith("https://"), `Unsafe href rendered: ${href}`);
+    assert.equal(a.getAttribute("rel"), "noopener noreferrer");
+  }
+  for (const a of hubLinks) {
+    const href = a.getAttribute("href");
+    assert.ok(
+      href && /^\.\/[a-zA-Z0-9._/-]+$/.test(href) && !href.includes(".."),
+      `Unsafe local hub href rendered: ${href}`,
+    );
     assert.equal(a.getAttribute("rel"), "noopener noreferrer");
   }
 
@@ -1445,15 +1488,42 @@ test("React and Pages pipeline rows list the same programs with matching review 
   }
   assert.ok(toothDataTs.includes('import trg035Record from "../../docs/data/trg035.json"'));
   assert.ok(toothDataTs.includes("...trg035Record"));
-  assert.ok(toothDataTs.includes('id: "regroth"'), "React tooth pipeline missing REGROTH");
+  assert.ok(toothDataTs.includes('import regrothRecord from "../../docs/data/regroth.json"'));
+  assert.ok(toothDataTs.includes("...regrothRecord"));
+  assert.ok(
+    toothDataTs.includes(
+      'import periodontalRegenRecord from "../../docs/programs/periodontal-regeneration.json"',
+    ),
+  );
+  assert.ok(
+    toothDataTs.includes(
+      'import conventionalImplantRecord from "../../docs/programs/conventional-dental-implant.json"',
+    ),
+  );
   assert.equal(toothDataTs.includes("Unverified"), false);
-  const toothUrls = [
-    "https://pubmed.ncbi.nlm.nih.gov/26547659/",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
-  ];
-  for (const url of toothUrls) {
-    assert.ok(js.includes(url), `Pages atlas missing ${url}`);
-    assert.ok(toothDataTs.includes(url), `React tooth pipeline missing ${url}`);
+  const regrothPreset = toothPresets.find(
+    (button) => button.dataset.a === regroth.id && button.dataset.b === periodontalRegen.id,
+  );
+  assert.ok(regrothPreset, "Missing REGROTH vs Periodontal Regeneration preset");
+  regrothPreset.dispatchEvent({ type: "click" });
+  const [regrothCompareCard, perioRegenCompareCard] =
+    doc.getElementById("tooth-compare-grid").children;
+  for (const view of [toothPipe, regrothCompareCard]) {
+    assert.ok(view.textContent.includes(regroth.signal));
+    assert.ok(view.textContent.includes(regroth.sourceStatus));
+    const links = collectNodes(view)
+      .filter((node) => node.tagName === "A")
+      .map((node) => node.getAttribute("href"));
+    for (const { url } of [...regroth.review.sources, ...regroth.registryIds]) {
+      assert.ok(links.includes(url), `Missing REGROTH evidence source ${url}`);
+    }
+  }
+  assert.ok(perioRegenCompareCard.textContent.includes(periodontalRegen.comparison.evidence));
+  const perioLinks = collectNodes(perioRegenCompareCard)
+    .filter((node) => node.tagName === "A")
+    .map((node) => node.getAttribute("href"));
+  for (const { url } of periodontalRegen.review.sources) {
+    assert.ok(perioLinks.includes(url), `Missing periodontal regeneration source ${url}`);
   }
 });
 
@@ -1501,9 +1571,21 @@ test("the implant record resolves in tooth Pipeline and Compare with its interim
   const { doc } = bootAtlas({ fetchImpl: recordFetch() });
   await flushMicrotasks();
   const { humanPilot } = ligamentImplant.outcomes;
-  assert.equal(humanPilot.targetEnrollment, 6);
-  assert.equal(humanPilot.treatedAtInterim, 4);
-  assert.equal(humanPilot.assessedAtWeek24 + humanPilot.assessedAtWeek18, humanPilot.treatedAtInterim);
+  assert.equal(humanPilot.targetEnrollmentPeople, 6);
+  assert.equal(humanPilot.treatedAtInterim.people, 4);
+  assert.equal(humanPilot.treatedAtInterim.implants, 4);
+  assert.equal(
+    humanPilot.assessedAtWeek24People + humanPilot.assessedAtWeek18People,
+    humanPilot.treatedAtInterim.people,
+  );
+  assert.match(humanPilot.mobilityAndStabilityEndpoints.periotestWithFixation, /Periotest/);
+  assert.match(
+    humanPilot.mobilityAndStabilityEndpoints.periotestAndMillerWithoutFixation,
+    /Miller classification/,
+  );
+  assert.equal(humanPilot.completionSchedule.sponsorPlannedCompletion, "2027-02");
+  assert.equal(humanPilot.completionSchedule.clinicalTrialsGovEstimatedCompletion, "2027-07");
+  assert.equal(humanPilot.completionSchedule.registryResultsPosted, false);
 
   const selector = doc.getElementById("tooth-compare-sel-a");
   selector.value = ligamentImplant.id;
@@ -1512,6 +1594,12 @@ test("the implant record resolves in tooth Pipeline and Compare with its interim
     const view = doc.getElementById(id);
     assert.ok(view.textContent.includes(ligamentImplant.signal));
     assert.ok(view.textContent.includes(ligamentImplant.sourceStatus));
+    const links = collectNodes(view)
+      .filter((node) => node.tagName === "A")
+      .map((node) => node.getAttribute("href"));
+    for (const { url } of ligamentImplant.review.sources) {
+      assert.ok(links.includes(url), `Missing pdl-integrated-implant source in ${id}: ${url}`);
+    }
   }
 
   const { doc: unavailable } = bootAtlas({
@@ -1519,6 +1607,228 @@ test("the implant record resolves in tooth Pipeline and Compare with its interim
   });
   await flushMicrotasks();
   assert.match(unavailable.getElementById("tooth-pipe").textContent, /bundled static summaries/);
-  assert.match(unavailable.getElementById("tooth-pipe").textContent, /Interim observations cover four people/);
-  assert.doesNotMatch(unavailable.getElementById("hair-pipe").textContent, /bundled static summaries/);
+  assert.match(
+    unavailable.getElementById("tooth-pipe").textContent,
+    /Interim observations cover four people/,
+  );
+  assert.doesNotMatch(
+    unavailable.getElementById("hair-pipe").textContent,
+    /bundled static summaries/,
+  );
+});
+
+test("Wave 1/2 benchmark records hydrate Hair/Tooth Stack and Compare with full React parity", async () => {
+  const { doc } = bootAtlas({ fetchImpl: recordFetch() });
+  await flushMicrotasks();
+
+  assert.equal(doc.getElementById("hair-compare-notice").children.length, 0);
+  assert.equal(doc.getElementById("tooth-compare-notice").children.length, 0);
+  assert.equal(doc.getElementById("hair-compare-sel-a").children.length, 24);
+  assert.equal(doc.getElementById("tooth-compare-sel-a").children.length, 9);
+
+  // Enriched Wave 1 trial fields (VDPHL01 Study 304 safety, oral-minoxidil NCT07273799, clascoterone Phase 2 women)
+  const study304Safety = vdphl01.outcomes.study304PartA.safety;
+  assert.equal(study304Safety.onceDaily.anyTeae, 75);
+  assert.equal(study304Safety.twiceDaily.anyTeae, 76);
+  assert.equal(study304Safety.placebo.anyTeae, 51);
+  assert.equal(study304Safety.onceDaily.peripheralEdema, 5);
+  assert.equal(study304Safety.twiceDaily.peripheralEdema, 8);
+  assert.equal(study304Safety.placebo.peripheralEdema, 1);
+  assert.ok(oralMinoxidil.registryIds.some((r) => r.id === "NCT07273799"));
+  assert.equal(clascoterone.outcomes.phase2Women.eudractId, "2019-000950-78");
+  assert.equal(clascoterone.outcomes.phase2Women.exposedTotal, 293);
+
+  // React imports all 7 new benchmark records cleanly
+  for (const imp of [
+    'docs/data/topical-minoxidil.json"',
+    'docs/data/oral-finasteride.json"',
+    'docs/data/microneedling.json"',
+    'docs/programs/hair-transplant.json"',
+  ]) {
+    assert.ok(dataTs.includes(imp), `src/lib/data.ts missing ${imp}`);
+  }
+
+  // Hair Stack hydrates all 7 JSON-backed cards with primary sources
+  const hairStack = doc.getElementById("hair-stack");
+  for (const [heading, record] of [
+    ["Topical minoxidil", topicalMinoxidil],
+    ["Oral finasteride 1 mg", oralFinasteride],
+    ["Topical finasteride spray", topicalFinasteride],
+    ["Oral dutasteride", dutasteride],
+    ["Low-dose oral minoxidil", oralMinoxidil],
+    ["Follicular unit transplant", hairTransplant],
+    ["Microneedling", microneedling],
+  ]) {
+    const card = Array.from(hairStack.children).find((el) =>
+      collectNodes(el).some((n) => n.tagName === "H2" && n.textContent === heading),
+    );
+    assert.ok(card, `Hair Stack missing card ${heading}`);
+    assert.ok(card.textContent.includes(record.signal), `Hair Stack ${heading} missing signal`);
+    assert.ok(
+      card.textContent.includes(`Reviewed on ${record.review.date}`),
+      `Hair Stack ${heading} missing review date`,
+    );
+    const urls = collectNodes(card)
+      .filter((n) => n.tagName === "A")
+      .map((n) => n.getAttribute("href"));
+    for (const { url } of record.review.sources) {
+      assert.ok(urls.includes(url), `Hair Stack ${heading} missing source ${url}`);
+    }
+  }
+
+  // Tooth Stack hydrates all 4 JSON-backed cards with primary sources
+  const toothStack = doc.getElementById("tooth-stack");
+  for (const [heading, record] of [
+    ["Periodontal regeneration", periodontalRegen],
+    ["PDL cell sheets", cellSheets],
+    ["Autotransplantation", autotransplant],
+    ["Osseointegrated implant", conventionalImplant],
+  ]) {
+    const card = Array.from(toothStack.children).find((el) =>
+      collectNodes(el).some((n) => n.tagName === "H2" && n.textContent === heading),
+    );
+    assert.ok(card, `Tooth Stack missing card ${heading}`);
+    assert.ok(card.textContent.includes(record.signal), `Tooth Stack ${heading} missing signal`);
+    assert.ok(
+      card.textContent.includes(`Reviewed on ${record.review.date}`),
+      `Tooth Stack ${heading} missing review date`,
+    );
+    const urls = collectNodes(card)
+      .filter((n) => n.tagName === "A")
+      .map((n) => n.getAttribute("href"));
+    for (const { url } of record.review.sources) {
+      assert.ok(urls.includes(url), `Tooth Stack ${heading} missing source ${url}`);
+    }
+  }
+});
+
+test("Compare Swap A/B, same-item guard, order-insensitive presets, hash deep-linking, milestones, sourceDate, dynamic dates, and Evidence Hub", async () => {
+  // 1. Deep-link boot into Tooth Compare with a specific pair
+  const deepBoot = bootAtlas({
+    fetchImpl: recordFetch(),
+    initialHash: "#tooth/compare?a=pdl-integrated-implant&b=conventional-dental-implant",
+  });
+  await flushMicrotasks();
+
+  assert.equal(deepBoot.doc.getElementById("tooth").classList.contains("hidden"), false);
+  assert.equal(deepBoot.doc.getElementById("hair").classList.contains("hidden"), true);
+  assert.equal(
+    deepBoot.doc.getElementById("tooth-panel-compare").classList.contains("hidden"),
+    false,
+  );
+  assert.equal(deepBoot.doc.getElementById("tooth-compare-sel-a").value, "pdl-integrated-implant");
+  assert.equal(
+    deepBoot.doc.getElementById("tooth-compare-sel-b").value,
+    "conventional-dental-implant",
+  );
+  const [implantCard, convCard] = deepBoot.doc.getElementById("tooth-compare-grid").children;
+  assert.ok(implantCard.textContent.includes(ligamentImplant.signal));
+  assert.ok(convCard.textContent.includes(conventionalImplant.comparison.evidence));
+
+  // Active preset matches initial pair; clicking Swap A/B flips cards while keeping preset active (order-insensitive)
+  const toothPresets = Array.from(
+    deepBoot.doc.getElementById("tooth-compare").querySelectorAll(".preset-btn"),
+  );
+  const implantPreset = toothPresets.find(
+    (b) => b.dataset.a === "pdl-integrated-implant" && b.dataset.b === "conventional-dental-implant",
+  );
+  assert.ok(implantPreset);
+  assert.equal(implantPreset.getAttribute("aria-pressed"), "true");
+
+  deepBoot.doc.getElementById("tooth-compare-swap").dispatchEvent({ type: "click" });
+  assert.equal(
+    deepBoot.doc.getElementById("tooth-compare-sel-a").value,
+    "conventional-dental-implant",
+  );
+  assert.equal(deepBoot.doc.getElementById("tooth-compare-sel-b").value, "pdl-integrated-implant");
+  assert.equal(
+    implantPreset.getAttribute("aria-pressed"),
+    "true",
+    "reversed A/B pair must preserve active preset match",
+  );
+  assert.equal(
+    deepBoot.locationObj.hash,
+    "#tooth/compare?a=conventional-dental-implant&b=pdl-integrated-implant",
+  );
+
+  // 2. Same-item guard triggers when A === B and clears once distinct
+  const toothSelB = deepBoot.doc.getElementById("tooth-compare-sel-b");
+  toothSelB.value = "conventional-dental-implant";
+  toothSelB.dispatchEvent({ type: "change" });
+  const sameSlot = deepBoot.doc.getElementById("tooth-compare-same-notice");
+  assert.equal(sameSlot.children.length, 1);
+  assert.equal(sameSlot.children[0].getAttribute("role"), "status");
+  assert.match(sameSlot.textContent, /same record/i);
+
+  toothSelB.value = "pdl-integrated-implant";
+  toothSelB.dispatchEvent({ type: "change" });
+  assert.equal(sameSlot.children.length, 0);
+
+  // 3. New Hair Quick Pairs + hash synchronization on tab/pair change
+  deepBoot.doc.getElementById("org-hair").dispatchEvent({ type: "click" });
+  deepBoot.doc.getElementById("hair-tab-compare").dispatchEvent({ type: "click" });
+  const hairPresets = Array.from(
+    deepBoot.doc.getElementById("hair-compare").querySelectorAll(".preset-btn"),
+  );
+  for (const [a, b] of [
+    ["vdphl01", "topical-minoxidil"],
+    ["dutasteride", "oral-finasteride"],
+    ["clascoterone", "kx-826"],
+    ["hmi-115", "abs-201"],
+  ]) {
+    const btn = hairPresets.find((p) => p.dataset.a === a && p.dataset.b === b);
+    assert.ok(btn, `Missing Hair Quick Pair ${a} vs ${b}`);
+    btn.dispatchEvent({ type: "click" });
+    assert.equal(deepBoot.locationObj.hash, `#hair/compare?a=${a}&b=${b}`);
+    assert.doesNotMatch(deepBoot.doc.getElementById("hair-compare-grid").textContent, /Unverified/);
+  }
+
+  // 4. Milestones list & sourceDate rendering in Pipeline cards
+  const hairPipe = deepBoot.doc.getElementById("hair-pipe");
+  const toothPipe = deepBoot.doc.getElementById("tooth-pipe");
+  const hairMilestoneItems = collectNodes(hairPipe).filter((n) => n.tagName === "LI");
+  const toothMilestoneItems = collectNodes(toothPipe).filter((n) => n.tagName === "LI");
+  assert.ok(hairMilestoneItems.length >= 25, "expected trial milestones in hair pipeline");
+  assert.ok(toothMilestoneItems.length >= 10, "expected trial milestones in tooth pipeline");
+  assert.match(toothPipe.textContent, /2016-09-28 · REGROTH Dental Kit \(Japan\)/);
+  assert.match(toothPipe.textContent, /\(2016-08-17\)/);
+  assert.match(toothPipe.textContent, /\(2026-08-24\)/);
+
+  // 5. Dynamic review-date banners and Evidence Hub rendering
+  assert.match(
+    deepBoot.doc.getElementById("hair-hero-kicker").textContent,
+    /records reviewed through 2027-01-02/,
+  );
+  assert.match(
+    deepBoot.doc.getElementById("tooth-hero-kicker").textContent,
+    /records reviewed through 2027-01-02/,
+  );
+  assert.match(
+    deepBoot.doc.getElementById("regen-review-copy").textContent,
+    /Cards reviewed 2026-12-28–2026-12-31/,
+  );
+
+  const hubGuides = deepBoot.doc.getElementById("evidence-hub-guides");
+  const hubAnalyses = deepBoot.doc.getElementById("evidence-hub-analyses");
+  assert.equal(hubGuides.children.length, 3);
+  assert.equal(hubAnalyses.children.length, 5);
+  for (const href of [
+    "./research-frontier-2027.md",
+    "./hair-loss-evidence-2027.md",
+    "./dental-evidence-plan-2027.md",
+    "./analyses/gse212301/README.md",
+    "./analyses/scalp-marker-check/README.md",
+    "./analyses/gse129611/README.md",
+    "./analyses/gse327337/README.md",
+    "./analyses/gse184749/README.md",
+  ]) {
+    assert.ok(
+      collectNodes(deepBoot.doc.getElementById("evidence-hub")).some(
+        (n) => n.tagName === "A" && n.getAttribute("href") === href,
+      ),
+      `Evidence Hub missing link ${href}`,
+    );
+  }
+  assert.ok(html.includes('id="evidence-hub"'));
+  assert.match(html, /agent-run.*not clinical proof/i);
 });

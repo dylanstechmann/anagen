@@ -30,23 +30,53 @@ function ToothStack() {
               </div>
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted">{t.mechanism}</p>
-            {"benchmark" in t && (
+            {t.benchmark ? (
               <details className="mt-4 text-sm leading-relaxed text-muted">
                 <summary className="cursor-pointer text-fg">Published outcomes</summary>
                 <p className="mt-2">{t.benchmark.signal}</p>
                 <p className="mt-2">{t.benchmark.why}</p>
-                <p className="mt-2 text-xs">Reviewed on {t.benchmark.review.date}</p>
+                {t.benchmark.sourceStatus ? (
+                  <p className="mt-2 text-xs text-faint">{t.benchmark.sourceStatus}</p>
+                ) : null}
+                <p className="mt-2 text-xs text-faint">
+                  Reviewed on <span className="whitespace-nowrap">{t.benchmark.review.date}</span>
+                  {t.benchmark.registryIds?.length ? (
+                    <>
+                      {" "}
+                      · Registry:{" "}
+                      {t.benchmark.registryIds.map((trial, index) => (
+                        <span key={trial.id}>
+                          {index > 0 ? ", " : null}
+                          <a
+                            href={trial.url}
+                            className="underline"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Study {trial.study} ({trial.id})
+                          </a>
+                        </span>
+                      ))}
+                    </>
+                  ) : null}
+                </p>
                 <ul className="mt-2 space-y-1 text-xs">
                   {t.benchmark.review.sources.map((source) => (
                     <li key={source.url}>
-                      <a href={source.url} className="underline">
+                      <a
+                        href={source.url}
+                        className="underline"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {source.label}
+                        {source.sourceDate ? ` (${source.sourceDate})` : ""}
                       </a>
                     </li>
                   ))}
                 </ul>
               </details>
-            )}
+            ) : null}
             <dl className="mt-5 grid gap-4 sm:grid-cols-2">
               <div>
                 <dt className="text-xs uppercase tracking-widest text-faint">Can</dt>

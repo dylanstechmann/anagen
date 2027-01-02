@@ -5,11 +5,12 @@
   "sponsor": "OrganTech",
   "phase": "Exploratory human device study · enrollment closed",
   "year": "2025–2027 (estimated)",
-  "mechanism": "The investigational implant uses residual periodontal ligament in a fresh extraction socket to support attachment. The pilot covers adults who need a single-rooted tooth extracted and have healthy tissue around the root.",
-  "signal": "The hospital reported four people treated and early signs of integration in all four. At the March 2026 cutoff, three had reached the 24-week assessment and one had reached week 18. The primary outcome is integration with the jaw at week 24, with follow-up through week 48.",
-  "why": "An earlier mouse prototype moved under experimental orthodontic force. The human study measures implant mobility and stability. Whether the implant can be moved orthodontically in people remains unknown.",
+  "horizon": "replace",
+  "mechanism": "The investigational implant is placed immediately into a fresh single-root extraction socket so residual healthy periodontal ligament around the extracted root can mediate attachment to the jawbone rather than direct osseointegration. The Japanese pilot covers adults who need one anterior-to-premolar single-rooted tooth extracted and have healthy surrounding periodontal tissue.",
+  "signal": "In the March 2026 interim release, four people (four implants) had been treated before enrollment closed in October 2025, against an original target of six. Three had completed the week-24 jawbone integration assessment and one had completed week 18, with early integration reported in all four and no reported postoperative swelling, bleeding, gingival level decrease, device malfunction, or pain (NRS 0). Registered secondary endpoints track Periotest mobility values with side-screw fixation through week 36, Periotest values and surgeon-assessed Miller mobility without fixation through week 48, radiographic bone and periodontal ligament space changes, and adverse events. Side-screw fixation is scheduled for removal by week 36 ahead of final weeks 44–48 assessment.",
+  "why": "An earlier mouse prototype moved under experimental orthodontic force. The human pilot measures physiological micromobility (Periotest and Miller grades) with and without side-screw fixation, not sustained orthodontic repositioning. Full 48-week outcomes after fixation removal and durability versus conventional osseointegrated implants remain unknown.",
   "status": "results-reported",
-  "sourceStatus": "The October 2026 Japanese registry update lists enrollment closed and follow-up ongoing. The December 2025 ClinicalTrials.gov entry still lists recruiting and a target of six. The hospital interim report gives four treated. ClinicalTrials.gov has no posted results.",
+  "sourceStatus": "Japan’s October 8, 2026 registry update (jRCTs022240055) lists enrollment closed and follow-up ongoing. OrganTech’s August 24, 2026 development update states follow-up continues with study completion scheduled for February 2027 and notes early U.S. partner discussions toward a future FDA submission. ClinicalTrials.gov (NCT07302581, last updated December 24, 2025) still lists recruiting, target 6, estimated completion July 2027, and no posted results. The March 2026 institute interim release gives four treated people.",
   "registryIds": [
     {
       "study": "OrgT-CPS-001",
@@ -22,46 +23,77 @@
       "study": "jRCTs022240055",
       "phase": "Exploratory device study",
       "status": "results-reported",
-      "sourceDate": "2026-03-16",
-      "outcome": "Hospital interim report describes four people treated and early signs of integration in all four at 18–24 weeks."
+      "sourceDate": "2026-03-18",
+      "outcome": "Southern Tohoku interim release reported 4 people treated (3 assessed at week 24, 1 at week 18) with early jawbone integration in all 4, no reported postoperative inflammation, gingival recession, device malfunction, or pain (NRS 0), and planned side-screw fixation removal by week 36 with final assessment at weeks 44–48."
     }
   ],
   "outcomes": {
     "humanPilot": {
-      "targetEnrollment": 6,
-      "treatedAtInterim": 4,
-      "assessedAtWeek24": 3,
-      "assessedAtWeek18": 1,
-      "primaryEndpoint": "Integration with the jaw at 24 weeks after implantation",
+      "japaneseRegistryId": "jRCTs022240055",
+      "usRegistryId": "NCT07302581",
+      "design": "Single-group, open-label specified clinical research study (Minami-Tohoku Medical Clinic, Fukushima, Japan)",
+      "population": "Adults aged ≥18 years needing extraction of one single-rooted anterior-to-premolar tooth with healthy residual periodontal tissue and healthy adjacent natural teeth; excludes already-extracted sites, pockets ≥4 mm, alveolar bone resorption, active periodontitis, current smokers, and patients in orthodontic treatment",
+      "targetEnrollmentPeople": 6,
+      "treatedAtInterim": { "people": 4, "implants": 4 },
+      "assessedAtWeek24People": 3,
+      "assessedAtWeek18People": 1,
+      "primaryEndpoint": "Presence or absence of integration with the jawbone at 24 weeks post-implantation (jawbone integration rate)",
+      "mobilityAndStabilityEndpoints": {
+        "periotestWithFixation": "Periotest (PT) value with side-screw fixation immediately postoperatively and at weeks 1, 3, 7, 9, 10, 14, 18, 24, and 36",
+        "periotestAndMillerWithoutFixation": "Periotest (PT) value without side-screw fixation and surgeon-assessed clinical tooth mobility (Miller classification) at baseline (~11 weeks preoperatively) and weeks 9, 18, 24, 36, and 48",
+        "fixationRemovalSchedule": "Side-screw fixation and stabilizing device scheduled for removal by week 36 for independent observation through weeks 44–48"
+      },
+      "otherRegisteredEndpoints": [
+        "Jawbone integration rate over time (weeks 9, 18, and 48)",
+        "Periodontal pocket depth (mm) at baseline and weeks 9, 18, 24, and 48",
+        "Perceptual and sensory pain evaluation (Numerical Rating Scale)",
+        "Peri-implant bone formation and vertical bone resorption (dental X-ray)",
+        "Periodontal ligament space formation (dental X-ray, weeks 7–48)",
+        "Oral-related quality of life (Japan Prosthodontic Society questionnaire)",
+        "Incidence of adverse events (diseases) and frequency of device defects through week 48"
+      ],
+      "interimSafetySummary": "Through week 24 in the March 2026 release, no swelling, bleeding, gingival level decrease, device malfunction, or pain (NRS 0 across all 4 cases) was reported; full 48-week and post-fixation-removal results are not yet public.",
       "followUpWeeks": 48,
-      "note": "These observations come from a small uncontrolled study. Physiological mobility and sustained orthodontic repositioning are distinct outcomes."
+      "completionSchedule": {
+        "sponsorUpdateDate": "2026-08-24",
+        "sponsorPlannedCompletion": "2027-02",
+        "clinicalTrialsGovEstimatedPrimaryCompletion": "2026-12",
+        "clinicalTrialsGovEstimatedCompletion": "2027-07",
+        "registryResultsPosted": false
+      },
+      "note": "Observations come from a small, uncontrolled pilot of 4 treated people against a target enrollment of 6. Registered Periotest and Miller mobility endpoints evaluate physiological micromobility, not human orthodontic repositioning."
     }
   },
   "comparison": {
     "target": "Periodontal ligament attachment to a dental implant",
-    "limits": "The pilot requires residual healthy ligament in a fresh socket. Long-term function, use in long-healed gaps, and orthodontic movement in people remain unproven.",
-    "timeline": "The Japanese registry lists enrollment closed and the study ongoing as of 8 October 2026. ClinicalTrials.gov estimates study completion in July 2027."
+    "limits": "Requires residual healthy periodontal ligament in a fresh single-root extraction socket; excludes already-healed gaps, bone resorption, and periodontitis. Full 48-week stability after side-screw fixation removal, controlled comparison against conventional implants, and human orthodontic movement remain unproven.",
+    "timeline": "Enrollment closed in October 2025 with 4 treated people; jRCTs022240055 lists follow-up ongoing as of October 8, 2026. OrganTech’s August 24, 2026 update schedules study completion for February 2027, while ClinicalTrials.gov estimates July 2027. No 48-week results table is public yet."
   },
   "review": {
-    "date": "2026-12-29",
+    "date": "2027-01-02",
     "sources": [
       {
-        "label": "ClinicalTrials.gov protocol and original enrollment target",
+        "label": "ClinicalTrials.gov NCT07302581 · protocol, Periotest/Miller endpoints and original target enrollment",
         "url": "https://clinicaltrials.gov/study/NCT07302581",
         "sourceDate": "2025-12-24"
       },
       {
-        "label": "Japan registry jRCTs022240055 (Japanese)",
+        "label": "Japan registry jRCTs022240055 · enrollment closed and registered outcomes (Japanese)",
         "url": "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCTs022240055",
         "sourceDate": "2026-10-08"
       },
       {
-        "label": "Hospital interim report and follow-up data (Japanese)",
-        "url": "https://www.minamitohoku.or.jp/news.html?id=521",
-        "sourceDate": "2026-03-16"
+        "label": "Southern Tohoku Research Institute for Neuroscience · March 2026 interim report on four treated cases (PR TIMES, Japanese)",
+        "url": "https://prtimes.jp/main/html/rd/p/000000012.000179713.html",
+        "sourceDate": "2026-03-18"
       },
       {
-        "label": "Oshima et al., orthodontic movement of a biohybrid implant in mice",
+        "label": "OrganTech · August 2026 Bio-hybrid Tooth development update (February 2027 planned completion)",
+        "url": "https://www.organ-tech.jp/en/topics/special_feature_bht/bht_investor/sf_bht_investor_4.html",
+        "sourceDate": "2026-08-24"
+      },
+      {
+        "label": "Oshima et al. · orthodontic movement of a bio-hybrid implant in mice (Sci Rep)",
         "url": "https://www.nature.com/articles/srep06044",
         "sourceDate": "2014-08-13"
       }

@@ -1,9 +1,85 @@
 import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json";
 import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json";
+import regrothRecord from "../../docs/data/regroth.json";
 import trg035Record from "../../docs/data/trg035.json";
 import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json";
+import conventionalImplantRecord from "../../docs/programs/conventional-dental-implant.json";
 import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json";
+import periodontalRegenRecord from "../../docs/programs/periodontal-regeneration.json";
 import autotransplantRecord from "../../docs/programs/tooth-autotransplantation.json";
+
+const TOOTH_REVIEW_DATES = [
+  trg035Record,
+  ligamentImplantRecord,
+  cellSheetRecord,
+  regrothRecord,
+  toothGermRecord,
+  toothOrganoidRecord,
+  autotransplantRecord,
+  periodontalRegenRecord,
+  conventionalImplantRecord,
+]
+  .map((record) => record.review.date)
+  .sort();
+
+export const TOOTH_EARLIEST_REVIEW_DATE = TOOTH_REVIEW_DATES[0]!;
+export const TOOTH_LATEST_REVIEW_DATE = TOOTH_REVIEW_DATES.at(-1)!;
+export const TOOTH_AS_OF = `Core map · August 2026; records reviewed ${
+  TOOTH_EARLIEST_REVIEW_DATE === TOOTH_LATEST_REVIEW_DATE
+    ? TOOTH_LATEST_REVIEW_DATE
+    : `${TOOTH_EARLIEST_REVIEW_DATE} to ${TOOTH_LATEST_REVIEW_DATE}`
+}`;
+export const TOOTH_AS_OF_SHORT = `Updated ${TOOTH_LATEST_REVIEW_DATE}`;
+
+export type ToothSource = { label: string; url: string; sourceDate?: string };
+export type ToothRegistryId = { study: string; id: string; url: string };
+export type ToothMilestone = {
+  study: string;
+  phase: string;
+  status: string;
+  sourceDate: string;
+  outcome: string;
+};
+
+export type ToothBenchmarkRecord = {
+  id: string;
+  name: string;
+  signal: string;
+  why: string;
+  sourceStatus?: string;
+  registryIds?: readonly ToothRegistryId[];
+  comparison?: { limits?: string };
+  review: { date: string; sources: readonly ToothSource[] };
+};
+
+export type ToothTreatment = {
+  id: string;
+  name: string;
+  evidence: string;
+  horizon: string;
+  mechanism: string;
+  can: string;
+  cannot: string;
+  benchmark?: ToothBenchmarkRecord;
+};
+
+export type ToothPipelineItem = {
+  id: string;
+  name: string;
+  org: string;
+  phase: string;
+  year: string;
+  mechanism: string;
+  signal: string;
+  why: string;
+  verdict: string;
+  status?: string;
+  statusLabel?: string;
+  sourceStatus?: string;
+  registryIds?: readonly ToothRegistryId[];
+  milestones?: readonly ToothMilestone[];
+  review?: { date: string; sources: readonly ToothSource[] };
+};
 
 export const toothHorizons = [
   {
@@ -72,7 +148,7 @@ export const toothAnatomy = [
   },
 ] as const;
 
-export const toothTreatments = [
+export const toothTreatments: readonly ToothTreatment[] = [
   {
     id: "reimplant",
     name: "Reimplantation after avulsion",
@@ -95,23 +171,23 @@ export const toothTreatments = [
   },
   {
     id: "gtr",
-    name: "Periodontal regeneration",
-    evidence: "Approved / indicated",
+    name: periodontalRegenRecord.name,
+    evidence: periodontalRegenRecord.phase,
     horizon: "Rescue",
-    mechanism:
-      "Membranes, enamel-matrix derivatives (amelogenin), rhPDGF-BB, and in Japan 0.3% FGF-2 (REGROTH). Aim: new cementum, PDL, and bone on a tooth that is still there.",
-    can: "Regain attachment on remaining roots. Improve the nest for whatever comes next.",
+    mechanism: periodontalRegenRecord.mechanism,
+    can: "Regain clinical attachment and reduce pocket depth on remaining roots with deep (≥3 mm) intrabony defects.",
     cannot: "Grow a missing tooth. Reverse a scarred, avascular burn of the whole ridge.",
+    benchmark: periodontalRegenRecord,
   },
   {
     id: "pdl-sheet",
     name: "PDL cell sheets",
     evidence: "Investigational",
     horizon: "Rescue",
-    mechanism:
-      "Human studies tested cell sheets alongside surgery to repair defects around existing roots.",
-    can: "Researchers can measure attachment and bone healing after the combined treatment.",
-    cannot: "Replace a missing tooth.",
+    mechanism: cellSheetRecord.mechanism,
+    can: "Researchers can measure attachment and bone healing after surgery with cell sheets.",
+    cannot: "Replace a missing tooth or yet establish added bone gain over surgery and graft alone.",
+    benchmark: cellSheetRecord,
   },
   {
     id: "autotransplant",
@@ -125,14 +201,14 @@ export const toothTreatments = [
   },
   {
     id: "implant",
-    name: "Osseointegrated implant",
-    evidence: "Standard of care",
+    name: conventionalImplantRecord.name,
+    evidence: conventionalImplantRecord.phase,
     horizon: "Replace",
-    mechanism:
-      "Titanium fused to bone. Sometimes a ‘bio-hybrid’ coating of ligament cells is attempted in research. The clinical object is still ankylosis by design.",
-    can: "Chew. Look like a tooth from the outside. Last years to decades.",
+    mechanism: conventionalImplantRecord.mechanism,
+    can: "Restore chewing and appearance with high 10-year implant survival in clinical studies.",
     cannot:
-      "Feel like a tooth. Move like a tooth. Remodel like a tooth. Be the tooth you were born with.",
+      "Feel like a tooth. Move like a tooth. Remodel like a tooth. Replace the periodontal ligament.",
+    benchmark: conventionalImplantRecord,
   },
   {
     id: "ortho",
@@ -144,9 +220,9 @@ export const toothTreatments = [
     can: "Restore a bite among whatever organs remain or are added.",
     cannot: "Be skipped just because a bioengineered tooth has pretty cusps.",
   },
-] as const;
+];
 
-export const toothPipeline = [
+export const toothPipeline: readonly ToothPipelineItem[] = [
   {
     ...trg035Record,
     verdict: "Investigational for congenital tooth agenesis",
@@ -164,36 +240,14 @@ export const toothPipeline = [
     verdict: "Investigational periodontal repair",
   },
   {
-    id: "regroth",
-    name: "FGF-2 (trafermin, REGROTH)",
-    org: "Kaken — Japan approval",
-    phase: "Approved in Japan (2016–)",
-    year: "2016–",
-    mechanism:
-      "0.3% recombinant FGF-2 in a periodontal defect after flap surgery. Stimulates PDL and bone fill.",
-    signal:
-      "Phase III randomized trials: placebo-controlled and non-inferiority vs enamel matrix derivative. Approved in Japan 2016. Not available as a US indication.",
-    why: "A real regenerative drug for the socket wall and attachment. Prerequisite tissue, not a crown.",
-    verdict: "Frame, not the painting.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Kitamura 2016, J Bone Miner Res 31:806-814 (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/26547659/",
-        },
-        {
-          label: "Mikami 2022, Regen Ther 21:271-276",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
-        },
-      ],
-    },
+    ...regrothRecord,
+    verdict: "Approved in Japan for periodontal alveolar bone defects",
   },
   {
     ...toothOrganoidRecord,
     verdict: "Enamel development",
   },
-] as const;
+];
 
 export const methods = [
   {

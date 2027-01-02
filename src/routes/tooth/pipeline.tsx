@@ -30,9 +30,15 @@ function ToothPipeline() {
               <p className="mt-4 text-sm leading-relaxed text-muted">{item.mechanism}</p>
               <p className="mt-3 text-sm leading-relaxed text-fg">{item.signal}</p>
               <p className="mt-3 text-sm leading-relaxed text-faint">{item.why}</p>
-              {"sourceStatus" in item && item.sourceStatus && (
-                <p className="mt-3 text-xs leading-relaxed text-faint">{item.sourceStatus}</p>
-              )}
+              {item.milestones?.map((milestone) => (
+                <p
+                  key={`${milestone.study}-${milestone.sourceDate}`}
+                  className="mt-2 text-xs leading-relaxed text-faint"
+                >
+                  Study {milestone.study}: {milestone.status} · source update {milestone.sourceDate}{" "}
+                  · {milestone.outcome}
+                </p>
+              ))}
               <div className="mt-3 text-xs leading-relaxed text-faint">
                 {item.review ? (
                   <>
@@ -47,9 +53,30 @@ function ToothPipeline() {
                           rel="noopener noreferrer"
                         >
                           {source.label}
+                          {source.sourceDate ? ` (${source.sourceDate})` : ""}
                         </a>
                       </span>
                     ))}
+                    {item.registryIds?.length ? (
+                      <span>
+                        {" "}
+                        · Registry:{" "}
+                        {item.registryIds.map((trial, index) => (
+                          <span key={trial.id}>
+                            {index > 0 ? ", " : ""}
+                            <a
+                              href={trial.url}
+                              className="underline"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Study {trial.study} ({trial.id})
+                            </a>
+                          </span>
+                        ))}
+                      </span>
+                    ) : null}
+                    {item.sourceStatus ? <span> · {item.sourceStatus}</span> : null}
                   </>
                 ) : (
                   <span>

@@ -1,0 +1,130 @@
+{
+  "id": "microneedling",
+  "name": "Microneedling",
+  "org": "Published randomized studies and reviews",
+  "phase": "Off-label clinical use · randomized studies and active split-scalp trial",
+  "year": "2025–2026 evidence and active trial",
+  "horizon": "rescue",
+  "mechanism": "Microneedling creates controlled shallow punctures in scalp skin to trigger a local wound-healing response and is commonly evaluated alongside topical minoxidil.",
+  "signal": "A 2026 review of dermaroller monotherapy found only two small human clinical studies with conflicting outcomes and wide protocol variability. A 2025 meta-analysis of 11 randomized trials (631 participants across 12 identified RCTs) reported higher hair counts when microneedling was added to topical minoxidil (SMD 1.32, 95% CI 0.73–1.92), with substantial heterogeneity (I² = 88%). However, a 2026 randomized trial of 245 women (234 completed) found no added non-vellus hair-count benefit at week 24 when microneedling every 2 or 4 weeks was added to 2% topical minoxidil.",
+  "why": "Evidence for stand-alone microneedling remains limited and inconsistent, and adjunctive findings vary widely across devices, depths, and comparators. A registered split-scalp monotherapy trial (NCT07580521; 25 estimated participants) compares microneedling against an untreated half-scalp and posts no results.",
+  "status": "results-reported",
+  "sourceStatus": "ClinicalTrials.gov lists NCT07580521 as active, not recruiting with an estimated enrollment of 25 and no posted results. Published evidence consists of systematic reviews and randomized trials, including the 2026 single-center trial in 245 women.",
+  "registryIds": [
+    {
+      "study": "N202509087",
+      "id": "NCT07580521",
+      "url": "https://clinicaltrials.gov/study/NCT07580521"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "Combination meta-analysis (12 RCTs)",
+      "phase": "Systematic review",
+      "status": "results-reported",
+      "sourceDate": "2025-03-08",
+      "outcome": "Pooled 11 RCTs comparing microneedling plus topical minoxidil versus minoxidil alone, reporting higher hair count (SMD 1.32) with substantial heterogeneity (I² = 88%)."
+    },
+    {
+      "study": "Dermaroller monotherapy review",
+      "phase": "Systematic review",
+      "status": "results-reported",
+      "sourceDate": "2026-05-08",
+      "outcome": "Identified two human dermaroller monotherapy studies with conflicting hair-count outcomes and wide variation in needle lengths and schedules."
+    },
+    {
+      "study": "Liu et al. (women's 24-week RCT)",
+      "phase": "Randomized trial",
+      "status": "results-reported",
+      "sourceDate": "2026-05-27",
+      "outcome": "In 245 randomized women (234 completed), adding microneedling (500–550 µm) every 2 or 4 weeks did not improve week-24 non-vellus hair count over 2% topical minoxidil alone."
+    }
+  ],
+  "outcomes": {
+    "monotherapyReview2026": {
+      "includedStudies": { "total": 3, "humanClinical": 2, "animalModel": 1 },
+      "summary": "One human study reported statistically significant increases in hair count and thickness, whereas the other reported no significant improvement in hair density or scalp coverage.",
+      "safetyNote": "Reported adverse effects were generally mild and transient, though improper technique may increase the risk of epidermal injury and scarring."
+    },
+    "minoxidilCombinationMetaAnalysis2025": {
+      "identifiedRcts": 12,
+      "participantsTotal": 631,
+      "hairCountMetaAnalysis": {
+        "rctsIncluded": 11,
+        "standardizedMeanDifference": 1.32,
+        "ci95": [0.73, 1.92],
+        "pValue": "<0.01",
+        "heterogeneityI2Percent": 88
+      },
+      "hairDiameterMetaAnalysis": {
+        "rctsIncluded": 6,
+        "standardizedMeanDifference": 0.34,
+        "ci95": [0.11, 0.58],
+        "pValue": "<0.01",
+        "heterogeneityI2Percent": 0
+      },
+      "adverseEventsReported": { "combinedMicroneedling": 74, "minoxidilMonotherapy": 59 }
+    },
+    "liuWomenRct2026": {
+      "design": "Prospective, randomized, open-label, single-center, three-arm trial",
+      "population": "Women with mild-to-moderate androgenetic alopecia (Savin grades D3–D6)",
+      "randomized": 245,
+      "completed": 234,
+      "arms": [
+        "2% topical minoxidil alone",
+        "2% topical minoxidil plus monthly microneedling",
+        "2% topical minoxidil plus microneedling every 2 weeks"
+      ],
+      "deviceParameters": "36-needle cartridge at 500–550 µm depth",
+      "timepointWeeks": 24,
+      "primaryEndpoint": "Change from baseline in target-area non-vellus hair count",
+      "betweenGroupDifferenceSignificant": false,
+      "limitations": "Single-center open-label design; patient-reported outcome data were unavailable due to database configuration."
+    },
+    "splitScalpMonotherapyTrial": {
+      "registryId": "NCT07580521",
+      "sponsor": "Taipei Medical University WanFang Hospital",
+      "design": "Randomized, outcomes-assessor-masked split-scalp comparison of six biweekly microneedling sessions versus untreated half-scalp",
+      "estimatedEnrollment": 25,
+      "registryStatus": "ACTIVE_NOT_RECRUITING",
+      "estimatedPrimaryCompletion": "2026-12-31",
+      "primaryEndpoints": [
+        "Follicular density (follicles/cm²)",
+        "Hair density (shafts/cm²)",
+        "Hair thickness (µm)",
+        "Vellus-to-terminal hair ratio"
+      ],
+      "resultsPosted": false
+    }
+  },
+  "comparison": {
+    "target": "Controlled cutaneous micro-injury and local wound-healing response in existing follicles",
+    "limits": "Stand-alone microneedling evidence rests on small conflicting studies. Adjunctive meta-analyses show substantial heterogeneity (I² = 88%), and a 245-woman randomized trial found no added benefit over 2% topical minoxidil at 24 weeks with the schedules tested. Does not establish de novo follicle creation in human pattern hair loss.",
+    "timeline": "Systematic reviews appeared in 2025–2026 and the 245-woman RCT published in 2026. Split-scalp monotherapy trial NCT07580521 is listed as active, not recruiting with no posted results."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Dermaroller monotherapy review (PubMed 42522488)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42522488/",
+        "sourceDate": "2026-05-08"
+      },
+      {
+        "label": "Combined microneedling plus topical minoxidil meta-analysis (PMC11890238)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11890238/",
+        "sourceDate": "2025-03-08"
+      },
+      {
+        "label": "Liu et al. · 24-week randomized trial in 245 women (PubMed 42190753)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42190753/",
+        "sourceDate": "2026-05-27"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT07580521 · split-scalp monotherapy study",
+        "url": "https://clinicaltrials.gov/study/NCT07580521",
+        "sourceDate": "2026-08-21"
+      }
+    ]
+  }
+}

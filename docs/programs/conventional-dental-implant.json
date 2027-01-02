@@ -1,0 +1,55 @@
+{
+  "id": "conventional-dental-implant",
+  "name": "Conventional osseointegrated dental implant",
+  "compareName": "Conventional Dental Implant",
+  "org": "FDA device framework & published clinical meta-analyses/RCTs",
+  "sponsor": "Established dental device class (published meta-analyses & RCTs)",
+  "phase": "Standard clinical option (FDA-regulated medical device class)",
+  "statusLabel": "clinical benchmark",
+  "year": "2012–2026 systematic reviews & RCT",
+  "horizon": "replace",
+  "mechanism": "A titanium or zirconium-oxide implant body is surgically placed in the jawbone to fuse directly to bone (osseointegration) without a periodontal ligament, then fitted with an abutment and prosthetic crown, bridge, or denture to restore chewing and appearance.",
+  "signal": "In a 46-study systematic review of single-crown implants, estimated 10-year survival was 95.2% (95% CI 91.8%–97.2%) for implants and 89.4% (95% CI 82.8%–93.6%) for the crowns, with 5-year cumulative screw loosening of 8.8%, soft-tissue complications of 7.1%, and bone loss >2 mm of 5.2%. Across 18 prospective studies of contemporary screw implants, 10-year implant-level survival was 96.4% (95% CI 95.2%–97.5%), falling to 93.2% (95% CI 90.1%–95.8%) in a sensitivity analysis imputing missing follow-up. Across 57 studies, peri-implantitis prevalence averaged 19.53% (95% CI 12.87%–26.19%) of people and 12.53% (95% CI 11.67%–13.39%) of implants. In a 2026 multicenter RCT of 60 adults needing one upper-anterior implant (52 reassessed at 1 year), immediate placement preserved 0.19 mm more soft-tissue contour than delayed placement (95% CI 0.01–0.38; p = 0.05), with 2/28 implant failures in immediate versus 0/26 in delayed placement (not statistically significant).",
+  "why": "Conventional osseointegrated implants are the primary functional benchmark for replacing a missing tooth. High 10-year implant survival coexists with substantial peri-implantitis and prosthetic maintenance rates, and direct bone fusion leaves no periodontal ligament, no proprioception, and no orthodontic movement — the specific trade-offs investigational ligament-integrated implants and whole-tooth engineering must be judged against.",
+  "comparison": {
+    "target": "Osseointegrated root-and-crown replacement of one or more missing teeth",
+    "evidence": "Longitudinal meta-analyses estimate 10-year implant survival at 95.2%–96.4% (93.2% after missing-data sensitivity imputation) and 10-year single-crown survival at 89.4%, while peri-implantitis averages 19.53% at the patient level and 12.53% at the implant level. In fresh upper-anterior sockets, a 2026 60-person RCT observed 0.19 mm less 1-year soft-tissue contour loss with immediate versus delayed placement (52 people reassessed; 2 vs 0 implant failures).",
+    "limits": "Ankylosis by design: lacks a periodontal ligament, physiological tooth mobility, and orthodontic movement, and cannot adapt to growing jaws. Implant survival does not guarantee biological health — FDA and longitudinal reviews document peri-implantitis, bone loss, screw loosening, crown replacement, surgical nerve or sinus injury, and higher failure risk with smoking, uncontrolled diabetes, or compromised sockets. Peri-implantitis prevalence varies widely with case definition.",
+    "timeline": "Established clinical standard worldwide; immediate versus delayed placement timing depends on infection status, primary stability, socket wall integrity, periodontal phenotype, esthetic demands, and systemic health (Tonetti et al., 2019)."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "FDA · Dental Implants: What You Should Know (benefits, risks and device evaluation)",
+        "url": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+        "sourceDate": "2021-10-29"
+      },
+      {
+        "label": "Ickroth et al. · 2026 multicenter RCT comparing immediate vs delayed single implants (PMC13884677)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13884677/",
+        "sourceDate": "2026-12-01"
+      },
+      {
+        "label": "Tonetti et al. · XV European Workshop consensus on extraction sockets and implant timing (PMID 31215112)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31215112/",
+        "sourceDate": "2019-06-01"
+      },
+      {
+        "label": "Jung et al. · 46-study systematic review of 5- and 10-year single-crown implant survival and complications (PMID 23062124)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23062124/",
+        "sourceDate": "2012-10-01"
+      },
+      {
+        "label": "Howe et al. · 18-study systematic review and sensitivity meta-analysis of 10-year implant survival (PMID 30904559)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30904559/",
+        "sourceDate": "2019-03-20"
+      },
+      {
+        "label": "Diaz et al. · 57-study meta-analysis of patient- and implant-level peri-implantitis prevalence (PMC9583568)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9583568/",
+        "sourceDate": "2022-10-19"
+      }
+    ]
+  }
+}

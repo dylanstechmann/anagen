@@ -602,6 +602,118 @@ const hairCompareTrials = [
     review: null,
   },
   {
+    id: "topical-minoxidil",
+    dataKey: "topical-minoxidil",
+    name: "Topical minoxidil",
+    sponsor: "FDA pivotal reviews and published randomized trials",
+    phase: "FDA approved over-the-counter",
+    target: "KATP channel opening and anagen prolongation in existing follicles",
+    horizon: "I · Rescue",
+    mechanism: "Topical minoxidil opens ATP-sensitive potassium channels and prolongs anagen growth in surviving follicles.",
+    evidence: "FDA pivotal trial results appear once the shared record loads.",
+    limits: "Acts on surviving follicles and does not create new follicles.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "oral-finasteride",
+    dataKey: "oral-finasteride",
+    name: "Oral finasteride 1 mg",
+    sponsor: "FDA pivotal reviews, U.S. labeling, and EU safety review",
+    phase: "FDA approved prescription for male pattern hair loss (1997)",
+    target: "Type II 5-alpha reductase and systemic/scalp DHT reduction",
+    horizon: "I · Rescue",
+    mechanism: "Competitive, selective inhibitor of type II 5-alpha reductase lowering DHT.",
+    evidence: "Pivotal vertex hair counts and regulatory safety findings appear once the shared record loads.",
+    limits: "Approved for men only; hair-count gains reverse after stopping.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "microneedling",
+    dataKey: "microneedling",
+    name: "Microneedling",
+    sponsor: "Published randomized studies and reviews",
+    phase: "Off-label clinical use · randomized studies and active split-scalp trial",
+    target: "Controlled cutaneous micro-injury and local wound-healing response in existing follicles",
+    horizon: "I · Rescue",
+    mechanism: "Shallow scalp punctures trigger a local wound-healing response and are often tested alongside topical minoxidil.",
+    evidence: "Systematic reviews and the 2026 randomized trial appear once the shared record loads.",
+    limits: "Stand-alone evidence is small and conflicting; adjunctive trials show high heterogeneity.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "hair-transplant",
+    dataKey: "hair-transplant",
+    name: "Follicular Unit Transplant (FUE / FUT)",
+    sponsor: "Published surgical cohorts and dermatology guidelines",
+    phase: "Standard surgical option for selected cases",
+    target: "Surgical redistribution of androgen-resistant donor follicular units",
+    horizon: "I · Rescue",
+    mechanism: "Relocates androgen-resistant follicular units from the permanent occipital donor zone into thinning or bare scalp.",
+    evidence: "Donor-supply math and four-year follow-up appear once the shared record loads.",
+    limits: "Cannot create new follicles or exceed safe occipital donor supply.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "amp303",
+    name: "AMP-303",
+    sponsor: "Amplifica",
+    phase: "First-in-human feasibility study reported",
+    target: "Vellus-to-non-vellus follicle transition (intradermal polysaccharide)",
+    horizon: "I · Rescue",
+    mechanism:
+      "Intradermal injectable for androgenetic alopecia; sponsor reports it stimulates transition of vellus hairs into non-vellus hairs. The 2025 SID poster describes it as a polysaccharide formulation.",
+    evidence:
+      "Sponsor-reported first-in-human bilateral paired study in men aged 18–45: higher share reached >15% non-vellus hair increase vs placebo at 60 days and >10% at 150 days after one cycle; no severe adverse events reported.",
+    limits:
+      "Early sponsor-reported feasibility data from a single treatment cycle; confirmatory multi-cycle trials and peer-reviewed publication remain ahead.",
+    timeline: "First-in-human feasibility reported 2024–2025; later-stage confirmation pending.",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Amplifica press release, 30 Sep 2024",
+          url: "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",
+        },
+        {
+          label: "Amplifica SID poster release, 7 May 2025",
+          url: "https://finance.yahoo.com/news/amplifica-present-positive-clinical-outcomes-130000545.html",
+        },
+      ],
+    },
+  },
+  {
+    id: "et02",
+    name: "ET-02",
+    sponsor: "Eirion Therapeutics",
+    phase: "First-in-man trial reported; Phase 2 expected 2027",
+    target: "Non-hormonal hair-follicle stem-cell reactivation",
+    horizon: "I · Rescue",
+    mechanism:
+      "Topical small molecule; company describes a non-hormonal mechanism aimed at restoring hair-follicle stem-cell function in age-related hair loss.",
+    evidence:
+      "Company-reported 24-subject first-in-man study across three U.S. sites: once-daily 5% ET-02 for 4 weeks produced a 6-fold increase in non-vellus hair count vs pooled placebo at week 5 with a dose response; reported well tolerated.",
+    limits:
+      "Small 24-person short-duration company-reported trial (5-week readout) without peer-reviewed publication; Phase 2 has not started.",
+    timeline: "Company expects a six-month Phase 2 trial to begin in 2027.",
+    review: {
+      date: "2026-12-28",
+      sources: [
+        {
+          label: "Eirion press release, 8 Jan 2025",
+          url: "https://www.eirionthera.com/single-post/eirion-therapeutics-announces-potential-breakthrough-treatment-for-hair-loss-based-on-first-in-man-c",
+        },
+        {
+          label: "Eirion press release via BioSpace, 16 Sep 2026",
+          url: "https://www.biospace.com/press-releases/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcn-hair-meeting",
+        },
+      ],
+    },
+  },
+  {
     id: "wihn",
     name: "Wound-Induced Hair Neogenesis (WIHN)",
     sponsor: "Academic (George Cotsarelis / Mayumi Ito)",
@@ -1372,26 +1484,14 @@ const toothPipe = [
   },
   {
     id: "regroth",
+    dataKey: "regroth",
     name: "FGF-2 (trafermin, REGROTH)",
-    org: "Kaken - Japan approval",
-    phase: "Approved in Japan 2016-",
-    mechanism: "0.3% recombinant FGF-2 in a periodontal defect after flap surgery.",
-    signal:
-      "Phase III randomized trials: placebo-controlled and non-inferiority vs enamel matrix derivative. Approved in Japan 2016. Not a US indication.",
+    org: "Kaken Pharmaceutical",
+    phase: "Approved in Japan (2016) · not U.S.-approved for dental use",
+    mechanism: "Topical 0.3% recombinant human basic fibroblast growth factor (trafermin) applied into an alveolar bone defect during periodontal flap surgery.",
+    signal: "See the shared trial record for Japanese Phase 3 bone-fill outcomes, PMDA review boundaries, and 3-year follow-up.",
     verdict: "Frame, not the painting.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Kitamura 2016, J Bone Miner Res 31:806-814 (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/26547659/",
-        },
-        {
-          label: "Mikami 2022, Regen Ther 21:271-276",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
-        },
-      ],
-    },
+    review: null,
   },
   {
     id: "ipsc-tooth-organoid",
@@ -1461,31 +1561,49 @@ const toothCompareTrials = [
   },
   {
     id: "regroth",
-    name: "REGROTH (rhFGF-2 0.3%)",
+    dataKey: "regroth",
+    name: "REGROTH (0.3% rhFGF-2 / trafermin)",
     sponsor: "Kaken Pharmaceutical",
-    phase: "Approved in Japan (2016-)",
-    target: "Fibroblast Growth Factor Receptor (FGFR)",
+    phase: "Approved in Japan (2016) · not U.S.-approved for dental use",
+    target: "Alveolar bone regeneration around an existing tooth root via FGFR signaling",
     horizon: "I · Rescue",
     mechanism:
-      "Topical recombinant human basic fibroblast growth factor applied into 2- or 3-wall periodontal osseous defects during flap surgery to stimulate angiogenesis and cementogenesis.",
-    evidence:
-      "Phase III randomized trials in intrabony defects: placebo-controlled (Study A) and non-inferiority vs enamel matrix derivative (Study B). Approved in Japan in 2016 as REGROTH (Kaken).",
+      "Topical 0.3% recombinant human basic fibroblast growth factor (trafermin) applied into an alveolar bone defect during periodontal flap surgery.",
+    evidence: "See the shared trial record for Japanese Phase 3 trials, PMDA label limits, and 3-year follow-up.",
     limits:
-      "Rebuilds periodontal attachment architecture around existing roots; does not create crowns or replacement dentition.",
-    timeline: "Commercially available in Japan; off-label/unapproved in US/EU.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Kitamura 2016, J Bone Miner Res 31:806-814 (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/26547659/",
-        },
-        {
-          label: "Mikami 2022, Regen Ther 21:271-276",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
-        },
-      ],
-    },
+      "Rebuilds alveolar bone around existing natural roots; does not create crowns or replace missing teeth.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "periodontal-regeneration",
+    dataKey: "periodontal-regeneration",
+    name: "Periodontal Regenerative Surgery (EFP S3)",
+    sponsor: "Published randomized trial meta-analyses (EFP S3 guideline)",
+    phase: "Clinical guideline standard (Grade A)",
+    target: "Residual deep pockets with intrabony periodontal defects ≥3 mm around existing tooth roots",
+    horizon: "I · Rescue",
+    mechanism:
+      "Papilla-preservation surgical flaps paired with barrier membranes (GTR) or enamel matrix derivative (EMD) to rebuild attachment around existing roots.",
+    evidence: "See the shared program record for the EFP S3 recommendation and 79-RCT meta-analysis.",
+    limits: "Applies only to salvageable natural teeth with deep intrabony defects; cannot replace missing teeth.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "conventional-dental-implant",
+    dataKey: "conventional-dental-implant",
+    name: "Conventional Dental Implant",
+    sponsor: "Established dental device class (published meta-analyses & RCTs)",
+    phase: "Standard clinical option (FDA-regulated medical device class)",
+    target: "Osseointegrated root-and-crown replacement of one or more missing teeth",
+    horizon: "II · Replace",
+    mechanism:
+      "Titanium or zirconium-oxide implant body surgically placed to fuse directly to jawbone (osseointegration) without a periodontal ligament.",
+    evidence: "See the shared program record for 10-year survival meta-analyses, peri-implantitis prevalence, and immediate-vs-delayed RCT outcomes.",
+    limits: "Ankylosis by design: lacks a periodontal ligament, physiological mobility, and orthodontic movement.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
   {
     id: "tooth-autotransplantation",
@@ -1622,6 +1740,15 @@ function setChildren(node, children) {
   }
 }
 
+function safeLocalDocHref(rawPath) {
+  if (typeof rawPath !== "string") return null;
+  const trimmed = rawPath.trim();
+  if (!/^\.\/[a-zA-Z0-9._/-]+$/.test(trimmed) || trimmed.includes("..")) {
+    return null;
+  }
+  return trimmed;
+}
+
 function renderValidatedLinks(entries) {
   const fragments = [];
   entries.forEach((entry, idx) => {
@@ -1629,6 +1756,9 @@ function renderValidatedLinks(entries) {
     fragments.push(
       el("a", { href: entry.href, target: "_blank", rel: "noopener noreferrer" }, entry.label),
     );
+    if (typeof entry.sourceDate === "string" && entry.sourceDate.trim()) {
+      fragments.push(textNode(` (${entry.sourceDate.trim()})`));
+    }
   });
   return fragments;
 }
@@ -1642,7 +1772,11 @@ function renderReviewNode(review, tag = "p", className = "faint") {
       }
       const href = safeHttpsUrl(src.url);
       if (href) {
-        validSources.push({ href, label: src.label });
+        validSources.push({
+          href,
+          label: src.label,
+          sourceDate: typeof src.sourceDate === "string" ? src.sourceDate : "",
+        });
       }
     }
   }
@@ -1688,6 +1822,26 @@ function renderReviewNode(review, tag = "p", className = "faint") {
   return el(tag, { className }, children);
 }
 
+function renderMilestonesList(milestones) {
+  if (!Array.isArray(milestones) || milestones.length === 0) return null;
+  const rows = [];
+  for (const ms of milestones) {
+    if (!ms || typeof ms !== "object") continue;
+    const outcome = typeof ms.outcome === "string" ? ms.outcome.trim() : "";
+    if (!outcome) continue;
+    const header = [ms.sourceDate, ms.study, ms.phase, ms.status]
+      .filter((part) => typeof part === "string" && part.trim())
+      .join(" · ");
+    rows.push(
+      el("li", null, [
+        header ? el("span", { className: "milestone-head" }, header) : null,
+        textNode(outcome),
+      ]),
+    );
+  }
+  return rows.length > 0 ? el("ul", { className: "milestones" }, rows) : null;
+}
+
 function renderCards(target, rows) {
   if (!target) return;
   setChildren(
@@ -1719,7 +1873,8 @@ function renderPipeline(containerId, items, noticeText = null) {
         el("h2", null, item.name),
         el("p", { className: "muted" }, item.mechanism),
         el("p", { className: "muted" }, item.signal),
-        el("p", { className: "faint" }, item.why ?? item.verdict),
+        item.why || item.verdict ? el("p", { className: "faint" }, item.why ?? item.verdict) : null,
+        renderMilestonesList(item.milestones),
         renderReviewNode(item.review),
       ]),
     );
@@ -1745,21 +1900,71 @@ function renderScopePanels(targetId, items) {
   );
 }
 
+const HAIR_STACK_DATA_KEYS = {
+  "Topical minoxidil": "topical-minoxidil",
+  "Oral finasteride 1 mg": "oral-finasteride",
+  "Topical finasteride spray": "topical-finasteride",
+  "Oral dutasteride": "dutasteride",
+  "Low-dose oral minoxidil": "oral-minoxidil",
+  "Follicular unit transplant": "hair-transplant",
+  Microneedling: "microneedling",
+};
+
+const TOOTH_STACK_DATA_KEYS = {
+  "Periodontal regeneration": "periodontal-regeneration",
+  "PDL cell sheets": "pdl-cell-sheets",
+  Autotransplantation: "tooth-autotransplantation",
+  "Osseointegrated implant": "conventional-dental-implant",
+};
+
+const hairStackItems = treatments.map(([name, aka, ev, horizon, mechanism, can, cannot, review]) => ({
+  name,
+  aka,
+  ev,
+  horizon,
+  mechanism,
+  can,
+  cannot,
+  review: review || null,
+  dataKey: HAIR_STACK_DATA_KEYS[name] || null,
+  evidenceSummary: null,
+}));
+
+const toothStackItems = toothTreatments.map(([name, ev, horizon, mechanism, can, cannot]) => ({
+  name,
+  aka: "",
+  ev,
+  horizon,
+  mechanism,
+  can,
+  cannot,
+  review: null,
+  dataKey: TOOTH_STACK_DATA_KEYS[name] || null,
+  evidenceSummary: null,
+}));
+
+function renderStackItems(containerId, items) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  setChildren(
+    container,
+    items.map((item) =>
+      el("article", { className: "panel" }, [
+        el("p", { className: "meta" }, `${item.ev} · ${item.horizon}`),
+        el("h2", null, item.name),
+        item.aka ? el("p", { className: "faint" }, item.aka) : null,
+        el("p", { className: "muted" }, item.mechanism),
+        item.evidenceSummary ? el("p", { className: "muted" }, item.evidenceSummary) : null,
+        el("p", { className: "can" }, `Can: ${item.can}`),
+        el("p", { className: "cannot" }, `Cannot: ${item.cannot}`),
+        item.review ? renderReviewNode(item.review) : null,
+      ]),
+    ),
+  );
+}
+
 renderCards(document.getElementById("hair-horizons"), hairHorizons);
-setChildren(
-  document.getElementById("hair-stack"),
-  treatments.map(([n, aka, ev, h, m, c, no, review]) =>
-    el("article", { className: "panel" }, [
-      el("p", { className: "meta" }, `${ev} · ${h}`),
-      el("h2", null, n),
-      aka ? el("p", { className: "faint" }, aka) : null,
-      el("p", { className: "muted" }, m),
-      el("p", { className: "can" }, `Can: ${c}`),
-      el("p", { className: "cannot" }, `Cannot: ${no}`),
-      review ? renderReviewNode(review) : null,
-    ]),
-  ),
-);
+renderStackItems("hair-stack", hairStackItems);
 renderPipeline("hair-pipe", pipeline);
 setChildren(
   document.getElementById("hair-bio"),
@@ -1829,18 +2034,7 @@ setChildren(
     ]),
   ),
 );
-setChildren(
-  document.getElementById("tooth-stack"),
-  toothTreatments.map(([n, ev, h, m, c, no]) =>
-    el("article", { className: "panel" }, [
-      el("p", { className: "meta" }, `${ev} · ${h}`),
-      el("h2", null, n),
-      el("p", { className: "muted" }, m),
-      el("p", { className: "can" }, `Can: ${c}`),
-      el("p", { className: "cannot" }, `Cannot: ${no}`),
-    ]),
-  ),
-);
+renderStackItems("tooth-stack", toothStackItems);
 renderPipeline("tooth-pipe", toothPipe);
 setChildren(
   document.getElementById("tooth-org"),
@@ -1855,7 +2049,23 @@ setChildren(
   ),
 );
 
-function setupComparison(containerId, trialList, presets) {
+function wireHorizontalScrollCue(node) {
+  if (!node || typeof node.addEventListener !== "function") return;
+  const syncCue = () => {
+    if (typeof node.scrollWidth !== "number" || typeof node.clientWidth !== "number") return;
+    const hasOverflow = node.scrollWidth > node.clientWidth + 2;
+    const atEnd = !hasOverflow || node.scrollLeft + node.clientWidth >= node.scrollWidth - 4;
+    node.classList.toggle("has-overflow", hasOverflow);
+    node.classList.toggle("at-end", atEnd);
+  };
+  node.addEventListener("scroll", syncCue);
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    window.addEventListener("resize", syncCue);
+  }
+  syncCue();
+}
+
+function setupComparison(containerId, trialList, presets, onPairChange = null) {
   const container = document.getElementById(containerId);
   if (!container) return null;
 
@@ -1863,6 +2073,7 @@ function setupComparison(containerId, trialList, presets) {
   let trialBId = presets.length ? presets[0].b : trialList[1] ? trialList[1].id : trialList[0].id;
 
   const noticeSlot = el("div", { id: `${containerId}-notice` });
+  const sameNoticeSlot = el("div", { id: `${containerId}-same-notice` });
 
   const presetButtons = presets.map((p, idx) =>
     el(
@@ -1880,9 +2091,20 @@ function setupComparison(containerId, trialList, presets) {
     el("span", { className: "preset-label" }, "Quick Pairs:"),
     ...presetButtons,
   ]);
+  wireHorizontalScrollCue(presetsBar);
 
   const selA = el("select", { id: `${containerId}-sel-a` });
   const selB = el("select", { id: `${containerId}-sel-b` });
+  const swapBtn = el(
+    "button",
+    {
+      type: "button",
+      id: `${containerId}-swap`,
+      className: "swap-btn",
+      "aria-label": "Swap Option A and Option B",
+    },
+    "⇄ Swap A / B",
+  );
 
   let lastOptionSignature = "";
   function populateSelectOptions() {
@@ -1905,6 +2127,7 @@ function setupComparison(containerId, trialList, presets) {
       el("label", { for: `${containerId}-sel-a` }, "Option A"),
       selA,
     ]),
+    swapBtn,
     el("div", { className: "select-group" }, [
       el("label", { for: `${containerId}-sel-b` }, "Option B"),
       selB,
@@ -1912,7 +2135,7 @@ function setupComparison(containerId, trialList, presets) {
   ]);
 
   const grid = el("div", { className: "compare-grid", id: `${containerId}-grid` });
-  setChildren(container, [noticeSlot, presetsBar, selectors, grid]);
+  setChildren(container, [noticeSlot, presetsBar, selectors, sameNoticeSlot, grid]);
 
   function renderRow(label, valNode) {
     return el("div", { className: "compare-row" }, [
@@ -1940,43 +2163,85 @@ function setupComparison(containerId, trialList, presets) {
     ]);
   }
 
-  function update() {
+  function update(notify = false) {
     const tA = trialList.find((x) => x.id === trialAId) || trialList[0];
     const tB = trialList.find((x) => x.id === trialBId) || trialList[1] || trialList[0];
+    trialAId = tA.id;
+    trialBId = tB.id;
     selA.value = tA.id;
     selB.value = tB.id;
     presetButtons.forEach((b) => {
-      const isMatch = b.dataset.a === tA.id && b.dataset.b === tB.id;
+      const isMatch =
+        (b.dataset.a === tA.id && b.dataset.b === tB.id) ||
+        (b.dataset.a === tB.id && b.dataset.b === tA.id);
       b.classList.toggle("active", isMatch);
       b.setAttribute("aria-pressed", String(isMatch));
+      if (isMatch && typeof b.scrollIntoView === "function") {
+        b.scrollIntoView({ block: "nearest", inline: "center" });
+      }
     });
+    if (typeof presetsBar.dispatchEvent === "function") {
+      presetsBar.dispatchEvent(
+        typeof Event === "function" ? new Event("scroll") : { type: "scroll" },
+      );
+    }
+    setChildren(
+      sameNoticeSlot,
+      tA.id === tB.id
+        ? [
+            el(
+              "p",
+              { className: "notice", role: "status" },
+              "Option A and Option B currently show the same record. Select a different option or a Quick Pair to compare two programs side by side.",
+            ),
+          ]
+        : [],
+    );
     setChildren(grid, [renderCard(tA), renderCard(tB)]);
+    if (notify && typeof onPairChange === "function") {
+      onPairChange(tA.id, tB.id);
+    }
   }
 
   selA.addEventListener("change", (e) => {
     trialAId = e.target.value;
-    update();
+    update(true);
   });
 
   selB.addEventListener("change", (e) => {
     trialBId = e.target.value;
-    update();
+    update(true);
+  });
+
+  swapBtn.addEventListener("click", () => {
+    const prevA = trialAId;
+    trialAId = trialBId;
+    trialBId = prevA;
+    update(true);
   });
 
   presetButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       trialAId = btn.dataset.a;
       trialBId = btn.dataset.b;
-      update();
+      update(true);
     });
   });
 
-  update();
+  update(false);
 
   return {
     refresh() {
       populateSelectOptions();
-      update();
+      update(false);
+    },
+    setPair(nextA, nextB, notify = false) {
+      if (nextA && trialList.some((x) => x.id === nextA)) trialAId = nextA;
+      if (nextB && trialList.some((x) => x.id === nextB)) trialBId = nextB;
+      update(notify);
+    },
+    getPair() {
+      return { a: trialAId, b: trialBId };
     },
     setNotice(message) {
       setChildren(
@@ -1987,37 +2252,77 @@ function setupComparison(containerId, trialList, presets) {
   };
 }
 
-const hairCompareController = setupComparison("hair-compare", hairCompareTrials, [
-  { label: "Clascoterone vs PP405", a: "clascoterone", b: "pp405" },
-  { label: "Rescue vs Multiply (PP405 vs Tsuji)", a: "pp405", b: "tsuji-germ" },
-  { label: "Clascoterone vs VDPHL01", a: "clascoterone", b: "vdphl01" },
-  { label: "Conventional Oral Minoxidil vs VDPHL01", a: "oral-minoxidil", b: "vdphl01" },
-  { label: "Tsuji Germ vs iPSC Organoids", a: "tsuji-germ", b: "ipsc-organoid" },
-  { label: "EPI-001 vs Follicle Germs", a: "epi-001", b: "tsuji-germ" },
-  { label: "Mouse Neogenesis vs CCCA Pilot", a: "wihn", b: "ccca-wound-pilot" },
-  { label: "Topical Finasteride vs Clascoterone", a: "topical-finasteride", b: "clascoterone" },
-]);
+let activeOrgan = "hair";
+let syncHashForCurrentState = () => {};
 
-const toothCompareController = setupComparison("tooth-compare", toothCompareTrials, [
-  { label: "TRG035 vs Bioengineered Germ", a: "trg035", b: "bioengineered-tooth-germ" },
-  { label: "TRG035 vs PDL Cell Sheets", a: "trg035", b: "pdl-cell-sheets" },
-  { label: "PDL Sheets vs REGROTH FGF-2", a: "pdl-cell-sheets", b: "regroth" },
-  {
-    label: "Ligament-integrated Implant vs Tooth Germ",
-    a: "pdl-integrated-implant",
-    b: "bioengineered-tooth-germ",
+const hairCompareController = setupComparison(
+  "hair-compare",
+  hairCompareTrials,
+  [
+    { label: "Clascoterone vs PP405", a: "clascoterone", b: "pp405" },
+    { label: "Rescue vs Multiply (PP405 vs Tsuji)", a: "pp405", b: "tsuji-germ" },
+    { label: "Clascoterone vs VDPHL01", a: "clascoterone", b: "vdphl01" },
+    { label: "Conventional Oral Minoxidil vs VDPHL01", a: "oral-minoxidil", b: "vdphl01" },
+    { label: "VDPHL01 vs Topical Minoxidil", a: "vdphl01", b: "topical-minoxidil" },
+    { label: "Dutasteride vs Oral Finasteride", a: "dutasteride", b: "oral-finasteride" },
+    { label: "Clascoterone vs KX-826", a: "clascoterone", b: "kx-826" },
+    { label: "HMI-115 vs ABS-201", a: "hmi-115", b: "abs-201" },
+    { label: "Topical Finasteride vs Clascoterone", a: "topical-finasteride", b: "clascoterone" },
+    { label: "Tsuji Germ vs iPSC Organoids", a: "tsuji-germ", b: "ipsc-organoid" },
+    { label: "EPI-001 vs Follicle Germs", a: "epi-001", b: "tsuji-germ" },
+    { label: "Mouse Neogenesis vs CCCA Pilot", a: "wihn", b: "ccca-wound-pilot" },
+  ],
+  () => {
+    if (activeOrgan === "hair" && hairTabsController?.getActiveKey() === "compare") {
+      syncHashForCurrentState();
+    }
   },
-  {
-    label: "Adult Germ vs iPSC Organoids",
-    a: "bioengineered-tooth-germ",
-    b: "ipsc-tooth-organoid",
+);
+
+const toothCompareController = setupComparison(
+  "tooth-compare",
+  toothCompareTrials,
+  [
+    { label: "TRG035 vs Bioengineered Germ", a: "trg035", b: "bioengineered-tooth-germ" },
+    {
+      label: "Ligament-integrated Implant vs Conventional Implant",
+      a: "pdl-integrated-implant",
+      b: "conventional-dental-implant",
+    },
+    {
+      label: "PDL Sheets vs Periodontal Regeneration",
+      a: "pdl-cell-sheets",
+      b: "periodontal-regeneration",
+    },
+    {
+      label: "REGROTH vs Periodontal Regeneration",
+      a: "regroth",
+      b: "periodontal-regeneration",
+    },
+    { label: "TRG035 vs PDL Cell Sheets", a: "trg035", b: "pdl-cell-sheets" },
+    { label: "PDL Sheets vs REGROTH FGF-2", a: "pdl-cell-sheets", b: "regroth" },
+    {
+      label: "Ligament-integrated Implant vs Tooth Germ",
+      a: "pdl-integrated-implant",
+      b: "bioengineered-tooth-germ",
+    },
+    {
+      label: "Adult Germ vs iPSC Organoids",
+      a: "bioengineered-tooth-germ",
+      b: "ipsc-tooth-organoid",
+    },
+    {
+      label: "Donor Tooth vs Bioengineered Germ",
+      a: "tooth-autotransplantation",
+      b: "bioengineered-tooth-germ",
+    },
+  ],
+  () => {
+    if (activeOrgan === "tooth" && toothTabsController?.getActiveKey() === "compare") {
+      syncHashForCurrentState();
+    }
   },
-  {
-    label: "Donor Tooth vs Bioengineered Germ",
-    a: "tooth-autotransplantation",
-    b: "bioengineered-tooth-germ",
-  },
-]);
+);
 
 function scrollTopWithMotionPreference() {
   const reduceMotion =
@@ -2043,10 +2348,11 @@ function wireTablistKeyboard(tablist, onActivate) {
   });
 }
 
-function makeTabs(id, prefix, items) {
+function makeTabs(id, prefix, items, onTabChange = null) {
   const tablist = document.getElementById(id);
-  if (!tablist) return;
+  if (!tablist) return null;
 
+  let activeKey = items[0][0];
   const buttons = items.map(([key, label], i) =>
     el(
       "button",
@@ -2064,52 +2370,90 @@ function makeTabs(id, prefix, items) {
     ),
   );
   setChildren(tablist, buttons);
+  wireHorizontalScrollCue(tablist);
 
-  function activateTab(btn, shouldScroll) {
+  function activateTab(btn, shouldScroll, notify = true) {
+    if (!btn) return;
+    activeKey = btn.dataset.key;
     buttons.forEach((x) => {
       const isSelected = x === btn;
       x.classList.toggle("on", isSelected);
       x.setAttribute("aria-selected", String(isSelected));
       x.setAttribute("tabindex", isSelected ? "0" : "-1");
     });
+    if (typeof btn.scrollIntoView === "function") {
+      btn.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+    if (typeof tablist.dispatchEvent === "function") {
+      tablist.dispatchEvent(
+        typeof Event === "function" ? new Event("scroll") : { type: "scroll" },
+      );
+    }
     const root = tablist.parentElement;
     if (root) {
       root.querySelectorAll("[data-panel]").forEach((p) => {
-        p.classList.toggle("hidden", p.dataset.panel !== btn.dataset.key);
+        p.classList.toggle("hidden", p.dataset.panel !== activeKey);
       });
     }
     if (shouldScroll) scrollTopWithMotionPreference();
+    if (notify && typeof onTabChange === "function") {
+      onTabChange(activeKey);
+    }
   }
 
   tablist.addEventListener("click", (e) => {
     const b = e.target.closest('[role="tab"]');
     if (!b) return;
-    activateTab(b, true);
+    activateTab(b, true, true);
   });
 
-  wireTablistKeyboard(tablist, (btn) => activateTab(btn, false));
+  wireTablistKeyboard(tablist, (btn) => activateTab(btn, false, true));
+
+  return {
+    activateKey(key, shouldScroll = false, notify = false) {
+      const btn = buttons.find((b) => b.dataset.key === key) || buttons[0];
+      activateTab(btn, shouldScroll, notify);
+    },
+    getActiveKey() {
+      return activeKey;
+    },
+  };
 }
 
-makeTabs("hair-tabs", "hair", [
-  ["home", "Atlas"],
-  ["stack", "Stack"],
-  ["pipeline", "Pipeline"],
-  ["compare", "Compare"],
-  ["biology", "Biology"],
-  ["lab", "Lab"],
-  ["myths", "Myths"],
-  ["bald", "Bald scalps"],
-  ["regen", "Regenerate"],
-]);
-makeTabs("tooth-tabs", "tooth", [
-  ["home", "Atlas"],
-  ["methods", "Methods"],
-  ["stack", "Stack"],
-  ["pipeline", "Pipeline"],
-  ["compare", "Compare"],
-  ["organ", "Organ"],
-  ["trauma", "Trauma"],
-]);
+const hairTabsController = makeTabs(
+  "hair-tabs",
+  "hair",
+  [
+    ["home", "Atlas"],
+    ["stack", "Stack"],
+    ["pipeline", "Pipeline"],
+    ["compare", "Compare"],
+    ["biology", "Biology"],
+    ["lab", "Lab"],
+    ["myths", "Myths"],
+    ["bald", "Bald scalps"],
+    ["regen", "Regenerate"],
+  ],
+  () => {
+    if (activeOrgan === "hair") syncHashForCurrentState();
+  },
+);
+const toothTabsController = makeTabs(
+  "tooth-tabs",
+  "tooth",
+  [
+    ["home", "Atlas"],
+    ["methods", "Methods"],
+    ["stack", "Stack"],
+    ["pipeline", "Pipeline"],
+    ["compare", "Compare"],
+    ["organ", "Organ"],
+    ["trauma", "Trauma"],
+  ],
+  () => {
+    if (activeOrgan === "tooth") syncHashForCurrentState();
+  },
+);
 
 const hair = document.getElementById("hair");
 const tooth = document.getElementById("tooth");
@@ -2117,8 +2461,58 @@ const orgHairBtn = document.getElementById("org-hair");
 const orgToothBtn = document.getElementById("org-tooth");
 const organTablist = document.getElementById("organ-tabs");
 
+function buildHashForState(organ) {
+  const tabsCtrl = organ === "tooth" ? toothTabsController : hairTabsController;
+  const compareCtrl = organ === "tooth" ? toothCompareController : hairCompareController;
+  const tabKey = tabsCtrl ? tabsCtrl.getActiveKey() : "home";
+  if (!tabKey || tabKey === "home") {
+    return `#${organ}`;
+  }
+  if (tabKey === "compare" && compareCtrl) {
+    const { a, b } = compareCtrl.getPair();
+    return `#${organ}/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`;
+  }
+  return `#${organ}/${tabKey}`;
+}
+
+syncHashForCurrentState = () => {
+  const nextHash = buildHashForState(activeOrgan);
+  if (location.hash !== nextHash) location.hash = nextHash;
+};
+
+function parseAtlasHash(rawHash) {
+  const cleaned = String(rawHash || "").replace(/^#/, "").trim();
+  if (!cleaned) return { organ: "hair", tab: null, a: null, b: null };
+  const qIndex = cleaned.indexOf("?");
+  const pathPart = qIndex === -1 ? cleaned : cleaned.slice(0, qIndex);
+  const queryPart = qIndex === -1 ? "" : cleaned.slice(qIndex + 1);
+  const segments = pathPart.split("/").filter(Boolean);
+  const organ = segments[0] && segments[0].toLowerCase() === "tooth" ? "tooth" : "hair";
+  const tab = segments[1] ? segments[1].toLowerCase() : null;
+  let a = null;
+  let b = null;
+  if (queryPart) {
+    for (const pair of queryPart.split("&")) {
+      if (!pair) continue;
+      const eq = pair.indexOf("=");
+      if (eq === -1) continue;
+      const key = pair.slice(0, eq);
+      let val = "";
+      try {
+        val = decodeURIComponent(pair.slice(eq + 1));
+      } catch {
+        continue;
+      }
+      if (key === "a" && val) a = val;
+      else if (key === "b" && val) b = val;
+    }
+  }
+  return { organ, tab, a, b };
+}
+
 function selectOrgan(organ, updateHash = true) {
   const isTooth = organ === "tooth";
+  activeOrgan = isTooth ? "tooth" : "hair";
   if (orgHairBtn) {
     orgHairBtn.classList.toggle("on", !isTooth);
     orgHairBtn.setAttribute("aria-selected", String(!isTooth));
@@ -2132,13 +2526,21 @@ function selectOrgan(organ, updateHash = true) {
   if (hair) hair.classList.toggle("hidden", isTooth);
   if (tooth) tooth.classList.toggle("hidden", !isTooth);
   if (updateHash) {
-    const nextHash = isTooth ? "#tooth" : "#hair";
-    if (location.hash !== nextHash) location.hash = nextHash;
+    syncHashForCurrentState();
   }
 }
 
 function syncOrganFromHash() {
-  selectOrgan(location.hash.includes("tooth") ? "tooth" : "hair", false);
+  const parsed = parseAtlasHash(location.hash);
+  selectOrgan(parsed.organ, false);
+  const tabsCtrl = parsed.organ === "tooth" ? toothTabsController : hairTabsController;
+  const compareCtrl = parsed.organ === "tooth" ? toothCompareController : hairCompareController;
+  if (parsed.tab && tabsCtrl) {
+    tabsCtrl.activateKey(parsed.tab, false, false);
+  }
+  if ((parsed.a || parsed.b) && compareCtrl) {
+    compareCtrl.setPair(parsed.a, parsed.b, false);
+  }
 }
 
 if (orgHairBtn) orgHairBtn.addEventListener("click", () => selectOrgan("hair", true));
@@ -2230,6 +2632,159 @@ if (themeToggle) {
   }
 })();
 
+const EVIDENCE_GUIDES = [
+  {
+    meta: "Synthesis · Hair & Tooth",
+    title: "Research frontier 2027",
+    summary:
+      "Cross-organ engineering bottlenecks, five-term follicle parity checklist, whole-tooth benchmarks, and open public-data tracks.",
+    links: [{ label: "Guide (MD)", href: "./research-frontier-2027.md" }],
+  },
+  {
+    meta: "Hair · Clinical benchmarks",
+    title: "Hair-loss evidence 2027",
+    summary:
+      "FDA-approved benchmarks (topical minoxidil, oral finasteride), off-label comparators, surgical supply limits, and active trials with opened primary sources.",
+    links: [{ label: "Guide (MD)", href: "./hair-loss-evidence-2027.md" }],
+  },
+  {
+    meta: "Tooth · Clinical benchmarks",
+    title: "Dental evidence plan 2027",
+    summary:
+      "EFP S3 periodontal regeneration, Japan-approved REGROTH, donor tooth autotransplantation, conventional implants, and active dental regeneration studies.",
+    links: [{ label: "Guide (MD)", href: "./dental-evidence-plan-2027.md" }],
+  },
+];
+
+const PUBLIC_DATA_ANALYSES = [
+  {
+    meta: "Hair · GSE212301 · 2027-01-01",
+    title: "Paired AGA vertex vs. occipital follicle RNA (10 donors)",
+    summary:
+      "Fixed 8-gene panel on deposited bulk counts: LDHA was higher in vertex in 10/10 pairs (median log₂ ratio +0.348); MPC2 split 5/10 with leave-one-out range crossing zero.",
+    links: [
+      { label: "Report (MD)", href: "./analyses/gse212301/README.md" },
+      { label: "Figure (SVG)", href: "./analyses/gse212301/paired-expression.svg" },
+      { label: "Data (JSON)", href: "./analyses/gse212301/paired-expression.json" },
+    ],
+  },
+  {
+    meta: "Hair · 4 GEO cohorts · 2027-01-01",
+    title: "Scalp marker direction cross-check (LDHA, MPC1, MPC2)",
+    summary:
+      "Compares GSE78722 plucked roots, GSE101451 bulb/bulge, GSE36169 paired scalp, and GSE90594 case-control: LDHA rose in whole-scalp biopsies but was lower or near zero in plucked roots and bulb/bulge.",
+    links: [
+      { label: "Report (MD)", href: "./analyses/scalp-marker-check/README.md" },
+      { label: "Data (JSON)", href: "./analyses/scalp-marker-check/results.json" },
+    ],
+  },
+  {
+    meta: "Hair · GSE129611 / HCA mirror · 2027-01-02",
+    title: "Adult human scalp single-cell compartments (5,555 QC cells)",
+    summary:
+      "4,605 10x 3' v2 and 950 Drop-seq cells: LDHA is higher in interfollicular epidermis (2.24 mean log1p CP10K) than bulge (1.52) or matrix (1.58), offering a compositional explanation for bulk biopsy shifts; SRD5A2 is absent from all 5 matrices.",
+    links: [
+      { label: "Report (MD)", href: "./analyses/gse129611/README.md" },
+      { label: "Figure (SVG)", href: "./analyses/gse129611/follicle-states.svg" },
+      { label: "Data (JSON)", href: "./analyses/gse129611/follicle-states.json" },
+    ],
+  },
+  {
+    meta: "Tooth · GSE327337 · 2027-01-01",
+    title: "Human PDL orthodontic scRNA-seq library QC (77,638 barcodes)",
+    summary:
+      "Archive QC across 5 periodontal ligament libraries (37,487 genes vs. 65,032 analyzed cells in Zhao et al. 2026); Tension day 7 had the lowest median depth (585 genes, 954 UMIs).",
+    links: [
+      { label: "Report (MD)", href: "./analyses/gse327337/README.md" },
+      { label: "Figure (SVG)", href: "./analyses/gse327337/genes-per-barcode.svg" },
+      { label: "Data (JSON)", href: "./analyses/gse327337/library-qc.json" },
+    ],
+  },
+  {
+    meta: "Tooth · GSE184749 · 2027-01-02",
+    title: "Human fetal tooth & iPSC ameloblast markers (17-gene panel)",
+    summary:
+      "8,232 fetal epithelial and 17,510 mesenchymal cells plus Day 0 vs. Day 16 iPSC bulk counts: Day 16 induces AMBN (+8.37 log₂FC), WNT10A (+6.84), and SOSTDC1 (+4.75), while secretory enamel genes AMELX, ENAM, and MMP20 stay near zero.",
+    links: [
+      { label: "Report (MD)", href: "./analyses/gse184749/README.md" },
+      { label: "Figure (SVG)", href: "./analyses/gse184749/tooth-markers.svg" },
+      { label: "Data (JSON)", href: "./analyses/gse184749/tooth-markers.json" },
+    ],
+  },
+];
+
+function renderHubCards(containerId, items) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  setChildren(
+    container,
+    items.map((item) => {
+      const linkNodes = [];
+      for (const link of item.links || []) {
+        const href = safeLocalDocHref(link.href);
+        if (!href) continue;
+        linkNodes.push(
+          el("a", { className: "hub-link", href, rel: "noopener noreferrer" }, link.label),
+        );
+      }
+      return el("article", { className: "hub-card" }, [
+        el("p", { className: "meta" }, item.meta),
+        el("h3", null, item.title),
+        el("p", { className: "muted" }, item.summary),
+        linkNodes.length > 0 ? el("div", { className: "hub-links" }, linkNodes) : null,
+      ]);
+    }),
+  );
+}
+
+renderHubCards("evidence-hub-guides", EVIDENCE_GUIDES);
+renderHubCards("evidence-hub-analyses", PUBLIC_DATA_ANALYSES);
+
+function collectIsoDates(lists) {
+  const dates = [];
+  for (const list of lists) {
+    for (const item of list) {
+      const d = item?.review?.date;
+      if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
+        dates.push(d);
+      }
+    }
+  }
+  dates.sort();
+  return dates;
+}
+
+function updateReviewDateBanners() {
+  const hairDates = collectIsoDates([pipeline, hairCompareTrials, hairStackItems, baldScope, regenScope]);
+  const toothDates = collectIsoDates([toothPipe, toothCompareTrials, toothStackItems]);
+  const allDates = [...hairDates, ...toothDates].sort();
+
+  const latestAll = allDates[allDates.length - 1];
+  const latestTooth = toothDates[toothDates.length - 1] || latestAll;
+
+  const hairKicker = document.getElementById("hair-hero-kicker");
+  if (hairKicker && latestAll) {
+    hairKicker.textContent = `Research atlas · August 2026 baseline · records reviewed through ${latestAll}`;
+  }
+  const toothKicker = document.getElementById("tooth-hero-kicker");
+  if (toothKicker && latestTooth) {
+    toothKicker.textContent = `Second organ · teeth and periodontium · records reviewed through ${latestTooth}`;
+  }
+
+  const regenDates = collectIsoDates([regenScope]);
+  const regenCopy = document.getElementById("regen-review-copy");
+  if (regenCopy && regenDates.length > 0) {
+    const first = regenDates[0];
+    const last = regenDates[regenDates.length - 1];
+    regenCopy.textContent =
+      first === last
+        ? `Reviewed ${first} with sources opened in-session.`
+        : `Cards reviewed ${first}–${last} with sources opened in-session.`;
+  }
+}
+
+updateReviewDateBanners();
+
 const SHARED_FETCH_TIMEOUT_MS = 8_000;
 
 async function fetchJsonRecord(relPath) {
@@ -2252,7 +2807,7 @@ async function fetchJsonRecord(relPath) {
   }
 }
 
-function hydrateTrialEntry(record, expectedId, pipelineItems, compareItems) {
+function hydrateTrialEntry(record, expectedId, pipelineItems, compareItems, stackItems = []) {
   if (
     !record ||
     typeof record !== "object" ||
@@ -2270,7 +2825,10 @@ function hydrateTrialEntry(record, expectedId, pipelineItems, compareItems) {
   const compareItem = compareItems.find(
     (item) => typeof item.dataKey === "string" && item.dataKey === record.id,
   );
-  if (!pipeItem && !compareItem) {
+  const stackItem = stackItems.find(
+    (item) => typeof item.dataKey === "string" && item.dataKey === record.id,
+  );
+  if (!pipeItem && !compareItem && !stackItem) {
     return false;
   }
 
@@ -2291,6 +2849,7 @@ function hydrateTrialEntry(record, expectedId, pipelineItems, compareItems) {
     if (record.mechanism) pipeItem.mechanism = record.mechanism;
     if (record.signal) pipeItem.signal = record.signal;
     if (record.why) pipeItem.why = record.why;
+    if (Array.isArray(record.milestones)) pipeItem.milestones = record.milestones;
     if (review) pipeItem.review = review;
   }
 
@@ -2307,14 +2866,23 @@ function hydrateTrialEntry(record, expectedId, pipelineItems, compareItems) {
     if (record.comparison?.timeline) compareItem.timeline = record.comparison.timeline;
     if (review) compareItem.review = review;
   }
+
+  if (stackItem) {
+    if (record.signal) stackItem.evidenceSummary = record.signal;
+    if (review) stackItem.review = review;
+  }
   return true;
 }
 
 const HAIR_DATA_RECORDS = [
   { id: "vdphl01", path: "./data/vdphl01.json" },
+  { id: "topical-minoxidil", path: "./data/topical-minoxidil.json" },
+  { id: "oral-finasteride", path: "./data/oral-finasteride.json" },
   { id: "oral-minoxidil", path: "./data/oral-minoxidil.json" },
   { id: "dutasteride", path: "./data/dutasteride.json" },
   { id: "topical-finasteride", path: "./data/topical-finasteride.json" },
+  { id: "microneedling", path: "./data/microneedling.json" },
+  { id: "hair-transplant", path: "./programs/hair-transplant.json" },
   { id: "clascoterone", path: "./data/clascoterone.json" },
   { id: "pp405", path: "./data/pp405.json" },
   { id: "hmi-115", path: "./data/hmi-115.json" },
@@ -2332,30 +2900,45 @@ const HAIR_DATA_RECORDS = [
 
 const TOOTH_DATA_RECORDS = [
   { id: "trg035", path: "./data/trg035.json" },
+  { id: "regroth", path: "./data/regroth.json" },
   { id: "pdl-integrated-implant", path: "./data/pdl-integrated-implant.json" },
   { id: "pdl-cell-sheets", path: "./data/pdl-cell-sheets.json" },
   { id: "bioengineered-tooth-germ", path: "./programs/bioengineered-tooth-germ.json" },
   { id: "tooth-autotransplantation", path: "./programs/tooth-autotransplantation.json" },
+  { id: "periodontal-regeneration", path: "./programs/periodontal-regeneration.json" },
+  { id: "conventional-dental-implant", path: "./programs/conventional-dental-implant.json" },
   { id: "ipsc-tooth-organoid", path: "./programs/ipsc-tooth-organoid.json" },
 ];
 
-async function loadSharedData(records, containerId, pipelineItems, compareItems, compareController) {
+async function loadSharedData(
+  records,
+  containerId,
+  pipelineItems,
+  compareItems,
+  compareController,
+  stackContainerId,
+  stackItems,
+) {
   const failures = [];
   let currentNotice = null;
 
   const renderUpdated = () => {
     renderPipeline(containerId, pipelineItems, currentNotice);
+    if (stackContainerId && stackItems) {
+      renderStackItems(stackContainerId, stackItems);
+    }
     if (compareController) {
       compareController.setNotice(currentNotice);
       compareController.refresh();
     }
+    updateReviewDateBanners();
   };
 
   await Promise.allSettled(
     records.map(async ({ id, path }) => {
       try {
         const payload = await fetchJsonRecord(path);
-        if (!hydrateTrialEntry(payload, id, pipelineItems, compareItems)) {
+        if (!hydrateTrialEntry(payload, id, pipelineItems, compareItems, stackItems)) {
           failures.push({
             path,
             reason: `payload did not match expected record id '${id}'`,
@@ -2381,8 +2964,20 @@ async function loadSharedData(records, containerId, pipelineItems, compareItems,
 }
 
 void loadSharedData(
-  HAIR_DATA_RECORDS, "hair-pipe", pipeline, hairCompareTrials, hairCompareController,
+  HAIR_DATA_RECORDS,
+  "hair-pipe",
+  pipeline,
+  hairCompareTrials,
+  hairCompareController,
+  "hair-stack",
+  hairStackItems,
 );
 void loadSharedData(
-  TOOTH_DATA_RECORDS, "tooth-pipe", toothPipe, toothCompareTrials, toothCompareController,
+  TOOTH_DATA_RECORDS,
+  "tooth-pipe",
+  toothPipe,
+  toothCompareTrials,
+  toothCompareController,
+  "tooth-stack",
+  toothStackItems,
 );

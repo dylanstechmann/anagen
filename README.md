@@ -26,10 +26,21 @@ The Pages site is a static reader of the atlas (hair + tooth). No account. No AP
 - **Mobile Responsiveness**: Fluid typography scaling (`clamp()`), touch-friendly horizontal tab scrolling (`scroll-snap-type: x mandatory`), and adaptive single/dual-column layouts across small screens.
 - **Side-by-Side Trial Comparison**: Interactive trial evaluation panel (`Compare` tab) for both hair and tooth programs:
   - Compares candidates across biological targets, mechanisms of action, clinical trial phases, human evidence, and honest biological limitations.
-  - One-click quick comparison presets (e.g. _Clascoterone vs PP405_, _Rescue vs Multiply_, _TRG035 vs Bioengineered Germ_, _PDL Sheets vs REGROTH_).
-  - Clinical trial records in `docs/data/` and preclinical program records in `docs/programs/` store primary sources, registry identifiers where available, and individual review dates shared across the static reader, React routes, and desk context. Entries without attached primary sources remain visibly unverified.
+  - One-click quick comparison presets (e.g. _Clascoterone vs PP405_, _VDPHL01 vs Topical Minoxidil_, _Dutasteride vs Oral Finasteride_, _TRG035 vs Bioengineered Germ_, _Ligament-integrated Implant vs Conventional Implant_, _PDL Sheets vs Periodontal Regeneration_).
+  - Clinical trial records in `docs/data/` and preclinical/benchmark program records in `docs/programs/`—including established hair and dental benchmarks (`topical-minoxidil`, `oral-finasteride`, `microneedling`, `hair-transplant`, `regroth`, `periodontal-regeneration`, `conventional-dental-implant`)—store primary sources, registry identifiers where available, and individual review dates shared across the static reader, React routes, and desk context. Entries without attached primary sources remain visibly unverified.
 - **Bald scalps lens**: disease-stratified verdict for the completely bald scalp — approved JAK-inhibitor data for alopecia totalis/universalis, Norwood VI–VII stem-cell and dropout biology, transplant donor arithmetic, scarring limits, and the neogenesis frontier — every row stamped with sources reviewed 2026-12-28.
 - **Regenerate tab**: the frontier between moving hair and regrowing it — a five-term parity checklist (throughput × take × patterning × maturation × cycling) applied across printed follicle-bearing skin, microfluidic hair germs, human-cell organoids and spheroids, cell therapies, wound neogenesis, and rejuvenation biology — every row stamped with sources reviewed 2026-12-28.
+- **DensityLab 5-term parity & uncertainty envelope**: in the local TanStack Start app (`/lab`), `DensityLab` adds a deterministic 5-term neogenesis parity calculator (`throughput × take × patterning × maturation × cycling`) and seeded Monte Carlo P10/P50/P90 uncertainty envelope with bottleneck sensitivity shares (illustrative arithmetic model, not a clinical forecast).
+
+### Public Dataset Reanalyses
+
+The following five deterministic Python analyses live under `docs/analyses/` with SHA-256 input receipts, compact derived JSON summaries, and SVG figures (raw NCBI GEO downloads stay outside git in `/tmp`). These are **agent-run public-dataset reanalyses; not clinical proof**, and have not yet been independently reviewed by the project owner. Credit for the underlying datasets belongs to the original study authors.
+
+- [Paired follicle expression in GSE212301](docs/analyses/gse212301/README.md) (`GSE212301`, ten donor-matched vertex vs. occipital AGA bulk RNA-seq pairs across eight markers; data deposited under NCBI BioProject `PRJNA874927`).
+- [Cross-dataset scalp marker direction check](docs/analyses/scalp-marker-check/README.md) (`GSE78722`, `GSE101451`, `GSE36169`, `GSE90594`, comparing `LDHA`, `MPC1`, and `MPC2` across plucked roots, microdissected bulb/bulge, and whole-scalp biopsies; data from Vogt, Miao, Garza, Michel, and colleagues).
+- [Adult human hair-follicle single-cell compartment check](docs/analyses/gse129611/README.md) (`GSE129611` / Human Cell Atlas project `8b9cb6ae-6a43-4e47-b9fb-3df7aeec941f`, 5,555 QC-passing cells across 10x 3' v2 and Drop-seq scalp micrograft libraries; data from Takahashi, Lowry, and colleagues).
+- [Periodontal ligament orthodontic single-cell library check](docs/analyses/gse327337/README.md) (`GSE327337`, five human PDL libraries totaling 77,638 deposited barcodes across control, pressure, and tension conditions; data from Zhao and colleagues).
+- [Human tooth development and iPSC ameloblast markers](docs/analyses/gse184749/README.md) (`GSE184749`, 8,232 fetal dental epithelial and 17,510 mesenchymal cells across 9–22 gestational weeks plus Day 0 vs. Day 16 iPSC differentiation bulk RNA-seq; data from Alghadeer, Ruohola-Baker, and colleagues).
 
 The full TanStack Start app still runs locally:
 
@@ -124,8 +135,11 @@ through `scripts/settlement_007_contract.py`), registry snapshot notes
 ([docs/settlement-005.md](docs/settlement-005.md), [docs/settlement-006.md](docs/settlement-006.md),
 [docs/settlement-007.md](docs/settlement-007.md)). The archived wave snapshot JSONs
 (`catalog-freshness-audit.json`, `owner-s3-worksheet.json`, `owner-review-refresh-checklist.json`)
-remain pinned to their original checkpoint tags, while `emit-settlement-004..007.mjs --check` and
-the live verification commands above run on current `HEAD`.
+remain pinned to their original checkpoint tags. On current `HEAD`, `emit-settlement-004.mjs --check`,
+`emit-settlement-005.mjs --check`, `emit-settlement-007.mjs --check`, and the live verification
+commands above validate directly; `examples/settlement-006/owner-s3-worksheet.json` stays pinned to
+its historical checkpoint hashes and is verified via `scripts/settlement-006.test.mjs` (temp-directory
+round-trip emission and immutable-pin checks) rather than strict live-file pin matching.
 
 ### Related CRISPR & base-editing reference (link-only)
 

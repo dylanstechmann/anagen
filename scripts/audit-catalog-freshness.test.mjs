@@ -113,22 +113,25 @@ test("committed catalog-freshness-audit.json preserves historical artifact pin a
   assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_static_linked_rows, 3);
   assert.equal(liveAudit.atlas_pipeline_summary.hair_pipeline_unlinked_rows, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_rows, 6);
-  assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_json_backed_rows, 5);
-  assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_static_linked_rows, 1);
+  assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_json_backed_rows, 6);
+  assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_static_linked_rows, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.tooth_pipeline_unlinked_rows, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.invalid_url_count, 0);
   assert.equal(liveAudit.atlas_pipeline_summary.unresolved_data_key_count, 0);
-  assert.equal(liveAudit.trial_records_freshness.record_count, 18);
+  assert.equal(liveAudit.trial_records_freshness.record_count, 22);
   assert.equal(liveAudit.trial_records_freshness.unverified_count, 0);
-  assert.equal(liveAudit.program_records_freshness.record_count, 5);
+  assert.equal(liveAudit.program_records_freshness.record_count, 8);
   assert.equal(liveAudit.program_records_freshness.unverified_count, 0);
   assert.deepEqual(
     liveAudit.program_records_freshness.records.map((record) => record.source_file).sort(),
     [
       "docs/programs/bioengineered-tooth-germ.json",
+      "docs/programs/conventional-dental-implant.json",
+      "docs/programs/hair-transplant.json",
       "docs/programs/ipsc-organoid.json",
       "docs/programs/ipsc-tooth-organoid.json",
       "docs/programs/organtech.json",
+      "docs/programs/periodontal-regeneration.json",
       "docs/programs/tooth-autotransplantation.json",
     ],
   );

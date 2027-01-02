@@ -15,6 +15,11 @@
       "study": "P22112a",
       "id": "NCT05888922",
       "url": "https://clinicaltrials.gov/study/NCT05888922"
+    },
+    {
+      "study": "Chaudhry et al.",
+      "id": "NCT07273799",
+      "url": "https://clinicaltrials.gov/study/NCT07273799"
     }
   ],
   "milestones": [
@@ -107,7 +112,7 @@
     "timeline": "Published 24-week studies in men and women. The larger placebo- and active-controlled trial in women ended in the EU in November 2026 with no public readout at review."
   },
   "review": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "sources": [
       {
         "label": "Penha et al. · 24-week randomized trial in men, Tables 2–3",

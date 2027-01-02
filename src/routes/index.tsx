@@ -3,7 +3,11 @@ import { ArrowRight } from "lucide-react";
 import { HairField } from "@/components/hair-field";
 import { AppShell } from "@/components/shell";
 import { Button } from "@/components/ui/button";
-import { AS_OF, horizons } from "@/lib/data";
+import {
+  HAIR_EARLIEST_REVIEW_DATE,
+  HAIR_LATEST_REVIEW_DATE,
+  horizons,
+} from "@/lib/data";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -13,7 +17,9 @@ function Home() {
       <section className="grid gap-10 border-b border-border py-12 sm:py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end">
         <div className="stagger-in">
           <p className="text-xs font-medium uppercase tracking-widest text-muted">
-            Research atlas · {AS_OF}
+            Research atlas · Core map August 2026 · records reviewed{" "}
+            <span className="whitespace-nowrap">{HAIR_EARLIEST_REVIEW_DATE}</span> to{" "}
+            <span className="whitespace-nowrap">{HAIR_LATEST_REVIEW_DATE}</span>
           </p>
           <h1 className="mt-4 font-display text-5xl leading-none tracking-tight text-fg sm:text-6xl lg:text-7xl">
             Thicker than it
@@ -98,6 +104,68 @@ function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+      <section className="py-12">
+        <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-xs font-medium uppercase tracking-widest text-muted">
+              2027 Evidence &amp; Public Data
+            </p>
+            <p className="whitespace-nowrap font-mono text-xs text-faint">
+              Updated {HAIR_LATEST_REVIEW_DATE}
+            </p>
+          </div>
+          <h2 className="mt-2 font-display text-2xl tracking-tight sm:text-3xl">
+            Syntheses and reproducible scalp datasets
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+            Personal hobby and learning project with AI-assisted development. The synthesis guides
+            and public-dataset reanalyses below live in the repository under <code className="font-mono text-xs text-fg">docs/</code>;
+            all public-dataset reanalyses are agent-run checks and are not clinical proof.
+          </p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-border bg-bg p-4">
+              <p className="font-mono text-xs uppercase tracking-wider text-faint">
+                2027 Evidence Guides
+              </p>
+              <ul className="mt-2.5 space-y-2 text-sm text-muted">
+                <li>
+                  <code className="font-mono text-xs text-fg">docs/hair-loss-evidence-2027.md</code>{" "}
+                  — Controlled hair-loss trial comparison: FDA topical minoxidil &amp; oral
+                  finasteride benchmarks, dutasteride, oral minoxidil, topical finasteride,
+                  VDPHL01, clascoterone, and PP405.
+                </li>
+                <li>
+                  <code className="font-mono text-xs text-fg">docs/research-frontier-2027.md</code>{" "}
+                  — Shared 2027 hair &amp; tooth frontier priorities, engineering milestones, and
+                  decision gates.
+                </li>
+              </ul>
+            </div>
+            <div className="rounded-xl border border-border bg-bg p-4">
+              <p className="font-mono text-xs uppercase tracking-wider text-faint">
+                Public Scalp Reanalyses (agent-run)
+              </p>
+              <ul className="mt-2.5 space-y-2 text-sm text-muted">
+                <li>
+                  <code className="font-mono text-xs text-fg">docs/analyses/gse212301/README.md</code>{" "}
+                  — 10 donor-matched AGA vertex vs occipital RNA-seq pairs (GSE212301; LDHA higher
+                  in 10/10 pairs, MPC2 split 5/10).
+                </li>
+                <li>
+                  <code className="font-mono text-xs text-fg">docs/analyses/scalp-marker-check/README.md</code>{" "}
+                  — 4-cohort GEO direction check separating whole-scalp biopsies from plucked roots
+                  and bulb/bulge compartments.
+                </li>
+                <li>
+                  <code className="font-mono text-xs text-fg">docs/analyses/gse129611/README.md</code>{" "}
+                  — Adult human scalp scRNA-seq compartment check (5,555 QC cells; Takahashi 2020)
+                  explaining bulk LDHA shifts via higher interfollicular expression.
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
     </AppShell>

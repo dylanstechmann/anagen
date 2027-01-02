@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import { AS_OF_SHORT } from "@/lib/data";
+import { TOOTH_AS_OF_SHORT } from "@/lib/tooth-data";
 
 type NavItem =
   | {
@@ -48,10 +49,10 @@ export function AppShell({
   return (
     <div className="min-h-dvh bg-bg text-fg">
       <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:flex-nowrap sm:gap-4 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2.5 sm:flex-nowrap sm:gap-4 sm:px-6 sm:py-3">
           <Link
             to="/"
-            className="shrink-0 font-display text-xl tracking-tight text-fg"
+            className="shrink-0 whitespace-nowrap font-display text-xl tracking-tight text-fg"
           >
             Anagen
           </Link>
@@ -60,7 +61,7 @@ export function AppShell({
               to="/"
               aria-current={mode === "hair" ? "true" : undefined}
               className={cn(
-                "inline-flex min-h-9 items-center rounded-md px-2.5 py-1.5 text-xs font-medium",
+                "inline-flex min-h-8 items-center whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium sm:min-h-9 sm:py-1.5",
                 mode === "hair" ? "bg-raised text-fg" : "text-muted hover:text-fg",
               )}
             >
@@ -70,7 +71,7 @@ export function AppShell({
               to="/tooth"
               aria-current={mode === "tooth" ? "true" : undefined}
               className={cn(
-                "inline-flex min-h-9 items-center rounded-md px-2.5 py-1.5 text-xs font-medium",
+                "inline-flex min-h-8 items-center whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium sm:min-h-9 sm:py-1.5",
                 mode === "tooth" ? "bg-raised text-fg" : "text-muted hover:text-fg",
               )}
             >
@@ -78,7 +79,7 @@ export function AppShell({
             </Link>
           </div>
           <nav
-            className="order-last -my-1 flex w-full min-w-0 flex-wrap items-center gap-0.5 px-1 py-1 sm:order-none sm:w-auto sm:flex-1 sm:flex-nowrap sm:overflow-x-auto"
+            className="order-last -mx-1 flex w-full min-w-0 flex-nowrap items-center gap-1 overflow-x-auto px-1 py-0.5 sm:order-none sm:mx-0 sm:w-auto sm:flex-1 sm:py-1"
             aria-label="Atlas"
           >
             {NAV.map((item) => {
@@ -93,7 +94,7 @@ export function AppShell({
                   search={item.search}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "shrink-0 rounded-md px-2.5 py-2 text-sm transition-colors duration-150",
+                    "inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm transition-colors duration-150",
                     active
                       ? "bg-raised text-fg"
                       : "text-muted hover:bg-raised/70 hover:text-fg",
@@ -104,8 +105,8 @@ export function AppShell({
               );
             })}
           </nav>
-          <p className="hidden shrink-0 text-xs text-faint tabular-nums xl:block">
-            {mode === "tooth" ? "Core map · Aug 2026" : AS_OF_SHORT}
+          <p className="hidden shrink-0 whitespace-nowrap text-xs text-faint tabular-nums xl:block">
+            {mode === "tooth" ? TOOTH_AS_OF_SHORT : AS_OF_SHORT}
           </p>
         </div>
       </header>

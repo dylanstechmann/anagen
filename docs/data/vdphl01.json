@@ -102,6 +102,45 @@
         "values": { "onceDailyPercent": 78.8, "twiceDailyPercent": 85.0, "placeboPercent": 35.3 },
         "unit": "percent",
         "interpretation": "Patient-reported hair coverage; not an objective hair-density or hair-count result"
+      },
+      "safety": {
+        "onceDaily": {
+          "n": 178,
+          "anyTeae": 75,
+          "teaeLeadingToDiscontinuation": 4,
+          "seriousTeae": 0,
+          "treatmentRelatedSae": 0,
+          "cardiacAesi": 0,
+          "peripheralEdema": 5,
+          "peripheralEdemaDiscontinuation": 0,
+          "hypertrichosis": 4,
+          "hypertrichosisDiscontinuation": 0
+        },
+        "twiceDaily": {
+          "n": 177,
+          "anyTeae": 76,
+          "teaeLeadingToDiscontinuation": 5,
+          "seriousTeae": 1,
+          "treatmentRelatedSae": 0,
+          "cardiacAesi": 0,
+          "peripheralEdema": 8,
+          "peripheralEdemaDiscontinuation": 1,
+          "hypertrichosis": 16,
+          "hypertrichosisDiscontinuation": 1
+        },
+        "placebo": {
+          "n": 181,
+          "anyTeae": 51,
+          "teaeLeadingToDiscontinuation": 2,
+          "seriousTeae": 2,
+          "treatmentRelatedSae": 0,
+          "cardiacAesi": 0,
+          "peripheralEdema": 1,
+          "peripheralEdemaDiscontinuation": 0,
+          "hypertrichosis": 0,
+          "hypertrichosisDiscontinuation": 0
+        },
+        "note": "Sponsor-reported counts from SEC Exhibit 99.2 slides 28–29 (19 October 2026). The single serious TEAE on VDPHL01 was a humerus fracture assessed as not drug related."
       }
     },
     "study302PartB": {
@@ -163,7 +202,7 @@
     "limits": "Study 207 had no placebo group. In men, the 12-month extension measured continued use after placebo crossover. Superiority to established minoxidil formulations and durability after stopping remain open questions."
   },
   "review": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "sources": [
       {
         "label": "Study 302 Part A: six-month sponsor topline",

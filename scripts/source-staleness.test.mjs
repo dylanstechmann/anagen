@@ -36,19 +36,35 @@ test("canonical trial records and program records have valid schemas and auditab
       "gt20029",
       "hmi-115",
       "kx-826",
+      "microneedling",
       "olx72021",
+      "oral-finasteride",
       "oral-minoxidil",
       "pdl-cell-sheets",
       "pdl-integrated-implant",
       "pp405",
+      "regroth",
       "rls-1496",
       "tdm-105795",
       "topical-finasteride",
+      "topical-minoxidil",
       "trg035",
       "vdphl01",
     ],
   );
-  assert.ok(programs.some((p) => p.id === "organtech"));
+  assert.deepEqual(
+    programs.map((p) => p.id),
+    [
+      "bioengineered-tooth-germ",
+      "conventional-dental-implant",
+      "hair-transplant",
+      "ipsc-organoid",
+      "ipsc-tooth-organoid",
+      "organtech",
+      "periodontal-regeneration",
+      "tooth-autotransplantation",
+    ],
+  );
 
   const trialSchema = JSON.parse(
     readFileSync(join(root, "docs/data/trial-record.schema.json"), "utf8"),
@@ -373,7 +389,14 @@ test("CLI runs cleanly via symlink, writes GITHUB_STEP_SUMMARY once, and exits 1
     assert.match(run.stdout, /`pp405` \(trial\)/);
     assert.match(run.stdout, /`hmi-115` \(trial\)/);
     assert.match(run.stdout, /`vdphl01` \(trial\)/);
+    assert.match(run.stdout, /`topical-minoxidil` \(trial\)/);
+    assert.match(run.stdout, /`oral-finasteride` \(trial\)/);
+    assert.match(run.stdout, /`microneedling` \(trial\)/);
+    assert.match(run.stdout, /`regroth` \(trial\)/);
     assert.match(run.stdout, /`organtech` \(program\)/);
+    assert.match(run.stdout, /`hair-transplant` \(program\)/);
+    assert.match(run.stdout, /`periodontal-regeneration` \(program\)/);
+    assert.match(run.stdout, /`conventional-dental-implant` \(program\)/);
     assert.equal(run.stdout.includes("**UNVERIFIED**"), false, run.stdout);
 
     const summaryContent = readFileSync(summaryPath, "utf8");

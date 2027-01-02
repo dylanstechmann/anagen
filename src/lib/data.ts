@@ -6,13 +6,17 @@ import abs201Record from "../../docs/data/abs-201.json";
 import epi001Record from "../../docs/data/epi-001.json";
 import gt20029Record from "../../docs/data/gt20029.json";
 import kx826Record from "../../docs/data/kx-826.json";
+import microneedlingRecord from "../../docs/data/microneedling.json";
 import olx72021Record from "../../docs/data/olx72021.json";
+import oralFinasterideRecord from "../../docs/data/oral-finasteride.json";
 import oralMinoxidilRecord from "../../docs/data/oral-minoxidil.json";
 import pp405Record from "../../docs/data/pp405.json";
 import rls1496Record from "../../docs/data/rls-1496.json";
 import tdm105795Record from "../../docs/data/tdm-105795.json";
 import topicalFinasterideRecord from "../../docs/data/topical-finasteride.json";
+import topicalMinoxidilRecord from "../../docs/data/topical-minoxidil.json";
 import vdphl01Record from "../../docs/data/vdphl01.json";
+import hairTransplantRecord from "../../docs/programs/hair-transplant.json";
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json";
 import organtechRecord from "../../docs/programs/organtech.json";
 
@@ -45,20 +49,27 @@ const REVIEW_DATES = [
   olx72021Record,
   tdm105795Record,
   rls1496Record,
+  oralMinoxidilRecord,
+  dutasterideRecord,
+  topicalFinasterideRecord,
+  topicalMinoxidilRecord,
+  oralFinasterideRecord,
+  microneedlingRecord,
+  hairTransplantRecord,
   organtechRecord,
   ipscOrganoidRecord,
 ]
   .map((record) => record.review.date)
   .sort();
-const EARLIEST_REVIEW_DATE = REVIEW_DATES[0]!;
-const LATEST_REVIEW_DATE = REVIEW_DATES.at(-1)!;
+export const HAIR_EARLIEST_REVIEW_DATE = REVIEW_DATES[0]!;
+export const HAIR_LATEST_REVIEW_DATE = REVIEW_DATES.at(-1)!;
 
-export const AS_OF = `Core map · August 2026; pipeline records reviewed ${
-  EARLIEST_REVIEW_DATE === LATEST_REVIEW_DATE
-    ? LATEST_REVIEW_DATE
-    : `${EARLIEST_REVIEW_DATE} to ${LATEST_REVIEW_DATE}`
+export const AS_OF = `Core map · August 2026; records reviewed ${
+  HAIR_EARLIEST_REVIEW_DATE === HAIR_LATEST_REVIEW_DATE
+    ? HAIR_LATEST_REVIEW_DATE
+    : `${HAIR_EARLIEST_REVIEW_DATE} to ${HAIR_LATEST_REVIEW_DATE}`
 }`;
-export const AS_OF_SHORT = `Updated ${LATEST_REVIEW_DATE}`;
+export const AS_OF_SHORT = `Updated ${HAIR_LATEST_REVIEW_DATE}`;
 
 export const horizons: {
   id: Horizon;
@@ -163,34 +174,35 @@ export type Treatment = {
   can: string;
   cannot: string;
   note: string;
-  review?: { date: string; sources: { label: string; url: string }[] };
+  registryIds?: { study: string; id: string; url: string }[];
+  review?: { date: string; sources: { label: string; url: string; sourceDate?: string }[] };
 };
 
 export const treatments: Treatment[] = [
   {
     id: "minoxidil-topical",
-    name: "Topical minoxidil",
+    name: topicalMinoxidilRecord.name,
     aka: "Rogaine 5%",
     evidence: "fda",
     horizon: "rescue",
-    mechanism:
-      "KATP opener. Increases VEGF, prostaglandins, and blood flow; prolongs anagen; can widen shaft diameter. The sulfotransferase in the follicle has to activate it — non-responders are often enzymatic, not lazy.",
-    can: "Thicken miniaturizing hairs. Slow loss. Modest count increases over 4–12 months.",
-    cannot: "Build new follicles. Reverse a fibrotic, empty scalp. Work if the enzyme is absent.",
-    note: "Approved 1988. Still a cornerstone because the organ, not the brand, is the target.",
+    mechanism: topicalMinoxidilRecord.mechanism,
+    can: topicalMinoxidilRecord.signal,
+    cannot: topicalMinoxidilRecord.comparison.limits,
+    note: topicalMinoxidilRecord.sourceStatus,
+    registryIds: topicalMinoxidilRecord.registryIds,
+    review: topicalMinoxidilRecord.review,
   },
   {
     id: "finasteride",
-    name: "Oral finasteride 1 mg",
+    name: oralFinasterideRecord.name,
     aka: "Propecia",
     evidence: "fda",
     horizon: "rescue",
-    mechanism:
-      "Type II 5α-reductase inhibitor. Cuts circulating DHT ~70% and scalp DHT ~60%. Removes the ligand that miniaturizes genetically susceptible follicles.",
-    can: "Halt most AGA progression in men. Partial regrowth on vertex more than hairline.",
-    cannot:
-      "Help follicles that are gone. Avoid sexual/mood adverse effects in a minority. Treat female-pattern loss the same way.",
-    note: "Approved 1997. The last new FDA mechanism for male AGA until the current wave.",
+    mechanism: oralFinasterideRecord.mechanism,
+    can: oralFinasterideRecord.signal,
+    cannot: oralFinasterideRecord.comparison.limits,
+    note: `${oralFinasterideRecord.why} ${oralFinasterideRecord.sourceStatus}`,
+    review: oralFinasterideRecord.review,
   },
   {
     id: "topical-finasteride",
@@ -201,6 +213,7 @@ export const treatments: Treatment[] = [
     can: topicalFinasterideRecord.signal,
     cannot: "Establish efficacy equivalence to oral finasteride or compare long-term safety from the 24-week trial.",
     note: topicalFinasterideRecord.sourceStatus,
+    registryIds: topicalFinasterideRecord.registryIds,
     review: topicalFinasterideRecord.review,
   },
   {
@@ -213,6 +226,7 @@ export const treatments: Treatment[] = [
     can: dutasterideRecord.signal,
     cannot: "Resolve long-term safety or show that the doses studied have the same benefit and risk.",
     note: `${dutasterideRecord.why} ${dutasterideRecord.sourceStatus}`,
+    registryIds: dutasterideRecord.registryIds,
     review: dutasterideRecord.review,
   },
   {
@@ -224,20 +238,20 @@ export const treatments: Treatment[] = [
     can: oralMinoxidilRecord.signal,
     cannot: oralMinoxidilRecord.comparison.limits,
     note: oralMinoxidilRecord.why,
+    registryIds: oralMinoxidilRecord.registryIds,
     review: oralMinoxidilRecord.review,
   },
   {
     id: "transplant",
-    name: "Follicular unit transplant",
+    name: hairTransplantRecord.name,
     aka: "FUE / FUT",
     evidence: "standard",
     horizon: "rescue",
-    mechanism:
-      "Donor dominance (Orentreich): occipital follicles keep their androgen resistance after moving. You redistribute a finite organ inventory.",
-    can: "Rebuild a hairline and crown with living, cycling follicles.",
-    cannot:
-      "Increase total count. Outrun progressive native loss without medical rescue. Invent density above donor supply. Promise that grafted density holds for life.",
-    note: "Surgery is logistics. Biology is the bottleneck. In one study of 112 men, grafted density was unchanged in only 9% between year one and year four (Kumaresan 2020).",
+    mechanism: hairTransplantRecord.mechanism,
+    can: hairTransplantRecord.signal,
+    cannot: hairTransplantRecord.comparison.limits,
+    note: hairTransplantRecord.why,
+    review: hairTransplantRecord.review,
   },
   {
     id: "lllt",
@@ -263,25 +277,15 @@ export const treatments: Treatment[] = [
   },
   {
     id: "microneedling",
-    name: "Microneedling",
+    name: microneedlingRecord.name,
     evidence: "offlabel",
     horizon: "rescue",
-    mechanism:
-      "Small punctures trigger a local wound-healing response. Studies of microneedling alone have reported mixed short-term results.",
-    can: "Increase hair counts when added to minoxidil in some trials.",
-    cannot: "Count as a proven stand-alone way to slow long-term pattern hair loss.",
-    note: "A 2026 trial of 245 women found no added benefit at 24 weeks with the schedules tested.",
-    review: {
-      date: "2026-12-31",
-      sources: [
-        { label: "Stand-alone studies review", url: "https://pubmed.ncbi.nlm.nih.gov/42522488/" },
-        {
-          label: "Minoxidil combination review",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11890238/",
-        },
-        { label: "2026 randomized trial", url: "https://pubmed.ncbi.nlm.nih.gov/42190753/" },
-      ],
-    },
+    mechanism: microneedlingRecord.mechanism,
+    can: microneedlingRecord.signal,
+    cannot: microneedlingRecord.comparison.limits,
+    note: `${microneedlingRecord.why} ${microneedlingRecord.sourceStatus}`,
+    registryIds: microneedlingRecord.registryIds,
+    review: microneedlingRecord.review,
   },
   {
     id: "jak",

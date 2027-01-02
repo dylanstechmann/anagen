@@ -1,0 +1,160 @@
+{
+  "id": "topical-minoxidil",
+  "name": "Topical minoxidil",
+  "org": "FDA pivotal reviews and published randomized trials",
+  "phase": "FDA approved over-the-counter (men's 5% solution 1997 · women's 5% foam 2014)",
+  "year": "1988–2016 evidence and approvals",
+  "horizon": "rescue",
+  "mechanism": "Topical minoxidil opens ATP-sensitive potassium channels and prolongs anagen growth in surviving follicles. Follicular sulfotransferase converts minoxidil to its active sulfate form.",
+  "signal": "In the 48-week pivotal trial in men (Study M/7410/0285; 393 randomized, 352 evaluable), 5% topical solution raised mean non-vellus crown counts by 18.6 hairs/cm² versus 12.7 with 2% solution and 3.9 with vehicle, a 14.7 hairs/cm² advantage over vehicle. In the 24-week pivotal trial in women (MINALO3005, NCT01226459; 404 randomized, 397 analyzed), 5% topical foam yielded an adjusted gain of +9.1 hairs/cm² over vehicle (95% CI 5.0–13.1, p < 0.0001) and +0.69 on a −3 to +3 self-rated scalp coverage scale (95% CI 0.35–1.04).",
+  "why": "Both FDA-reviewed trials showed increases in target-area hair counts and participant-rated coverage over vehicle. Scalp itching and dermatologic adverse events occurred more often with 5% solution than with 2% solution or vehicle, and topical minoxidil acts on surviving follicles rather than forming new ones.",
+  "status": "approved",
+  "sourceStatus": "FDA approved 2% topical minoxidil solution on August 17, 1988 (NDA 019501), men's over-the-counter 5% solution on November 14, 1997 (NDA 020834), men's 5% foam on January 20, 2006 (NDA 021812), and women's over-the-counter 5% foam on February 28, 2014 (NDA 021812/S-009). ClinicalTrials.gov posts results for the women's 5% foam trial (NCT01226459).",
+  "registryIds": [
+    {
+      "study": "MINALO3005",
+      "id": "NCT01226459",
+      "url": "https://clinicaltrials.gov/study/NCT01226459"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "Study M/7410/0285 (NDA 020834)",
+      "phase": "Phase 3 / FDA approval",
+      "status": "approved",
+      "sourceDate": "1997-11-14",
+      "outcome": "FDA approved over-the-counter 5% topical minoxidil solution for male pattern hair loss based on pivotal trials including 48-week Study M/7410/0285."
+    },
+    {
+      "study": "Study M/7410/0285 (Olsen et al.)",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2002-08-28",
+      "outcome": "Published the 48-week randomized trial comparing 5% solution, 2% solution, and vehicle in 393 men."
+    },
+    {
+      "study": "Women's 5% foam (NDA 021812/S-009)",
+      "phase": "Regulatory approval",
+      "status": "approved",
+      "sourceDate": "2014-02-28",
+      "outcome": "FDA approved over-the-counter 5% minoxidil topical aerosol foam for female pattern hair loss."
+    },
+    {
+      "study": "MINALO3005",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2014-06-10",
+      "outcome": "ClinicalTrials.gov posted 24-week target-area hair count, scalp coverage, and adverse-event results for 404 randomized women."
+    }
+  ],
+  "outcomes": {
+    "studyM74100285Men": {
+      "design": "Randomized, double-blind, vehicle-controlled, multicenter trial comparing 5% solution, 2% solution, and vehicle",
+      "population": "Men aged 18–49 with androgenetic alopecia",
+      "timepointWeeks": 48,
+      "targetAreaCm2": 1,
+      "randomized": { "minoxidil5Percent": 157, "minoxidil2Percent": 158, "vehicle": 78, "total": 393 },
+      "evaluableForHairCount": { "minoxidil5Percent": 139, "minoxidil2Percent": 142, "vehicle": 71, "total": 352 },
+      "baselineMeanNonVellusHairsPerCm2": { "minoxidil5Percent": 151, "minoxidil2Percent": 144, "vehicle": 152 },
+      "week48MeanChangeNonVellusHairsPerCm2": { "minoxidil5Percent": 18.6, "minoxidil2Percent": 12.7, "vehicle": 3.9 },
+      "week48Difference5PercentVsVehicleHairsPerCm2": 14.7,
+      "patientRatedCoverageWeek48Vas100Mm": {
+        "scaleNote": "100 mm visual analog scale where 50 means no change and values above 50 indicate more scalp coverage",
+        "assessed": { "minoxidil5Percent": 138, "minoxidil2Percent": 141, "vehicle": 70 },
+        "mean": { "minoxidil5Percent": 62.0, "minoxidil2Percent": 56.9, "vehicle": 51.0 }
+      },
+      "investigatorRatedCoverageChangeWeek48Vas100Mm": {
+        "assessed": { "minoxidil5Percent": 138, "minoxidil2Percent": 140, "vehicle": 71 },
+        "meanChange": { "minoxidil5Percent": 12.3, "minoxidil2Percent": 7.0, "vehicle": 2.5 }
+      },
+      "dermatologicSafety": {
+        "minoxidil5Percent": { "n": 157, "pruritus": 7, "contactDermatitis": 3, "anyDermatologicEventAtLeast1Percent": 23, "discontinuedForDermatologicEvent": 5 },
+        "minoxidil2Percent": { "n": 158, "pruritus": 3, "contactDermatitis": 2, "anyDermatologicEventAtLeast1Percent": 19, "discontinuedForDermatologicEvent": 1 },
+        "vehicle": { "n": 78, "pruritus": 0, "contactDermatitis": 0, "anyDermatologicEventAtLeast1Percent": 6, "discontinuedForDermatologicEvent": 0 }
+      }
+    },
+    "minalo3005Women": {
+      "registryId": "NCT01226459",
+      "design": "Randomized, double-blind, vehicle-controlled, parallel-group, multicenter Phase 3 trial",
+      "population": "Adult women with female pattern hair loss (Savin density grades D3–D6)",
+      "timepointWeeks": 24,
+      "randomized": { "minoxidil5PercentFoam": 203, "vehicleFoam": 201, "total": 404 },
+      "completed": { "minoxidil5PercentFoam": 171, "vehicleFoam": 180, "total": 351 },
+      "targetAreaHairCountWeek24": {
+        "unit": "hairs/cm²",
+        "analyzed": { "minoxidil5PercentFoam": 200, "vehicleFoam": 197 },
+        "baselineMean": { "minoxidil5PercentFoam": 158.6, "vehicleFoam": 152.7 },
+        "meanChangeFromBaseline": { "minoxidil5PercentFoam": 13.5, "vehicleFoam": 4.0 },
+        "ancovaAdjustedDifferenceVsVehicle": 9.1,
+        "ci95": [5.0, 13.1],
+        "pValue": "<0.0001"
+      },
+      "subjectScalpCoverageWeek24": {
+        "scale": "7-point scale from -3 (decreased) to +3 (increased), 0 = no change",
+        "analyzed": { "minoxidil5PercentFoam": 180, "vehicleFoam": 183 },
+        "meanScore": { "minoxidil5PercentFoam": 0.74, "vehicleFoam": 0.06 },
+        "ancovaAdjustedDifferenceVsVehicle": 0.69,
+        "ci95": [0.35, 1.04],
+        "pValue": "<0.0001"
+      },
+      "safety": {
+        "minoxidil5PercentFoam": { "n": 203, "discontinuedForAdverseEvent": 8, "seriousAdverseEventsAffected": 6, "otherAdverseEventsAffected": 63 },
+        "vehicleFoam": { "n": 201, "discontinuedForAdverseEvent": 2, "seriousAdverseEventsAffected": 4, "otherAdverseEventsAffected": 57 }
+      }
+    },
+    "regulatory": {
+      "unitedStates": {
+        "solution2PercentNda019501ApprovalDate": "1988-08-17",
+        "menSolution5PercentNda020834ApprovalDate": "1997-11-14",
+        "menFoam5PercentNda021812ApprovalDate": "2006-01-20",
+        "womenFoam5PercentNda021812S009ApprovalDate": "2014-02-28",
+        "marketingStatus": "Over-the-counter"
+      }
+    }
+  },
+  "comparison": {
+    "target": "KATP channel opening and anagen prolongation in existing follicles",
+    "limits": "The men's 5% solution and women's 5% foam trials differed in population, follow-up duration, and coverage scales. Local itching and contact dermatitis occurred more often with 5% solution than with vehicle. Topical minoxidil acts on surviving follicles and does not create new follicles.",
+    "timeline": "FDA approved 2% solution in 1988, men's 5% solution in 1997, men's 5% foam in 2006, and women's 5% foam in 2014, all for over-the-counter use."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "FDA NDA 020834 medical review · Study M/7410/0285 hair counts, coverage, and dermatologic safety",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20834_ROGAINE%20EXTRA%20STRENGTH%20FOR%20MEN%205%25_MEDR.PDF#page=25",
+        "sourceDate": "1997-06-03"
+      },
+      {
+        "label": "FDA NDA 020834 approval letter · men's 5% topical solution",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20834_ROGAINE%20EXTRA%20STRENGTH%20FOR%20MEN%205%25_APPROV.PDF#page=2",
+        "sourceDate": "1997-11-14"
+      },
+      {
+        "label": "Olsen et al. · 48-week randomized trial of 5% versus 2% solution and vehicle in men (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12196747/",
+        "sourceDate": "2002-08-28"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT01226459 · women's 5% foam hair counts, coverage, and safety",
+        "url": "https://clinicaltrials.gov/study/NCT01226459?tab=results",
+        "sourceDate": "2014-06-10"
+      },
+      {
+        "label": "Bergfeld et al. · 24-week randomized trial of 5% foam in women (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27391639/",
+        "sourceDate": "2016-07-01"
+      },
+      {
+        "label": "FDA NDA 021812/S-009 approval letter · women's 5% topical foam",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/021812Orig1s009ltr.pdf",
+        "sourceDate": "2014-02-28"
+      },
+      {
+        "label": "Drugs@FDA · NDA 019501 original 2% topical minoxidil approval record",
+        "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:%22NDA019501%22",
+        "sourceDate": "1988-08-17"
+      }
+    ]
+  }
+}

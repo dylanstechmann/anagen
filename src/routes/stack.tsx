@@ -47,15 +47,40 @@ function StackPage() {
             <p className="mt-4 text-sm text-faint">{t.note}</p>
             {t.review ? (
               <p className="mt-2 text-xs leading-relaxed text-faint">
-                Reviewed on {t.review.date} ·{" "}
-                {t.review.sources.map(({ label, url }, index) => (
+                Reviewed on <span className="whitespace-nowrap">{t.review.date}</span> · Sources:{" "}
+                {t.review.sources.map(({ label, url, sourceDate }, index) => (
                   <span key={url}>
                     {index > 0 ? ", " : null}
-                    <a className="underline" href={url}>
+                    <a
+                      className="underline"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {label}
+                      {sourceDate ? ` (${sourceDate})` : ""}
                     </a>
                   </span>
                 ))}
+                {t.registryIds?.length ? (
+                  <span>
+                    {" "}
+                    · Registry:{" "}
+                    {t.registryIds.map((trial, index) => (
+                      <span key={trial.id}>
+                        {index > 0 ? ", " : null}
+                        <a
+                          className="underline"
+                          href={trial.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Study {trial.study} ({trial.id})
+                        </a>
+                      </span>
+                    ))}
+                  </span>
+                ) : null}
               </p>
             ) : null}
           </article>
