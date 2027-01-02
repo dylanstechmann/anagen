@@ -1,5 +1,6 @@
 import clascoteroneRecord from "../../docs/data/clascoterone.json";
 import cccaWoundPilotRecord from "../../docs/data/ccca-wound-pilot.json";
+import dutasterideRecord from "../../docs/data/dutasteride.json";
 import hmi115Record from "../../docs/data/hmi-115.json";
 import abs201Record from "../../docs/data/abs-201.json";
 import epi001Record from "../../docs/data/epi-001.json";
@@ -191,16 +192,15 @@ export const treatments: Treatment[] = [
   },
   {
     id: "dutasteride",
-    name: "Dutasteride 0.5 mg",
+    name: dutasterideRecord.name,
     aka: "Avodart",
     evidence: "offlabel",
     horizon: "rescue",
-    mechanism:
-      "Dual type I + II 5α-reductase blockade. ~90% DHT suppression. Roughly 3× type II potency of finasteride and ~100× on type I.",
-    can: "Outperform finasteride on hair count in multiple RCTs. Approved for AGA in Japan, Korea, Taiwan.",
-    cannot:
-      "Erase residual DHT signaling entirely. Longer half-life means a longer tail if you stop.",
-    note: "Off-label in the US. Stronger pharmacology, not a different philosophy.",
+    mechanism: dutasterideRecord.mechanism,
+    can: dutasterideRecord.signal,
+    cannot: "Resolve long-term safety or show that the doses studied have the same benefit and risk.",
+    note: `${dutasterideRecord.why} ${dutasterideRecord.sourceStatus}`,
+    review: dutasterideRecord.review,
   },
   {
     id: "oral-minox",

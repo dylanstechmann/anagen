@@ -11,6 +11,7 @@ const dataTs = readFileSync(join(root, "src/lib/data.ts"), "utf8");
 const toothDataTs = readFileSync(join(root, "src/lib/tooth-data.ts"), "utf8");
 const vdphl01 = JSON.parse(readFileSync(join(root, "docs/data/vdphl01.json"), "utf8"));
 const oralMinoxidil = JSON.parse(readFileSync(join(root, "docs/data/oral-minoxidil.json"), "utf8"));
+const dutasteride = JSON.parse(readFileSync(join(root, "docs/data/dutasteride.json"), "utf8"));
 const clascoterone = JSON.parse(readFileSync(join(root, "docs/data/clascoterone.json"), "utf8"));
 const cccaWoundPilot = JSON.parse(
   readFileSync(join(root, "docs/data/ccca-wound-pilot.json"), "utf8"),
@@ -48,6 +49,7 @@ function recordFetch(overrides = {}) {
   const payloads = {
     "vdphl01.json": vdphl01,
     "oral-minoxidil.json": oralMinoxidil,
+    "dutasteride.json": dutasteride,
     "clascoterone.json": clascoterone,
     "ccca-wound-pilot.json": cccaWoundPilot,
     "pp405.json": pp405,
@@ -1217,12 +1219,26 @@ test("Pages show Clascoterone and VDPHL01 results and sources only after their s
   for (const { url } of oralMinoxidil.review.sources) {
     assert.ok(oralLinks.includes(url), `Missing oral minoxidil trial source ${url}`);
   }
+  const selector = doc.getElementById("hair-compare-sel-a");
+  selector.value = dutasteride.id;
+  selector.dispatchEvent({ type: "change" });
+  const dutasterideCard = doc.getElementById("hair-compare-grid").children[0];
+  assert.ok(dutasterideCard.textContent.includes(dutasteride.signal));
+  assert.ok(dutasterideCard.textContent.includes(dutasteride.sourceStatus));
+  assert.match(dutasterideCard.textContent, /33\.0 hairs \(98\.33% CI 6\.1–60\.0\)/);
+  const dutasterideLinks = collectNodes(dutasterideCard)
+    .filter((node) => node.tagName === "A")
+    .map((node) => node.getAttribute("href"));
+  for (const { url } of dutasteride.review.sources) {
+    assert.ok(dutasterideLinks.includes(url), `Missing dutasteride source ${url}`);
+  }
 });
 
 test("React and Pages share canonical hair records without retracted OrganTech milestone or unverified DNA edit claims", () => {
   assert.ok(dataTs.includes('import clascoteroneRecord from "../../docs/data/clascoterone.json"'));
   assert.ok(dataTs.includes('import pp405Record from "../../docs/data/pp405.json"'));
   assert.ok(dataTs.includes('import vdphl01Record from "../../docs/data/vdphl01.json"'));
+  assert.ok(dataTs.includes('import dutasterideRecord from "../../docs/data/dutasteride.json"'));
   assert.ok(dataTs.includes('import hmi115Record from "../../docs/data/hmi-115.json"'));
   assert.ok(dataTs.includes('import abs201Record from "../../docs/data/abs-201.json"'));
   assert.ok(dataTs.includes('import epi001Record from "../../docs/data/epi-001.json"'));
