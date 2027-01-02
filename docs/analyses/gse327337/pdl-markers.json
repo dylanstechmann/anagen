@@ -1,0 +1,389 @@
+{
+  "geo_series": "GSE327337",
+  "publication": {"citation":"Zhao et al., J Dent Res 2026","doi":"10.1177/00220345261491310","reported_analyzed_cells":65032},
+  "analyzed_date": "2027-01-02",
+  "attribution": "Agent-run public-dataset reanalysis for Anagen; not clinical proof and not owner-reviewed.",
+  "study_design_note": "Descriptive reanalysis only: each condition has n = 1 GEO library with no donor IDs, so condition differences are confounded with library batch, cell-composition shifts, and sequencing depth (especially Tension day 7) and do not support replicate inference.",
+  "archive": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327337/suppl/GSE327337_RAW.tar",
+    "sha256": "3cdf2220bfd5bc5dafb3027877640cd9c7b0603252fd8e3d8adce5c6b6e29217",
+    "size_bytes": 239902720,
+    "shared_features_sha256": "fd4187565a3ca15a3b3fde6e837ff9ee9e5b5af51b5293784f161f48496a9672"
+  },
+  "qc_and_method": {
+    "min_detected_genes": 200,
+    "max_mitochondrial_pct": 20.0,
+    "depth_sensitivity_min_umis": 1000,
+    "zscore_assignment_threshold": 0.5,
+    "normalization": "log1p(counts_per_10000_UMIs)",
+    "mt_threshold_cell_counts": {"mt_le_10":42459,"mt_le_15":55841,"mt_le_20":62409,"mt_le_25":66119},
+    "target_metric_tuple": ["det_pct (% of subset cells with >0 UMIs)","mean_log1p_cp10k (mean log1p(CP10K) across subset cells)"],
+    "compartment_assignment": "Exclusive assignment across pooled QC cells to the highest mean z-scored canonical marker signature (z >= 0.5 and >= 1 signature marker detected); remaining QC cells are grouped as other_unassigned."
+  },
+  "totals": {
+    "barcode_columns_total": 77638,
+    "genes_ge_200_total": 75194,
+    "qc_cells_total": 62409,
+    "depth_ge_1000_cells_total": 43167,
+    "paper_reported_cells": 65032,
+    "sparse_target_positive_cells_qc": {"BGLAP":1,"MMP1":31,"TNFSF11":277,"TNFRSF11B":528,"PIEZO1":1458,"PIEZO2":2221,"IL6":899}
+  },
+  "target_panel": [
+    "POSTN",
+    "COL1A1",
+    "COL3A1",
+    "RUNX2",
+    "SP7",
+    "ALPL",
+    "BGLAP",
+    "TNFSF11",
+    "TNFRSF11B",
+    "CTSK",
+    "MMP1",
+    "MMP13",
+    "PIEZO1",
+    "PIEZO2",
+    "YAP1",
+    "WWTR1",
+    "PTGS2",
+    "IL6"
+  ],
+  "compartment_markers": {
+    "pdl_fibroblast": ["POSTN","DCN","LUM","ASPN","PDGFRA","OGN"],
+    "osteoblast_mineralizing": ["RUNX2","SP7","ALPL","IBSP","SPP1","OMD"],
+    "mural_perivascular": ["ACTA2","TAGLN","MYH11","MCAM","NOTCH3","PDGFRB"],
+    "endothelial": ["PECAM1","VWF","CDH5","ACKR1","CLDN5"],
+    "immune_myeloid": ["PTPRC","CD68","CD14","LYZ","C1QA","AIF1","S100A8"],
+    "immune_lymphoid": ["PTPRC","CD3D","CD3E","NKG7","CD79A","MS4A1","CPA3","TPSAB1"],
+    "epithelial": ["KRT14","KRT5","EPCAM","KRT19","CDH1","ODAM"],
+    "schwann_neural": ["PLP1","MPZ","S100B","SOX10"]
+  },
+  "libraries": [
+    {
+      "geo_sample": "GSM9653908",
+      "library": "CP",
+      "condition": "Control",
+      "feature_rows": 37487,
+      "mitochondrial_genes": 13,
+      "barcode_columns": 16629,
+      "genes_ge_200": 16358,
+      "qc_cells": 12005,
+      "qc_retained_pct": 72.19,
+      "depth_ge_1000_cells": 9192,
+      "depth_retained_of_qc_pct": 76.57,
+      "qc_umis_median": 1711.0,
+      "qc_detected_genes_median": 1030.0,
+      "qc_mt_pct_median": 7.86,
+      "member_sha256": {
+        "barcodes": "cacaa4ad1ee0128223aa574b880d44ff95355489066485a44116a15fed9abe4e",
+        "matrix": "0b97ee9181d085427ce46d5538f200560063009e5c167814353297b66156efb8"
+      },
+      "target_panel_qc": {"POSTN":[23.5,0.678],"COL1A1":[82.6,3.313],"COL3A1":[78.3,2.906],"RUNX2":[17.6,0.355],"SP7":[6.8,0.115],"ALPL":[6.1,0.113],"BGLAP":[0.0,0.0],"TNFSF11":[0.4,0.005],"TNFRSF11B":[0.2,0.004],"CTSK":[19.2,0.397],"MMP1":[0.0,0.0],"MMP13":[1.7,0.044],"PIEZO1":[2.3,0.039],"PIEZO2":[3.2,0.061],"YAP1":[27.0,0.52],"WWTR1":[20.5,0.388],"PTGS2":[0.7,0.013],"IL6":[0.0,0.0]},
+      "target_panel_umi_ge_1000": {"POSTN":[27.2,0.772],"COL1A1":[84.7,3.392],"COL3A1":[82.2,3.058],"RUNX2":[19.7,0.372],"SP7":[8.2,0.131],"ALPL":[7.3,0.13],"BGLAP":[0.0,0.0],"TNFSF11":[0.5,0.007],"TNFRSF11B":[0.3,0.004],"CTSK":[23.0,0.458],"MMP1":[0.0,0.0],"MMP13":[2.0,0.052],"PIEZO1":[2.6,0.041],"PIEZO2":[3.5,0.063],"YAP1":[31.3,0.572],"WWTR1":[23.6,0.417],"PTGS2":[0.9,0.015],"IL6":[0.0,0.0]}
+    },
+    {
+      "geo_sample": "GSM9653909",
+      "library": "PP3D",
+      "condition": "Pressure day 3",
+      "feature_rows": 37487,
+      "mitochondrial_genes": 13,
+      "barcode_columns": 23289,
+      "genes_ge_200": 23125,
+      "qc_cells": 21868,
+      "qc_retained_pct": 93.9,
+      "depth_ge_1000_cells": 13608,
+      "depth_retained_of_qc_pct": 62.23,
+      "qc_umis_median": 1609.5,
+      "qc_detected_genes_median": 879.0,
+      "qc_mt_pct_median": 6.71,
+      "member_sha256": {
+        "barcodes": "f870583aa2e0b4e4530b0ae99d73252ff1526e429dbbc09c0597ebc1942add4c",
+        "matrix": "2eadd24cce030426399e3403bd23ff715a1d3f61e5003001a50d658cf1f18d06"
+      },
+      "target_panel_qc": {"POSTN":[34.7,1.076],"COL1A1":[87.2,3.4],"COL3A1":[76.9,2.886],"RUNX2":[19.8,0.452],"SP7":[1.7,0.026],"ALPL":[5.6,0.09],"BGLAP":[0.0,0.0],"TNFSF11":[0.4,0.006],"TNFRSF11B":[1.7,0.028],"CTSK":[26.0,0.659],"MMP1":[0.1,0.002],"MMP13":[1.8,0.05],"PIEZO1":[2.4,0.039],"PIEZO2":[4.2,0.087],"YAP1":[17.6,0.341],"WWTR1":[20.8,0.42],"PTGS2":[13.0,0.273],"IL6":[3.7,0.063]},
+      "target_panel_umi_ge_1000": {"POSTN":[41.4,1.264],"COL1A1":[87.5,3.358],"COL3A1":[78.6,2.996],"RUNX2":[22.6,0.401],"SP7":[2.5,0.036],"ALPL":[7.9,0.114],"BGLAP":[0.0,0.0],"TNFSF11":[0.6,0.008],"TNFRSF11B":[2.5,0.036],"CTSK":[36.8,0.914],"MMP1":[0.2,0.002],"MMP13":[2.1,0.055],"PIEZO1":[3.1,0.044],"PIEZO2":[4.7,0.079],"YAP1":[22.4,0.362],"WWTR1":[26.0,0.443],"PTGS2":[18.6,0.372],"IL6":[5.5,0.087]}
+    },
+    {
+      "geo_sample": "GSM9653910",
+      "library": "PP7D",
+      "condition": "Pressure day 7",
+      "feature_rows": 37487,
+      "mitochondrial_genes": 13,
+      "barcode_columns": 17775,
+      "genes_ge_200": 17288,
+      "qc_cells": 12602,
+      "qc_retained_pct": 70.9,
+      "depth_ge_1000_cells": 9498,
+      "depth_retained_of_qc_pct": 75.37,
+      "qc_umis_median": 1657.0,
+      "qc_detected_genes_median": 1006.5,
+      "qc_mt_pct_median": 6.93,
+      "member_sha256": {
+        "barcodes": "ec52047608f87ee153fe970dd0e69ea86f974dbecb18dd99c99ca2887a7ab33c",
+        "matrix": "7ff1df060c1f261e99811b85005f6c63ae147421457843d7a61804e82e80b56e"
+      },
+      "target_panel_qc": {"POSTN":[18.7,0.521],"COL1A1":[76.3,2.901],"COL3A1":[70.2,2.415],"RUNX2":[17.7,0.365],"SP7":[4.4,0.076],"ALPL":[3.9,0.073],"BGLAP":[0.0,0.0],"TNFSF11":[0.6,0.009],"TNFRSF11B":[0.3,0.006],"CTSK":[20.2,0.461],"MMP1":[0.0,0.0],"MMP13":[2.2,0.059],"PIEZO1":[2.3,0.04],"PIEZO2":[2.9,0.057],"YAP1":[25.3,0.491],"WWTR1":[16.9,0.317],"PTGS2":[0.7,0.012],"IL6":[0.3,0.005]},
+      "target_panel_umi_ge_1000": {"POSTN":[21.4,0.58],"COL1A1":[78.8,2.977],"COL3A1":[75.1,2.572],"RUNX2":[20.0,0.386],"SP7":[5.2,0.085],"ALPL":[4.6,0.081],"BGLAP":[0.0,0.0],"TNFSF11":[0.8,0.012],"TNFRSF11B":[0.4,0.007],"CTSK":[23.6,0.514],"MMP1":[0.0,0.0],"MMP13":[2.6,0.071],"PIEZO1":[2.7,0.042],"PIEZO2":[3.2,0.057],"YAP1":[29.9,0.551],"WWTR1":[19.8,0.35],"PTGS2":[0.8,0.015],"IL6":[0.4,0.006]}
+    },
+    {
+      "geo_sample": "GSM9653911",
+      "library": "TP3D",
+      "condition": "Tension day 3",
+      "feature_rows": 37487,
+      "mitochondrial_genes": 13,
+      "barcode_columns": 11583,
+      "genes_ge_200": 11275,
+      "qc_cells": 10343,
+      "qc_retained_pct": 89.29,
+      "depth_ge_1000_cells": 7608,
+      "depth_retained_of_qc_pct": 73.56,
+      "qc_umis_median": 1559.0,
+      "qc_detected_genes_median": 906.0,
+      "qc_mt_pct_median": 7.99,
+      "member_sha256": {
+        "barcodes": "67775316c0d73e04ce4bddb5ea157f9cbd8b9c73e7cb1dcc6ca4fb528acc8377",
+        "matrix": "7ca918f6ef6ca745fda5ea81523798f3712f5384dd0750cab3e0f2c3be88bd67"
+      },
+      "target_panel_qc": {"POSTN":[35.1,1.241],"COL1A1":[70.4,2.91],"COL3A1":[64.3,2.605],"RUNX2":[18.1,0.39],"SP7":[2.8,0.047],"ALPL":[7.5,0.144],"BGLAP":[0.0,0.0],"TNFSF11":[0.7,0.012],"TNFRSF11B":[0.6,0.011],"CTSK":[26.8,0.655],"MMP1":[0.0,0.001],"MMP13":[4.3,0.133],"PIEZO1":[1.7,0.031],"PIEZO2":[3.8,0.074],"YAP1":[16.2,0.316],"WWTR1":[17.2,0.345],"PTGS2":[2.8,0.056],"IL6":[0.3,0.006]},
+      "target_panel_umi_ge_1000": {"POSTN":[39.3,1.396],"COL1A1":[73.2,3.056],"COL3A1":[68.3,2.794],"RUNX2":[20.2,0.396],"SP7":[3.6,0.058],"ALPL":[9.3,0.172],"BGLAP":[0.0,0.0],"TNFSF11":[0.8,0.012],"TNFRSF11B":[0.7,0.011],"CTSK":[32.9,0.784],"MMP1":[0.0,0.0],"MMP13":[5.1,0.155],"PIEZO1":[2.1,0.035],"PIEZO2":[4.2,0.076],"YAP1":[19.4,0.354],"WWTR1":[20.3,0.384],"PTGS2":[3.5,0.064],"IL6":[0.4,0.006]}
+    },
+    {
+      "geo_sample": "GSM9653912",
+      "library": "TP7D",
+      "condition": "Tension day 7",
+      "feature_rows": 37487,
+      "mitochondrial_genes": 13,
+      "barcode_columns": 8362,
+      "genes_ge_200": 7148,
+      "qc_cells": 5591,
+      "qc_retained_pct": 66.86,
+      "depth_ge_1000_cells": 3261,
+      "depth_retained_of_qc_pct": 58.33,
+      "qc_umis_median": 1166.0,
+      "qc_detected_genes_median": 778.0,
+      "qc_mt_pct_median": 6.4,
+      "member_sha256": {
+        "barcodes": "1915036113c8d57fbdf97db161fec54df6fbf663f27fc334a8e3ac0fc3bc0b40",
+        "matrix": "39eb1b2dd28b898399bc8a0aa5af9fa5f86e9e5877aec3ccd19e7135ce752f3b"
+      },
+      "target_panel_qc": {"POSTN":[11.2,0.298],"COL1A1":[75.5,3.013],"COL3A1":[65.9,2.213],"RUNX2":[15.4,0.36],"SP7":[3.6,0.072],"ALPL":[4.2,0.092],"BGLAP":[0.0,0.001],"TNFSF11":[0.1,0.001],"TNFRSF11B":[0.2,0.005],"CTSK":[9.9,0.221],"MMP1":[0.0,0.0],"MMP13":[0.9,0.025],"PIEZO1":[3.5,0.068],"PIEZO2":[3.0,0.067],"YAP1":[22.3,0.478],"WWTR1":[14.0,0.297],"PTGS2":[0.3,0.006],"IL6":[0.1,0.001]},
+      "target_panel_umi_ge_1000": {"POSTN":[13.7,0.344],"COL1A1":[77.2,3.062],"COL3A1":[74.0,2.439],"RUNX2":[17.5,0.364],"SP7":[5.3,0.099],"ALPL":[5.1,0.099],"BGLAP":[0.0,0.0],"TNFSF11":[0.1,0.002],"TNFRSF11B":[0.3,0.005],"CTSK":[13.6,0.281],"MMP1":[0.0,0.0],"MMP13":[1.0,0.027],"PIEZO1":[4.8,0.085],"PIEZO2":[3.3,0.066],"YAP1":[29.5,0.578],"WWTR1":[18.1,0.344],"PTGS2":[0.3,0.006],"IL6":[0.1,0.002]}
+    }
+  ],
+  "compartments": [
+    {
+      "id": "pdl_fibroblast",
+      "label": "PDL fibroblast / mes.",
+      "short_label": "PDL fib.",
+      "cells": 8462,
+      "share_pct": 13.56,
+      "qc_umis_median": 2830.0,
+      "depth_ge_1000_cells": 7486,
+      "library_counts": {"CP":1157,"PP3D":4410,"PP7D":722,"TP3D":2072,"TP7D":101},
+      "targets": {"POSTN":[87.5,3.247],"COL1A1":[99.7,5.648],"COL3A1":[99.3,5.377],"RUNX2":[38.7,0.715],"SP7":[6.5,0.091],"ALPL":[20.8,0.326],"BGLAP":[0.0,0.0],"TNFSF11":[1.7,0.024],"TNFRSF11B":[2.8,0.041],"CTSK":[76.5,1.988],"MMP1":[0.1,0.002],"MMP13":[6.3,0.179],"PIEZO1":[2.6,0.035],"PIEZO2":[4.3,0.069],"YAP1":[31.9,0.504],"WWTR1":[35.3,0.58],"PTGS2":[15.3,0.287],"IL6":[5.2,0.08]}
+    },
+    {
+      "id": "osteoblast_mineralizing",
+      "label": "Osteoblast-like / min.",
+      "short_label": "Osteo.",
+      "cells": 2947,
+      "share_pct": 4.72,
+      "qc_umis_median": 1412.0,
+      "depth_ge_1000_cells": 1922,
+      "library_counts": {"CP":726,"PP3D":741,"PP7D":698,"TP3D":494,"TP7D":288},
+      "targets": {"POSTN":[44.7,1.441],"COL1A1":[90.8,4.145],"COL3A1":[84.8,3.484],"RUNX2":[47.7,1.348],"SP7":[33.8,0.672],"ALPL":[34.9,0.793],"BGLAP":[0.0,0.0],"TNFSF11":[1.4,0.02],"TNFRSF11B":[0.9,0.016],"CTSK":[38.0,1.071],"MMP1":[0.0,0.001],"MMP13":[11.8,0.436],"PIEZO1":[2.7,0.044],"PIEZO2":[2.6,0.056],"YAP1":[20.9,0.414],"WWTR1":[18.1,0.366],"PTGS2":[1.9,0.041],"IL6":[0.4,0.009]}
+    },
+    {
+      "id": "mural_perivascular",
+      "label": "Perivascular / mural",
+      "short_label": "Mural",
+      "cells": 14391,
+      "share_pct": 23.06,
+      "qc_umis_median": 1902.0,
+      "depth_ge_1000_cells": 12019,
+      "library_counts": {"CP":4169,"PP3D":1424,"PP7D":4705,"TP3D":1743,"TP7D":2350},
+      "targets": {"POSTN":[16.2,0.382],"COL1A1":[90.1,3.381],"COL3A1":[87.7,2.885],"RUNX2":[14.3,0.272],"SP7":[3.9,0.06],"ALPL":[2.2,0.038],"BGLAP":[0.0,0.0],"TNFSF11":[0.0,0.0],"TNFRSF11B":[0.3,0.005],"CTSK":[17.5,0.313],"MMP1":[0.0,0.0],"MMP13":[0.6,0.011],"PIEZO1":[1.9,0.032],"PIEZO2":[3.1,0.055],"YAP1":[38.6,0.739],"WWTR1":[22.5,0.401],"PTGS2":[0.5,0.008],"IL6":[0.6,0.011]}
+    },
+    {
+      "id": "endothelial",
+      "label": "Endothelial",
+      "short_label": "Endo.",
+      "cells": 4339,
+      "share_pct": 6.95,
+      "qc_umis_median": 1265.0,
+      "depth_ge_1000_cells": 2597,
+      "library_counts": {"CP":797,"PP3D":2201,"PP7D":457,"TP3D":704,"TP7D":180},
+      "targets": {"POSTN":[21.4,0.535],"COL1A1":[63.2,1.871],"COL3A1":[51.3,1.417],"RUNX2":[6.4,0.155],"SP7":[0.4,0.006],"ALPL":[1.6,0.031],"BGLAP":[0.0,0.0],"TNFSF11":[0.1,0.001],"TNFRSF11B":[2.9,0.051],"CTSK":[7.8,0.165],"MMP1":[0.1,0.001],"MMP13":[0.8,0.018],"PIEZO1":[3.5,0.062],"PIEZO2":[7.8,0.16],"YAP1":[15.9,0.314],"WWTR1":[37.5,0.839],"PTGS2":[4.3,0.079],"IL6":[1.7,0.027]}
+    },
+    {
+      "id": "immune_myeloid",
+      "label": "Immune (myeloid)",
+      "short_label": "Myeloid",
+      "cells": 4986,
+      "share_pct": 7.99,
+      "qc_umis_median": 2754.0,
+      "depth_ge_1000_cells": 4326,
+      "library_counts": {"CP":972,"PP3D":1466,"PP7D":1233,"TP3D":893,"TP7D":422},
+      "targets": {"POSTN":[10.0,0.192],"COL1A1":[53.1,1.208],"COL3A1":[39.8,0.839],"RUNX2":[9.9,0.162],"SP7":[0.4,0.005],"ALPL":[1.6,0.029],"BGLAP":[0.0,0.0],"TNFSF11":[0.2,0.003],"TNFRSF11B":[0.2,0.002],"CTSK":[11.2,0.281],"MMP1":[0.1,0.001],"MMP13":[1.1,0.019],"PIEZO1":[3.4,0.049],"PIEZO2":[1.3,0.022],"YAP1":[3.7,0.062],"WWTR1":[4.2,0.071],"PTGS2":[18.4,0.404],"IL6":[1.8,0.027]}
+    },
+    {
+      "id": "immune_lymphoid",
+      "label": "Immune (lymph. / mast)",
+      "short_label": "Lymph.",
+      "cells": 6471,
+      "share_pct": 10.37,
+      "qc_umis_median": 1715.0,
+      "depth_ge_1000_cells": 5303,
+      "library_counts": {"CP":652,"PP3D":3114,"PP7D":992,"TP3D":1521,"TP7D":192},
+      "targets": {"POSTN":[10.6,0.22],"COL1A1":[55.6,1.388],"COL3A1":[41.3,0.958],"RUNX2":[10.0,0.202],"SP7":[0.1,0.002],"ALPL":[0.7,0.013],"BGLAP":[0.0,0.0],"TNFSF11":[0.4,0.007],"TNFRSF11B":[0.2,0.003],"CTSK":[5.4,0.104],"MMP1":[0.0,0.0],"MMP13":[0.7,0.016],"PIEZO1":[2.5,0.046],"PIEZO2":[1.4,0.027],"YAP1":[2.9,0.059],"WWTR1":[3.6,0.07],"PTGS2":[6.0,0.131],"IL6":[0.7,0.014]}
+    },
+    {
+      "id": "epithelial",
+      "label": "Epithelial (Malassez)",
+      "short_label": "Epith.",
+      "cells": 1299,
+      "share_pct": 2.08,
+      "qc_umis_median": 1364.0,
+      "depth_ge_1000_cells": 807,
+      "library_counts": {"CP":139,"PP3D":719,"PP7D":180,"TP3D":202,"TP7D":59},
+      "targets": {"POSTN":[22.7,0.605],"COL1A1":[76.6,2.572],"COL3A1":[60.0,1.942],"RUNX2":[17.7,0.383],"SP7":[1.4,0.024],"ALPL":[2.4,0.047],"BGLAP":[0.0,0.0],"TNFSF11":[0.3,0.006],"TNFRSF11B":[1.2,0.023],"CTSK":[13.4,0.29],"MMP1":[0.7,0.016],"MMP13":[7.3,0.189],"PIEZO1":[1.5,0.025],"PIEZO2":[5.7,0.115],"YAP1":[20.0,0.394],"WWTR1":[15.2,0.328],"PTGS2":[3.7,0.086],"IL6":[1.4,0.026]}
+    },
+    {
+      "id": "schwann_neural",
+      "label": "Schwann / neural",
+      "short_label": "Schwann",
+      "cells": 1146,
+      "share_pct": 1.84,
+      "qc_umis_median": 1824.5,
+      "depth_ge_1000_cells": 882,
+      "library_counts": {"CP":299,"PP3D":256,"PP7D":268,"TP3D":175,"TP7D":148},
+      "targets": {"POSTN":[17.2,0.443],"COL1A1":[72.8,2.425],"COL3A1":[77.9,2.716],"RUNX2":[12.1,0.25],"SP7":[1.7,0.03],"ALPL":[2.3,0.046],"BGLAP":[0.0,0.0],"TNFSF11":[0.3,0.004],"TNFRSF11B":[0.1,0.002],"CTSK":[13.5,0.275],"MMP1":[0.0,0.0],"MMP13":[1.2,0.023],"PIEZO1":[3.0,0.045],"PIEZO2":[4.9,0.091],"YAP1":[20.5,0.395],"WWTR1":[20.4,0.383],"PTGS2":[4.0,0.075],"IL6":[0.5,0.009]}
+    },
+    {
+      "id": "other_unassigned",
+      "label": "Other / unassigned",
+      "short_label": "Other",
+      "cells": 18368,
+      "share_pct": 29.43,
+      "qc_umis_median": 878.0,
+      "depth_ge_1000_cells": 7825,
+      "library_counts": {"CP":3094,"PP3D":7537,"PP7D":3347,"TP3D":2539,"TP7D":1851},
+      "targets": {"POSTN":[18.4,0.518],"COL1A1":[82.8,3.251],"COL3A1":[72.5,2.629],"RUNX2":[15.7,0.397],"SP7":[0.2,0.002],"ALPL":[0.5,0.007],"BGLAP":[0.0,0.0],"TNFSF11":[0.2,0.005],"TNFRSF11B":[0.3,0.007],"CTSK":[11.8,0.273],"MMP1":[0.0,0.0],"MMP13":[0.8,0.021],"PIEZO1":[1.9,0.04],"PIEZO2":[3.9,0.094],"YAP1":[15.1,0.364],"WWTR1":[13.3,0.327],"PTGS2":[1.7,0.044],"IL6":[0.6,0.015]}
+    }
+  ],
+  "pdl_fibroblast_by_condition": {
+    "CP": {
+      "qc_cells": 1157,
+      "depth_ge_1000_cells": 1049,
+      "targets_qc": {"POSTN":[83.7,2.979],"COL1A1":[100.0,5.787],"COL3A1":[99.9,5.609],"RUNX2":[35.1,0.651],"SP7":[14.3,0.198],"ALPL":[28.1,0.479],"BGLAP":[0.0,0.0],"TNFSF11":[2.2,0.03],"TNFRSF11B":[0.3,0.004],"CTSK":[64.9,1.366],"MMP1":[0.0,0.0],"MMP13":[5.4,0.134],"PIEZO1":[2.2,0.032],"PIEZO2":[3.0,0.052],"YAP1":[33.3,0.541],"WWTR1":[31.3,0.512],"PTGS2":[1.3,0.02],"IL6":[0.0,0.0]},
+      "targets_umi_ge_1000": {"POSTN":[84.9,3.013],"RUNX2":[37.1,0.673],"TNFSF11":[2.5,0.033],"CTSK":[69.5,1.445],"MMP13":[5.8,0.145],"YAP1":[35.9,0.578],"PTGS2":[1.4,0.022],"IL6":[0.0,0.0]}
+    },
+    "PP3D": {
+      "qc_cells": 4410,
+      "depth_ge_1000_cells": 3884,
+      "targets_qc": {"POSTN":[86.2,3.057],"COL1A1":[99.6,5.623],"COL3A1":[99.0,5.36],"RUNX2":[40.0,0.703],"SP7":[4.0,0.053],"ALPL":[17.8,0.237],"BGLAP":[0.0,0.0],"TNFSF11":[0.9,0.013],"TNFRSF11B":[4.9,0.072],"CTSK":[81.5,2.255],"MMP1":[0.2,0.003],"MMP13":[3.5,0.09],"PIEZO1":[3.0,0.039],"PIEZO2":[4.8,0.073],"YAP1":[35.3,0.526],"WWTR1":[39.6,0.624],"PTGS2":[27.8,0.524],"IL6":[9.9,0.151]},
+      "targets_umi_ge_1000": {"POSTN":[89.0,3.154],"RUNX2":[42.3,0.687],"TNFSF11":[1.0,0.014],"CTSK":[90.0,2.485],"MMP13":[3.7,0.094],"YAP1":[38.6,0.554],"PTGS2":[31.0,0.579],"IL6":[11.1,0.169]}
+    },
+    "PP7D": {
+      "qc_cells": 722,
+      "depth_ge_1000_cells": 648,
+      "targets_qc": {"POSTN":[85.2,3.112],"COL1A1":[99.9,5.621],"COL3A1":[99.7,5.174],"RUNX2":[47.1,0.953],"SP7":[9.1,0.133],"ALPL":[23.3,0.395],"BGLAP":[0.0,0.0],"TNFSF11":[5.5,0.079],"TNFRSF11B":[0.1,0.002],"CTSK":[66.6,1.555],"MMP1":[0.1,0.002],"MMP13":[13.3,0.411],"PIEZO1":[2.2,0.034],"PIEZO2":[4.0,0.068],"YAP1":[30.1,0.511],"WWTR1":[33.4,0.56],"PTGS2":[0.8,0.012],"IL6":[0.7,0.013]},
+      "targets_umi_ge_1000": {"POSTN":[86.0,3.137],"RUNX2":[50.2,0.991],"TNFSF11":[6.2,0.088],"CTSK":[70.2,1.61],"MMP13":[14.4,0.443],"YAP1":[32.3,0.537],"PTGS2":[0.9,0.013],"IL6":[0.8,0.015]}
+    },
+    "TP3D": {
+      "qc_cells": 2072,
+      "depth_ge_1000_cells": 1822,
+      "targets_qc": {"POSTN":[93.8,3.887],"COL1A1":[99.8,5.63],"COL3A1":[99.7,5.367],"RUNX2":[35.3,0.697],"SP7":[6.4,0.097],"ALPL":[22.5,0.405],"BGLAP":[0.0,0.0],"TNFSF11":[1.7,0.028],"TNFRSF11B":[0.6,0.01],"CTSK":[77.5,1.975],"MMP1":[0.0,0.001],"MMP13":[10.5,0.316],"PIEZO1":[1.9,0.029],"PIEZO2":[4.2,0.071],"YAP1":[24.4,0.429],"WWTR1":[29.1,0.526],"PTGS2":[2.3,0.039],"IL6":[0.1,0.001]},
+      "targets_umi_ge_1000": {"POSTN":[94.5,3.932],"RUNX2":[37.4,0.713],"TNFSF11":[2.0,0.031],"CTSK":[82.3,2.076],"MMP13":[10.8,0.319],"YAP1":[26.1,0.441],"PTGS2":[2.5,0.041],"IL6":[0.1,0.001]}
+    },
+    "TP7D": {
+      "qc_cells": 101,
+      "depth_ge_1000_cells": 83,
+      "targets_qc": {"POSTN":[76.2,2.447],"COL1A1":[100.0,5.694],"COL3A1":[100.0,5.111],"RUNX2":[30.7,0.652],"SP7":[5.0,0.082],"ALPL":[17.8,0.333],"BGLAP":[0.0,0.0],"TNFSF11":[0.0,0.0],"TNFRSF11B":[0.0,0.0],"CTSK":[42.6,0.839],"MMP1":[0.0,0.0],"MMP13":[4.0,0.108],"PIEZO1":[3.0,0.041],"PIEZO2":[4.0,0.06],"YAP1":[32.7,0.586],"WWTR1":[34.7,0.63],"PTGS2":[3.0,0.054],"IL6":[0.0,0.0]},
+      "targets_umi_ge_1000": {"POSTN":[77.1,2.434],"RUNX2":[33.7,0.688],"TNFSF11":[0.0,0.0],"CTSK":[49.4,0.946],"MMP13":[4.8,0.132],"YAP1":[38.6,0.678],"PTGS2":[3.6,0.066],"IL6":[0.0,0.0]}
+    }
+  },
+  "immune_myeloid_by_condition": {
+    "CP": {
+      "qc_cells": 972,
+      "depth_ge_1000_cells": 861,
+      "targets_qc": {"CTSK":[10.0,0.222],"PTGS2":[3.5,0.049],"PIEZO1":[3.6,0.051]},
+      "ptgs2_umi_ge_1000": [3.8,0.052]
+    },
+    "PP3D": {
+      "qc_cells": 1466,
+      "depth_ge_1000_cells": 1276,
+      "targets_qc": {"CTSK":[9.0,0.142],"PTGS2":[48.3,1.109],"PIEZO1":[1.8,0.02]},
+      "ptgs2_umi_ge_1000": [52.2,1.179]
+    },
+    "PP7D": {
+      "qc_cells": 1233,
+      "depth_ge_1000_cells": 1106,
+      "targets_qc": {"CTSK":[16.4,0.508],"PTGS2":[2.2,0.032],"PIEZO1":[3.8,0.054]},
+      "ptgs2_umi_ge_1000": [2.4,0.034]
+    },
+    "TP3D": {
+      "qc_cells": 893,
+      "depth_ge_1000_cells": 755,
+      "targets_qc": {"CTSK":[9.7,0.246],"PTGS2":[16.1,0.334],"PIEZO1":[2.7,0.035]},
+      "ptgs2_umi_ge_1000": [17.0,0.327]
+    },
+    "TP7D": {
+      "qc_cells": 422,
+      "depth_ge_1000_cells": 328,
+      "targets_qc": {"CTSK":[9.5,0.304],"PTGS2":[0.5,0.011],"PIEZO1":[8.8,0.157]},
+      "ptgs2_umi_ge_1000": [0.3,0.005]
+    }
+  },
+  "marker_gated_sensitivity": [
+    {
+      "id": "pdl_postn_col1a1",
+      "label": "PDL mesenchymal (POSTN+ & COL1A1+)",
+      "cells": 16129,
+      "library_counts": {"CP":2685,"PP3D":7257,"PP7D":2222,"TP3D":3363,"TP7D":602},
+      "targets": {"CTSK":[51.8,1.255],"MMP13":[5.7,0.172],"YAP1":[29.3,0.503],"PTGS2":[9.3,0.176]}
+    },
+    {
+      "id": "osteo_runx2_alpl_sp7_ibsp",
+      "label": "Osteogenic ((RUNX2+ & ALPL+) | SP7+ | IBSP+)",
+      "cells": 3884,
+      "library_counts": {"CP":1123,"PP3D":916,"PP7D":871,"TP3D":691,"TP7D":283},
+      "targets": {"CTSK":[55.9,1.276],"MMP13":[14.5,0.494],"YAP1":[35.8,0.581],"PTGS2":[6.1,0.106]}
+    },
+    {
+      "id": "mural_acta2_myh11",
+      "label": "Perivascular / mural (ACTA2+ & MYH11+)",
+      "cells": 11007,
+      "library_counts": {"CP":3259,"PP3D":1112,"PP7D":3770,"TP3D":1043,"TP7D":1823},
+      "targets": {"CTSK":[17.1,0.307],"MMP13":[0.8,0.016],"YAP1":[40.2,0.754],"PTGS2":[0.6,0.01]}
+    },
+    {
+      "id": "endo_pecam1_vascular",
+      "label": "Endothelial (PECAM1+ & (VWF+ | CDH5+ | ACKR1+))",
+      "cells": 2335,
+      "library_counts": {"CP":462,"PP3D":1152,"PP7D":211,"TP3D":454,"TP7D":56},
+      "targets": {"CTSK":[8.9,0.161],"MMP13":[1.1,0.019],"YAP1":[20.6,0.344],"PTGS2":[6.5,0.104]}
+    },
+    {
+      "id": "immune_ptprc",
+      "label": "Immune (PTPRC+)",
+      "cells": 13250,
+      "library_counts": {"CP":1730,"PP3D":6005,"PP7D":2335,"TP3D":2640,"TP7D":540},
+      "targets": {"CTSK":[11.5,0.284],"MMP13":[1.3,0.027],"YAP1":[5.7,0.1],"PTGS2":[10.6,0.225]}
+    },
+    {
+      "id": "osteoclast_like_myeloid",
+      "label": "Osteoclast-like myeloid (PTPRC+ & ACP5+ & CTSK+ & MMP9+)",
+      "cells": 345,
+      "library_counts": {"CP":69,"PP3D":21,"PP7D":163,"TP3D":69,"TP7D":23},
+      "targets": {"CTSK":[100.0,4.011],"MMP13":[1.2,0.012],"YAP1":[4.6,0.064],"PTGS2":[3.5,0.052]}
+    },
+    {
+      "id": "epi_krt14_or_epcam",
+      "label": "Epithelial (KRT14+ | EPCAM+)",
+      "cells": 729,
+      "library_counts": {"CP":70,"PP3D":411,"PP7D":83,"TP3D":134,"TP7D":31},
+      "targets": {"CTSK":[22.5,0.519],"MMP13":[11.0,0.281],"YAP1":[27.0,0.477],"PTGS2":[4.8,0.093]}
+    }
+  ]
+}
