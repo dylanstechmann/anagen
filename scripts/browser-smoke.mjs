@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { checkedOutputPath, checkedUrl } from "./browser-guard.mjs";
+import { checkedOutputPath, checkedUrl, chromiumLaunchOptions } from "./browser-guard.mjs";
 import { computeBrandWarnings } from "./brand-check.mjs";
 import {
   baselineComparison,
@@ -88,10 +88,7 @@ function compareAgainstBaseline(verdict) {
 
 let browser = null;
 try {
-  browser = await chromium.launch({
-    headless: true,
-    args: ["--no-sandbox", "--disable-dev-shm-usage"],
-  });
+  browser = await chromium.launch(chromiumLaunchOptions(chromium));
 
   const viewports = {};
   for (const vp of VIEWPORTS) {

@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { checkedOutputPath, checkedUrl } from "./browser-guard.mjs";
+import { checkedOutputPath, checkedUrl, chromiumLaunchOptions } from "./browser-guard.mjs";
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -20,12 +20,9 @@ const outPng = checkedOutputPath(
 );
 const timeoutMs = Number(process.env.PREVIEW_THUMBNAIL_TIMEOUT_MS || 45000);
 
-const browser = await chromium.launch({
-  headless: true,
-  args: ["--no-sandbox", "--disable-dev-shm-usage"],
-});
-
+let browser = null;
 try {
+  browser = await chromium.launch(chromiumLaunchOptions(chromium));
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 
   // `domcontentloaded`, not `networkidle`: Vite keeps an HMR websocket open, so
@@ -43,5 +40,5 @@ try {
   // always runs (avoids leaking Chromium across repeated capture calls).
   process.exitCode = 1;
 } finally {
-  await browser.close();
+  await browser?.close();
 }
