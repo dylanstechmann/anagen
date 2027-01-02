@@ -11,6 +11,7 @@ import oralMinoxidilRecord from "../../docs/data/oral-minoxidil.json";
 import pp405Record from "../../docs/data/pp405.json";
 import rls1496Record from "../../docs/data/rls-1496.json";
 import tdm105795Record from "../../docs/data/tdm-105795.json";
+import topicalFinasterideRecord from "../../docs/data/topical-finasteride.json";
 import vdphl01Record from "../../docs/data/vdphl01.json";
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json";
 import organtechRecord from "../../docs/programs/organtech.json";
@@ -18,6 +19,7 @@ import organtechRecord from "../../docs/programs/organtech.json";
 export type Horizon = "rescue" | "multiply" | "invent";
 export type Evidence =
   | "fda"
+  | "approved-outside-us"
   | "standard"
   | "offlabel"
   | "cleared"
@@ -189,6 +191,17 @@ export const treatments: Treatment[] = [
     cannot:
       "Help follicles that are gone. Avoid sexual/mood adverse effects in a minority. Treat female-pattern loss the same way.",
     note: "Approved 1997. The last new FDA mechanism for male AGA until the current wave.",
+  },
+  {
+    id: "topical-finasteride",
+    name: topicalFinasterideRecord.name,
+    evidence: "approved-outside-us",
+    horizon: "rescue",
+    mechanism: topicalFinasterideRecord.mechanism,
+    can: topicalFinasterideRecord.signal,
+    cannot: "Establish efficacy equivalence to oral finasteride or compare long-term safety from the 24-week trial.",
+    note: topicalFinasterideRecord.sourceStatus,
+    review: topicalFinasterideRecord.review,
   },
   {
     id: "dutasteride",
@@ -561,6 +574,7 @@ export function evidenceLabel(e: Evidence) {
   const map: Record<Evidence, string> = {
     fda: "FDA approved / indicated",
     standard: "Standard of care",
+    "approved-outside-us": "Approved in select countries",
     offlabel: "Off-label, human data",
     cleared: "FDA cleared device",
     phase3: "Phase 3",

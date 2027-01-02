@@ -304,7 +304,7 @@ test("owner-review-refresh-checklist validates committed artifact, live schema i
   assert.equal(built.atlas_section_audit.baldScope.entry_count, 7);
   assert.equal(built.atlas_section_audit.regenScope.entry_count, 10);
   assert.equal(built.atlas_section_audit.pipeline.entry_count, 17);
-  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 17);
+  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 18);
   assert.equal(built.atlas_section_audit.toothPipe.entry_count, 6);
   assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 7);
   const implantCheck = built.registry_pre_edit_checks.find((item) => item.nct_id === "NCT07302581");

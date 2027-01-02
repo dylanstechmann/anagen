@@ -13,6 +13,7 @@ import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json" 
 import pp405Record from "../../docs/data/pp405.json" with { type: "json" };
 import rls1496Record from "../../docs/data/rls-1496.json" with { type: "json" };
 import tdm105795Record from "../../docs/data/tdm-105795.json" with { type: "json" };
+import topicalFinasterideRecord from "../../docs/data/topical-finasteride.json" with { type: "json" };
 import trg035Record from "../../docs/data/trg035.json" with { type: "json" };
 import vdphl01Record from "../../docs/data/vdphl01.json" with { type: "json" };
 import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json" with { type: "json" };
@@ -63,6 +64,7 @@ Hair frame:
 - ${vdphl01Record.name} (${vdphl01Record.org}, reviewed ${vdphl01Record.review.date}; ${formatRegistryIds(vdphl01Record)}): ${vdphl01Record.signal} ${vdphl01Record.why} ${vdphl01Record.sourceStatus}
 - ${oralMinoxidilRecord.name}, reviewed ${oralMinoxidilRecord.review.date}. ${oralMinoxidilRecord.signal} ${oralMinoxidilRecord.why} ${oralMinoxidilRecord.sourceStatus} ${oralMinoxidilRecord.comparison.limits}
 - ${dutasterideRecord.name}, reviewed ${dutasterideRecord.review.date}. ${dutasterideRecord.signal} ${dutasterideRecord.why} ${dutasterideRecord.sourceStatus}
+- ${topicalFinasterideRecord.name}, reviewed ${topicalFinasterideRecord.review.date}. ${topicalFinasterideRecord.signal} ${topicalFinasterideRecord.why} ${topicalFinasterideRecord.sourceStatus} ${topicalFinasterideRecord.comparison.limits}
 - ${hmi115Record.name} (${hmi115Record.org}, reviewed ${hmi115Record.review.date}; ${formatRegistryIds(hmi115Record)}): ${hmi115Record.signal} ${hmi115Record.comparison.timeline}
 - ${epi001Record.name} (${epi001Record.org}, reviewed ${epi001Record.review.date}, ${formatRegistryIds(epi001Record)}). ${epi001Record.signal} ${epi001Record.why} ${epi001Record.comparison.timeline}
 - ${abs201Record.name} (${abs201Record.org}, reviewed ${abs201Record.review.date}, ${formatRegistryIds(abs201Record)}). ${abs201Record.signal} ${abs201Record.why} ${abs201Record.sourceStatus}

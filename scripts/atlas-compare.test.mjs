@@ -12,6 +12,9 @@ const toothDataTs = readFileSync(join(root, "src/lib/tooth-data.ts"), "utf8");
 const vdphl01 = JSON.parse(readFileSync(join(root, "docs/data/vdphl01.json"), "utf8"));
 const oralMinoxidil = JSON.parse(readFileSync(join(root, "docs/data/oral-minoxidil.json"), "utf8"));
 const dutasteride = JSON.parse(readFileSync(join(root, "docs/data/dutasteride.json"), "utf8"));
+const topicalFinasteride = JSON.parse(
+  readFileSync(join(root, "docs/data/topical-finasteride.json"), "utf8"),
+);
 const clascoterone = JSON.parse(readFileSync(join(root, "docs/data/clascoterone.json"), "utf8"));
 const cccaWoundPilot = JSON.parse(
   readFileSync(join(root, "docs/data/ccca-wound-pilot.json"), "utf8"),
@@ -50,6 +53,7 @@ function recordFetch(overrides = {}) {
     "vdphl01.json": vdphl01,
     "oral-minoxidil.json": oralMinoxidil,
     "dutasteride.json": dutasteride,
+    "topical-finasteride.json": topicalFinasteride,
     "clascoterone.json": clascoterone,
     "ccca-wound-pilot.json": cccaWoundPilot,
     "pp405.json": pp405,
@@ -555,7 +559,7 @@ test("docs/atlas.js renders synchronously without blocking on fetch, hydrates on
   // Immediate synchronous render check before async fetch settles
   assert.equal(doc.getElementById("hair-horizons").children.length, 3);
   const stack = doc.getElementById("hair-stack");
-  assert.equal(stack.children.length, 9);
+  assert.equal(stack.children.length, 10);
   const needling = Array.from(stack.children).find((card) =>
     collectNodes(card).some((node) => node.tagName === "H2" && node.textContent === "Microneedling"),
   );
@@ -1231,6 +1235,24 @@ test("Pages show Clascoterone and VDPHL01 results and sources only after their s
     .map((node) => node.getAttribute("href"));
   for (const { url } of dutasteride.review.sources) {
     assert.ok(dutasterideLinks.includes(url), `Missing dutasteride source ${url}`);
+  }
+  const topicalPreset = Array.from(compare.querySelectorAll(".preset-btn")).find(
+    (button) => button.dataset.a === topicalFinasteride.id && button.dataset.b === clascoterone.id,
+  );
+  assert.ok(topicalPreset);
+  topicalPreset.dispatchEvent({ type: "click" });
+  const [finasterideCard, clascoteroneCard] = doc.getElementById("hair-compare-grid").children;
+  assert.ok(finasterideCard.textContent.includes(topicalFinasteride.signal));
+  assert.ok(finasterideCard.textContent.includes(topicalFinasteride.sourceStatus));
+  assert.ok(clascoteroneCard.textContent.includes(clascoterone.signal));
+  const canada = topicalFinasteride.outcomes.regulatory.canada;
+  assert.equal(canada.databaseStatus, "Approved");
+  assert.equal(canada.marketDate, null);
+  const finasterideLinks = collectNodes(finasterideCard)
+    .filter((node) => node.tagName === "A")
+    .map((node) => node.getAttribute("href"));
+  for (const { url } of topicalFinasteride.review.sources) {
+    assert.ok(finasterideLinks.includes(url), `Missing topical finasteride source ${url}`);
   }
 });
 

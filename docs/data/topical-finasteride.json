@@ -1,0 +1,116 @@
+{
+  "id": "topical-finasteride",
+  "name": "Topical finasteride spray",
+  "org": "Published Phase 3 studies and regulator records",
+  "phase": "Approved in Canada · marketed in Spain · no U.S. topical approval",
+  "year": "2021–2026 evidence and regulatory updates",
+  "horizon": "rescue",
+  "mechanism": "Finasteride inhibits type 2 5-alpha reductase, reducing conversion of testosterone to dihydrotestosterone (DHT). The spray aims to limit systemic exposure while treating the scalp.",
+  "signal": "At week 24, the European trial found 13.6 more hairs with the spray than with vehicle in a 1 cm² crown area (95% CI 5.8–21.3). The adjusted gains were 20.2 with spray, 6.7 with vehicle, and 21.1 with oral finasteride. Mean serum DHT fell 34.6% with the spray and 55.6% with oral finasteride. A separate Chinese trial found 5.28 more hairs with spray than with vehicle in a 0.903 cm² area (95% CI 0.98–9.59).",
+  "why": "Both trials found a hair-count benefit over vehicle. The European trial included oral finasteride as a descriptive reference and leaves efficacy equivalence and long-term comparative safety uncertain.",
+  "status": "approved",
+  "sourceStatus": "Health Canada approved Finjuve for adult men with mild-to-moderate crown hair loss on December 18, 2026. Its database still lists Approved and gives no market date. Spain lists Alocare as marketed. FDA lists only oral finasteride products and has issued an alert about compounded topical formulations.",
+  "registryIds": [
+    { "study": "PM1541", "id": "NCT03004469", "url": "https://clinicaltrials.gov/study/NCT03004469" },
+    { "study": "CU-40102", "id": "NCT05135468", "url": "https://clinicaltrials.gov/study/NCT05135468" }
+  ],
+  "milestones": [
+    {
+      "study": "PM1541",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2019-06-20",
+      "outcome": "The registry posted a controlled hair-count benefit against vehicle at week 24."
+    },
+    {
+      "study": "CU-40102",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2025-03-17",
+      "outcome": "Published a separate 24-week vehicle-controlled study in Chinese men."
+    },
+    {
+      "study": "Finjuve (Canada)",
+      "phase": "Regulatory approval",
+      "status": "approved",
+      "sourceDate": "2026-12-18",
+      "outcome": "Health Canada granted market authorization for the prescription spray. The Drug Product Database shows no market date at review."
+    }
+  ],
+  "outcomes": {
+    "pm1541": {
+      "design": "Randomized, double-blind, double-dummy trial with vehicle and oral finasteride reference arms",
+      "population": "Adult men with mild-to-moderate crown androgenetic alopecia",
+      "timepointWeeks": 24,
+      "targetAreaCm2": 1,
+      "randomized": { "topical": 189, "vehicle": 184, "oral": 85 },
+      "completed": { "topical": 128, "vehicle": 135, "oral": 60 },
+      "primaryAnalysis": { "topical": 105, "vehicle": 97, "oral": 48 },
+      "primaryAnalysisNote": "Only participants with evaluable macrophotographs at baseline and on treatment entered the published primary analysis.",
+      "adjustedHairCountChange": { "topical": 20.2, "vehicle": 6.7, "oral": 21.1 },
+      "adjustedTopicalMinusVehicle": { "estimate": 13.6, "ci95": [5.8, 21.3], "pValue": "<0.001" },
+      "missingDataSensitivity": {
+        "method": "Post hoc jump-to-reference imputation in the hair-count analysis population",
+        "adjustedHairCountChange": { "topical": 16.3, "vehicle": 6.3, "oral": 18.7 },
+        "pValueTopicalVsVehicle": 0.012
+      },
+      "systemicExposure": {
+        "meanMeasuredPlasmaFinasteridePgPerMl": { "topical": 48.0, "oral": 5029 },
+        "plasmaSampling": "Approximately one hour after administration at the week-24 visit",
+        "serumDhtPercentDecreaseFromBaseline": { "topical": 34.6, "oral": 55.6 }
+      },
+      "safety": {
+        "topical": { "n": 181, "anyTreatmentEmergentAdverseEvent": 75, "sexualTreatmentEmergentAdverseEvent": 5 },
+        "vehicle": { "n": 181, "anyTreatmentEmergentAdverseEvent": 76, "sexualTreatmentEmergentAdverseEvent": 7 },
+        "oral": { "n": 84, "anyTreatmentEmergentAdverseEvent": 41, "sexualTreatmentEmergentAdverseEvent": 5 }
+      }
+    },
+    "cu40102": {
+      "population": "Adult Chinese men with crown androgenetic alopecia, 16 study sites",
+      "timepointWeeks": 24,
+      "targetAreaCm2": 0.903,
+      "randomized": { "topical": 180, "vehicle": 90 },
+      "completed": { "topical": 165, "vehicle": 86 },
+      "adjustedHairCountChange": { "topical": 11.96, "vehicle": 6.68 },
+      "adjustedTopicalMinusVehicle": { "estimate": 5.28, "ci95": [0.98, 9.59] }
+    },
+    "regulatory": {
+      "canada": {
+        "product": "Finjuve",
+        "din": "02575124",
+        "approvalDate": "2026-12-18",
+        "databaseStatus": "Approved",
+        "marketDate": null,
+        "indication": "Mild-to-moderate crown male pattern hair loss in adult men",
+        "strengthDiscrepancy": "The monograph and Notice of Compliance list 0.114 mg per spray. The Drug Product Database strength field lists 0.144 mg per actuation."
+      },
+      "spain": {
+        "product": "Alocare",
+        "authorizationDate": "2022-04-12",
+        "marketed": true
+      },
+      "unitedStates": { "approvedTopicalFormulationFound": false, "drugsAtFdaDatasetDate": "2026-12-29" }
+    }
+  },
+  "comparison": {
+    "target": "Type 2 5-alpha reductase and DHT production",
+    "limits": "Equivalence to the tablet and long-term comparative safety remain uncertain. The evidence applies to the studied metered spray. Other formulations need their own efficacy and safety evidence.",
+    "timeline": "Spain lists an authorized spray as marketed. Health Canada authorized Finjuve in December 2026. The Canadian regulator still reports no market date."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      { "label": "PM1541 registry · design, primary result and denominators", "url": "https://clinicaltrials.gov/study/NCT03004469?tab=results", "sourceDate": "2019-06-20" },
+      { "label": "Piraccini et al. · Phase 3 efficacy, systemic measurements and adverse events", "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jdv.17738", "sourceDate": "2021-10" },
+      { "label": "Zhou et al. · Phase 3 vehicle-controlled study in China", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13043251/", "sourceDate": "2025-03-17" },
+      { "label": "CU-40102 study registry · participant count and outcome measure", "url": "https://clinicaltrials.gov/study/NCT05135468", "sourceDate": "2023-08-01" },
+      { "label": "Health Canada · Finjuve Notice of Compliance", "url": "https://health-products.canada.ca/noc-ac/nocInfo?no=38885", "sourceDate": "2026-12-18" },
+      { "label": "Health Canada · Finjuve monograph, clinical safety and efficacy", "url": "https://pdf.hres.ca/dpd_pm/00087090.PDF", "sourceDate": "2026-12-18" },
+      { "label": "Health Canada · drug status and DIN 02575124", "url": "https://health-products.canada.ca/dpd-bdpp/info?code=107684&lang=eng", "sourceDate": "2026-12-18" },
+      { "label": "Spain AEMPS · Alocare product and marketed presentation", "url": "https://cima.aemps.es/cima/rest/medicamento?nregistro=86827", "sourceDate": "2022-04-12" },
+      { "label": "FDA · potential risks of compounded topical finasteride", "url": "https://www.fda.gov/drugs/human-drug-compounding/fda-alerts-health-care-providers-compounders-and-consumers-potential-risks-associated-compounded", "sourceDate": "2025-04-22" },
+      { "label": "Drugs@FDA · approved products containing finasteride", "url": "https://api.fda.gov/drug/drugsfda.json?search=products.active_ingredients.name:%22FINASTERIDE%22&limit=100", "sourceDate": "2026-12-29" },
+      { "label": "EMA · safety review of oral and topical finasteride", "url": "https://www.ema.europa.eu/en/medicines/human/referrals/finasteride-dutasteride-containing-medicinal-products", "sourceDate": "2025-08-22" }
+    ]
+  }
+}
