@@ -1,0 +1,458 @@
+{
+  "geo_series": "GSE129611",
+  "hca_project_id": "8b9cb6ae-6a43-4e47-b9fb-3df7aeec941f",
+  "hca_project_url": "https://explore.data.humancellatlas.org/projects/8b9cb6ae-6a43-4e47-b9fb-3df7aeec941f",
+  "publication": {
+    "citation": "Takahashi et al., J Invest Dermatol 2020;140(4):764-773.e4",
+    "pmid": "31676413",
+    "pmcid": "PMC7093259",
+    "doi": "10.1016/j.jid.2019.07.726"
+  },
+  "analyzed_date": "2027-01-02",
+  "attribution": "Agent-run public-dataset reanalysis for Anagen; not clinical proof and not owner-reviewed.",
+  "archive": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE129nnn/GSE129611/suppl/GSE129611_RAW.tar",
+    "sha256": "c16d9a850aa803ef5ce07b5d5b6bd1c06c290996117c63cfad8ef2728e7c94b6",
+    "size_bytes": 21893120
+  },
+  "qc_and_method": {
+    "min_detected_genes": 200,
+    "max_mitochondrial_pct": 5.0,
+    "normalization": "log1p(counts_per_10000_UMIs)",
+    "target_metric_fields": {"det":"percent of QC cells with >0 UMIs","mean":"mean log1p(CP10K) across QC cells"},
+    "compartment_assignment": "Exclusive assignment within each platform to the highest mean z-scored canonical marker signature (z >= 0.5 and >= 1 signature marker detected); remaining QC cells are grouped as basal_other_unassigned."
+  },
+  "target_panel": ["LDHA","MPC1","MPC2","AR","SRD5A2","PPARG","PKM"],
+  "compartment_markers": {
+    "bulge_hfsc": ["KRT15","CD200","LHX2","TNC","DIO2"],
+    "ors_companion": ["KRT6A","KRT16","KRT17","KRT75","SOX9"],
+    "matrix_irs_shaft": ["KRT85","KRT35","TCHH","KRT71","LEF1","MSX2"],
+    "interfollicular_epi": ["KRT1","KRT10","IVL","FLG"],
+    "sweat_apocrine": ["DCD","SCGB1D2","MUCL1","PIP","KRT7"],
+    "mesenchymal_dp_fib": ["COL1A1","COL1A2","DCN","LUM","VCAN","CORIN","SOX2","ACTA2"],
+    "melanocyte": ["PMEL","DCT","MLANA","TYRP1"],
+    "immune": ["PTPRC","CD3D","CD68","LYZ","HLA-DRA","CD207"],
+    "endothelial": ["VWF","CDH5","CLDN5","PECAM1"]
+  },
+  "libraries": [
+    {
+      "geo_sample": "GSM3717034",
+      "library": "DS1",
+      "platform_key": "drop_seq",
+      "platform": "Drop-seq",
+      "member_name": "GSM3717034_DS1-Rie_4_comb_clean.dge.txt.gz",
+      "sha256": "11c985bbe2d6a43e1fd71e16c983e961e3cf7f509dd4df4fc23b769ebde30767",
+      "size_bytes": 529064,
+      "gene_prefix_stripped": null,
+      "feature_rows": 12060,
+      "mitochondrial_genes_detected": 21,
+      "barcode_columns": 3000,
+      "qc_cells": 116,
+      "qc_umis_median": 431.5,
+      "qc_detected_genes_median": 294.5,
+      "qc_mt_pct_median": 1.09,
+      "target_panel_in_matrix": {"LDHA":true,"MPC1":true,"MPC2":true,"AR":false,"SRD5A2":false,"PPARG":true,"PKM":true},
+      "target_panel_qc": {"LDHA":{"det":18.1,"mean":0.4975},"MPC1":{"det":10.34,"mean":0.2659},"MPC2":{"det":4.31,"mean":0.0982},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":2.59,"mean":0.0567}}
+    },
+    {
+      "geo_sample": "GSM3717035",
+      "library": "DS2",
+      "platform_key": "drop_seq",
+      "platform": "Drop-seq",
+      "member_name": "GSM3717035_DS2-Rie_5_comb_clean.dge.txt.gz",
+      "sha256": "0c34741734087cf472c82d49cee9ec2e3d65abfbbe454b8ac2cbfc2fa352262f",
+      "size_bytes": 722727,
+      "gene_prefix_stripped": null,
+      "feature_rows": 14154,
+      "mitochondrial_genes_detected": 25,
+      "barcode_columns": 3000,
+      "qc_cells": 287,
+      "qc_umis_median": 833.0,
+      "qc_detected_genes_median": 458.0,
+      "qc_mt_pct_median": 1.12,
+      "target_panel_in_matrix": {"LDHA":true,"MPC1":true,"MPC2":true,"AR":true,"SRD5A2":false,"PPARG":false,"PKM":true},
+      "target_panel_qc": {"LDHA":{"det":20.56,"mean":0.4765},"MPC1":{"det":10.1,"mean":0.2013},"MPC2":{"det":15.68,"mean":0.3615},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":10.8,"mean":0.2325}}
+    },
+    {
+      "geo_sample": "GSM3717036",
+      "library": "DS3",
+      "platform_key": "drop_seq",
+      "platform": "Drop-seq",
+      "member_name": "GSM3717036_DS3-Rie_6_comb_clean.dge.txt.gz",
+      "sha256": "554a8c4c14938c858b1a71a14009e215b6c21066e53f98f055782cf91291a5fa",
+      "size_bytes": 1101791,
+      "gene_prefix_stripped": null,
+      "feature_rows": 17354,
+      "mitochondrial_genes_detected": 29,
+      "barcode_columns": 3000,
+      "qc_cells": 547,
+      "qc_umis_median": 907.0,
+      "qc_detected_genes_median": 500.0,
+      "qc_mt_pct_median": 2.11,
+      "target_panel_in_matrix": {"LDHA":true,"MPC1":true,"MPC2":true,"AR":false,"SRD5A2":false,"PPARG":true,"PKM":true},
+      "target_panel_qc": {"LDHA":{"det":24.5,"mean":0.5478},"MPC1":{"det":8.59,"mean":0.1816},"MPC2":{"det":13.16,"mean":0.2604},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.55,"mean":0.0116},"PKM":{"det":10.24,"mean":0.2049}}
+    },
+    {
+      "geo_sample": "GSM3717037",
+      "library": "10X1",
+      "platform_key": "10x_v2",
+      "platform": "10x 3' v2",
+      "member_name": "GSM3717037_10X1data.HFU13.tsv.gz",
+      "sha256": "d9ef94f8d99dd9b21ebf7d45d38e6eb502f0989a33b4b7907622f3d3e5072dff",
+      "size_bytes": 13742204,
+      "gene_prefix_stripped": "hg19_",
+      "feature_rows": 32738,
+      "mitochondrial_genes_detected": 13,
+      "barcode_columns": 6000,
+      "qc_cells": 3710,
+      "qc_umis_median": 9316.5,
+      "qc_detected_genes_median": 2481.0,
+      "qc_mt_pct_median": 2.44,
+      "target_panel_in_matrix": {"LDHA":true,"MPC1":true,"MPC2":true,"AR":true,"SRD5A2":false,"PPARG":true,"PKM":true},
+      "target_panel_qc": {"LDHA":{"det":90.65,"mean":1.8845},"MPC1":{"det":46.77,"mean":0.3733},"MPC2":{"det":70.92,"mean":0.7898},"AR":{"det":2.05,"mean":0.0104},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.75,"mean":0.0062},"PKM":{"det":87.25,"mean":1.5321}}
+    },
+    {
+      "geo_sample": "GSM3717038",
+      "library": "10X2",
+      "platform_key": "10x_v2",
+      "platform": "10x 3' v2",
+      "member_name": "GSM3717038_10X2-data.HFU14.tsv.gz",
+      "sha256": "124682585c3993793db0b7829cf95e58b3315ac9232f6dd858dea71401ea9229",
+      "size_bytes": 5784196,
+      "gene_prefix_stripped": "hg19_",
+      "feature_rows": 32738,
+      "mitochondrial_genes_detected": 13,
+      "barcode_columns": 6000,
+      "qc_cells": 895,
+      "qc_umis_median": 6998.0,
+      "qc_detected_genes_median": 2007.0,
+      "qc_mt_pct_median": 2.38,
+      "target_panel_in_matrix": {"LDHA":true,"MPC1":true,"MPC2":true,"AR":true,"SRD5A2":false,"PPARG":true,"PKM":true},
+      "target_panel_qc": {"LDHA":{"det":82.79,"mean":1.6655},"MPC1":{"det":36.2,"mean":0.3062},"MPC2":{"det":57.88,"mean":0.6486},"AR":{"det":2.01,"mean":0.0119},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":1.68,"mean":0.0135},"PKM":{"det":81.68,"mean":1.5145}}
+    }
+  ],
+  "platforms": {
+    "10x_v2": {
+      "platform_label": "10x 3' v2",
+      "libraries": ["GSM3717037","GSM3717038"],
+      "barcode_columns_total": 12000,
+      "qc_cells_total": 4605,
+      "qc_umis_median": 9001.0,
+      "qc_detected_genes_median": 2427.0,
+      "overall_target_panel": {
+        "LDHA": {"in_matrix":true,"detected_cells":4104,"detection_pct":89.12,"mean_log1p_cp10k":1.8419,"mean_log1p_cp10k_positive":2.0668},
+        "MPC1": {"in_matrix":true,"detected_cells":2059,"detection_pct":44.71,"mean_log1p_cp10k":0.3603,"mean_log1p_cp10k_positive":0.8058},
+        "MPC2": {"in_matrix":true,"detected_cells":3149,"detection_pct":68.38,"mean_log1p_cp10k":0.7624,"mean_log1p_cp10k_positive":1.1149},
+        "AR": {"in_matrix":true,"detected_cells":94,"detection_pct":2.04,"mean_log1p_cp10k":0.0107,"mean_log1p_cp10k_positive":0.5243},
+        "SRD5A2": {"in_matrix":false,"detected_cells":0,"detection_pct":0.0,"mean_log1p_cp10k":0.0,"mean_log1p_cp10k_positive":0.0},
+        "PPARG": {"in_matrix":true,"detected_cells":43,"detection_pct":0.93,"mean_log1p_cp10k":0.0076,"mean_log1p_cp10k_positive":0.813},
+        "PKM": {"in_matrix":true,"detected_cells":3968,"detection_pct":86.17,"mean_log1p_cp10k":1.5286,"mean_log1p_cp10k_positive":1.774}
+      },
+      "compartments": [
+        {
+          "id": "bulge_hfsc",
+          "label": "Bulge / HFSC",
+          "cells": 889,
+          "share_pct": 19.31,
+          "library_counts": {"10X1":752,"10X2":137},
+          "targets": {"LDHA":{"det":90.89,"mean":1.5245},"MPC1":{"det":37.57,"mean":0.3495},"MPC2":{"det":68.05,"mean":0.7716},"AR":{"det":0.11,"mean":0.0011},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":93.36,"mean":1.531}}
+        },
+        {
+          "id": "ors_companion",
+          "label": "ORS / companion",
+          "cells": 583,
+          "share_pct": 12.66,
+          "library_counts": {"10X1":387,"10X2":196},
+          "targets": {"LDHA":{"det":91.6,"mean":1.8761},"MPC1":{"det":56.43,"mean":0.4123},"MPC2":{"det":80.62,"mean":0.9362},"AR":{"det":1.03,"mean":0.0046},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.17,"mean":0.0005},"PKM":{"det":90.91,"mean":1.5958}}
+        },
+        {
+          "id": "matrix_irs_shaft",
+          "label": "Matrix / IRS / shaft",
+          "cells": 405,
+          "share_pct": 8.79,
+          "library_counts": {"10X1":342,"10X2":63},
+          "targets": {"LDHA":{"det":80.0,"mean":1.5809},"MPC1":{"det":39.51,"mean":0.2573},"MPC2":{"det":60.74,"mean":0.5758},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.49,"mean":0.0016},"PKM":{"det":74.32,"mean":1.2365}}
+        },
+        {
+          "id": "interfollicular_epi",
+          "label": "Interfollicular epi.",
+          "cells": 633,
+          "share_pct": 13.75,
+          "library_counts": {"10X1":500,"10X2":133},
+          "targets": {"LDHA":{"det":91.31,"mean":2.2414},"MPC1":{"det":65.24,"mean":0.4476},"MPC2":{"det":76.15,"mean":0.7674},"AR":{"det":3.16,"mean":0.0129},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":88.47,"mean":1.7036}}
+        },
+        {
+          "id": "sweat_apocrine",
+          "label": "Sweat / apocrine",
+          "cells": 119,
+          "share_pct": 2.58,
+          "library_counts": {"10X1":109,"10X2":10},
+          "targets": {"LDHA":{"det":78.99,"mean":1.6866},"MPC1":{"det":43.7,"mean":0.2924},"MPC2":{"det":63.03,"mean":0.7206},"AR":{"det":12.61,"mean":0.0572},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":8.4,"mean":0.0608},"PKM":{"det":74.79,"mean":1.2003}}
+        },
+        {
+          "id": "mesenchymal_dp_fib",
+          "label": "Mesenchymal / DP-like",
+          "cells": 116,
+          "share_pct": 2.52,
+          "library_counts": {"10X1":104,"10X2":12},
+          "targets": {"LDHA":{"det":86.21,"mean":1.6162},"MPC1":{"det":43.1,"mean":0.4591},"MPC2":{"det":55.17,"mean":0.706},"AR":{"det":0.86,"mean":0.008},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.86,"mean":0.0115},"PKM":{"det":80.17,"mean":1.3743}}
+        },
+        {
+          "id": "melanocyte",
+          "label": "Melanocyte",
+          "cells": 285,
+          "share_pct": 6.19,
+          "library_counts": {"10X1":234,"10X2":51},
+          "targets": {"LDHA":{"det":91.58,"mean":2.1078},"MPC1":{"det":42.11,"mean":0.5382},"MPC2":{"det":42.11,"mean":0.5129},"AR":{"det":1.05,"mean":0.0069},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":68.07,"mean":1.2244}}
+        },
+        {
+          "id": "immune",
+          "label": "Immune",
+          "cells": 177,
+          "share_pct": 3.84,
+          "library_counts": {"10X1":131,"10X2":46},
+          "targets": {"LDHA":{"det":71.19,"mean":1.5595},"MPC1":{"det":18.08,"mean":0.2121},"MPC2":{"det":42.94,"mean":0.5588},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":2.82,"mean":0.0362},"PKM":{"det":72.32,"mean":1.4116}}
+        },
+        {
+          "id": "endothelial",
+          "label": "Endothelial",
+          "cells": 88,
+          "share_pct": 1.91,
+          "library_counts": {"10X1":86,"10X2":2},
+          "targets": {"LDHA":{"det":87.5,"mean":1.8597},"MPC1":{"det":18.18,"mean":0.2159},"MPC2":{"det":29.55,"mean":0.3424},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":4.55,"mean":0.061},"PKM":{"det":65.91,"mean":1.1203}}
+        },
+        {
+          "id": "basal_other_unassigned",
+          "label": "Other basal / unass.",
+          "cells": 1310,
+          "share_pct": 28.45,
+          "library_counts": {"10X1":1065,"10X2":245},
+          "targets": {"LDHA":{"det":91.76,"mean":1.943},"MPC1":{"det":42.21,"mean":0.3226},"MPC2":{"det":75.19,"mean":0.8528},"AR":{"det":3.66,"mean":0.0212},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":1.53,"mean":0.0104},"PKM":{"det":90.46,"mean":1.6558}}
+        }
+      ]
+    },
+    "drop_seq": {
+      "platform_label": "Drop-seq",
+      "libraries": ["GSM3717034","GSM3717035","GSM3717036"],
+      "barcode_columns_total": 9000,
+      "qc_cells_total": 950,
+      "qc_umis_median": 785.5,
+      "qc_detected_genes_median": 447.0,
+      "overall_target_panel": {
+        "LDHA": {"in_matrix":true,"detected_cells":214,"detection_pct":22.53,"mean_log1p_cp10k":0.5201,"mean_log1p_cp10k_positive":2.3089},
+        "MPC1": {"in_matrix":true,"detected_cells":88,"detection_pct":9.26,"mean_log1p_cp10k":0.1979,"mean_log1p_cp10k_positive":2.1362},
+        "MPC2": {"in_matrix":true,"detected_cells":122,"detection_pct":12.84,"mean_log1p_cp10k":0.2711,"mean_log1p_cp10k_positive":2.1113},
+        "AR": {"in_matrix":true,"detected_cells":0,"detection_pct":0.0,"mean_log1p_cp10k":0.0,"mean_log1p_cp10k_positive":0.0},
+        "SRD5A2": {"in_matrix":false,"detected_cells":0,"detection_pct":0.0,"mean_log1p_cp10k":0.0,"mean_log1p_cp10k_positive":0.0},
+        "PPARG": {"in_matrix":true,"detected_cells":3,"detection_pct":0.32,"mean_log1p_cp10k":0.0067,"mean_log1p_cp10k_positive":2.1162},
+        "PKM": {"in_matrix":true,"detected_cells":90,"detection_pct":9.47,"mean_log1p_cp10k":0.1952,"mean_log1p_cp10k_positive":2.0601}
+      },
+      "compartments": [
+        {
+          "id": "bulge_hfsc",
+          "label": "Bulge / HFSC",
+          "cells": 63,
+          "share_pct": 6.63,
+          "library_counts": {"DS1":2,"DS2":14,"DS3":47},
+          "targets": {"LDHA":{"det":15.87,"mean":0.3807},"MPC1":{"det":3.17,"mean":0.0894},"MPC2":{"det":9.52,"mean":0.2144},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":4.76,"mean":0.1006}}
+        },
+        {
+          "id": "ors_companion",
+          "label": "ORS / companion",
+          "cells": 135,
+          "share_pct": 14.21,
+          "library_counts": {"DS1":6,"DS2":41,"DS3":88},
+          "targets": {"LDHA":{"det":35.56,"mean":0.8158},"MPC1":{"det":15.56,"mean":0.3044},"MPC2":{"det":14.81,"mean":0.2876},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":20.74,"mean":0.4274}}
+        },
+        {
+          "id": "matrix_irs_shaft",
+          "label": "Matrix / IRS / shaft",
+          "cells": 94,
+          "share_pct": 9.89,
+          "library_counts": {"DS1":7,"DS2":25,"DS3":62},
+          "targets": {"LDHA":{"det":35.11,"mean":0.6337},"MPC1":{"det":10.64,"mean":0.1782},"MPC2":{"det":14.89,"mean":0.2408},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":1.06,"mean":0.014},"PKM":{"det":10.64,"mean":0.1739}}
+        },
+        {
+          "id": "interfollicular_epi",
+          "label": "Interfollicular epi.",
+          "cells": 167,
+          "share_pct": 17.58,
+          "library_counts": {"DS1":23,"DS2":48,"DS3":96},
+          "targets": {"LDHA":{"det":22.16,"mean":0.5472},"MPC1":{"det":10.78,"mean":0.2274},"MPC2":{"det":14.37,"mean":0.3345},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":7.19,"mean":0.1595}}
+        },
+        {
+          "id": "sweat_apocrine",
+          "label": "Sweat / apocrine",
+          "cells": 48,
+          "share_pct": 5.05,
+          "library_counts": {"DS1":0,"DS2":45,"DS3":3},
+          "targets": {"LDHA":{"det":14.58,"mean":0.2274},"MPC1":{"det":14.58,"mean":0.2948},"MPC2":{"det":14.58,"mean":0.3622},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":8.33,"mean":0.0765}}
+        },
+        {
+          "id": "mesenchymal_dp_fib",
+          "label": "Mesenchymal / DP-like",
+          "cells": 54,
+          "share_pct": 5.68,
+          "library_counts": {"DS1":21,"DS2":13,"DS3":20},
+          "targets": {"LDHA":{"det":22.22,"mean":0.5451},"MPC1":{"det":9.26,"mean":0.2121},"MPC2":{"det":7.41,"mean":0.1978},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":9.26,"mean":0.186}}
+        },
+        {
+          "id": "melanocyte",
+          "label": "Melanocyte",
+          "cells": 37,
+          "share_pct": 3.89,
+          "library_counts": {"DS1":2,"DS2":11,"DS3":24},
+          "targets": {"LDHA":{"det":13.51,"mean":0.2149},"MPC1":{"det":10.81,"mean":0.2392},"MPC2":{"det":27.03,"mean":0.5551},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":18.92,"mean":0.3562}}
+        },
+        {
+          "id": "immune",
+          "label": "Immune",
+          "cells": 19,
+          "share_pct": 2.0,
+          "library_counts": {"DS1":2,"DS2":2,"DS3":15},
+          "targets": {"LDHA":{"det":5.26,"mean":0.1239},"MPC1":{"det":10.53,"mean":0.3435},"MPC2":{"det":5.26,"mean":0.1167},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":5.26,"mean":0.187},"PKM":{"det":0.0,"mean":0.0}}
+        },
+        {
+          "id": "endothelial",
+          "label": "Endothelial",
+          "cells": 8,
+          "share_pct": 0.84,
+          "library_counts": {"DS1":3,"DS2":2,"DS3":3},
+          "targets": {"LDHA":{"det":0.0,"mean":0.0},"MPC1":{"det":0.0,"mean":0.0},"MPC2":{"det":0.0,"mean":0.0},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.0,"mean":0.0},"PKM":{"det":0.0,"mean":0.0}}
+        },
+        {
+          "id": "basal_other_unassigned",
+          "label": "Other basal / unass.",
+          "cells": 325,
+          "share_pct": 34.21,
+          "library_counts": {"DS1":50,"DS2":86,"DS3":189},
+          "targets": {"LDHA":{"det":18.77,"mean":0.4873},"MPC1":{"det":5.85,"mean":0.1402},"MPC2":{"det":11.08,"mean":0.2336},"AR":{"det":0.0,"mean":0.0},"SRD5A2":{"det":0.0,"mean":0.0},"PPARG":{"det":0.31,"mean":0.0045},"PKM":{"det":6.46,"mean":0.1584}}
+        }
+      ]
+    }
+  },
+  "per_library_10x_check": {
+    "10X1": {
+      "geo_sample": "GSM3717037",
+      "qc_cells": 3710,
+      "compartments": {
+        "bulge_hfsc": {
+          "cells": 736,
+          "LDHA": {"det":92.93,"mean":1.5643},
+          "MPC1": {"det":39.54,"mean":0.3623},
+          "MPC2": {"det":70.38,"mean":0.7917}
+        },
+        "ors_companion": {
+          "cells": 439,
+          "LDHA": {"det":94.08,"mean":1.9759},
+          "MPC1": {"det":59.45,"mean":0.4314},
+          "MPC2": {"det":83.83,"mean":1.002}
+        },
+        "matrix_irs_shaft": {
+          "cells": 336,
+          "LDHA": {"det":80.95,"mean":1.5951},
+          "MPC1": {"det":40.77,"mean":0.2559},
+          "MPC2": {"det":63.69,"mean":0.6144}
+        },
+        "interfollicular_epi": {
+          "cells": 507,
+          "LDHA": {"det":90.53,"mean":2.2565},
+          "MPC1": {"det":69.03,"mean":0.4707},
+          "MPC2": {"det":77.32,"mean":0.7762}
+        },
+        "melanocyte": {
+          "cells": 234,
+          "LDHA": {"det":91.88,"mean":2.1209},
+          "MPC1": {"det":44.02,"mean":0.559},
+          "MPC2": {"det":46.58,"mean":0.5496}
+        }
+      }
+    },
+    "10X2": {
+      "geo_sample": "GSM3717038",
+      "qc_cells": 895,
+      "compartments": {
+        "bulge_hfsc": {
+          "cells": 139,
+          "LDHA": {"det":77.7,"mean":1.2877},
+          "MPC1": {"det":24.46,"mean":0.2592},
+          "MPC2": {"det":55.4,"mean":0.6723}
+        },
+        "ors_companion": {
+          "cells": 151,
+          "LDHA": {"det":89.4,"mean":1.726},
+          "MPC1": {"det":50.33,"mean":0.3716},
+          "MPC2": {"det":75.5,"mean":0.8144}
+        },
+        "matrix_irs_shaft": {
+          "cells": 65,
+          "LDHA": {"det":83.08,"mean":1.5822},
+          "MPC1": {"det":40.0,"mean":0.2987},
+          "MPC2": {"det":55.38,"mean":0.4792}
+        },
+        "interfollicular_epi": {
+          "cells": 135,
+          "LDHA": {"det":90.37,"mean":2.0891},
+          "MPC1": {"det":45.19,"mean":0.3137},
+          "MPC2": {"det":66.67,"mean":0.6826}
+        },
+        "melanocyte": {
+          "cells": 50,
+          "LDHA": {"det":90.0,"mean":2.0575},
+          "MPC1": {"det":34.0,"mean":0.4515},
+          "MPC2": {"det":20.0,"mean":0.3194}
+        }
+      }
+    }
+  },
+  "marker_gated_sensitivity_10x": [
+    {
+      "id": "bulge_krt15_cd200",
+      "label": "Bulge (KRT15+ & CD200+)",
+      "cells": 598,
+      "targets": {"LDHA":{"det":94.65,"mean":1.7368},"MPC1":{"det":44.31,"mean":0.3725},"MPC2":{"det":76.59,"mean":0.8391},"AR":{"det":2.17,"mean":0.0086},"PPARG":{"det":2.68,"mean":0.0164},"PKM":{"det":95.65,"mean":1.5906}}
+    },
+    {
+      "id": "ife_krt1_krt10",
+      "label": "Interfollicular epi. (KRT1+ & KRT10+)",
+      "cells": 2126,
+      "targets": {"LDHA":{"det":93.89,"mean":2.0092},"MPC1":{"det":54.52,"mean":0.3907},"MPC2":{"det":77.89,"mean":0.8366},"AR":{"det":3.01,"mean":0.0144},"PPARG":{"det":1.03,"mean":0.007},"PKM":{"det":90.87,"mean":1.6241}}
+    },
+    {
+      "id": "matrix_irs_shaft_markers",
+      "label": "Matrix / IRS / shaft (KRT85+ | KRT35+ | TCHH+)",
+      "cells": 1825,
+      "targets": {"LDHA":{"det":91.01,"mean":1.8821},"MPC1":{"det":51.73,"mean":0.3762},"MPC2":{"det":74.41,"mean":0.8044},"AR":{"det":2.47,"mean":0.0112},"PPARG":{"det":1.21,"mean":0.0081},"PKM":{"det":88.27,"mean":1.5523}}
+    },
+    {
+      "id": "mesenchymal_dp_markers",
+      "label": "Mesenchymal / DP-like ((SOX2+|CORIN+|VCAN+|COL1A1+) & DCN+)",
+      "cells": 64,
+      "targets": {"LDHA":{"det":89.06,"mean":1.6231},"MPC1":{"det":42.19,"mean":0.4037},"MPC2":{"det":54.69,"mean":0.6323},"AR":{"det":1.56,"mean":0.0145},"PPARG":{"det":1.56,"mean":0.0209},"PKM":{"det":81.25,"mean":1.3666}}
+    },
+    {
+      "id": "melanocyte_pmel_mlana",
+      "label": "Melanocyte (PMEL+ & MLANA+)",
+      "cells": 287,
+      "targets": {"LDHA":{"det":94.08,"mean":2.1525},"MPC1":{"det":45.3,"mean":0.5302},"MPC2":{"det":46.69,"mean":0.5467},"AR":{"det":1.39,"mean":0.01},"PPARG":{"det":0.7,"mean":0.0029},"PKM":{"det":72.47,"mean":1.293}}
+    },
+    {
+      "id": "immune_markers",
+      "label": "Immune (PTPRC+ | CD3D+ | CD207+ | LYZ+)",
+      "cells": 218,
+      "targets": {"LDHA":{"det":77.06,"mean":1.6815},"MPC1":{"det":29.36,"mean":0.2756},"MPC2":{"det":51.38,"mean":0.607},"AR":{"det":0.46,"mean":0.002},"PPARG":{"det":1.83,"mean":0.0212},"PKM":{"det":77.06,"mean":1.4743}}
+    },
+    {
+      "id": "endothelial_markers",
+      "label": "Endothelial (VWF+ | CDH5+ | CLDN5+ | PECAM1+)",
+      "cells": 111,
+      "targets": {"LDHA":{"det":90.09,"mean":1.9174},"MPC1":{"det":28.83,"mean":0.2618},"MPC2":{"det":39.64,"mean":0.4407},"AR":{"det":0.0,"mean":0.0},"PPARG":{"det":3.6,"mean":0.0483},"PKM":{"det":72.97,"mean":1.2732}}
+    },
+    {
+      "id": "sweat_apocrine_dcd_krt7",
+      "label": "Sweat / apocrine (DCD+ & KRT7+)",
+      "cells": 65,
+      "targets": {"LDHA":{"det":96.92,"mean":1.9325},"MPC1":{"det":73.85,"mean":0.4281},"MPC2":{"det":84.62,"mean":0.8153},"AR":{"det":21.54,"mean":0.0988},"PPARG":{"det":12.31,"mean":0.0726},"PKM":{"det":93.85,"mean":1.3892}}
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 664" role="img" aria-labelledby="title desc">
+  <title id="title">Tooth development and iPSC ameloblast marker expression in GSE184749</title>
+  <desc id="desc">Left: dot plot of detection percentage and mean log2(CP10K+1) across six fetal dental epithelium and two mesenchyme compartments. Right: Day 16 versus Day 0 iPSC ameloblast differentiation bulk RNA-seq log2 fold change.</desc>
+  <rect width="940" height="664" fill="#f8fafc"/>
+  <g font-family="sans-serif" fill="#182639">
+    <text x="24" y="34" font-size="20" font-weight="700">Human tooth development and iPSC ameloblast markers (GSE184749)</text>
+    <text x="24" y="56" font-size="13" fill="#475569">Fetal tooth sci-RNA-seq (8,232 epithelial + 17,510 mesenchymal cells, 9–22 gw) vs. Day 16 / Day 0 iPSC bulk RNA-seq</text>
+    <text x="280" y="88" font-size="11.5" font-weight="600" text-anchor="middle" fill="#475569">Fetal epithelium</text>
+    <text x="478" y="88" font-size="11.5" font-weight="600" text-anchor="middle" fill="#475569">Mesenchyme</text>
+    <text x="734" y="88" font-size="11.5" font-weight="600" text-anchor="middle" fill="#475569">iPSC bulk Day 16 vs. Day 0 (log₂FC)</text>
+    <path d="M 425 96 V 588" stroke="#94a3b8" stroke-dasharray="3 3"/>
+    <text x="165" y="110" font-size="12" font-weight="600" text-anchor="middle">DE</text>
+    <text x="211" y="110" font-size="12" font-weight="600" text-anchor="middle">OEE</text>
+    <text x="257" y="110" font-size="12" font-weight="600" text-anchor="middle">IEE</text>
+    <text x="303" y="110" font-size="12" font-weight="600" text-anchor="middle">PA</text>
+    <text x="349" y="110" font-size="12" font-weight="600" text-anchor="middle">AM</text>
+    <text x="395" y="110" font-size="12" font-weight="600" text-anchor="middle">SAM</text>
+    <text x="455" y="110" font-size="12" font-weight="600" text-anchor="middle">POB</text>
+    <text x="501" y="110" font-size="12" font-weight="600" text-anchor="middle">OB</text>
+    <path d="M 584.0 116 V 588" stroke="#d4dde7"/>
+    <text x="584.0" y="606" font-size="12" text-anchor="middle" fill="#475569">-4</text>
+    <path d="M 626.9 116 V 588" stroke="#d4dde7"/>
+    <text x="626.9" y="606" font-size="12" text-anchor="middle" fill="#475569">-2</text>
+    <path d="M 669.7 116 V 588" stroke="#607586"/>
+    <text x="669.7" y="606" font-size="12" text-anchor="middle" fill="#182639">0</text>
+    <path d="M 712.6 116 V 588" stroke="#d4dde7"/>
+    <text x="712.6" y="606" font-size="12" text-anchor="middle" fill="#475569">+2</text>
+    <path d="M 755.4 116 V 588" stroke="#d4dde7"/>
+    <text x="755.4" y="606" font-size="12" text-anchor="middle" fill="#475569">+4</text>
+    <path d="M 798.3 116 V 588" stroke="#d4dde7"/>
+    <text x="798.3" y="606" font-size="12" text-anchor="middle" fill="#475569">+6</text>
+    <path d="M 841.1 116 V 588" stroke="#d4dde7"/>
+    <text x="841.1" y="606" font-size="12" text-anchor="middle" fill="#475569">+8</text>
+    <path d="M 884.0 116 V 588" stroke="#d4dde7"/>
+    <text x="884.0" y="606" font-size="12" text-anchor="middle" fill="#475569">+10</text>
+    <path d="M 24 279 H 916" stroke="#e2e8f0"/>
+    <path d="M 24 341 H 916" stroke="#e2e8f0"/>
+    <path d="M 24 453 H 916" stroke="#e2e8f0"/>
+    <rect x="20" y="126" width="4" height="16" rx="2" fill="#1e7680"/>
+    <text x="32" y="138" font-size="13" font-weight="600">AMELX</text>
+    <circle cx="165" cy="134" r="3.2" fill="#d3e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="134" r="4.1" fill="#c9e2e4" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="134" r="5.1" fill="#b3d6d8" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="134" r="4.7" fill="#abd1d4" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="134" r="8.9" fill="#143140" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="134" r="8.6" fill="#1a4c58" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="134" r="3.5" fill="#cee5e7" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="134" r="3.9" fill="#c7e1e3" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="664.0" y="128" width="5.8" height="12" rx="2" fill="#b4533c"/>
+    <text x="659.0" y="138" font-size="11" text-anchor="end" fill="#7c2d12">-0.3</text>
+    <rect x="20" y="151" width="4" height="16" rx="2" fill="#1e7680"/>
+    <text x="32" y="163" font-size="13" font-weight="600">AMBN</text>
+    <circle cx="165" cy="159" r="3.1" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="159" r="3.3" fill="#d2e7e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="159" r="3.6" fill="#cfe5e8" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="159" r="4.2" fill="#bcdbdd" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="159" r="8.6" fill="#1a505c" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="159" r="9.0" fill="#17424f" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="159" r="3.2" fill="#d1e6e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="159" r="5.6" fill="#9ec9cd" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="153" width="179.3" height="12" rx="2" fill="#25858b"/>
+    <text x="854.0" y="163" font-size="11" fill="#143140">+8.4</text>
+    <rect x="20" y="176" width="4" height="16" rx="2" fill="#1e7680"/>
+    <text x="32" y="188" font-size="13" font-weight="600">ENAM</text>
+    <circle cx="165" cy="184" r="2.5" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="184" r="2.8" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="184" r="2.7" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="184" r="3.7" fill="#c8e2e4" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="184" r="7.3" fill="#2e8a90" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="184" r="8.5" fill="#1f6972" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="184" r="2.6" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="184" r="2.8" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="178" width="3.0" height="12" rx="2" fill="#25858b"/>
+    <text x="677.7" y="188" font-size="11" fill="#143140">+0.1</text>
+    <rect x="20" y="201" width="4" height="16" rx="2" fill="#1e7680"/>
+    <text x="32" y="213" font-size="13" font-weight="600">MMP20</text>
+    <circle cx="165" cy="209" r="2.9" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="209" r="3.0" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="209" r="2.9" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="209" r="3.5" fill="#cde4e7" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="209" r="6.1" fill="#8abec2" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="209" r="8.7" fill="#1f666f" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="209" r="2.4" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="209" r="5.8" fill="#92c3c6" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="203" width="14.4" height="12" rx="2" fill="#25858b"/>
+    <text x="689.1" y="213" font-size="11" fill="#143140">+0.7</text>
+    <rect x="20" y="226" width="4" height="16" rx="2" fill="#1e7680"/>
+    <text x="32" y="238" font-size="13" font-weight="600">KLK4</text>
+    <circle cx="165" cy="234" r="2.3" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="234" r="1.4" fill="#cbd5e1"/>
+    <circle cx="257" cy="234" r="1.4" fill="#cbd5e1"/>
+    <circle cx="303" cy="234" r="1.4" fill="#cbd5e1"/>
+    <circle cx="349" cy="234" r="1.4" fill="#cbd5e1"/>
+    <circle cx="395" cy="234" r="1.4" fill="#cbd5e1"/>
+    <circle cx="455" cy="234" r="1.4" fill="#cbd5e1"/>
+    <circle cx="501" cy="234" r="1.4" fill="#cbd5e1"/>
+    <circle cx="669.7" cy="234" r="3.2" fill="#64748b"/>
+    <text x="676.7" y="238" font-size="11" fill="#475569">+0.0</text>
+    <rect x="20" y="251" width="4" height="16" rx="2" fill="#1e7680"/>
+    <text x="32" y="263" font-size="13" font-weight="600">ODAM</text>
+    <circle cx="165" cy="259" r="2.3" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="259" r="1.4" fill="#cbd5e1"/>
+    <circle cx="257" cy="259" r="1.4" fill="#cbd5e1"/>
+    <circle cx="303" cy="259" r="1.4" fill="#cbd5e1"/>
+    <circle cx="349" cy="259" r="1.4" fill="#cbd5e1"/>
+    <circle cx="395" cy="259" r="1.4" fill="#cbd5e1"/>
+    <circle cx="455" cy="259" r="2.1" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="259" r="1.4" fill="#cbd5e1"/>
+    <circle cx="669.7" cy="259" r="3.2" fill="#64748b"/>
+    <text x="676.7" y="263" font-size="11" fill="#475569">+0.0</text>
+    <rect x="20" y="288" width="4" height="16" rx="2" fill="#4f5d95"/>
+    <text x="32" y="300" font-size="13" font-weight="600">PITX2</text>
+    <circle cx="165" cy="296" r="6.8" fill="#93c3c7" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="296" r="5.5" fill="#b2d5d8" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="296" r="5.1" fill="#b5d7d9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="296" r="3.5" fill="#cbe3e6" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="296" r="3.8" fill="#cbe3e5" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="296" r="2.6" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="296" r="3.4" fill="#cfe6e8" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="296" r="2.8" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="290" width="60.0" height="12" rx="2" fill="#25858b"/>
+    <text x="734.7" y="300" font-size="11" fill="#143140">+2.8</text>
+    <rect x="20" y="313" width="4" height="16" rx="2" fill="#4f5d95"/>
+    <text x="32" y="325" font-size="13" font-weight="600">SOX2</text>
+    <circle cx="165" cy="321" r="3.8" fill="#d1e6e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="321" r="3.0" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="321" r="2.5" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="321" r="2.6" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="321" r="1.4" fill="#cbd5e1"/>
+    <circle cx="395" cy="321" r="1.4" fill="#cbd5e1"/>
+    <circle cx="455" cy="321" r="2.6" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="321" r="1.4" fill="#cbd5e1"/>
+    <rect x="597.7" y="315" width="72.0" height="12" rx="2" fill="#b4533c"/>
+    <text x="592.7" y="325" font-size="11" text-anchor="end" fill="#7c2d12">-3.4</text>
+    <rect x="20" y="350" width="4" height="16" rx="2" fill="#9a6324"/>
+    <text x="32" y="362" font-size="13" font-weight="600">DSPP</text>
+    <circle cx="165" cy="358" r="2.6" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="358" r="3.0" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="358" r="2.9" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="358" r="3.0" fill="#d2e7e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="358" r="5.8" fill="#94c4c7" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="358" r="3.3" fill="#d1e6e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="358" r="2.7" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="358" r="6.4" fill="#76b3b7" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="653.9" y="352" width="15.8" height="12" rx="2" fill="#b4533c"/>
+    <text x="648.9" y="362" font-size="11" text-anchor="end" fill="#7c2d12">-0.7</text>
+    <rect x="20" y="375" width="4" height="16" rx="2" fill="#9a6324"/>
+    <text x="32" y="387" font-size="13" font-weight="600">DMP1</text>
+    <circle cx="165" cy="383" r="2.3" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="383" r="2.3" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="383" r="2.4" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="383" r="2.4" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="383" r="4.3" fill="#c5e0e2" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="383" r="3.7" fill="#cce4e6" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="383" r="2.3" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="383" r="2.5" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="654.2" y="377" width="15.5" height="12" rx="2" fill="#b4533c"/>
+    <text x="649.2" y="387" font-size="11" text-anchor="end" fill="#7c2d12">-0.7</text>
+    <rect x="20" y="400" width="4" height="16" rx="2" fill="#9a6324"/>
+    <text x="32" y="412" font-size="13" font-weight="600">MSX1</text>
+    <circle cx="165" cy="408" r="4.0" fill="#cde4e7" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="408" r="4.7" fill="#c1dee0" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="408" r="3.5" fill="#d1e7e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="408" r="2.6" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="408" r="3.4" fill="#d1e6e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="408" r="1.4" fill="#cbd5e1"/>
+    <circle cx="455" cy="408" r="5.2" fill="#aed3d6" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="408" r="5.1" fill="#b0d4d7" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="402" width="126.5" height="12" rx="2" fill="#25858b"/>
+    <text x="801.2" y="412" font-size="11" fill="#143140">+5.9</text>
+    <rect x="20" y="425" width="4" height="16" rx="2" fill="#9a6324"/>
+    <text x="32" y="437" font-size="13" font-weight="600">PAX9</text>
+    <circle cx="165" cy="433" r="3.0" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="433" r="3.4" fill="#d2e7e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="433" r="2.6" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="433" r="1.4" fill="#cbd5e1"/>
+    <circle cx="349" cy="433" r="1.4" fill="#cbd5e1"/>
+    <circle cx="395" cy="433" r="1.4" fill="#cbd5e1"/>
+    <circle cx="455" cy="433" r="3.4" fill="#cfe5e8" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="433" r="2.5" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="669.7" cy="433" r="3.2" fill="#64748b"/>
+    <text x="676.7" y="437" font-size="11" fill="#475569">+0.0</text>
+    <rect x="20" y="462" width="4" height="16" rx="2" fill="#7c3f6e"/>
+    <text x="32" y="474" font-size="13" font-weight="600">SOSTDC1</text>
+    <circle cx="165" cy="470" r="5.6" fill="#b2d5d8" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="470" r="4.7" fill="#c1dde0" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="470" r="3.3" fill="#d3e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="470" r="2.6" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="470" r="3.1" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="470" r="1.4" fill="#cbd5e1"/>
+    <circle cx="455" cy="470" r="4.5" fill="#bedcdf" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="470" r="3.1" fill="#d2e7e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="464" width="101.7" height="12" rx="2" fill="#25858b"/>
+    <text x="776.4" y="474" font-size="11" fill="#143140">+4.7</text>
+    <rect x="20" y="487" width="4" height="16" rx="2" fill="#7c3f6e"/>
+    <text x="32" y="499" font-size="13" font-weight="600">BMP4</text>
+    <circle cx="165" cy="495" r="3.0" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="495" r="3.5" fill="#d1e7e9" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="495" r="3.1" fill="#d3e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="495" r="2.4" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="495" r="2.8" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="495" r="1.4" fill="#cbd5e1"/>
+    <circle cx="455" cy="495" r="3.3" fill="#d0e6e8" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="495" r="2.7" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="489" width="115.4" height="12" rx="2" fill="#25858b"/>
+    <text x="790.1" y="499" font-size="11" fill="#143140">+5.4</text>
+    <rect x="20" y="512" width="4" height="16" rx="2" fill="#7c3f6e"/>
+    <text x="32" y="524" font-size="13" font-weight="600">SHH</text>
+    <circle cx="165" cy="520" r="3.1" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="520" r="4.5" fill="#c4dfe1" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="520" r="5.9" fill="#9fcacd" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="520" r="3.7" fill="#c8e2e4" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="520" r="4.2" fill="#c7e1e3" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="520" r="3.9" fill="#c8e1e4" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="520" r="2.8" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="520" r="2.9" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="514" width="73.4" height="12" rx="2" fill="#25858b"/>
+    <text x="748.1" y="524" font-size="11" fill="#143140">+3.4</text>
+    <rect x="20" y="537" width="4" height="16" rx="2" fill="#7c3f6e"/>
+    <text x="32" y="549" font-size="13" font-weight="600">WNT10A</text>
+    <circle cx="165" cy="545" r="3.2" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="545" r="2.7" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="545" r="2.9" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="545" r="1.4" fill="#cbd5e1"/>
+    <circle cx="349" cy="545" r="3.6" fill="#cee5e7" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="395" cy="545" r="3.0" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="455" cy="545" r="2.4" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="545" r="2.9" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="539" width="146.6" height="12" rx="2" fill="#25858b"/>
+    <text x="821.4" y="549" font-size="11" fill="#143140">+6.8</text>
+    <rect x="20" y="562" width="4" height="16" rx="2" fill="#7c3f6e"/>
+    <text x="32" y="574" font-size="13" font-weight="600">AXIN2</text>
+    <circle cx="165" cy="570" r="3.3" fill="#d4e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="211" cy="570" r="3.2" fill="#d3e8ea" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="257" cy="570" r="3.0" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="303" cy="570" r="2.4" fill="#d6e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="349" cy="570" r="1.4" fill="#cbd5e1"/>
+    <circle cx="395" cy="570" r="1.4" fill="#cbd5e1"/>
+    <circle cx="455" cy="570" r="2.7" fill="#d5e9eb" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <circle cx="501" cy="570" r="2.3" fill="#d7eaec" stroke="#143140" stroke-opacity=".22" stroke-width="0.7"/>
+    <rect x="669.7" y="564" width="86.3" height="12" rx="2" fill="#25858b"/>
+    <text x="761.0" y="574" font-size="11" fill="#143140">+4.0</text>
+    <text x="24" y="634" font-size="11.5" fill="#475569">Detected %:</text>
+    <circle cx="105" cy="630" r="4.4" fill="#64748b"/>
+    <text x="115" y="634" font-size="11" fill="#475569">10%</text>
+    <circle cx="155" cy="630" r="7.3" fill="#64748b"/>
+    <text x="167" y="634" font-size="11" fill="#475569">50%</text>
+    <circle cx="209" cy="630" r="9.1" fill="#64748b"/>
+    <text x="223" y="634" font-size="11" fill="#475569">90%</text>
+    <text x="270" y="634" font-size="11.5" fill="#475569">Mean log₂(CP10K+1):</text>
+    <rect x="398" y="624" width="12" height="12" rx="2" fill="#bfdddf"/>
+    <text x="413" y="634" font-size="10.5" fill="#475569">0.5</text>
+    <rect x="434" y="624" width="12" height="12" rx="2" fill="#60a7ab"/>
+    <text x="449" y="634" font-size="10.5" fill="#475569">2.5</text>
+    <rect x="470" y="624" width="12" height="12" rx="2" fill="#1f6972"/>
+    <text x="485" y="634" font-size="10.5" fill="#475569">5.0</text>
+    <rect x="506" y="624" width="12" height="12" rx="2" fill="#143140"/>
+    <text x="521" y="634" font-size="10.5" fill="#475569">7.5</text>
+    <rect x="564" y="624" width="8" height="12" rx="2" fill="#1e7680"/>
+    <text x="576" y="634" font-size="11" fill="#475569">Ameloblast</text>
+    <rect x="656" y="624" width="8" height="12" rx="2" fill="#4f5d95"/>
+    <text x="668" y="634" font-size="11" fill="#475569">Epi TF</text>
+    <rect x="724" y="624" width="8" height="12" rx="2" fill="#9a6324"/>
+    <text x="736" y="634" font-size="11" fill="#475569">Odonto/Mes</text>
+    <rect x="816" y="624" width="8" height="12" rx="2" fill="#7c3f6e"/>
+    <text x="828" y="634" font-size="11" fill="#475569">TRG035/Signal</text>
+    <text x="24" y="662" font-size="11" fill="#64748b">Agent-run reanalysis of NCBI GEO GSE184749 (Alghadeer et al., Dev Cell 2023) · descriptive RNA abundance, not clinical proof</text>
+  </g>
+</svg>

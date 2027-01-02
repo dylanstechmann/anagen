@@ -38,7 +38,11 @@ The median for the first LDHA probe ranged from −0.030 to +0.004 after leaving
 
 ## What this changes
 
-The original LDHA result is reproducible from its deposited counts. MPC1 varies by probe and compartment, and MPC2 differs between plucked roots and the compartment libraries. Each estimate is descriptive and reported on its stated scale. The next mechanistic check would need matched follicle compartments, donor-level data, and a measure of enzyme or transporter activity. Efficacy still depends on the randomized hair-count and coverage results. [PP405 evidence](../../data/pp405.json)
+The original LDHA result can be rerun cleanly from its deposited counts. MPC1 varies by probe and compartment, and MPC2 differs between plucked roots and the compartment libraries. Each estimate is descriptive and reported on its stated scale.
+
+The follow-up [adult human scalp single-cell compartment check in GSE129611](../gse129611/README.md) (the GEO mirror of the cited Human Cell Atlas adult scalp dataset, 4,605 QC 10x 3' v2 cells) provides a compositional explanation for this divergence: `LDHA` is ubiquitous across scalp lineages and higher in interfollicular epidermis (mean `log₁p(CP10K)` 2.24, 91.3% detected), melanocytes (2.11), and endothelial cells (1.86) than in bulge/HFSC-like (1.52) or matrix/hair-shaft (1.58) compartments. Balding whole-scalp biopsies with miniaturized follicles contain a higher share of non-follicular epidermis and stroma, which can lift bulk `LDHA` even when isolated roots or compartments do not rise.
+
+The next mechanistic check would still need matched AGA follicle compartments, donor-level data, and a measure of enzyme or transporter activity. Efficacy still depends on the randomized hair-count and coverage results. [PP405 evidence](../../data/pp405.json)
 
 ## Reproduce the comparisons
 
