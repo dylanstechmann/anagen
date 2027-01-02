@@ -1,0 +1,153 @@
+{
+  "id": "wihn",
+  "name": "Wound-induced hair follicle neogenesis (WIHN)",
+  "compareName": "Wound-Induced Hair Neogenesis (WIHN)",
+  "org": "Academic research groups (Ito / Cotsarelis) and Follica, Inc. (inactive)",
+  "sponsor": "Academic mechanistic research & Follica, Inc. (inactive PureTech subsidiary)",
+  "phase": "Preclinical de novo mechanism in mice · early human AGA skin-disruption trials reported (Follica inactive; no Phase 3 registered)",
+  "year": "2007–2026",
+  "horizon": "invent",
+  "status": "results-reported",
+  "mechanism": "In adult mice, large full-thickness skin wounds reactivate embryonic Wnt-dependent folliculogenesis from non-bulge epidermal cells (Ito et al., 2007), amplified by dermal gamma-delta T-cell Fgf9 signaling (Gay et al., 2013) and damaged-tissue double-stranded RNA acting through TLR3, IL-6/STAT3, and retinoic acid synthesis (Nelson et al., 2015; Kim et al., 2019). Follica sought to translate this window to human pattern hair loss using brief in-office powered microneedling/skin disruption paired with an approved topical hair-growth drug.",
+  "signal": "In adult mice, wounding produces cycling de novo hair follicles with stem-cell niches, abrogated by Wnt inhibition (Ito et al., 2007). In human androgenetic alopecia, Follica reported a three-arm optimization study of 48 men aged 18–40 (Norwood III–IV) combining its powered skin-disruption device with a topical drug: non-vellus hair count rose 44% over baseline at three months in the selected arm (n = 19, p < 0.001) and 29% across all 48 men (p < 0.001), versus a 12% historical benchmark (p = 0.005), with no serious adverse events and no device-related adverse events reported. In a separate uncontrolled pilot of 11 women with female pattern hair loss receiving six Follica device sessions over three months plus nightly 5% minoxidil foam (Burns & Senna et al., 2020/2021), all 11 improved by 1 to 1.5 Sinclair grades at four months and 10 of 11 reported perceived improvement, with mean procedural pain of 6.4/10 and mild transient reactions. Neither AGA study obtained histological proof of de novo human follicles.",
+  "why": "Murine WIHN is an existence proof that adult mammalian skin can rerun embryonic follicle morphogenesis, yet human skin lacks the resident dermal gamma-delta T-cell population highlighted by Gay et al. (2013) and typically heals deep wounds with fibrotic scarring. The human AGA trials combined powered skin disruption with topical minoxidil and measured visible hair or global grades without biopsy confirmation of new follicles. Follica's planned 280-patient Phase 3 trial announced in June 2020 never registered on ClinicalTrials.gov, PureTech Health's FY2025 Form 20-F (filed April 2026) lists Follica, LLC among its inactive subsidiaries, and exploratory wounding in scarring alopecia is tracked separately in ccca-wound-pilot.json (NCT03491267).",
+  "sourceStatus": "Foundational murine mechanisms are peer-reviewed (Ito 2007, Gay 2013, Nelson 2015, Kim 2019). Follica's 48-man optimization study rests on a December 2019 PureTech/Follica press release with no peer-reviewed paper or ClinicalTrials.gov record; the 11-woman FPHL pilot is published in the International Journal of Women's Dermatology (PMC8243145). ClinicalTrials.gov lists zero entries for Follica or AGA WIHN as of 2027-01-02 (Johns Hopkins's NCT03491267 studied scarring CCCA, tracked separately in ccca-wound-pilot.json). PureTech Health's FY2025 Form 20-F classifies Follica, LLC as an inactive subsidiary.",
+  "registryIds": [],
+  "milestones": [
+    {
+      "study": "Ito et al. (Nature)",
+      "phase": "Preclinical",
+      "status": "results-reported",
+      "sourceDate": "2007-05-17",
+      "outcome": "Demonstrated Wnt-dependent de novo hair follicle regeneration from epidermal cells outside the existing bulge niche after full-thickness wounding in adult mice."
+    },
+    {
+      "study": "Follica male AGA optimization study",
+      "phase": "Phase 2 / optimization",
+      "status": "results-reported",
+      "sourceDate": "2019-12-19",
+      "outcome": "Sponsor reported +44% non-vellus hair count over baseline at 3 months in the selected arm (n = 19, p < 0.001) and +29% overall across 48 men (p < 0.001), with no serious adverse events; no peer-reviewed paper or ClinicalTrials.gov record found."
+    },
+    {
+      "study": "Follica FDA End-of-Phase 2 update",
+      "phase": "Phase 3 planned",
+      "status": "planned",
+      "sourceDate": "2020-06-04",
+      "outcome": "PureTech/Follica reported positive FDA End-of-Phase 2 feedback for a planned ~280-patient multicenter Phase 3 trial in male AGA; no Phase 3 trial was subsequently registered on ClinicalTrials.gov."
+    },
+    {
+      "study": "Burns & Senna et al. FPHL pilot",
+      "phase": "Exploratory human pilot",
+      "status": "results-reported",
+      "sourceDate": "2020-12-08",
+      "outcome": "Published open-label single-arm pilot (n = 11 women) combining 6 Follica device sessions over 3 months with nightly 5% minoxidil foam; all 11 improved 1–1.5 Sinclair grades at 4 months without a control arm or biopsy proof of new follicles."
+    },
+    {
+      "study": "PureTech Health FY2025 Form 20-F",
+      "phase": "Corporate status",
+      "status": "completed",
+      "sourceDate": "2026-04-29",
+      "outcome": "Classified Follica, LLC among PureTech's inactive subsidiaries across 2023–2025 and reported zero royalty payments received under the 2013 Follica royalty agreement."
+    }
+  ],
+  "outcomes": {
+    "preclinicalMechanisms": {
+      "model": "Full-thickness dorsal skin wounds in adult mice",
+      "keyPathways": [
+        "Epidermal Wnt/beta-catenin signaling required for de novo placode formation (Ito et al., 2007)",
+        "Dermal gamma-delta T-cell Fgf9 amplifying wound-dermis Wnt activation; humans lack a robust resident dermal gamma-delta T-cell population (Gay et al., 2013)",
+        "Damaged-skin dsRNA activating TLR3, IL-6/STAT3, EDAR, Wnt, and Shh programs (Nelson et al., 2015)",
+        "Noncoding dsRNA/TLR3-driven intrinsic retinoic acid synthesis predicting follicle regeneration (Kim et al., 2019)"
+      ]
+    },
+    "follicaMaleOptimization2019": {
+      "sourceType": "Sponsor press release (no peer-reviewed publication or ClinicalTrials.gov entry found)",
+      "design": "Endpoint-blinded, randomized, three-arm treatment-optimization study of Follica HFN skin-disruption device plus a topical approved drug",
+      "population": "48 men aged 18–40 with Norwood III–IV androgenetic alopecia",
+      "timepointMonths": 3,
+      "selectedArm": {
+        "n": 19,
+        "nonVellusHairCountChangeFromBaselinePercent": 44,
+        "pValueVsBaseline": "<0.001",
+        "pValueVs12PercentHistoricalBenchmark": 0.005
+      },
+      "allArmsCombined": {
+        "n": 48,
+        "nonVellusHairCountChangeFromBaselinePercent": 29,
+        "pValueVsBaseline": "<0.001"
+      },
+      "safety": "No serious adverse events and no device-related adverse events reported; one non-severe headache attributed to the topical drug.",
+      "histologicalNeogenesisConfirmed": false
+    },
+    "burnsSennaFemalePilot2020": {
+      "design": "Open-label, single-arm interventional pilot (no untreated or minoxidil-only control arm)",
+      "population": "11 women aged 25–70 (mean 49) with mild-to-moderate FPHL (baseline Sinclair 2–3.5) plateaued on prior therapy",
+      "intervention": "6 Follica HFN powered microneedling sessions over 3 months plus nightly 5% topical minoxidil foam (skipped on procedure days)",
+      "timepointMonths": 4,
+      "physicianSinclairImprovementCount": "11/11 (range 1 to 1.5 integer grades; mean >1 full grade)",
+      "patientPerceivedImprovementCount": "10/11 (6 slightly better, 3 moderately better, 1 significantly better)",
+      "safety": {
+        "meanProcedurePainScore0To10": 6.4,
+        "adverseEvents": "Transient headache, pinpoint bleeding, and mild erythema resolving within 24 hours; no infections",
+        "completedAllSessions": 11
+      },
+      "histologicalNeogenesisConfirmed": false
+    },
+    "clinicalStatusAndScopeBoundary": {
+      "clinicalTrialsGovFollicaEntriesFound": 0,
+      "pureTech2025Form20FClassification": "Inactive subsidiary (Follica, LLC; 2023–2025)",
+      "scarringAlopeciaDistinction": "Androgenetic alopecia WIHN trials are distinct from Johns Hopkins's scarring-alopecia wounding pilot (NCT03491267 in CCCA), tracked separately in ccca-wound-pilot.json."
+    }
+  },
+  "comparison": {
+    "target": "Epidermal Wnt/beta-catenin, Fgf9, and dsRNA/TLR3 morphogenetic programs during wound healing",
+    "evidence": "Adult mouse wounds reliably generate cycling de novo follicles. In human AGA, Follica reported +44% visible hair count at 3 months in 19 men (optimal arm of 48) and a published 11-woman uncontrolled pilot with 5% minoxidil foam improved Sinclair grades, without biopsy proof of new follicles.",
+    "limits": "Human skin favors fibrotic scarring over de novo organogenesis after deep wounding. Human AGA studies paired powered skin disruption with topical minoxidil, lacked histological confirmation of neogenesis, and did not advance into registered Phase 3 trials; Follica is listed as an inactive PureTech subsidiary. Distinct from scarring-alopecia wounding (ccca-wound-pilot.json).",
+    "timeline": "Mouse mechanism published 2007–2019; Follica optimization data announced December 2019 and FPHL pilot published December 2020; planned Phase 3 never registered and Follica is listed as inactive in PureTech's April 2026 Form 20-F."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Ito et al. · Wnt-dependent de novo hair follicle regeneration in adult mouse wounds (PMID 17507982)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17507982/",
+        "sourceDate": "2007-05-17"
+      },
+      {
+        "label": "Gay et al. · Fgf9 from dermal gamma-delta T cells and human species gap (PMID 23727932)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23727932/",
+        "sourceDate": "2013-06-02"
+      },
+      {
+        "label": "Nelson et al. · dsRNA activation of TLR3 and IL-6/STAT3 driving regeneration (PMID 26253200)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26253200/",
+        "sourceDate": "2015-08-06"
+      },
+      {
+        "label": "Kim et al. · noncoding dsRNA and TLR3-induced retinoic acid synthesis (PMID 31243280)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31243280/",
+        "sourceDate": "2019-06-26"
+      },
+      {
+        "label": "PureTech / Follica · 48-man AGA optimization topline release (19 Dec 2019)",
+        "url": "https://news.puretechhealth.com/news-releases/news-release-details/puretech-health-affiliate-follica-announces-positive-topline/",
+        "sourceDate": "2019-12-19"
+      },
+      {
+        "label": "PureTech / Follica · FDA End-of-Phase 2 feedback and planned Phase 3 release (4 Jun 2020)",
+        "url": "https://news.puretechhealth.com/news-releases/news-release-details/puretech-founded-entity-follica-announces-positive-feedback-fda/",
+        "sourceDate": "2020-06-04"
+      },
+      {
+        "label": "Burns, Senna et al. · 11-woman FPHL scalp skin wounding + minoxidil pilot (PMC8243145)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8243145/",
+        "sourceDate": "2020-12-08"
+      },
+      {
+        "label": "PureTech Health plc · FY2025 Form 20-F classifying Follica, LLC as inactive subsidiary (SEC EDGAR)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1782999/000162828026028200/ptv-20251231.htm",
+        "sourceDate": "2026-04-29"
+      }
+    ]
+  }
+}

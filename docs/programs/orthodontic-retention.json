@@ -1,0 +1,50 @@
+{
+  "id": "orthodontic-retention",
+  "name": "Orthodontic tooth movement and retention",
+  "compareName": "Orthodontic Movement & Retention",
+  "org": "Orthodontic Core Outcome Set, Cochrane review & randomized retention trial",
+  "sponsor": "Established dental specialty benchmark (COS, Cochrane 2023, RCT & NHS overview)",
+  "phase": "Standard clinical benchmark (active orthodontic movement and post-treatment retention)",
+  "statusLabel": "clinical benchmark",
+  "year": "2020–2026 consensus, Cochrane review & RCT",
+  "horizon": "rescue",
+  "mechanism": "Fixed brackets and wires or removable appliances apply controlled mechanical forces to natural teeth (commonly over 1–2 years with adjustments every 6–8 weeks per NHS guidance), remodeling alveolar bone around a living periodontal ligament. Because teeth tend to relapse toward prior positions after appliances are removed, retention uses fixed bonded lingual wires or removable retainers (such as vacuum-formed clear plastic or Hawley retainers) to maintain alignment while limiting harm to teeth and gums.",
+  "signal": "The Orthodontic Core Outcome Set (Tsichlaki et al., 2020; two-round e-Delphi with 274 clinicians and patients plus consensus meeting) defines seven core outcomes for routine trials: impact of self-perceived esthetics, alignment and/or occlusion, skeletal relationship, stability, patient-related adherence, breakages, and adverse effects on teeth or supporting structures. In the 2023 Cochrane systematic review of retention after braces (Martin et al., 47 RCTs, 4,377 participants; 28 at high risk of bias, 11 low, 8 unclear; minimum clinically important relapse set at 1 mm on Little's Irregularity Index), comparative certainty was low to very low: in single lower-arch trials, part-time clear plastic retainers showed 0.92 mm greater irregularity than multistrand fixed retainers (95% CI 0.23–1.61; n = 56, below the 1 mm threshold) with lower retainer failure (RR 0.44, 95% CI 0.20–0.98) and better gingival health (Gingival Index MD −0.34, 95% CI −0.66 to −0.02), while full-time clear plastic versus fixed showed MD 0.60 mm (n = 84), lower gingival bleeding (RR 0.53), and higher failure (RR 3.42; n = 77). In a separate 12-month RCT (Bellini-Pereira et al., 2024; 25 participants per arm assessed at 0, 3, 6, and 12 months on digital models), V-bend bonded retainers and vacuum-formed retainers performed similarly through 6 months, whereas bonded retainers maintained maxillary and mandibular incisor alignment better at 12 months with no differences in arch widths, overjet, overbite, or retainer survival.",
+  "why": "Controlled orthodontic movement depends on a living periodontal ligament — the biological capability ankylosed conventional dental implants lack. This benchmark sets the measurement standard (achieved displacement in mm or degrees, final alignment and occlusion, multi-year retention stability, appliance failure, and periodontal or root harms) that investigational ligament-integrated implants or bioengineered teeth must satisfy before claiming functional orthodontic repositionability.",
+  "comparison": {
+    "target": "Controlled mechanical displacement and long-term stabilization of natural teeth via a living periodontal ligament",
+    "evidence": "Seven-outcome Orthodontic Core Outcome Set (Tsichlaki et al., 2020; n = 274 e-Delphi), 2023 Cochrane review of 47 retention RCTs (4,377 participants; low to very low certainty across retainer comparisons), and a 50-participant 12-month RCT finding better 12-month incisor stability with bonded versus vacuum-formed retainers alongside similar survival rates (Bellini-Pereira et al., 2024).",
+    "limits": "Requires natural teeth with intact periodontal ligaments; osseointegrated implants cannot be moved orthodontically. Cochrane judges comparative retention evidence as low to very low certainty because 28 of 47 RCTs had high risk of bias and most measured outcomes for less than one year rather than two or more years. Ongoing retainer wear is needed to limit relapse, and appliances carry risks of breakage, plaque retention, gingival inflammation, caries, and root or supporting-tissue harms.",
+    "timeline": "Established routine orthodontic care (commonly 1–2 years of fixed-appliance movement followed by ongoing retention; NHS guidance last reviewed June 2026)."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Tsichlaki et al. · Orthodontic Core Outcome Set for routine clinical trials (PMID 32950336)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32950336/",
+        "sourceDate": "2020-09-16"
+      },
+      {
+        "label": "Martin et al. · Cochrane systematic review of 47 orthodontic retention RCTs (PMC10202160)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10202160/",
+        "sourceDate": "2023-05-22"
+      },
+      {
+        "label": "Bellini-Pereira et al. · 12-month RCT of bonded vs vacuum-formed retainers (PMID 38226739)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38226739/",
+        "sourceDate": "2024-01-16"
+      },
+      {
+        "label": "Bellini-Pereira et al. · Orthod Craniofac Res publisher record (doi:10.1111/ocr.12753)",
+        "url": "https://doi.org/10.1111/ocr.12753",
+        "sourceDate": "2024-01-16"
+      },
+      {
+        "label": "NHS · Braces and orthodontic treatment overview (reviewed 29 Jun 2026)",
+        "url": "https://www.nhs.uk/tests-and-treatments/braces/",
+        "sourceDate": "2026-06-29"
+      }
+    ]
+  }
+}

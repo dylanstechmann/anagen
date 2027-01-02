@@ -1,0 +1,169 @@
+{
+  "id": "sdsc-cell-therapy",
+  "name": "Autologous dermal sheath cup cell therapy (S-DSC)",
+  "compareName": "Autologous Dermal Sheath Cup Cells (S-DSC)",
+  "org": "Shiseido / Tokyo Medical University / Toho University / Kyorin University",
+  "sponsor": "Tokyo Medical University, Toho University, Kyorin University & Shiseido",
+  "phase": "Published dose-finding & single-arm studies · offered in Japan as Class II regenerative medicine (not PMDA drug-approved)",
+  "year": "2016–2026",
+  "horizon": "rescue",
+  "status": "results-reported",
+  "mechanism": "Autologous dermal sheath cup (DSC) cells are isolated from a small biopsy of non-balding occipital scalp follicles, expanded in culture (processed by Shiseido as specified cell processing product S-DSC®), and injected intradermally into thinning scalp areas to support dermal papilla activity and growth in existing follicles. Follow-up single-cell and imaging analyses associated clinical responders with higher migratory activity and ITGA6 expression in cultured DSC subpopulations (PMID 38016881). None of the clinical studies demonstrate de novo follicle creation.",
+  "signal": "In the randomized, double-blind, placebo-controlled, within-subject dose-finding study (UMIN000023343; Tsuboi et al., 2020), 67 adults underwent biopsy, 65 received injections (50 men, 15 women, aged 33–64), and 62 completed 12 months. Each participant received three cell concentrations (7.5×10⁶, 1.5×10⁶, 3.0×10⁵ cells) and placebo in four separate scalp spots; only the lowest dose (3.0×10⁵ cells) significantly increased total hair density and cumulative hair diameter over placebo at 6 and 9 months, and the effect was temporary through 9 months, with no serious adverse events (14 cases / 45 sites of mild injection-site reactions and 3 mild vagal reflexes). In the subsequent uncontrolled single-arm multicenter study of two quarterly whole-scalp injections (jRCTb032200148; Harada et al., 2023 & 2026; 36 participants, 35 evaluable per Toho disclosure), blinded global photographic improvement was 30.0% at 12 months and peaked at 37.1% at 15 months; phototrichogram mean hair diameter rose +0.9 ± 0.9 µm (+2.2%) and ≥5% cumulative hair cross-sectional area response peaked at 45.7% at 12 months, while patient-reported improvement reached 62.9% at 12 months and 65.7% at 18 months (higher in women than men across measures), with no serious adverse events through 24 months.",
+  "why": "S-DSC holds the largest peer-reviewed human dataset for autologous hair-follicle cell injections across both sexes, with clean 24-month safety. However, controlled efficacy was modest and temporary at only one dose in the 2020 split-scalp trial, and the 2023/2026 whole-scalp study had no control arm. Crucially, Japan's July 2024 hospital rollout operates as self-pay Class II regenerative medicine under the Act on the Safety of Regenerative Medicine (ASRM) — a medical-practice notification framework after Certified Special Committee review, distinct from PMDA pharmaceutical marketing approval based on randomized Phase 3 efficacy.",
+  "sourceStatus": "Tsuboi et al. (2020, PMID 32147390; UMIN000023343) and Harada et al. (2023, PMID 37752738; 24-month follow-up 2026, PMID 43136029; jRCTb032200148) are peer-reviewed. Toho University Ohashi Medical Center announced self-pay Class II ASRM provision beginning July 1, 2024 (June 28, 2024 press release), with Shiseido managing cell transport, culture, and cryopreservation. An earlier related autologous DSCC Phase I/IIa trial by TrichoScience Innovations / RepliCel (NCT01286649; 19 participants) is listed as completed on ClinicalTrials.gov (last update posted 2017-03-08) with no posted results.",
+  "registryIds": [
+    {
+      "study": "RCH-01 Phase I/IIa (TrichoScience / RepliCel)",
+      "id": "NCT01286649",
+      "url": "https://clinicaltrials.gov/study/NCT01286649"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "RCH-01 Phase I/IIa (NCT01286649)",
+      "phase": "Phase 1/2a",
+      "status": "completed",
+      "sourceDate": "2017-03-08",
+      "outcome": "Earlier TrichoScience/RepliCel autologous DSCC trial completed in 19 adults with androgenetic alopecia (completed 2017-02-23); no results posted on ClinicalTrials.gov."
+    },
+    {
+      "study": "UMIN000023343 (Tsuboi et al.)",
+      "phase": "Dose-finding RCT",
+      "status": "results-reported",
+      "sourceDate": "2020-03-05",
+      "outcome": "Published within-subject placebo-controlled trial (65 injected, 62 completed 12 months): lowest dose (3.0×10⁵ cells) beat placebo on hair density and cumulative diameter at 6 and 9 months temporarily; no serious adverse events."
+    },
+    {
+      "study": "jRCTb032200148 (Harada et al. 12-month)",
+      "phase": "Single-arm multicenter",
+      "status": "results-reported",
+      "sourceDate": "2023-09-26",
+      "outcome": "Published 36-participant uncontrolled study of two quarterly injections: 30% blinded global photographic improvement, +2.2% mean hair diameter, 62.9% patient-reported improvement, and no serious adverse events."
+    },
+    {
+      "study": "Toho University Ohashi Medical Center ASRM rollout",
+      "phase": "Class II regenerative medicine offering",
+      "status": "completed",
+      "sourceDate": "2024-06-28",
+      "outcome": "Announced self-pay S-DSC® provision starting July 1, 2024 under Japan's Act on the Safety of Regenerative Medicine (Class II plan reviewed by Certified Special Committee and notified to MHLW; not PMDA drug approval)."
+    },
+    {
+      "study": "jRCTb032200148 (Harada et al. 24-month follow-up)",
+      "phase": "Long-term observational follow-up",
+      "status": "results-reported",
+      "sourceDate": "2026-12-04",
+      "outcome": "Reported sequential response peaks across 36 participants: 45.7% phototrichogram ≥5% cross-sectional area response at 12 months, 37.1% global photo improvement at 15 months, 65.7% patient-reported improvement at 18 months (higher in women), and no serious adverse events through 24 months."
+    }
+  ],
+  "outcomes": {
+    "tsuboi2020DoseFinding": {
+      "registryId": "UMIN000023343",
+      "design": "Randomized, double-blind, placebo-controlled, within-subject four-site dose-finding study",
+      "targetEnrollment": 66,
+      "enrolledAndBiopsied": 67,
+      "injectedParticipants": { "total": 65, "men": 50, "women": 15, "ageRangeYears": "33–64" },
+      "completed12Months": 62,
+      "dosesTested": ["7.5×10⁶ cells", "1.5×10⁶ cells", "3.0×10⁵ cells", "placebo"],
+      "significantDose": "3.0×10⁵ DSC cells only (total hair density and cumulative hair diameter vs placebo at months 6 and 9)",
+      "durabilityNote": "Positive effect was temporary through 9 months; no lower cell counts were tested.",
+      "adverseEvents": {
+        "seriousAdverseEvents": 0,
+        "mildInjectionSiteCases": 14,
+        "mildInjectionSiteCountBySites": 45,
+        "mildSystemicVagalReflexes": 3
+      }
+    },
+    "harada2023And2026SingleArm": {
+      "registryId": "jRCTb032200148",
+      "design": "Single-arm, multicenter (Tokyo Medical University Hospital, Toho University Ohashi Medical Center, Kyorin University Hospital), two quarterly intradermal injections across affected scalp; no placebo or comparator group",
+      "participants": 36,
+      "evaluablePerTohoDisclosure": 35,
+      "twelveMonthPhototrichogram": {
+        "cumulativeHairDiameterChangeUmPerCm2": "107.6 ± 152.6 (+1.4%)",
+        "hairCrossSectionalAreaChangeUm2PerCm2": "13069.1 ± 10960.7 (+3.4%)",
+        "meanHairDiameterChangeUm": "0.9 ± 0.9 (+2.2%)",
+        "responderRateAtLeast5PercentAreaGainPercent": 45.7
+      },
+      "globalPhotographicImprovementPercent": { "month12": 30.0, "month15Peak": 37.1 },
+      "patientReportedImprovementPercent": { "month12": 62.9, "month18": 65.7 },
+      "subgroupTrend": "Consistently higher response rates in female participants than male participants across modalities.",
+      "seriousAdverseEventsThrough24Months": 0
+    },
+    "japanRegulatoryProvision2024": {
+      "framework": "Act on the Safety of Regenerative Medicine (ASRM, Act No. 85 of 2013), Class II regenerative medicine",
+      "pathwayMechanism": "Hospital-submitted regenerative medicine provision plan reviewed by an MHLW-certified Special Committee for Regenerative Medicine and notified to MHLW; offered as self-pay medical care (jiyu shinryo) starting July 1, 2024.",
+      "cellProcessingRole": "Shiseido controls transport, culture, and cryopreservation of S-DSC® per hospital instructions.",
+      "pmdaDrugMarketingApproval": false
+    },
+    "relatedRch01Phase1_2a": {
+      "registryId": "NCT01286649",
+      "sponsor": "TrichoScience Innovations, Inc. (RepliCel lineage)",
+      "design": "Randomized, single-center, triple-masked, within-subject placebo-controlled Phase I/IIa safety and efficacy study of autologous DSCC",
+      "actualEnrollment": 19,
+      "registryStatus": "COMPLETED",
+      "completionDate": "2017-02-23",
+      "registryResultsPosted": false
+    },
+    "mechanisticMarkerFollowUp": {
+      "citation": "J Dermatol Sci 2024 (PMID 38016881)",
+      "finding": "High-efficacy responder DSC subpopulations were enriched for migration genes including ITGA6, suggesting injected cells migrate into nearby existing hair follicles."
+    }
+  },
+  "comparison": {
+    "target": "Autologous dermal sheath cup cell support for existing scalp hair follicles",
+    "evidence": "65-person within-subject RCT showed temporary hair density/diameter gains vs placebo at 6 and 9 months at the lowest dose (3.0×10⁵ cells) only; 36-person single-arm multicenter study showed 30.0% blinded photo improvement at 12 months (peaking at 37.1% at 15 months), +2.2% mean diameter, and no serious adverse events through 24 months.",
+    "limits": "Controlled efficacy was modest, non-monotonic across doses, and temporary through 9 months; the 2023/2026 whole-scalp trial lacked a control group; no study shows de novo follicle creation. Japan's 2024 Class II ASRM hospital offering is a safety-notified self-pay medical practice pathway, not PMDA pharmaceutical approval.",
+    "timeline": "Dose-finding trial registered 2016 and published 2020; single-arm multicenter trial registered 2020 and published 2023 with 24-month follow-up in December 2026; Japanese hospital provision began July 2024."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Tsuboi et al. · randomized placebo-controlled dose-finding DSC trial in 65 adults (JAAD 2020, PMID 32147390)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32147390/",
+        "sourceDate": "2020-03-05"
+      },
+      {
+        "label": "UMIN-CTR UMIN000023343 · participant flow and adverse event counts for Tsuboi 2020",
+        "url": "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000026894",
+        "sourceDate": "2020-06-01"
+      },
+      {
+        "label": "Harada et al. · 36-participant single-arm multicenter 12-month S-DSC study (J Dermatol 2023, PMID 37752738)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37752738/",
+        "sourceDate": "2023-09-26"
+      },
+      {
+        "label": "Harada et al. · 24-month follow-up safety and sequential response trajectory (J Dermatol 2026, PMID 43136029)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43136029/",
+        "sourceDate": "2026-12-04"
+      },
+      {
+        "label": "NIPH Clinical Trials Search jRCTb032200148 · multicenter S-DSC study registration",
+        "url": "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCTb032200148",
+        "sourceDate": "2020-10-13"
+      },
+      {
+        "label": "Toho University Ohashi Medical Center · Class II ASRM S-DSC launch announcement (28 Jun 2024, Japanese)",
+        "url": "https://www.toho-u.ac.jp/press/2024_index/20240628-1381.html",
+        "sourceDate": "2024-06-28"
+      },
+      {
+        "label": "Shiseido · Hair Regenerative Medicine S-DSC research and cell-processing overview",
+        "url": "https://corp.shiseido.com/en/rd/development/hair.html",
+        "sourceDate": "2024-07"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT01286649 · TrichoScience / RepliCel autologous DSCC Phase I/IIa study",
+        "url": "https://clinicaltrials.gov/study/NCT01286649",
+        "sourceDate": "2017-03-08"
+      },
+      {
+        "label": "J Dermatol Sci 2024 · ITGA6+ migratory DSC subpopulation associated with clinical response (PMID 38016881)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38016881/",
+        "sourceDate": "2023-11-10"
+      }
+    ]
+  }
+}

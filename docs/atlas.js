@@ -284,80 +284,40 @@ const pipeline = [
     review: null,
   },
   {
-    id: "amp303",
+    id: "amp-303",
+    dataKey: "amp-303",
     name: "AMP-303",
-    org: "Amplifica",
-    phase: "First-in-human feasibility study reported",
-    year: "2024–2025",
-    mechanism:
-      "Intradermal injectable for androgenetic alopecia; sponsor reports it stimulates transition of vellus hairs into non-vellus hairs. The 2025 SID poster describes it as a novel polysaccharide.",
-    signal:
-      "Sponsor-reported first-in-human study: randomized, double-blind, placebo-controlled, multicenter, bilateral paired (AMP-303 one side, placebo the other) in men aged 18–45. A significantly higher proportion of subjects showed >15% increase in non-vellus hair count vs placebo at 60 days and >10% at 150 days after one cycle; no severe adverse events reported.",
-    why: "Early sponsor-reported signal from one treatment cycle; confirmation in additional trials is still ahead.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Amplifica press release, 30 Sep 2024",
-          url: "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",
-        },
-        {
-          label: "Amplifica SID poster release, 7 May 2025",
-          url: "https://finance.yahoo.com/news/amplifica-present-positive-clinical-outcomes-130000545.html",
-        },
-      ],
-    },
+    org: "Amplifica Holdings Group",
+    phase: "First-in-human study",
+    year: "2023–2026",
+    mechanism: "Investigational intradermal injectable for androgenetic alopecia.",
+    signal: "The shared AMP-303 trial record must load before results can be shown.",
+    why: "Primary-source links and the review date appear once the shared record loads.",
+    review: null,
   },
   {
-    id: "et02",
+    id: "et-02",
+    dataKey: "et-02",
     name: "ET-02",
     org: "Eirion Therapeutics",
-    phase: "First-in-man trial reported; Phase 2 expected 2027",
+    phase: "First-in-human study",
     year: "2025–2027",
-    mechanism:
-      "Topical small molecule; company describes a non-hormonal mechanism that restores normal function to hair-follicle stem cells in age-related hair loss.",
-    signal:
-      "Double-blind, placebo-controlled, dose-ranging first-in-man study of 24 subjects at three U.S. sites: once-daily 5% ET-02 for 4 weeks produced a 6-fold increase in non-vellus hair count vs pooled placebo at week 5, with a dose response; safe and well tolerated. Company expects a six-month Phase 2 trial to begin in 2027.",
-    why: "Topical rescue candidate with a small company-reported signal; Phase 2 has not started.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Eirion press release, 8 Jan 2025",
-          url: "https://www.eirionthera.com/single-post/eirion-therapeutics-announces-potential-breakthrough-treatment-for-hair-loss-based-on-first-in-man-c",
-        },
-        {
-          label: "Eirion press release via BioSpace, 16 Sep 2026",
-          url: "https://www.biospace.com/press-releases/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcn-hair-meeting",
-        },
-      ],
-    },
+    mechanism: "Investigational topical small molecule for androgenetic alopecia.",
+    signal: "The shared ET-02 trial record must load before results can be shown.",
+    why: "Primary-source links and the review date appear once the shared record loads.",
+    review: null,
   },
   {
     id: "wihn",
-    name: "Wound-induced neogenesis",
-    org: "Academic (Ito 2007)",
-    phase: "Preclinical",
-    year: "-",
-    mechanism:
-      "Large full-thickness wounds in mice regenerate de novo follicles via epidermal Wnt and related programs.",
-    signal: "Proof the embryonic placode program can rerun after birth. Human WIHN is unreliable.",
-    why: "Existence proof for Invent. Not a clinic you book.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        { label: "Ito 2007, Nature (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/17507982/" },
-        { label: "Gay 2013, Nat Med (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/23727932/" },
-        {
-          label: "Nelson 2015, Cell Stem Cell (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/26253200/",
-        },
-        {
-          label: "Kim 2019, Nat Commun (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/31243280/",
-        },
-      ],
-    },
+    dataKey: "wihn",
+    name: "Wound-induced hair follicle neogenesis (WIHN)",
+    org: "Academic research groups (Ito / Cotsarelis) and Follica, Inc. (inactive)",
+    phase: "Preclinical murine mechanism and early human AGA studies",
+    year: "2007–2026",
+    mechanism: "Wound-induced signaling pathways studied for de novo hair follicle formation in mice and skin disruption in human AGA.",
+    signal: "The shared WIHN record must load before results can be shown.",
+    why: "Primary-source links and the review date appear once the shared record loads.",
+    review: null,
   },
   {
     id: "ccca-wound-pilot",
@@ -658,90 +618,60 @@ const hairCompareTrials = [
     review: null,
   },
   {
-    id: "amp303",
+    id: "amp-303",
+    dataKey: "amp-303",
     name: "AMP-303",
-    sponsor: "Amplifica",
-    phase: "First-in-human feasibility study reported",
-    target: "Vellus-to-non-vellus follicle transition (intradermal polysaccharide)",
+    sponsor: "Amplifica Holdings Group",
+    phase: "First-in-human study",
+    target: "Dormant hair-follicle reactivation (intradermal polysaccharide)",
     horizon: "I · Rescue",
-    mechanism:
-      "Intradermal injectable for androgenetic alopecia; sponsor reports it stimulates transition of vellus hairs into non-vellus hairs. The 2025 SID poster describes it as a polysaccharide formulation.",
-    evidence:
-      "Sponsor-reported first-in-human bilateral paired study in men aged 18–45: higher share reached >15% non-vellus hair increase vs placebo at 60 days and >10% at 150 days after one cycle; no severe adverse events reported.",
-    limits:
-      "Early sponsor-reported feasibility data from a single treatment cycle; confirmatory multi-cycle trials and peer-reviewed publication remain ahead.",
-    timeline: "First-in-human feasibility reported 2024–2025; later-stage confirmation pending.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Amplifica press release, 30 Sep 2024",
-          url: "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",
-        },
-        {
-          label: "Amplifica SID poster release, 7 May 2025",
-          url: "https://finance.yahoo.com/news/amplifica-present-positive-clinical-outcomes-130000545.html",
-        },
-      ],
-    },
+    mechanism: "Investigational intradermal injectable for androgenetic alopecia.",
+    evidence: "The shared AMP-303 trial record must load before results can be shown.",
+    limits: "This fallback does not verify trial results or approval.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
   {
-    id: "et02",
+    id: "et-02",
+    dataKey: "et-02",
     name: "ET-02",
     sponsor: "Eirion Therapeutics",
-    phase: "First-in-man trial reported; Phase 2 expected 2027",
+    phase: "First-in-human study",
     target: "Non-hormonal hair-follicle stem-cell reactivation",
     horizon: "I · Rescue",
-    mechanism:
-      "Topical small molecule; company describes a non-hormonal mechanism aimed at restoring hair-follicle stem-cell function in age-related hair loss.",
-    evidence:
-      "Company-reported 24-subject first-in-man study across three U.S. sites: once-daily 5% ET-02 for 4 weeks produced a 6-fold increase in non-vellus hair count vs pooled placebo at week 5 with a dose response; reported well tolerated.",
-    limits:
-      "Small 24-person short-duration company-reported trial (5-week readout) without peer-reviewed publication; Phase 2 has not started.",
-    timeline: "Company expects a six-month Phase 2 trial to begin in 2027.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Eirion press release, 8 Jan 2025",
-          url: "https://www.eirionthera.com/single-post/eirion-therapeutics-announces-potential-breakthrough-treatment-for-hair-loss-based-on-first-in-man-c",
-        },
-        {
-          label: "Eirion press release via BioSpace, 16 Sep 2026",
-          url: "https://www.biospace.com/press-releases/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcn-hair-meeting",
-        },
-      ],
-    },
+    mechanism: "Investigational topical small molecule for androgenetic alopecia.",
+    evidence: "The shared ET-02 trial record must load before results can be shown.",
+    limits: "This fallback does not verify trial results or approval.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
+    id: "sdsc-cell-therapy",
+    dataKey: "sdsc-cell-therapy",
+    name: "Autologous Dermal Sheath Cup Cells (S-DSC)",
+    sponsor: "Tokyo Medical University, Toho University, Kyorin University & Shiseido",
+    phase: "Published human trials · Japan Class II regenerative medicine offering",
+    target: "Autologous dermal sheath cup cell support for existing scalp follicles",
+    horizon: "I · Rescue",
+    mechanism: "Autologous dermal sheath cup cells expanded from occipital scalp follicles and injected into thinning areas.",
+    evidence: "The shared S-DSC trial record must load before results can be shown.",
+    limits: "This fallback does not verify trial results or approval.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
   {
     id: "wihn",
+    dataKey: "wihn",
     name: "Wound-Induced Hair Neogenesis (WIHN)",
-    sponsor: "Academic (George Cotsarelis / Mayumi Ito)",
-    phase: "Preclinical / Mechanistic",
-    target: "Epidermal Wnt / beta-catenin & dsRNA",
+    sponsor: "Academic mechanistic research & Follica, Inc. (inactive)",
+    phase: "Preclinical murine mechanism and early human AGA studies",
+    target: "Epidermal Wnt/beta-catenin, Fgf9, and dsRNA/TLR3 morphogenetic programs",
     horizon: "III · Invent",
-    mechanism:
-      "Full-thickness cutaneous wounding activates embryonic morphogenetic programs; TLR3 sensing of double-stranded RNA triggers de novo placode formation.",
-    evidence:
-      "Robust de novo follicle generation in adult mice with cycling pigmented hair shafts and stem cell niches.",
-    limits:
-      "Human wound healing favors rapid fibrotic scarring rather than embryonic organogenesis; attempting deep wounds clinically is dangerous and unreliable.",
-    timeline: "Basic science model only; not an actionable clinical product.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        { label: "Ito 2007, Nature (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/17507982/" },
-        { label: "Gay 2013, Nat Med (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/23727932/" },
-        {
-          label: "Nelson 2015, Cell Stem Cell (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/26253200/",
-        },
-        {
-          label: "Kim 2019, Nat Commun (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/31243280/",
-        },
-      ],
-    },
+    mechanism: "Wound-induced signaling pathways studied for de novo hair follicle formation in mice and skin disruption in human AGA.",
+    evidence: "The shared WIHN record must load before results can be shown.",
+    limits: "This fallback does not verify trial results or approval.",
+    timeline: "Review date unavailable.",
+    review: null,
   },
   {
     id: "ccca-wound-pilot",
@@ -858,6 +788,14 @@ const myths = [
   [
     "Hair loss is one disease.",
     "AGA, AA, telogen effluvium, traction, scarring. JAK inhibitors can resurrect an AA scalp and do nothing for a Norwood V.",
+  ],
+  [
+    "Edit the follicle DNA and balding stops.",
+    "Not with anything reviewed here. Pattern loss is many loci plus DHT acting on papillae that are still there. A local edit would have to hit those papillae, spare the rest of the body, and still would not rebuild a scarred scalp. No such therapy is on this map.",
+  ],
+  [
+    "Edit a color gene and the hair changes.",
+    "Only a later fiber, and only if melanocyte stem cells took the edit. The shaft already grown is dead keratin. Gray is mostly missing pigment cells, not a switch stuck on the wrong color. This atlas has no sourced human color-edit trial.",
   ],
 ];
 
@@ -1183,7 +1121,7 @@ const regenScope = [
     cannot:
       "treat thicker existing hair, a company announcement, an asset sale or mouse milestones as human follicle regeneration",
     review: {
-      date: "2026-12-28",
+      date: "2027-01-02",
       sources: [
         {
           label: "Tsuboi et al, J Am Acad Dermatol 2020",
@@ -1620,6 +1558,20 @@ const toothCompareTrials = [
     review: null,
   },
   {
+    id: "orthodontic-retention",
+    dataKey: "orthodontic-retention",
+    name: "Orthodontic Movement & Retention",
+    sponsor: "Established dental specialty benchmark (COS, Cochrane 2023, RCT & NHS overview)",
+    phase: "Standard clinical benchmark (active orthodontic movement and post-treatment retention)",
+    target: "Controlled mechanical displacement and long-term stabilization of natural teeth via a living periodontal ligament",
+    horizon: "I · Rescue",
+    mechanism: "Controlled mechanical forces move natural teeth through alveolar bone around a living periodontal ligament, followed by fixed or removable retainers to limit relapse.",
+    evidence: "See the shared program record for the Orthodontic Core Outcome Set, 2023 Cochrane review, and 12-month retainer RCT.",
+    limits: "Applies to natural teeth with intact periodontal ligaments; comparative retention certainty is low to very low.",
+    timeline: "Review date unavailable.",
+    review: null,
+  },
+  {
     id: "ipsc-tooth-organoid",
     dataKey: "ipsc-tooth-organoid",
     name: "iPSC Tooth Organoids",
@@ -1915,6 +1867,7 @@ const TOOTH_STACK_DATA_KEYS = {
   "PDL cell sheets": "pdl-cell-sheets",
   Autotransplantation: "tooth-autotransplantation",
   "Osseointegrated implant": "conventional-dental-implant",
+  "Orthodontics / orthognathic": "orthodontic-retention",
 };
 
 const hairStackItems = treatments.map(([name, aka, ev, horizon, mechanism, can, cannot, review]) => ({
@@ -1969,26 +1922,49 @@ renderPipeline("hair-pipe", pipeline);
 setChildren(
   document.getElementById("hair-bio"),
   [].concat(
+    [el("h2", { className: "bio-group-head" }, "Follicle anatomy")],
     anatomy.map(([n, f]) =>
       el("article", { className: "panel" }, [
-        el("h2", null, n),
+        el("h3", null, n),
         el("p", { className: "muted" }, f),
       ]),
     ),
+    [el("h2", { className: "bio-group-head" }, "The cycle is the product")],
     cycle.map(([n, s, b]) =>
       el("article", { className: "panel" }, [
         el("p", { className: "meta" }, s),
-        el("h2", null, n),
+        el("h3", null, n),
         el("p", { className: "muted" }, b),
       ]),
     ),
-    genes.map(([n, r, meta]) =>
+    [el("h2", { className: "bio-group-head" }, "Mechanisms & limits")],
+    [
+      [
+        "Miniaturization",
+        "Testosterone is converted by 5-alpha-reductase to DHT. In follicles that express enough androgen receptor — typically frontal and vertex — DHT shortens anagen and shrinks the papilla. The next hair is thinner and paler. Repeat for a decade and you have a 'bald' zone full of vellus organs. Occipital follicles are relatively deaf to this signal. That is donor dominance, not magic.",
+        "Mechanism",
+      ],
+      [
+        "The embryonic cap",
+        "Placodes form in waves between roughly weeks 9 and 14 of gestation under Wnt, EDA/EDAR, and Shh. After birth, humans do not add follicles under ordinary conditions. You can thicken shafts, prolong anagen, and move units around. You cannot, today, stamp new placodes onto a bald crown. That limit is the entire reason the Invent horizon exists.",
+        "Developmental ceiling",
+      ],
+    ].map(([n, r, meta]) =>
       el("article", { className: "panel" }, [
-        el("p", { className: "meta" }, meta || "Gene"),
-        el("h2", null, n),
+        el("p", { className: "meta" }, meta),
+        el("h3", null, n),
         el("p", { className: "muted" }, r),
       ]),
     ),
+    [el("h2", { className: "bio-group-head" }, "Key pathways & genes")],
+    genes.map(([n, r, meta]) =>
+      el("article", { className: "panel" }, [
+        el("p", { className: "meta" }, meta || "Gene"),
+        el("h3", null, n),
+        el("p", { className: "muted" }, r),
+      ]),
+    ),
+    [el("h2", { className: "bio-group-head" }, "Follicle DNA edits (theoretical limits)")],
     [
       [
         "Stop pattern balding",
@@ -2008,7 +1984,7 @@ setChildren(
     ].map(([n, r, meta]) =>
       el("article", { className: "panel" }, [
         el("p", { className: "meta" }, meta),
-        el("h2", null, n),
+        el("h3", null, n),
         el("p", { className: "muted" }, r),
       ]),
     ),
@@ -2270,6 +2246,7 @@ const hairCompareController = setupComparison(
     { label: "Topical Finasteride vs Clascoterone", a: "topical-finasteride", b: "clascoterone" },
     { label: "Tsuji Germ vs iPSC Organoids", a: "tsuji-germ", b: "ipsc-organoid" },
     { label: "EPI-001 vs Follicle Germs", a: "epi-001", b: "tsuji-germ" },
+    { label: "EPI-001 vs S-DSC Cells", a: "epi-001", b: "sdsc-cell-therapy" },
     { label: "Mouse Neogenesis vs CCCA Pilot", a: "wihn", b: "ccca-wound-pilot" },
   ],
   () => {
@@ -2315,6 +2292,11 @@ const toothCompareController = setupComparison(
       label: "Donor Tooth vs Bioengineered Germ",
       a: "tooth-autotransplantation",
       b: "bioengineered-tooth-germ",
+    },
+    {
+      label: "Ligament-integrated Implant vs Orthodontic Retention",
+      a: "pdl-integrated-implant",
+      b: "orthodontic-retention",
     },
   ],
   () => {
@@ -2448,6 +2430,7 @@ const toothTabsController = makeTabs(
     ["pipeline", "Pipeline"],
     ["compare", "Compare"],
     ["organ", "Organ"],
+    ["lab", "Lab"],
     ["trauma", "Trauma"],
   ],
   () => {
@@ -2577,6 +2560,354 @@ const nwEl = document.getElementById("nw");
 if (nwEl) nwEl.addEventListener("input", renderLab);
 renderLab();
 
+const TOOTH_TISSUE_LABELS = {
+  enamel: "Enamel",
+  pulp: "Pulp",
+  pdl: "Periodontal ligament (PDL)",
+  bone: "Alveolar bone",
+  gingiva: "Gingiva",
+};
+
+const TOOTH_TISSUE_OPTIONS = {
+  enamel: [
+    { id: "ok", label: "Intact" },
+    { id: "crazed", label: "Crazed / laser" },
+    { id: "gone", label: "Crown gone" },
+  ],
+  pulp: [
+    { id: "vital", label: "Vital" },
+    { id: "dead", label: "Necrotic" },
+    { id: "na", label: "No tooth" },
+  ],
+  pdl: [
+    { id: "ok", label: "Alive" },
+    { id: "dry", label: "Avulsed / dried" },
+    { id: "gone", label: "Destroyed" },
+  ],
+  bone: [
+    { id: "ok", label: "Socket intact" },
+    { id: "fracture", label: "Fractured" },
+    { id: "necrotic", label: "Thermal necrosis" },
+  ],
+  gingiva: [
+    { id: "ok", label: "Healthy" },
+    { id: "recede", label: "Receded" },
+    { id: "scar", label: "Burn scar" },
+  ],
+};
+
+const TOOTH_LAB_PRESETS = [
+  {
+    id: "thermal-scar",
+    label: "Thermal injury + burn scar",
+    state: { enamel: "crazed", pulp: "dead", pdl: "dry", bone: "ok", gingiva: "scar" },
+  },
+  {
+    id: "intact",
+    label: "Intact tooth",
+    state: { enamel: "ok", pulp: "vital", pdl: "ok", bone: "ok", gingiva: "ok" },
+  },
+  {
+    id: "rescue-endo",
+    label: "Cracked crown + dead pulp",
+    state: { enamel: "crazed", pulp: "dead", pdl: "ok", bone: "ok", gingiva: "ok" },
+  },
+  {
+    id: "avulsed-dry",
+    label: "Avulsed / dried PDL",
+    state: { enamel: "ok", pulp: "dead", pdl: "dry", bone: "ok", gingiva: "ok" },
+  },
+  {
+    id: "empty-socket",
+    label: "Empty live socket",
+    state: { enamel: "gone", pulp: "na", pdl: "gone", bone: "ok", gingiva: "ok" },
+  },
+  {
+    id: "necrotic-bone",
+    label: "Necrotic alveolar bone",
+    state: { enamel: "gone", pulp: "na", pdl: "gone", bone: "necrotic", gingiva: "scar" },
+  },
+];
+
+function adviseTooth(s) {
+  if (s.bone === "necrotic") {
+    return {
+      title: "Rebuild the nest first",
+      body: "Thermal necrosis of alveolar bone is a contraindication for a germ, an implant, and a daydream. Debride, wait for living bone, regenerate the ridge, then talk about organs. A germ in dead bone does not erupt. It sequesters.",
+      path: "Bone → gingiva → germ or implant",
+      germ: "Blocked",
+      original: s.pulp === "na" ? "None" : "Unlikely",
+    };
+  }
+
+  if (s.bone === "fracture" || s.gingiva === "scar") {
+    const frameIssues = [];
+    if (s.bone === "fracture") {
+      frameIssues.push("fractured sockets need reduction, stabilization, and healing time");
+    }
+    if (s.gingiva === "scar") {
+      frameIssues.push("a gingival burn scar needs assessment of blood supply and the soft-tissue seal");
+    }
+    const toothIntact = s.enamel === "ok" && s.pulp === "vital" && s.pdl === "ok";
+    const organNote =
+      s.pulp === "na"
+        ? "With the tooth absent, germ reconstitution or an implant waits until the bone and soft-tissue bed is viable."
+        : toothIntact
+          ? "The tooth organ itself is intact; stabilizing and restoring the surrounding bone and gingival frame protects the original tooth without needing replacement."
+          : s.pdl === "ok"
+            ? "Stabilizing the frame preserves a chance to rescue the remaining root and living PDL."
+            : "Once the frame is rebuilt, damaged PDL or root structure moves the organ plan toward autotransplant, germ reconstitution, or implant.";
+
+    return {
+      title: "Sequence the frame first",
+      body: `Gingiva and bone set the order: ${frameIssues.join("; ")}. ${organNote} Alignment is orthodontics after whatever sits in the socket has stable roots.`,
+      path:
+        s.pulp === "na"
+          ? "Frame (bone, gingiva) → replacement (autotransplant, germ, implant) → bite"
+          : toothIntact
+            ? "Frame (bone, gingiva) → protect original tooth → ortho only if the bite drifted"
+            : "Frame (bone, gingiva) → organ (rescue, autotransplant, germ, implant) → bite",
+      germ: toothIntact ? "Not indicated" : "After the nest",
+      original:
+        s.pulp === "na"
+          ? "None"
+          : toothIntact
+            ? "Intact (protect after frame care)"
+            : "Partial",
+    };
+  }
+
+  if (s.pulp === "na") {
+    const notes = [];
+    if (s.pdl === "ok" || s.enamel !== "gone") {
+      notes.push(
+        "Contradictory inputs flagged: 'No tooth' was selected alongside an existing crown or living PDL; treating this scenario as an empty socket.",
+      );
+    }
+    notes.push(
+      "The nest is empty and the bone is alive. An implant will chew. Whole-tooth germ research aims to produce a tooth with a periodontal ligament. The TRG035 clinical program is studying congenital tooth absence. Its effect on human tooth loss after trauma remains unknown.",
+    );
+    if (s.gingiva === "recede") {
+      notes.push("Receded gingiva still requires soft-tissue augmentation to seal the socket margin.");
+    }
+    return {
+      title: "Germ, not a finished tooth",
+      body: notes.join(" "),
+      path:
+        s.gingiva === "recede"
+          ? "Soft-tissue graft → germ transplant (research) or implant (clinic) or autotransplant if a donor molar exists"
+          : "Soft-tissue frame → germ transplant (research) or implant (clinic) or autotransplant if a donor molar exists",
+      germ: "The research path",
+      original: "None (tooth absent)",
+    };
+  }
+
+  const qualifiers = [];
+  if (s.enamel === "gone") {
+    qualifiers.push("With the crown gone, post/core and prosthetic coverage are needed if sound root structure remains.");
+  }
+  if (s.gingiva === "recede") {
+    qualifiers.push("Gingival recession needs root-coverage grafting or periodontal attachment therapy alongside organ care.");
+  }
+  const qualifierSuffix = qualifiers.length ? ` ${qualifiers.join(" ")}` : "";
+
+  if (s.pdl === "ok") {
+    if (s.pulp === "vital" && s.enamel === "ok") {
+      return {
+        title: "Keep and protect the original organ",
+        body: `Enamel, vital pulp, living periodontal ligament, and alveolar bone are intact. No endodontic treatment, crown replacement, or bioengineered germ is indicated; focus on conservative protection and monitoring.${qualifierSuffix}`,
+        path:
+          s.gingiva === "recede"
+            ? "Periodontal care / root-coverage graft → conservative monitoring → ortho only if the bite drifted"
+            : "Conservative protection and monitoring → ortho only if the bite drifted",
+        germ: "Not indicated",
+        original: "Intact",
+      };
+    }
+    const needsEndo = s.pulp === "dead";
+    const needsCrown = s.enamel !== "ok";
+    const steps = [];
+    if (needsEndo) steps.push("Endo / regenerative pulp");
+    else steps.push("Vital pulp protection");
+    if (s.gingiva === "recede") steps.push("periodontal graft");
+    if (needsCrown) steps.push("crown / restoration");
+    steps.push("ortho if the bite drifted");
+    return {
+      title: "Rescue the original organ",
+      body: `The tooth is still an organ. If the pulp is vital, protect it. If not, endodontics or regenerative pulp keeps the root and the ligament. Crowns and composites fake enamel. That is not failure — enamel never was alive.${qualifierSuffix}`,
+      path: steps.join(" → "),
+      germ: "Not indicated",
+      original: needsCrown ? "Possible, minus enamel" : "Possible, intact crown",
+    };
+  }
+
+  if (s.pdl === "dry") {
+    return {
+      title: "Ligament is the clock",
+      body: `Avulsion with a dried PDL often ends in ankylosis and replacement resorption. Reimplantation can still be tried. Do not confuse a fused root with a restored organ. If the root is lost later, you are in the reconstitution queue — with a socket that may still be usable.${qualifierSuffix}`,
+      path: "Urgent replant if the extra-oral time was short → watch for ankylosis → germ or autotransplant if the root fails",
+      germ: "Later, if the socket lives",
+      original: "Time-limited",
+    };
+  }
+
+  return {
+    title: "Ligament destroyed — plan replacement or reconstitution",
+    body: `The socket bone is intact. With a destroyed PDL, a dentist can assess whether any remaining attachment can support the root. Studies of PDL cell sheets have focused on periodontal defects around existing roots. If the root is lost, autotransplantation and an osseointegrated implant are replacement options in suitable cases. Bioengineered tooth germs remain research.${qualifierSuffix}`,
+    path: "Assess residual attachment → evaluate whether the root can be preserved or needs replacement",
+    germ: "Candidate if root is lost",
+    original: "Unlikely without PDL",
+  };
+}
+
+function setupToothLab(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return null;
+
+  const state = { ...TOOTH_LAB_PRESETS[0].state };
+  const tissueKeys = Object.keys(TOOTH_TISSUE_OPTIONS);
+
+  const presetButtons = TOOTH_LAB_PRESETS.map((preset) =>
+    el(
+      "button",
+      {
+        type: "button",
+        className: "preset-btn",
+        dataset: { preset: preset.id },
+        "aria-pressed": "false",
+      },
+      preset.label,
+    ),
+  );
+  const presetsBar = el("div", { className: "tooth-lab-presets" }, [
+    el("span", { className: "preset-label" }, "Scenarios:"),
+    ...presetButtons,
+  ]);
+  wireHorizontalScrollCue(presetsBar);
+
+  const buttonsByKey = new Map();
+  const fieldsets = tissueKeys.map((key) => {
+    const btns = TOOTH_TISSUE_OPTIONS[key].map((opt) =>
+      el(
+        "button",
+        {
+          type: "button",
+          className: "tooth-opt-btn",
+          dataset: { tissue: key, option: opt.id },
+          "aria-pressed": "false",
+        },
+        opt.label,
+      ),
+    );
+    buttonsByKey.set(key, btns);
+    return el("fieldset", { className: "tooth-fieldset" }, [
+      el("legend", { className: "tooth-legend" }, TOOTH_TISSUE_LABELS[key]),
+      el("div", { className: "tooth-btn-row" }, btns),
+    ]);
+  });
+
+  const controlsCard = el("div", { className: "tooth-lab-card" }, [
+    el("p", { className: "meta" }, "Tissue status (5 tissues × 3 states)"),
+    ...fieldsets,
+  ]);
+
+  const titleEl = el("h2", { id: `${containerId}-title` });
+  const bodyEl = el("p", { className: "muted tooth-lab-body", id: `${containerId}-body` });
+  const pathValEl = el("dd", { id: `${containerId}-path` });
+  const germValEl = el("dd", { id: `${containerId}-germ` });
+  const originalValEl = el("dd", { id: `${containerId}-original` });
+
+  const liveRegion = el("div", { "aria-live": "polite", "aria-atomic": "true" }, [
+    titleEl,
+    bodyEl,
+    el("dl", { className: "tooth-lab-notes" }, [
+      el("div", { className: "tooth-note" }, [el("dt", null, "Sequence"), pathValEl]),
+      el("div", { className: "tooth-note" }, [el("dt", null, "Germ"), germValEl]),
+      el("div", { className: "tooth-note" }, [el("dt", null, "Original organ"), originalValEl]),
+    ]),
+  ]);
+
+  const outputCard = el("div", { className: "tooth-lab-card tooth-lab-output" }, [
+    el("p", { className: "meta" }, "What the model would do"),
+    liveRegion,
+    el(
+      "p",
+      { className: "tooth-lab-disclaimer" },
+      "Teaching tool. Not a diagnosis, not a surgical plan, not a reason to delay emergency care after avulsion.",
+    ),
+  ]);
+
+  const layout = el("div", { className: "tooth-lab" }, [controlsCard, outputCard]);
+  setChildren(container, [presetsBar, layout]);
+
+  function statesMatch(a, b) {
+    return tissueKeys.every((k) => a[k] === b[k]);
+  }
+
+  function sync() {
+    for (const key of tissueKeys) {
+      for (const btn of buttonsByKey.get(key) || []) {
+        const isSelected = btn.dataset.option === state[key];
+        btn.classList.toggle("on", isSelected);
+        btn.setAttribute("aria-pressed", String(isSelected));
+      }
+    }
+    presetButtons.forEach((btn, idx) => {
+      const isMatch = statesMatch(state, TOOTH_LAB_PRESETS[idx].state);
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    });
+    const rec = adviseTooth(state);
+    titleEl.textContent = rec.title;
+    bodyEl.textContent = rec.body;
+    pathValEl.textContent = rec.path;
+    germValEl.textContent = rec.germ;
+    originalValEl.textContent = rec.original;
+  }
+
+  for (const key of tissueKeys) {
+    for (const btn of buttonsByKey.get(key) || []) {
+      btn.addEventListener("click", () => {
+        state[key] = btn.dataset.option;
+        sync();
+      });
+    }
+  }
+
+  presetButtons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      Object.assign(state, TOOTH_LAB_PRESETS[idx].state);
+      sync();
+    });
+  });
+
+  sync();
+
+  return {
+    setState(next) {
+      for (const key of tissueKeys) {
+        if (next && TOOTH_TISSUE_OPTIONS[key].some((o) => o.id === next[key])) {
+          state[key] = next[key];
+        }
+      }
+      sync();
+    },
+    getState() {
+      return { ...state };
+    },
+  };
+}
+
+setupToothLab("tooth-lab");
+
+if (typeof globalThis === "object" && globalThis) {
+  globalThis.__anagenTestHooks = {
+    adviseTooth,
+    toothTissueOptions: TOOTH_TISSUE_OPTIONS,
+    toothLabPresets: TOOTH_LAB_PRESETS,
+  };
+}
+
 const dockTop = document.getElementById("dock-top");
 if (dockTop) dockTop.addEventListener("click", scrollTopWithMotionPreference);
 
@@ -2690,14 +3021,16 @@ const PUBLIC_DATA_ANALYSES = [
     ],
   },
   {
-    meta: "Tooth · GSE327337 · 2027-01-01",
-    title: "Human PDL orthodontic scRNA-seq library QC (77,638 barcodes)",
+    meta: "Tooth · GSE327337 · 2027-01-02",
+    title: "Human PDL orthodontic scRNA-seq QC & 18-gene marker check (77,638 barcodes)",
     summary:
-      "Archive QC across 5 periodontal ligament libraries (37,487 genes vs. 65,032 analyzed cells in Zhao et al. 2026); Tension day 7 had the lowest median depth (585 genes, 954 UMIs).",
+      "Archive QC and compartment/18-gene descriptive check across 5 periodontal ligament libraries (62,409 QC cells; 43,167 at ≥1,000 UMIs; n = 1 library per condition without donor IDs); Tension day 7 had the lowest median depth (585 genes, 954 UMIs).",
     links: [
       { label: "Report (MD)", href: "./analyses/gse327337/README.md" },
-      { label: "Figure (SVG)", href: "./analyses/gse327337/genes-per-barcode.svg" },
-      { label: "Data (JSON)", href: "./analyses/gse327337/library-qc.json" },
+      { label: "QC figure (SVG)", href: "./analyses/gse327337/genes-per-barcode.svg" },
+      { label: "QC data (JSON)", href: "./analyses/gse327337/library-qc.json" },
+      { label: "Markers figure (SVG)", href: "./analyses/gse327337/pdl-markers.svg" },
+      { label: "Markers data (JSON)", href: "./analyses/gse327337/pdl-markers.json" },
     ],
   },
   {
@@ -2894,6 +3227,10 @@ const HAIR_DATA_RECORDS = [
   { id: "olx72021", path: "./data/olx72021.json" },
   { id: "tdm-105795", path: "./data/tdm-105795.json" },
   { id: "rls-1496", path: "./data/rls-1496.json" },
+  { id: "amp-303", path: "./data/amp-303.json" },
+  { id: "et-02", path: "./data/et-02.json" },
+  { id: "sdsc-cell-therapy", path: "./data/sdsc-cell-therapy.json" },
+  { id: "wihn", path: "./data/wihn.json" },
   { id: "organtech", path: "./programs/organtech.json" },
   { id: "ipsc-organoid", path: "./programs/ipsc-organoid.json" },
 ];
@@ -2907,6 +3244,7 @@ const TOOTH_DATA_RECORDS = [
   { id: "tooth-autotransplantation", path: "./programs/tooth-autotransplantation.json" },
   { id: "periodontal-regeneration", path: "./programs/periodontal-regeneration.json" },
   { id: "conventional-dental-implant", path: "./programs/conventional-dental-implant.json" },
+  { id: "orthodontic-retention", path: "./programs/orthodontic-retention.json" },
   { id: "ipsc-tooth-organoid", path: "./programs/ipsc-tooth-organoid.json" },
 ];
 

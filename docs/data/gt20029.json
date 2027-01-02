@@ -6,11 +6,11 @@
   "phase": "Phase 2 completed in China and published; later trials planned",
   "year": "2023–2026",
   "mechanism": "Topical protein degrader (PROTAC) that tags the androgen receptor for destruction instead of only blocking it.",
-  "signal": "Peer-reviewed Phase 2 trial in 180 men in China, split equally into six groups for 12 weeks. Two of the four active regimens raised target-area non-vellus hair count significantly more than their matching placebo: 0.5% once daily (P=0.032) and 1.0% twice weekly (P=0.023). The abstract reports no such difference for the other two, including 1.0% once daily. Adverse-event rates were similar across groups and mostly mild.",
-  "why": "Removing the receptor is a different way to quiet the same androgen signal that clascoterone and KX-826 block. With 30 men per group, a 12-week endpoint and no reported placebo difference for the strongest regimen, this is an early signal rather than an established effect.",
+  "signal": "Peer-reviewed Phase 2 trial across 12 centers in China randomized 180 men equally into six groups for 12 weeks (Hu et al., 2025). Two of the four active schedules beat their matching placebo on target-area non-vellus hair count at week 12: 0.5% once daily (P=0.032) and 1.0% twice weekly (P=0.023), while the abstract reports no such placebo difference for the other two, including 1.0% once daily. In Kintor's April 2024 HKEX topline filing for the same trial, 0.5% once daily increased non-vellus hair count by +16.80 hairs/cm² from baseline (+6.69 hairs/cm² over matching placebo) and 1.0% twice weekly increased by +11.94 hairs/cm² (+7.36 hairs/cm² over matching placebo), with adverse-event rates comparable to placebo, mostly mild, and no sexual adverse events observed.",
+  "why": "Removing the receptor is a different way to quiet the same androgen signal that clascoterone and KX-826 block. With 30 men per group, a 12-week endpoint, no reported placebo difference for the strongest schedule (1.0% once daily), and absolute counts for the non-significant arms and arm-level adverse-event counts absent from the open abstract and HKEX filing, this remains an early signal rather than an established effect.",
   "horizon": "rescue",
   "status": "results-reported",
-  "sourceStatus": "Phase 2 results are published in a peer-reviewed journal; three of the 16 authors work for Kintor. ClinicalTrials.gov lists the trial as completed with no results posted. In August 2026 Kintor described a China Phase 2b/3 and a US Phase 2 as plans; neither appeared on ClinicalTrials.gov on the review date.",
+  "sourceStatus": "Phase 2 results are published in a peer-reviewed journal (Hu et al., 2025; three of the 16 authors work for Kintor), and Kintor's April 21, 2024 HKEX voluntary announcement provides absolute hair-count gains for the two statistically significant arms plus the absence of sexual adverse events. ClinicalTrials.gov lists the trial as completed (last update posted 2024-11-18) with no results posted. In August 2026 Kintor described a China Phase 2b/3 and a US Phase 2 as plans; neither appeared on ClinicalTrials.gov on 2027-01-02.",
   "registryIds": [
     {
       "study": "GT20029-CN-1002",
@@ -19,6 +19,13 @@
     }
   ],
   "milestones": [
+    {
+      "study": "GT20029-CN-1002",
+      "phase": "Phase 2",
+      "status": "results-reported",
+      "sourceDate": "2024-04-21",
+      "outcome": "Kintor HKEX topline filing reported +16.80 hairs/cm² (+6.69 vs placebo) for 0.5% once daily and +11.94 hairs/cm² (+7.36 vs placebo) for 1.0% twice weekly at week 12, with no sexual adverse events observed; selected 1.0% twice weekly for planned China Phase 3."
+    },
     {
       "study": "GT20029-CN-1002",
       "phase": "Phase 2",
@@ -31,35 +38,59 @@
       "phase": "Phase 2",
       "status": "results-reported",
       "sourceDate": "2025-12-02",
-      "outcome": "Published results: 0.5% once daily and 1.0% twice weekly beat their matching placebo on hair count at week 12 (P=0.032 and P=0.023)."
+      "outcome": "Published peer-reviewed results: 0.5% once daily and 1.0% twice weekly beat their matching placebo on hair count at week 12 (P=0.032 and P=0.023), and 1.0% twice weekly improved hair width vs placebo (P=0.011)."
     }
   ],
   "outcomes": {
     "phase2": {
       "n": 180,
+      "sitesInChina": 12,
       "groups": 6,
       "timepointWeeks": 12,
-      "endpoint": "Change from baseline in non-vellus target-area hair count",
+      "endpoint": "Change from baseline in non-vellus target-area hair count (hairs/cm²)",
       "pVersusMatchingPlacebo": {
         "strength0_5OnceDaily": 0.032,
         "strength1_0TwiceWeekly": 0.023
       },
-      "interpretation": "The abstract gives P values but no hair-count sizes, and reports a significant difference from matching placebo for two of the four active regimens."
+      "hairWidthPVersusMatchingPlacebo": {
+        "strength1_0TwiceWeekly": 0.011
+      },
+      "sponsorHkexDisclosedTopline": {
+        "strength0_5OnceDaily": {
+          "changeFromBaselineHairsPerCm2": 16.8,
+          "differenceVsMatchingPlaceboHairsPerCm2": 6.69,
+          "reportedPValue": "<0.05"
+        },
+        "strength1_0TwiceWeekly": {
+          "changeFromBaselineHairsPerCm2": 11.94,
+          "differenceVsMatchingPlaceboHairsPerCm2": 7.36,
+          "reportedPValue": "<0.05"
+        },
+        "recommendedPhase3Dose": "1.0% twice weekly",
+        "sexualAdverseEventsObserved": 0,
+        "adverseEventSummary": "Incidence of adverse events during treatment reported comparable to placebo and mostly mild; arm-by-arm AE counts not disclosed in the HKEX filing or PubMed abstract."
+      },
+      "interpretation": "The peer-reviewed abstract provides exact P values (0.032 and 0.023) without absolute hair counts; Kintor's April 2024 HKEX filing adds absolute hair-count gains for those two significant arms and reports zero sexual adverse events, while leaving exact hair counts for 0.5% twice weekly and 1.0% once daily and per-arm AE tables undisclosed in open sources."
     }
   },
   "comparison": {
     "target": "Androgen receptor (AR), degraded",
-    "evidence": "Peer-reviewed Phase 2 in 180 men: two of four regimens beat their matching placebo on hair count at 12 weeks.",
-    "limits": "30 men per group, 12 weeks of treatment and men in China only. The strongest regimen, 1.0% once daily, was not one of the two that beat placebo. It acts on existing follicles and does not show new follicle creation.",
-    "timeline": "The registry lists Phase 2 completion in June 2024; results were published in December 2025. Kintor plans a China Phase 2b/3 and a US Phase 2, with no dates given."
+    "evidence": "Peer-reviewed Phase 2 in 180 men: two of four schedules beat matching placebo at week 12 — 0.5% once daily (+16.80 hairs/cm², +6.69 vs placebo in HKEX filing; P=0.032) and 1.0% twice weekly (+11.94 hairs/cm², +7.36 vs placebo; P=0.023), with no sexual adverse events reported.",
+    "limits": "30 men per group, 12 weeks of treatment, and men in China only. The strongest schedule (1.0% once daily) did not beat matching placebo in the abstract, and absolute counts for non-significant arms and full per-arm AE tables are unavailable in open sources. Acts on existing follicles rather than creating new ones.",
+    "timeline": "HKEX topline reported April 2024; registry lists Phase 2 completion in June 2024; peer-reviewed paper published December 2025. Kintor plans a China Phase 2b/3 and a US Phase 2, with neither registered on ClinicalTrials.gov as of January 2027."
   },
   "review": {
-    "date": "2026-12-28",
+    "date": "2027-01-02",
     "sources": [
       {
-        "label": "Hu et al, J Dermatolog Treat 2025 (PubMed)",
+        "label": "Hu et al., J Dermatolog Treat 2025 · peer-reviewed Phase 2 abstract and P values (PMID 41328006)",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41328006/",
         "sourceDate": "2025-12-02"
+      },
+      {
+        "label": "Kintor HKEX voluntary announcement · Phase 2 absolute hair counts and sexual AE summary (21 Apr 2024)",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0421/2024042100021.pdf",
+        "sourceDate": "2024-04-21"
       },
       {
         "label": "ClinicalTrials.gov NCT06692465",
