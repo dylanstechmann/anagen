@@ -1,0 +1,38 @@
+{
+  "id": "ipsc-organoid",
+  "name": "iPSC follicle organoids",
+  "compareName": "iPSC Follicle Organoids",
+  "org": "Academic research teams",
+  "phase": "Preclinical laboratory and mouse studies",
+  "statusLabel": "preclinical",
+  "year": "2020–2026",
+  "horizon": "invent",
+  "mechanism": "Induced pluripotent stem cells (iPSCs) can develop into skin cell types. Organoids model how these cells organize into skin and hair follicles.",
+  "signal": "Lee and colleagues grew follicle-bearing skin organoids from human embryonic stem cells and human iPSCs in the lab. In immunodeficient mice, 2–5 mm hairs grew outward from 15 of 27 grafts made from a human embryonic stem cell line. In 2026, Kageyama and colleagues observed hair shafts in mouse grafts made with human iPSC-derived epithelial cells and embryonic mouse support cells. Xia and colleagues grew follicle-like structures in culture from reprogrammed cells from one adult donor.",
+  "why": "The Lee study found that the organoids resembled second-trimester facial skin. Outward hair growth after grafting is one milestone. Adult scalp-like hair, predictable growth direction, and repeated cycles of shedding and regrowth are separate outcomes.",
+  "comparison": {
+    "target": "Skin and follicle development from pluripotent stem cells",
+    "limits": "The 2020 mouse grafts used embryonic stem cells. In Kageyama's separate all-human culture experiment, development reached an early stage known as a hair peg. An adult scalp graft would need evidence of repeated hair cycling and long-term safety in people.",
+    "timeline": "Lab-grown follicles and mouse grafts in 2020. Mixed-species mouse grafts and lab-grown structures from adult donor cells reported in 2026. Clinical use remains a research question."
+  },
+  "review": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "label": "Lee et al., human hair-bearing skin organoids and mouse grafts",
+        "url": "https://www.nature.com/articles/s41586-020-2352-3",
+        "sourceDate": "2020-06-03"
+      },
+      {
+        "label": "Kageyama et al., mixed human and mouse follicle organoids",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12976999/",
+        "sourceDate": "2026-02"
+      },
+      {
+        "label": "Xia et al., skin organoids from reprogrammed adult donor cells",
+        "url": "https://zhsszz.xml-journal.net/en/article/doi/10.3760/cma.j.cn501225-20260205-00074",
+        "sourceDate": "2026-06"
+      }
+    ]
+  }
+}

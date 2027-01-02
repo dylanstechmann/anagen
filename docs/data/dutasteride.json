@@ -1,0 +1,105 @@
+{
+  "id": "dutasteride",
+  "name": "Oral dutasteride",
+  "org": "Published randomized studies",
+  "phase": "Approved for male pattern hair loss in Japan and South Korea · U.S. off-label",
+  "year": "2014–2025 evidence",
+  "horizon": "rescue",
+  "mechanism": "Inhibits type 1 and type 2 5-alpha reductase, reducing conversion of testosterone to dihydrotestosterone (DHT).",
+  "signal": "In the 917-man trial, 0.5 mg dutasteride gained 89.6 non-vellus hairs versus 56.5 with 1 mg finasteride and a loss of 4.9 on placebo at week 24. Counts were in a 2.54 cm-diameter crown circle. The adjusted advantage over finasteride was 33.0 hairs (98.33% CI 6.1–60.0). In a separate Korean trial, 0.2 mg dutasteride gained 15.56 more total hairs/cm² than placebo at week 24 (95% CI 4.30–26.83).",
+  "why": "The largest trial recorded sexual or breast adverse events of special interest in 19 of 184 on 0.5 mg dutasteride, 24 of 179 on finasteride, and 12 of 181 on placebo. The 24-week data leave long-term comparative safety uncertain.",
+  "status": "results-reported",
+  "sourceStatus": "The Japanese Zagallo label covers male pattern hair loss. South Korea approved Dutarimo 0.2 mg for men aged 18–50 in July 2024. The U.S. Avodart label is for symptomatic benign prostatic hyperplasia. The smaller Korean trial has published journal results.",
+  "registryIds": [
+    { "study": "ARI114263", "id": "NCT01231607", "url": "https://clinicaltrials.gov/study/NCT01231607" },
+    { "study": "AD-208", "id": "NCT04825561", "url": "https://clinicaltrials.gov/study/NCT04825561" }
+  ],
+  "milestones": [
+    {
+      "study": "ARI114263",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2014-01-09",
+      "outcome": "Published the comparison of three dutasteride doses with finasteride and placebo in men."
+    },
+    {
+      "study": "AD-208",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2025-05-09",
+      "outcome": "Published the 24-week 0.2 mg dutasteride comparison with placebo in men."
+    }
+  ],
+  "outcomes": {
+    "ari114263": {
+      "population": "Men aged 20–50 with androgenetic alopecia",
+      "randomizedTotal": 917,
+      "completedStudyTotal": 761,
+      "primaryAnalysisTotal": 752,
+      "primaryOutcome": "Change in non-vellus hair count in a crown target area at week 24",
+      "targetDiameterCm": 2.54,
+      "unit": "Hairs in the target circle",
+      "missingDataMethod": "Last observation carried forward. Participants without qualifying hair counts were excluded from the endpoint table.",
+      "arms": [
+        { "group": "Dutasteride 0.02 mg", "randomized": 185, "primaryAnalysis": 155, "adjustedChange": 17.1 },
+        { "group": "Dutasteride 0.1 mg", "randomized": 188, "primaryAnalysis": 158, "adjustedChange": 63.0 },
+        { "group": "Dutasteride 0.5 mg", "randomized": 184, "primaryAnalysis": 150, "adjustedChange": 89.6 },
+        { "group": "Finasteride 1 mg", "randomized": 179, "primaryAnalysis": 141, "adjustedChange": 56.5 },
+        { "group": "Placebo", "randomized": 181, "primaryAnalysis": 148, "adjustedChange": -4.9 }
+      ],
+      "vsFinasteride": {
+        "dutasteride05Mg": { "difference": 33.0, "ci98_33": [6.1, 60.0], "pValue": 0.003 },
+        "dutasteride01Mg": { "difference": 6.5, "ci98_33": [-20.1, 33.1], "noninferiorityMargin": -35 }
+      },
+      "safety": {
+        "dutasteride05Mg": { "n": 184, "anyAdverseEvent": 100, "sexualOrBreastEventsOfSpecialInterest": 19, "withdrewForAdverseEvent": 4 },
+        "finasteride": { "n": 179, "anyAdverseEvent": 94, "sexualOrBreastEventsOfSpecialInterest": 24, "withdrewForAdverseEvent": 4 },
+        "placebo": { "n": 181, "anyAdverseEvent": 94, "sexualOrBreastEventsOfSpecialInterest": 12, "withdrewForAdverseEvent": 5 }
+      }
+    },
+    "ad208": {
+      "population": "Men in a multicenter Korean trial",
+      "randomizedTotal": 139,
+      "primaryAnalysisTotal": 137,
+      "completedStudyTotal": 135,
+      "primaryOutcome": "Change in total hair count in a crown area at week 24",
+      "unit": "Hairs/cm²",
+      "primaryContrast": {
+        "population": "Prespecified full-analysis-set comparison with placebo",
+        "dutasteride02MgN": 55,
+        "placeboN": 54,
+        "dutasteride02MgAdjustedChange": 21.53,
+        "placeboAdjustedChange": 5.96,
+        "difference": 15.56,
+        "ci95": [4.30, 26.83],
+        "pValue": 0.0072
+      },
+      "safety": {
+        "dutasteride02Mg": { "n": 56, "anyAdverseEvent": 9, "eventsOfSpecialInterest": 3 },
+        "placebo": { "n": 55, "anyAdverseEvent": 12, "eventsOfSpecialInterest": 4 },
+        "dutasteride05MgExploratory": { "n": 28, "anyAdverseEvent": 8, "eventsOfSpecialInterest": 5 }
+      },
+      "note": "The 0.5 mg arm was exploratory. The trial leaves relative efficacy and safety between doses uncertain."
+    }
+  },
+  "comparison": {
+    "target": "DHT reduction with inhibition of both 5-alpha reductase isoforms",
+    "limits": "The finasteride comparison measured non-vellus count in a larger target area. The Korean trial measured total hairs per cm². The two estimates describe different endpoints and comparators. Long-term safety and the trade-off between dutasteride doses remain uncertain.",
+    "timeline": "Japan approved Zagallo for male pattern hair loss in 2015. South Korea approved the 0.2 mg Dutarimo formulation for male pattern hair loss in 2024. U.S. use for male pattern hair loss remains off-label."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      { "label": "Gubelin Harcha et al. · 917-man active- and placebo-controlled trial", "url": "https://pubmed.ncbi.nlm.nih.gov/24411083/", "sourceDate": "2014-01-09" },
+      { "label": "ARI114263 · registry results and participant counts", "url": "https://clinicaltrials.gov/study/NCT01231607?tab=results", "sourceDate": "2018-08-10" },
+      { "label": "ARI114263 · full journal tables, including adverse events", "url": "https://magistralbr.caldic.com/storage/product-files/1444140041.pdf#page=7", "sourceDate": "2014-01-09" },
+      { "label": "Japan PMDA · ARI114263 direct-comparison estimates, Table 10", "url": "https://www.pmda.go.jp/files/000245812.pdf#page=18", "sourceDate": "2015-08-12" },
+      { "label": "Lee et al. · AD-208 clinical results, Figure 3 and Table 2", "url": "https://www.anndermatol.org/DOIx.php?id=10.5021/ad.25.048", "sourceDate": "2025-05-09" },
+      { "label": "AD-208 · registry protocol and participant count", "url": "https://clinicaltrials.gov/study/NCT04825561", "sourceDate": "2023-07-21" },
+      { "label": "Japan PMDA · Zagallo product information", "url": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/340278_249900AM1023_1_07", "sourceDate": "2025-08" },
+      { "label": "South Korea MFDS · Dutarimo approval and clinical data", "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=202401802", "sourceDate": "2024-07-25" },
+      { "label": "U.S. Avodart label · approved indication and warnings", "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=960797b3-09b1-4d6a-8ece-8b5d918e93e4", "sourceDate": "2024-12-31" },
+      { "label": "EMA · finasteride and dutasteride safety review", "url": "https://www.ema.europa.eu/en/medicines/human/referrals/finasteride-dutasteride-containing-medicinal-products", "sourceDate": "2025-08-22" }
+    ]
+  }
+}

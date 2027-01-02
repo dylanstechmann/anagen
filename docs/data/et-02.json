@@ -1,0 +1,110 @@
+{
+  "id": "et-02",
+  "name": "ET-02",
+  "compareName": "ET-02",
+  "org": "Eirion Therapeutics",
+  "sponsor": "Eirion Therapeutics",
+  "phase": "First-in-human study reported · six-month Phase 2 expected in 2027 (not yet registered)",
+  "year": "2025–2027",
+  "horizon": "rescue",
+  "status": "results-reported",
+  "mechanism": "Investigational once-daily topical small molecule (paired with oral candidate ET-03 containing the same small molecule). Eirion describes a non-hormonal mechanism intended to restore normal function to inactive hair-follicle stem cells in androgenetic alopecia (and also explores melanocyte stem cells for hair greying), without naming the specific molecular target in its clinical press releases.",
+  "signal": "In a company-reported double-blind, placebo-controlled, dose-ranging first-in-human study of 24 participants across three U.S. sites, three equal-sized groups (8 per group) applied vehicle, 1.25% ET-02, or 5% ET-02 once daily for four weeks with final assessment at week 5. Observing minimal response in both vehicle and 1.25% ET-02, Eirion combined those two arms as the placebo comparator for analysis; against that pooled control, 5% ET-02 produced a 6-fold increase in non-vellus hair count and an approximately 10 percentage-point gain in non-vellus hair width at week 5, and was reported safe and well tolerated. Absolute hair counts per cm², p-values, and per-arm adverse-event counts were not disclosed.",
+  "why": "A rapid 5-week company-reported signal from a once-daily non-hormonal topical, but the clinical dataset is very small (8 participants on 5% ET-02), brief (4 weeks of treatment), pools the 1.25% active arm into the placebo comparator, and cites minoxidil comparisons only across separate external studies rather than a head-to-head arm. Originally guided to begin in 2025 (N≈150), Eirion's six-month Phase 2 trial is now expected by the company to start in 2027.",
+  "sourceStatus": "All clinical results come from Eirion Therapeutics press releases and conference announcements (January 2025 topline; SID May 2025; AAD Innovation Academy July 2025; Third BCN Hair Meeting September 2026) with no peer-reviewed clinical publication. ClinicalTrials.gov lists seven Eirion trials for aesthetic botulinum candidates (ET-01 and AI-09) and zero entries for ET-02 as of 2027-01-02.",
+  "registryIds": [],
+  "milestones": [
+    {
+      "study": "ET-02 First-in-Man",
+      "phase": "First-in-human",
+      "status": "results-reported",
+      "sourceDate": "2025-01-08",
+      "outcome": "Eirion reported 5-week results from 24 participants across three equal arms (vehicle, 1.25%, 5% once daily for 4 weeks): 5% ET-02 showed a 6-fold non-vellus hair-count increase and ~10 percentage-point hair-width gain vs pooled vehicle + 1.25% control, and was reported well tolerated."
+    },
+    {
+      "study": "SID 2025 & AAD Innovation Academy presentations",
+      "phase": "First-in-human",
+      "status": "results-reported",
+      "sourceDate": "2025-07-09",
+      "outcome": "Presented first-in-human ET-02 findings at SID (May 2025) and AAD Innovation Academy (July 2025), highlighting external cross-trial comparisons to twice-daily 5% topical minoxidil."
+    },
+    {
+      "study": "Third BCN Hair Meeting & Phase 2 guidance",
+      "phase": "Phase 2 planned",
+      "status": "planned",
+      "sourceDate": "2026-09-16",
+      "outcome": "Announced poster comparing 28-day ET-02 first-in-human results against external topical and oral minoxidil trials, and updated expected start of a six-month Phase 2 trial to 2027."
+    }
+  ],
+  "outcomes": {
+    "firstInHumanStudy": {
+      "sourceType": "Sponsor press releases and conference announcements (no peer-reviewed publication or ClinicalTrials.gov entry found)",
+      "design": "Double-blind, placebo-controlled, dose-ranging study across three U.S. investigational sites",
+      "participantsTotal": 24,
+      "arms": [
+        "Vehicle once daily for 4 weeks (n = 8)",
+        "1.25% ET-02 topical solution once daily for 4 weeks (n = 8)",
+        "5% ET-02 topical solution once daily for 4 weeks (n = 8)"
+      ],
+      "treatmentDurationWeeks": 4,
+      "finalAssessmentWeek": 5,
+      "analysisNote": "Because vehicle and 1.25% ET-02 showed minimal response, Eirion combined both arms as the placebo comparator for the reported efficacy analysis.",
+      "nonVellusHairCountVsPooledControl": "6-fold increase for 5% ET-02 at week 5",
+      "nonVellusHairWidthVsPooledControl": "~10 percentage-point improvement for 5% ET-02 (pooled control essentially unchanged)",
+      "absoluteCountsAndPValuesDisclosed": false,
+      "safety": "Reported safe and well tolerated; per-arm adverse-event counts not disclosed."
+    },
+    "preclinicalHumanScalpGraftContext": {
+      "design": "Controlled preclinical study of topical 5% ET-02 on 60 human scalp tissue grafts from men with androgenetic alopecia (compared across a separate 103-graft minoxidil study)",
+      "sponsorReportedOutcome": "Net hair-growth rate in month 4 reported four times greater than minoxidil in the separate graft study."
+    },
+    "plannedPhase2": {
+      "plannedDurationMonths": 6,
+      "initialTargetEnrollment": 150,
+      "initialExpectedStart": "2025 (per January 2025 release)",
+      "updatedExpectedStart": "2027 (per September 2026 release)",
+      "clinicalTrialsGovEntriesFound": 0
+    }
+  },
+  "comparison": {
+    "target": "Non-hormonal hair-follicle stem-cell reactivation (specific molecular target undisclosed in clinical releases)",
+    "evidence": "Company-reported 24-person, 4-week first-in-human study (week-5 readout): once-daily 5% ET-02 (n = 8) produced a 6-fold increase in non-vellus hair count and ~10 percentage-point gain in hair width versus pooled vehicle + 1.25% control, and was reported well tolerated.",
+    "limits": "Very small (8 people in the active 5% group) and short-duration (5-week readout) company-reported trial with post hoc pooling of the 1.25% arm into placebo, no disclosed absolute hair counts or p-values, no head-to-head minoxidil control, and no peer-reviewed paper or ClinicalTrials.gov registration.",
+    "timeline": "First-in-human results announced January 2025 and presented at conferences through September 2026; company expects a six-month Phase 2 trial to begin in 2027."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Eirion Therapeutics · first-in-man ET-02 clinical results release (8 Jan 2025)",
+        "url": "https://www.eirionthera.com/single-post/eirion-therapeutics-announces-potential-breakthrough-treatment-for-hair-loss-based-on-first-in-man-c",
+        "sourceDate": "2025-01-08"
+      },
+      {
+        "label": "Eirion Therapeutics · SID 2025 Annual Meeting presentation release (7 May 2025)",
+        "url": "https://www.eirionthera.com/single-post/eirion-therapeutics-to-present-at-the-society-for-investigative-dermatology-2025-annual-meeting",
+        "sourceDate": "2025-05-07"
+      },
+      {
+        "label": "Eirion Therapeutics · 2025 AAD Innovation Academy presentation release (9 Jul 2025)",
+        "url": "https://www.eirionthera.com/single-post/eirion-therapeutics-to-present-at-the-2025-american-academy-of-dermatologyinnovation-academy-meeting",
+        "sourceDate": "2025-07-09"
+      },
+      {
+        "label": "Eirion Therapeutics · Third BCN Hair Meeting & 2027 Phase 2 guidance (16 Sep 2026)",
+        "url": "https://www.eirionthera.com/single-post/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcnhair-meeting",
+        "sourceDate": "2026-09-16"
+      },
+      {
+        "label": "Eirion Therapeutics via BioSpace / PR Newswire · Third BCN Hair Meeting release (16 Sep 2026)",
+        "url": "https://www.biospace.com/press-releases/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcn-hair-meeting",
+        "sourceDate": "2026-09-16"
+      },
+      {
+        "label": "Eirion Therapeutics · corporate pipeline overview (ET-02 topical and ET-03 oral)",
+        "url": "https://www.eirionthera.com/pipeline",
+        "sourceDate": "2025-01"
+      }
+    ]
+  }
+}

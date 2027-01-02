@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title description">
+  <title id="title">Detected genes per barcode in GSE327337</title>
+  <desc id="description">Medians and interquartile ranges for five deposited libraries.</desc>
+  <rect width="720" height="330" fill="#f8fafc"/>
+  <g font-family="sans-serif" fill="#182639">
+    <text x="24" y="35" font-size="22" font-weight="700">Detected genes per barcode</text>
+    <text x="24" y="60" font-size="15">GSE327337 · median and middle 50% in each library</text>
+    <path d="M 200.0 83 V 272" stroke="#d4dde7"/>
+    <text x="200.0" y="296" font-size="14" text-anchor="middle">0</text>
+    <path d="M 360.0 83 V 272" stroke="#d4dde7"/>
+    <text x="360.0" y="296" font-size="14" text-anchor="middle">500</text>
+    <path d="M 520.0 83 V 272" stroke="#d4dde7"/>
+    <text x="520.0" y="296" font-size="14" text-anchor="middle">1,000</text>
+    <path d="M 680.0 83 V 272" stroke="#d4dde7"/>
+    <text x="680.0" y="296" font-size="14" text-anchor="middle">1,500</text>
+    <text x="24" y="108" font-size="16">Control</text>
+    <path d="M 360.6 103 H 613.1" stroke="#28727b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="461.8" cy="103" r="6" fill="#143140"/>
+    <text x="24" y="145" font-size="16">Pressure day 3</text>
+    <path d="M 341.1 140 H 666.6" stroke="#28727b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="480.3" cy="140" r="6" fill="#143140"/>
+    <text x="24" y="182" font-size="16">Pressure day 7</text>
+    <path d="M 353.3 177 H 604.3" stroke="#28727b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="457.6" cy="177" r="6" fill="#143140"/>
+    <text x="24" y="219" font-size="16">Tension day 3</text>
+    <path d="M 389.1 214 H 594.6" stroke="#28727b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="475.8" cy="214" r="6" fill="#143140"/>
+    <text x="24" y="256" font-size="16">Tension day 7</text>
+    <path d="M 321.9 251 H 503.0" stroke="#28727b" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="387.2" cy="251" r="6" fill="#143140"/>
+  </g>
+</svg>

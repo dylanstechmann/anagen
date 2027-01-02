@@ -1,13 +1,33 @@
+import amp303Record from "../../docs/data/amp-303.json";
 import clascoteroneRecord from "../../docs/data/clascoterone.json";
+import cccaWoundPilotRecord from "../../docs/data/ccca-wound-pilot.json";
+import dutasterideRecord from "../../docs/data/dutasteride.json";
+import et02Record from "../../docs/data/et-02.json";
 import hmi115Record from "../../docs/data/hmi-115.json";
 import abs201Record from "../../docs/data/abs-201.json";
+import epi001Record from "../../docs/data/epi-001.json";
+import gt20029Record from "../../docs/data/gt20029.json";
+import kx826Record from "../../docs/data/kx-826.json";
+import microneedlingRecord from "../../docs/data/microneedling.json";
+import olx72021Record from "../../docs/data/olx72021.json";
+import oralFinasterideRecord from "../../docs/data/oral-finasteride.json";
+import oralMinoxidilRecord from "../../docs/data/oral-minoxidil.json";
 import pp405Record from "../../docs/data/pp405.json";
+import rls1496Record from "../../docs/data/rls-1496.json";
+import sdscCellTherapyRecord from "../../docs/data/sdsc-cell-therapy.json";
+import tdm105795Record from "../../docs/data/tdm-105795.json";
+import topicalFinasterideRecord from "../../docs/data/topical-finasteride.json";
+import topicalMinoxidilRecord from "../../docs/data/topical-minoxidil.json";
 import vdphl01Record from "../../docs/data/vdphl01.json";
+import wihnRecord from "../../docs/data/wihn.json";
+import hairTransplantRecord from "../../docs/programs/hair-transplant.json";
+import ipscOrganoidRecord from "../../docs/programs/ipsc-organoid.json";
 import organtechRecord from "../../docs/programs/organtech.json";
 
 export type Horizon = "rescue" | "multiply" | "invent";
 export type Evidence =
   | "fda"
+  | "approved-outside-us"
   | "standard"
   | "offlabel"
   | "cleared"
@@ -20,19 +40,44 @@ export type Evidence =
 export type TrialStatus =
   "planned" | "authorized" | "recruiting" | "completed" | "results-reported" | "approved";
 
-const LATEST_REVIEW_DATE = [
-  clascoteroneRecord.review.date,
-  vdphl01Record.review.date,
-  pp405Record.review.date,
-  hmi115Record.review.date,
-  abs201Record.review.date,
-  organtechRecord.review.date,
+const REVIEW_DATES = [
+  clascoteroneRecord,
+  vdphl01Record,
+  kx826Record,
+  pp405Record,
+  hmi115Record,
+  epi001Record,
+  cccaWoundPilotRecord,
+  abs201Record,
+  gt20029Record,
+  olx72021Record,
+  tdm105795Record,
+  rls1496Record,
+  amp303Record,
+  et02Record,
+  sdscCellTherapyRecord,
+  wihnRecord,
+  oralMinoxidilRecord,
+  dutasterideRecord,
+  topicalFinasterideRecord,
+  topicalMinoxidilRecord,
+  oralFinasterideRecord,
+  microneedlingRecord,
+  hairTransplantRecord,
+  organtechRecord,
+  ipscOrganoidRecord,
 ]
-  .sort()
-  .at(-1)!;
+  .map((record) => record.review.date)
+  .sort();
+export const HAIR_EARLIEST_REVIEW_DATE = REVIEW_DATES[0]!;
+export const HAIR_LATEST_REVIEW_DATE = REVIEW_DATES.at(-1)!;
 
-export const AS_OF = `Core map · August 2026; Clascoterone ${clascoteroneRecord.review.date} · VDPHL01 ${vdphl01Record.review.date} · PP405 ${pp405Record.review.date} · HMI-115 ${hmi115Record.review.date} · ABS-201 ${abs201Record.review.date} · OrganTech ${organtechRecord.review.date}`;
-export const AS_OF_SHORT = `Updated ${LATEST_REVIEW_DATE}`;
+export const AS_OF = `Core map · August 2026; records reviewed ${
+  HAIR_EARLIEST_REVIEW_DATE === HAIR_LATEST_REVIEW_DATE
+    ? HAIR_LATEST_REVIEW_DATE
+    : `${HAIR_EARLIEST_REVIEW_DATE} to ${HAIR_LATEST_REVIEW_DATE}`
+}`;
+export const AS_OF_SHORT = `Updated ${HAIR_LATEST_REVIEW_DATE}`;
 
 export const horizons: {
   id: Horizon;
@@ -55,7 +100,7 @@ export const horizons: {
     roman: "II",
     title: "Multiply",
     kicker: "One follicle into many",
-    body: "Hair cloning is not sci-fi branding. It is epithelial–mesenchymal reconstitution: take a follicle, expand the inductive cells, and rebuild germs. Takashi Tsuji’s method reports 50–100 follicles from one. That is how you stop playing zero-sum with the occipital donor.",
+    body: "Hair cloning is not sci-fi branding. It is epithelial–mesenchymal reconstitution: take a follicle, expand the inductive cells, and rebuild germs. Takashi Tsuji says his method can turn one follicle into 50–100, a figure from an interview rather than published data. If it holds, you stop playing zero-sum with the occipital donor.",
     limit:
       "Still your genome, still your androgen receptors, still a delivery problem. Not approved. Preclinical; preparing for clinical research with no confirmed first-in-human date.",
   },
@@ -137,71 +182,84 @@ export type Treatment = {
   can: string;
   cannot: string;
   note: string;
+  registryIds?: { study: string; id: string; url: string }[];
+  review?: { date: string; sources: { label: string; url: string; sourceDate?: string }[] };
 };
 
 export const treatments: Treatment[] = [
   {
     id: "minoxidil-topical",
-    name: "Topical minoxidil",
+    name: topicalMinoxidilRecord.name,
     aka: "Rogaine 5%",
     evidence: "fda",
     horizon: "rescue",
-    mechanism:
-      "KATP opener. Increases VEGF, prostaglandins, and blood flow; prolongs anagen; can widen shaft diameter. The sulfotransferase in the follicle has to activate it — non-responders are often enzymatic, not lazy.",
-    can: "Thicken miniaturizing hairs. Slow loss. Modest count increases over 4–12 months.",
-    cannot: "Build new follicles. Reverse a fibrotic, empty scalp. Work if the enzyme is absent.",
-    note: "Approved 1988. Still a cornerstone because the organ, not the brand, is the target.",
+    mechanism: topicalMinoxidilRecord.mechanism,
+    can: topicalMinoxidilRecord.signal,
+    cannot: topicalMinoxidilRecord.comparison.limits,
+    note: topicalMinoxidilRecord.sourceStatus,
+    registryIds: topicalMinoxidilRecord.registryIds,
+    review: topicalMinoxidilRecord.review,
   },
   {
     id: "finasteride",
-    name: "Oral finasteride 1 mg",
+    name: oralFinasterideRecord.name,
     aka: "Propecia",
     evidence: "fda",
     horizon: "rescue",
-    mechanism:
-      "Type II 5α-reductase inhibitor. Cuts circulating DHT ~70% and scalp DHT ~60%. Removes the ligand that miniaturizes genetically susceptible follicles.",
-    can: "Halt most AGA progression in men. Partial regrowth on vertex more than hairline.",
-    cannot:
-      "Help follicles that are gone. Avoid sexual/mood adverse effects in a minority. Treat female-pattern loss the same way.",
-    note: "Approved 1997. The last new FDA mechanism for male AGA until the current wave.",
+    mechanism: oralFinasterideRecord.mechanism,
+    can: oralFinasterideRecord.signal,
+    cannot: oralFinasterideRecord.comparison.limits,
+    note: `${oralFinasterideRecord.why} ${oralFinasterideRecord.sourceStatus}`,
+    review: oralFinasterideRecord.review,
+  },
+  {
+    id: "topical-finasteride",
+    name: topicalFinasterideRecord.name,
+    evidence: "approved-outside-us",
+    horizon: "rescue",
+    mechanism: topicalFinasterideRecord.mechanism,
+    can: topicalFinasterideRecord.signal,
+    cannot: "Establish efficacy equivalence to oral finasteride or compare long-term safety from the 24-week trial.",
+    note: topicalFinasterideRecord.sourceStatus,
+    registryIds: topicalFinasterideRecord.registryIds,
+    review: topicalFinasterideRecord.review,
   },
   {
     id: "dutasteride",
-    name: "Dutasteride 0.5 mg",
+    name: dutasterideRecord.name,
     aka: "Avodart",
     evidence: "offlabel",
     horizon: "rescue",
-    mechanism:
-      "Dual type I + II 5α-reductase blockade. ~90% DHT suppression. Roughly 3× type II potency of finasteride and ~100× on type I.",
-    can: "Outperform finasteride on hair count in multiple RCTs. Approved for AGA in Japan, Korea, Taiwan.",
-    cannot:
-      "Erase residual DHT signaling entirely. Longer half-life means a longer tail if you stop.",
-    note: "Off-label in the US. Stronger pharmacology, not a different philosophy.",
+    mechanism: dutasterideRecord.mechanism,
+    can: dutasterideRecord.signal,
+    cannot: "Resolve long-term safety or show that the doses studied have the same benefit and risk.",
+    note: `${dutasterideRecord.why} ${dutasterideRecord.sourceStatus}`,
+    registryIds: dutasterideRecord.registryIds,
+    review: dutasterideRecord.review,
   },
   {
     id: "oral-minox",
     name: "Low-dose oral minoxidil",
     evidence: "offlabel",
     horizon: "rescue",
-    mechanism:
-      "Systemic KATP opening. Bypasses follicular sulfotransferase. Hypertrichosis is the feature, not only a side effect — existence proof that shafts can exceed a person’s remembered baseline in non-scalp skin.",
-    can: "Improve density and caliber when topical fails. Useful in women and men under specialist care.",
-    cannot:
-      "Ignore hemodynamics. Fluid retention, tachycardia, and rare pericardial risk scale with dose — the old Loniten doses are not the hair doses.",
-    note: "Typical studied hair ranges are low milligrams. This atlas does not prescribe.",
+    mechanism: oralMinoxidilRecord.mechanism,
+    can: oralMinoxidilRecord.signal,
+    cannot: oralMinoxidilRecord.comparison.limits,
+    note: oralMinoxidilRecord.why,
+    registryIds: oralMinoxidilRecord.registryIds,
+    review: oralMinoxidilRecord.review,
   },
   {
     id: "transplant",
-    name: "Follicular unit transplant",
+    name: hairTransplantRecord.name,
     aka: "FUE / FUT",
     evidence: "standard",
     horizon: "rescue",
-    mechanism:
-      "Donor dominance (Orentreich): occipital follicles keep their androgen resistance after moving. You redistribute a finite organ inventory.",
-    can: "Rebuild a hairline and crown with living, cycling follicles. Permanent in the transplanted units.",
-    cannot:
-      "Increase total count. Outrun progressive native loss without medical rescue. Invent density above donor supply.",
-    note: "Surgery is logistics. Biology is the bottleneck.",
+    mechanism: hairTransplantRecord.mechanism,
+    can: hairTransplantRecord.signal,
+    cannot: hairTransplantRecord.comparison.limits,
+    note: hairTransplantRecord.why,
+    review: hairTransplantRecord.review,
   },
   {
     id: "lllt",
@@ -227,14 +285,15 @@ export const treatments: Treatment[] = [
   },
   {
     id: "microneedling",
-    name: "Microneedling",
+    name: microneedlingRecord.name,
     evidence: "offlabel",
     horizon: "rescue",
-    mechanism:
-      "Controlled wounding. Wnt, growth-factor release, and better topical penetration. Related in spirit to wound-induced neogenesis — but cosmetic needling is not full-thickness WIHN.",
-    can: "Boost minoxidil response in small trials.",
-    cannot: "Safely de novo a hairline. Replace drugs.",
-    note: "Technique-sensitive. Infection and scarring are the failure mode.",
+    mechanism: microneedlingRecord.mechanism,
+    can: microneedlingRecord.signal,
+    cannot: microneedlingRecord.comparison.limits,
+    note: `${microneedlingRecord.why} ${microneedlingRecord.sourceStatus}`,
+    registryIds: microneedlingRecord.registryIds,
+    review: microneedlingRecord.review,
   },
   {
     id: "jak",
@@ -357,116 +416,26 @@ export const pipeline: PipelineItem[] = [
   toPipelineItem(clascoteroneRecord, "trial"),
   toPipelineItem(pp405Record, "trial"),
   toPipelineItem(vdphl01Record, "trial"),
+  toPipelineItem(kx826Record, "trial"),
   toPipelineItem(organtechRecord, "program"),
   toPipelineItem(hmi115Record, "trial"),
+  toPipelineItem(epi001Record, "trial"),
   toPipelineItem(abs201Record, "trial"),
-  {
-    id: "amp303",
-    name: "AMP-303",
-    org: "Amplifica",
-    phase: "First-in-human feasibility study reported",
-    year: "2024–2025",
-    mechanism:
-      "Intradermal injectable for androgenetic alopecia; sponsor reports it stimulates transition of vellus hairs into non-vellus hairs. The 2025 SID poster describes it as a novel polysaccharide.",
-    signal:
-      "Sponsor-reported first-in-human study: randomized, double-blind, placebo-controlled, multicenter, bilateral paired (AMP-303 one side, placebo the other) in men aged 18–45. A significantly higher proportion of subjects showed >15% increase in non-vellus hair count vs placebo at 60 days and >10% at 150 days after one cycle; no severe adverse events reported.",
-    why: "Early sponsor-reported signal from one treatment cycle; confirmation in additional trials is still ahead.",
-    horizon: "multiply",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Amplifica press release, 30 Sep 2024",
-          url: "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",
-        },
-        {
-          label: "Amplifica SID poster release, 7 May 2025",
-          url: "https://finance.yahoo.com/news/amplifica-present-positive-clinical-outcomes-130000545.html",
-        },
-      ],
-    },
-  },
-  {
-    id: "et02",
-    name: "ET-02",
-    org: "Eirion Therapeutics",
-    phase: "First-in-man trial reported; Phase 2 expected 2027",
-    year: "2025–2027",
-    mechanism:
-      "Topical small molecule; company describes a non-hormonal mechanism that restores normal function to hair-follicle stem cells in age-related hair loss.",
-    signal:
-      "Double-blind, placebo-controlled, dose-ranging first-in-man study of 24 subjects at three U.S. sites: once-daily 5% ET-02 for 4 weeks produced a 6-fold increase in non-vellus hair count vs pooled placebo at week 5, with a dose response; safe and well tolerated. Company expects a six-month Phase 2 trial to begin in 2027.",
-    why: "Topical rescue candidate with a small company-reported signal; Phase 2 has not started.",
-    horizon: "rescue",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Eirion press release, 8 Jan 2025",
-          url: "https://www.eirionthera.com/single-post/eirion-therapeutics-announces-potential-breakthrough-treatment-for-hair-loss-based-on-first-in-man-c",
-        },
-        {
-          label: "Eirion press release via BioSpace, 16 Sep 2026",
-          url: "https://www.biospace.com/press-releases/eirion-therapeutics-to-present-promising-first-in-human-et-02-data-at-the-third-bcn-hair-meeting",
-        },
-      ],
-    },
-  },
-  {
-    id: "wihn",
-    name: "Wound-induced neogenesis",
-    org: "Academic (Ito 2007 → present)",
-    phase: "Preclinical / translational",
-    year: "—",
-    mechanism:
-      "Large full-thickness wounds in mice regenerate de novo follicles via epidermal Wnt, Fgf9 from γδ T cells, Shh, IL-6/STAT3, and TLR3–retinoic acid. Adult humans usually scar instead.",
-    signal:
-      "Proof that the embryonic placode program can rerun after birth. Human WIHN is unreliable; that is the research problem.",
-    why: "The existence proof for Invent. Not a clinic you book.",
-    horizon: "invent",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        { label: "Ito 2007, Nature (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/17507982/" },
-        { label: "Gay 2013, Nat Med (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/23727932/" },
-        {
-          label: "Nelson 2015, Cell Stem Cell (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/26253200/",
-        },
-        {
-          label: "Kim 2019, Nat Commun (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/31243280/",
-        },
-      ],
-    },
-  },
-  {
-    id: "ipsc-organoid",
-    name: "iPSC follicle organoids",
-    org: "Stemson-class approaches",
-    phase: "Preclinical",
-    year: "—",
-    mechanism:
-      "Reprogram a patient’s cells to pluripotency, differentiate epithelial and dermal lineages, assemble a follicle. In principle unbounded count.",
-    signal:
-      "Stemson Therapeutics pursued this and wound down around 2024. The biology did not become false when the company did.",
-    why: "The only path that is truly unlimited. Tumor risk, assembly, and vascularization are why it is slow.",
-    horizon: "invent",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Lee 2020, Nature 582:399-404",
-          url: "https://www.nature.com/articles/s41586-020-2352-3",
-        },
-        {
-          label: "Follicle Thought on Stemson shutdown, Dec 2024",
-          url: "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
-        },
-      ],
-    },
-  },
+  toPipelineItem(gt20029Record, "trial"),
+  toPipelineItem(olx72021Record, "trial"),
+  toPipelineItem(tdm105795Record, "trial"),
+  toPipelineItem(rls1496Record, "trial"),
+  toPipelineItem(amp303Record, "trial"),
+  toPipelineItem(et02Record, "trial"),
+  toPipelineItem(wihnRecord, "trial"),
+  toPipelineItem(cccaWoundPilotRecord, "trial"),
+  toPipelineItem(ipscOrganoidRecord, "program"),
 ];
+
+export const sdscCellTherapyBenchmark: PipelineItem = toPipelineItem(
+  sdscCellTherapyRecord,
+  "trial",
+);
 
 export const packing = {
   typicalYoung: 180,
@@ -545,6 +514,7 @@ export function evidenceLabel(e: Evidence) {
   const map: Record<Evidence, string> = {
     fda: "FDA approved / indicated",
     standard: "Standard of care",
+    "approved-outside-us": "Approved in select countries",
     offlabel: "Off-label, human data",
     cleared: "FDA cleared device",
     phase3: "Phase 3",

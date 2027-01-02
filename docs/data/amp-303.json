@@ -1,0 +1,127 @@
+{
+  "id": "amp-303",
+  "name": "AMP-303",
+  "compareName": "AMP-303",
+  "org": "Amplifica Holdings Group",
+  "sponsor": "Amplifica Holdings Group",
+  "phase": "First-in-human feasibility study reported · Series B closed (no Phase 2 registered)",
+  "year": "2023–2026",
+  "horizon": "rescue",
+  "status": "results-reported",
+  "mechanism": "Intradermal injectable for androgenetic alopecia designed to reactivate dormant hair follicles and stimulate transition of vellus hairs into non-vellus hairs. Amplifica's founding biology stems from UC Irvine research (co-founder and CSO Maksim Plikus) showing that osteopontin secreted by senescent melanocytes in hairy nevi activates hair-follicle stem cells via CD44 (Wang et al., Nature 2023). In its May 2025 Society for Investigative Dermatology (SID) poster title (#LB1139), Amplifica specifically describes clinical lead AMP-303 itself as a polysaccharide formulation, while advancing separate preclinical signaling-protein assets (including SCUBE3 / AMP-601, AMP-203, and AMP-506).",
+  "signal": "In a sponsor-reported multicenter, randomized, double-blind, placebo-controlled, bilateral paired (split-scalp frontal-temporal) first-in-human study in men aged 18–45 stratified by hair-loss duration (3–5 years versus >10 years), Amplifica reported that a statistically significant percentage of participants (p < 0.001) achieved >15% increase in non-vellus hair count from baseline versus placebo at day 60 and >10% versus placebo at day 150 after a single treatment cycle. Most adverse events were mild, no severe adverse events were reported, and local injection-site reactions were comparable to placebo. Total participant count, exact responder percentages, and absolute hair counts per cm² were not disclosed.",
+  "why": "Sponsor-reported split-scalp signal in the frontal-temporal region after a single treatment cycle, followed by an oversubscribed $26 million Series B financing in August 2026 (with Eli Lilly participation) and appointment of a Chief Development Officer. Because total enrollment, absolute hair-count gains, peer-reviewed clinical publication, and public trial registration remain absent, durability and effect size require confirmation in larger multi-cycle trials across men and women.",
+  "sourceStatus": "Clinical outcomes for AMP-303 come exclusively from Amplifica press releases (September 2024 topline and May 2025 SID poster #LB1139 announcement) with no peer-reviewed clinical paper and no ClinicalTrials.gov registration found on 2027-01-02. Amplifica's August 2026 releases report Series B financing and leadership appointments without announcing a Phase 2 start date. Founding osteopontin/CD44 hair-activation biology is peer-reviewed in Wang et al. (Nature 2023, PMID 37344645).",
+  "registryIds": [],
+  "milestones": [
+    {
+      "study": "Wang et al. (Nature)",
+      "phase": "Preclinical biology",
+      "status": "results-reported",
+      "sourceDate": "2023-06-21",
+      "outcome": "Showed osteopontin secreted by senescent nevus melanocytes activates hair-follicle stem cells via CD44 in mice and stimulates human hair follicle growth; Maksim Plikus disclosed as Amplifica co-founder and CSO."
+    },
+    {
+      "study": "AMP-303 First-in-Human",
+      "phase": "First-in-human",
+      "status": "recruiting",
+      "sourceDate": "2023-06-28",
+      "outcome": "Amplifica announced first participant dosed on June 27, 2023 in a multicenter, randomized, double-blind, placebo-controlled safety and hair-count study in men."
+    },
+    {
+      "study": "AMP-303 First-in-Human",
+      "phase": "First-in-human",
+      "status": "results-reported",
+      "sourceDate": "2024-09-30",
+      "outcome": "Sponsor announced a significantly higher share of men with >15% non-vellus hair count gain vs placebo at day 60 (p < 0.001) and >10% at day 150 after one cycle, with no severe adverse events; enrollment and absolute counts undisclosed."
+    },
+    {
+      "study": "SID 2025 Poster #LB1139",
+      "phase": "First-in-human",
+      "status": "results-reported",
+      "sourceDate": "2025-05-07",
+      "outcome": "Presented first-in-human feasibility data at the 2025 SID Annual Meeting, describing AMP-303 in the poster title as an injectable polysaccharide."
+    },
+    {
+      "study": "Series B financing & clinical leadership",
+      "phase": "Development financing",
+      "status": "planned",
+      "sourceDate": "2026-08-12",
+      "outcome": "Closed $26 million Series B financing (led by Tasso Partners with Eli Lilly participation) and subsequently named Hans Hofland, Ph.D., Chief Development Officer to advance the injectable pipeline; no Phase 2 trial registered on ClinicalTrials.gov."
+    }
+  ],
+  "outcomes": {
+    "firstInHumanFeasibility": {
+      "sourceType": "Sponsor press releases and SID 2025 poster announcement (no peer-reviewed publication or registry entry found)",
+      "design": "Multicenter, randomized, double-blind, placebo-controlled, bilateral paired (split-scalp frontal-temporal) study after one treatment cycle",
+      "population": "Men aged 18–45 with androgenetic alopecia stratified by duration (3–5 years vs >10 years); initial June 2023 announcement also planned a post-transplant cohort",
+      "enrollmentDisclosed": false,
+      "primaryEndpointSummary": "Statistically significant share of subjects achieved >15% non-vellus hair count increase from baseline vs placebo at day 60 (p < 0.001) and >10% vs placebo at day 150",
+      "absoluteHairCountsDisclosed": false,
+      "safety": "Mostly mild adverse events, no severe adverse events reported, and local skin reactions comparable between AMP-303 and placebo",
+      "disclosedFormulationClass": "Polysaccharide (per SID 2025 Poster #LB1139 title)"
+    },
+    "foundingPreclinicalBiology": {
+      "citation": "Wang et al., Nature 2023 (PMID 37344645; PMC10284692)",
+      "finding": "Senescent melanocyte clusters in congenital nevi secrete osteopontin, which acts via CD44 on epithelial hair stem cells to induce robust hair growth in mice and stimulate new growth of human hair follicles.",
+      "distinction": "Amplifica's May 2025 SID poster identifies clinical lead AMP-303 as a polysaccharide formulation rather than disclosing an osteopontin peptide structure; separate preclinical pipeline candidates include AMP-203, AMP-506, and SCUBE3 (AMP-601)."
+    },
+    "corporateAndPipelineStatus": {
+      "seriesBAmountUsdMillions": 26,
+      "seriesBDate": "2026-08-12",
+      "clinicalTrialsGovEntriesFound": 0,
+      "pipelinePageStage": "FIH Clinical Testing (AMP-303); Pre-Clinical Development (AMP-203 / AMP-506); Lead Selection (AMP-601)"
+    }
+  },
+  "comparison": {
+    "target": "Dormant hair-follicle reactivation and vellus-to-non-vellus transition (intradermal polysaccharide; UC Irvine osteopontin/CD44 lineage)",
+    "evidence": "Sponsor-reported split-scalp first-in-human study in men aged 18–45: higher share achieved >15% non-vellus hair count gain vs placebo at day 60 (p < 0.001) and >10% at day 150 after one cycle, with no severe adverse events reported.",
+    "limits": "Total sample size, responder percentages, and absolute hair-count gains are undisclosed; no peer-reviewed clinical publication or ClinicalTrials.gov record exists. Single-cycle feasibility data in men only; AMP-303 is disclosed as a polysaccharide rather than a confirmed osteopontin peptide.",
+    "timeline": "First-in-human dosing began June 2023; topline announced September 2024 and presented at SID May 2025; $26M Series B closed August 2026 to fund subsequent clinical development, with no Phase 2 trial yet registered."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Wang et al. · osteopontin from senescent melanocytes activating hair stem cells via CD44 (Nature 2023, PMID 37344645)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37344645/",
+        "sourceDate": "2023-06-21"
+      },
+      {
+        "label": "Wang et al. · Nature 2023 full text and Amplifica competing-interest disclosure (PMC10284692)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10284692/",
+        "sourceDate": "2023-06-21"
+      },
+      {
+        "label": "Amplifica · first-in-human AMP-303 study initiation (28 Jun 2023)",
+        "url": "https://amplificabio.com/amplifica-announces-first-in-human-study-initiated/",
+        "sourceDate": "2023-06-28"
+      },
+      {
+        "label": "Amplifica · AMP-303 first-in-human clinical results release (30 Sep 2024)",
+        "url": "https://amplificabio.com/amplificas-amp-303-study-unveils-new-hope-for-hair-loss-treatments/",
+        "sourceDate": "2024-09-30"
+      },
+      {
+        "label": "Amplifica · SID 2025 Poster #LB1139 announcement describing AMP-303 as a polysaccharide (7 May 2025)",
+        "url": "https://amplificabio.com/amplifica-to-present-positive-clinical-outcomes-for-amp-303-at-the-society-for-investigative-dermatology-annual-meeting/",
+        "sourceDate": "2025-05-07"
+      },
+      {
+        "label": "Amplifica · $26M Series B financing release (12 Aug 2026)",
+        "url": "https://amplificabio.com/amplifica-completes-26-million-series-b-financing-to-advance-injectable-pipeline-for-hair-growth/",
+        "sourceDate": "2026-08-12"
+      },
+      {
+        "label": "Amplifica · Chief Development Officer and Board appointment release (24 Aug 2026)",
+        "url": "https://amplificabio.com/amplifica-appoints-hans-hofland-ph-d-as-chief-development-officer-and-william-humphries-to-board-of-directors/",
+        "sourceDate": "2026-08-24"
+      },
+      {
+        "label": "Amplifica · corporate pipeline overview (AMP-303, AMP-203/AMP-506, AMP-601)",
+        "url": "https://amplificabio.com/pipeline/",
+        "sourceDate": "2025-03-11"
+      }
+    ]
+  }
+}

@@ -290,15 +290,50 @@ test("owner-review-refresh-checklist validates committed artifact, live schema i
     "NCT06972264",
     "NCT07819435",
     "NCT07317544",
+    "NCT06622824",
+    "NCT06126965",
+    "NCT06692465",
+    "NCT07327359",
+    "NCT07302581",
+    "NCT07618195",
+    "NCT03491267",
+    "NCT05802173",
+    "NCT01226459",
+    "NCT07273799",
+    "NCT07580521",
+    "NCT00734708",
+    "NCT00199290",
+    "NCT01015404",
+    "NCT01286649",
   ]) {
     assert.ok(nctIds.includes(requiredNct), `missing ${requiredNct}`);
   }
+  assert.equal(built.registry_pre_edit_checks.length, 34);
+  assert.equal(built.summary.trial_record_count, 26);
+  assert.equal(built.summary.program_record_count, 9);
   assert.equal(built.atlas_section_audit.baldScope.entry_count, 7);
   assert.equal(built.atlas_section_audit.regenScope.entry_count, 10);
-  assert.equal(built.atlas_section_audit.pipeline.entry_count, 10);
-  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 8);
-  assert.equal(built.atlas_section_audit.toothPipe.entry_count, 5);
-  assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 5);
+  assert.equal(built.atlas_section_audit.pipeline.entry_count, 17);
+  assert.equal(built.atlas_section_audit.hairCompareTrials.entry_count, 25);
+  assert.equal(built.atlas_section_audit.toothPipe.entry_count, 6);
+  assert.equal(built.atlas_section_audit.toothCompareTrials.entry_count, 10);
+  const sdscCheck = built.registry_pre_edit_checks.find((item) => item.nct_id === "NCT01286649");
+  assert.deepEqual(sdscCheck.target_sections, [
+    "docs/data/sdsc-cell-therapy.json",
+    "docs/atlas.js#hairCompareTrials",
+  ]);
+  const implantCheck = built.registry_pre_edit_checks.find((item) => item.nct_id === "NCT07302581");
+  assert.deepEqual(implantCheck.target_sections, [
+    "docs/data/pdl-integrated-implant.json",
+    "docs/atlas.js#toothPipe",
+    "docs/atlas.js#toothCompareTrials",
+  ]);
+  const regrothCheck = built.registry_pre_edit_checks.find((item) => item.nct_id === "NCT00734708");
+  assert.deepEqual(regrothCheck.target_sections, [
+    "docs/data/regroth.json",
+    "docs/atlas.js#toothPipe",
+    "docs/atlas.js#toothCompareTrials",
+  ]);
 
   // Isolated self-contained temp-fixture checklist (zero live clinical data copies).
   const dir = mkdtempSync(join(tmpdir(), "anagen-checklist-fixture-"));

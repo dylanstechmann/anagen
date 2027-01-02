@@ -8,6 +8,8 @@ Hair loss is usually miniaturization, not erasure. A lost tooth is seven tissues
 
 Not medical or dental advice.
 
+The [2027 research frontier](docs/research-frontier-2027.md) starts with established outcomes for hair loss, dental repair and replacement, and orthodontics. It tracks the study results that could advance those outcomes.
+
 ## Use it (phone, tablet, desktop)
 
 **Live:** [https://dylanstechmann.github.io/anagen/](https://dylanstechmann.github.io/anagen/)
@@ -22,12 +24,24 @@ The Pages site is a static reader of the atlas (hair + tooth). No account. No AP
 
 - **Dark & Light Mode Theming**: Full dark and light theme palette with an in-header toggle button (`#theme-toggle`) and `localStorage` persistence, honoring system `prefers-color-scheme`.
 - **Mobile Responsiveness**: Fluid typography scaling (`clamp()`), touch-friendly horizontal tab scrolling (`scroll-snap-type: x mandatory`), and adaptive single/dual-column layouts across small screens.
-- **Side-by-Side Trial Comparison**: Interactive trial evaluation panel (`Compare` tab) for both hair and tooth programs:
-  - Compares candidates across biological targets, mechanisms of action, clinical trial phases, human evidence, and honest biological limitations.
-  - One-click quick comparison presets (e.g. _Clascoterone vs PP405_, _Rescue vs Multiply_, _TRG035 vs Bioengineered Germ_, _PDL Sheets vs REGROTH_).
-  - Consolidated clinical trial records in `docs/data/` (`vdphl01.json`, `clascoterone.json`, `pp405.json`, `hmi-115.json`, `abs-201.json`) and preclinical program records in `docs/programs/` (`organtech.json`) store primary sources, registry identifiers where available, and individual review dates shared across the static reader, React routes, and desk context. Entries without attached primary sources remain visibly unverified.
-- **Bald scalps lens**: disease-stratified verdict for the completely bald scalp — approved JAK-inhibitor data for alopecia totalis/universalis, Norwood VI–VII stem-cell and dropout biology, transplant donor arithmetic, scarring limits, and the neogenesis frontier — every row stamped with sources reviewed 2026-11-12.
-- **Regenerate tab**: the frontier between moving hair and regrowing it — a five-term parity checklist (throughput × take × patterning × maturation × cycling) applied across printed follicle-bearing skin, microfluidic hair germs, human-cell organoids and spheroids, cell therapies, wound neogenesis, and rejuvenation biology — every row stamped with sources reviewed 2026-11-12.
+- **Side-by-Side Trial Comparison & 100% JSON-Backed Catalogs**: Interactive trial evaluation panel (`Compare` tab in static `docs/` and dedicated `/compare` and `/tooth/compare` routes in the local TanStack Start app) for both hair and tooth programs:
+  - Compares candidates across biological targets, mechanisms of action, clinical trial phases, human evidence, and honest biological limitations, with Swap A/B controls and URL-synced selections.
+  - One-click quick comparison presets (e.g. _Clascoterone vs PP405_, _VDPHL01 vs Topical Minoxidil_, _Dutasteride vs Oral Finasteride_, _EPI-001 vs S-DSC Cells_, _TRG035 vs Bioengineered Germ_, _Ligament-integrated Implant vs Conventional Implant_, _Ligament-integrated Implant vs Orthodontic Retention_, _PDL Sheets vs Periodontal Regeneration_).
+  - **35 structured JSON records** (**26** clinical trial records in `docs/data/` and **9** preclinical/benchmark program records in `docs/programs/`) back **100%** of Hair Pipeline (`17/17`), Tooth Pipeline (`6/6`), Hair Compare (`25/25`), and Tooth Compare (`10/10`) entries—including established hair and dental benchmarks (`topical-minoxidil`, `oral-finasteride`, `microneedling`, `hair-transplant`, `regroth`, `periodontal-regeneration`, `conventional-dental-implant`, `orthodontic-retention`) and early/cell-therapy candidates (`wihn`, `amp-303`, `et-02`, `sdsc-cell-therapy`). Each record stores primary sources, registry identifiers where available, and individual review dates shared across the static reader, React routes, and `/desk` context. Entries without attached primary sources remain visibly unverified.
+- **Static 5-Tissue Tooth Lab & Hair Biology/Myths Parity**: The static `docs/` reader includes a touch-friendly 5-tissue Tooth `Lab` (`#tooth/lab`) implementing the exact deterministic 243-state triage logic from `src/lib/tooth-advice.mjs` (`enamel`, `pulp`, `pdl`, `bone`, `gingiva` × 3 states), alongside grouped Hair Biology section headings and gene-editing myths matching the TanStack Start app.
+- **Bald scalps lens**: disease-stratified verdict for the completely bald scalp — approved JAK-inhibitor data for alopecia totalis/universalis, Norwood VI–VII stem-cell and dropout biology, transplant donor arithmetic, scarring limits, and the neogenesis frontier — every row stamped with sources reviewed 2026-12-28.
+- **Regenerate tab**: the frontier between moving hair and regrowing it — a five-term parity checklist (throughput × take × patterning × maturation × cycling) applied across printed follicle-bearing skin, microfluidic hair germs, human-cell organoids and spheroids, cell therapies, wound neogenesis, and rejuvenation biology — every row stamped with sources reviewed 2026-12-28.
+- **DensityLab 5-term parity & uncertainty envelope**: in the local TanStack Start app (`/lab`), `DensityLab` adds a deterministic 5-term neogenesis parity calculator (`throughput × take × patterning × maturation × cycling`) and seeded Monte Carlo P10/P50/P90 uncertainty envelope with bottleneck sensitivity shares (illustrative arithmetic model, not a clinical forecast).
+
+### Public Dataset Reanalyses
+
+The following five deterministic Python analyses live under `docs/analyses/` with SHA-256 input receipts, compact derived JSON summaries, and SVG figures (raw NCBI GEO downloads stay outside git in `/tmp`). These are **agent-run public-dataset reanalyses; not clinical proof**, and have not yet been independently reviewed by the project owner. Credit for the underlying datasets belongs to the original study authors.
+
+- [Paired follicle expression in GSE212301](docs/analyses/gse212301/README.md) (`GSE212301`, ten donor-matched vertex vs. occipital AGA bulk RNA-seq pairs across eight markers; data deposited under NCBI BioProject `PRJNA874927`).
+- [Cross-dataset scalp marker direction check](docs/analyses/scalp-marker-check/README.md) (`GSE78722`, `GSE101451`, `GSE36169`, `GSE90594`, comparing `LDHA`, `MPC1`, and `MPC2` across plucked roots, microdissected bulb/bulge, and whole-scalp biopsies; data from Vogt, Miao, Garza, Michel, and colleagues).
+- [Adult human hair-follicle single-cell compartment check](docs/analyses/gse129611/README.md) (`GSE129611` / Human Cell Atlas project `8b9cb6ae-6a43-4e47-b9fb-3df7aeec941f`, 5,555 QC-passing cells across 10x 3' v2 and Drop-seq scalp micrograft libraries; data from Takahashi, Lowry, and colleagues).
+- [Periodontal ligament orthodontic single-cell library & mechanobiology check](docs/analyses/gse327337/README.md) (`GSE327337`, five human PDL libraries totaling 77,638 deposited barcodes across control, pressure day 3/7, and tension day 3/7, plus a compartment-stratified 18-gene mechanobiology and bone-remodeling reanalysis in [pdl-markers.json](docs/analyses/gse327337/pdl-markers.json) and [pdl-markers.svg](docs/analyses/gse327337/pdl-markers.svg): 62,409 QC cells across 8 canonical compartments, a `>=1,000`-UMI depth-sensitivity check on 43,167 cells highlighting shallow `Tension day 7` capture, a `YAP1` compositional shift between perivascular/mural cells and PDL fibroblasts, and an explicit `n = 1` library-per-condition descriptive-only caveat; data from Zhao and colleagues).
+- [Human tooth development and iPSC ameloblast markers](docs/analyses/gse184749/README.md) (`GSE184749`, 8,232 fetal dental epithelial and 17,510 mesenchymal cells across 9–22 gestational weeks plus Day 0 vs. Day 16 iPSC differentiation bulk RNA-seq; data from Alghadeer, Ruohola-Baker, and colleagues).
 
 The full TanStack Start app still runs locally:
 
@@ -62,12 +76,14 @@ node scripts/review-refresh-checklist.mjs
 
 All three metadata checks default to today's UTC date and support overrides (and exit non-zero — `1` for `source-staleness.mjs`, `2` for `audit-catalog-freshness.mjs` and `--validate-candidate` — once any tracked review exceeds 90 days unless an explicit as-of date is passed):
 
-- `SOURCE_STALENESS_AS_OF=YYYY-MM-DD node scripts/source-staleness.mjs` (zero-dependency Node built-ins) checks structured clinical trial records in `docs/data/` (`vdphl01.json`, `clascoterone.json`, `pp405.json`, `hmi-115.json`, `abs-201.json`) and preclinical program records in `docs/programs/` (`organtech.json`). Invalid, future, or impossible dates and incomplete source/milestone metadata report `UNVERIFIED`; reviews older than 90 days report `STALE`.
+- `SOURCE_STALENESS_AS_OF=YYYY-MM-DD node scripts/source-staleness.mjs` (zero-dependency Node built-ins) checks structured clinical trial records in `docs/data/` and preclinical program records in `docs/programs/`. Invalid, future, or impossible dates and incomplete source or milestone metadata report `UNVERIFIED`. Reviews older than 90 days report `STALE`.
 - `node scripts/audit-catalog-freshness.mjs [--as-of YYYY-MM-DD] [--out <path>] [--check --out <path>] [--help]` (v2 schema `anagen-catalog-freshness-audit/2`; requires `devDependencies` from `npm ci --include=dev` for static TypeScript AST parsing; `--check` requires an explicit `--out <path>`) audits opened sources across `docs/atlas.js`, `docs/data/`, and `docs/programs/`.
 - `node scripts/review-refresh-checklist.mjs [--as-of YYYY-MM-DD] [--emit --out <path>] [--check --out <path>] [--validate-candidate <path>] [--help]` (v2 schema `anagen-owner-review-refresh-checklist/2`; requires `devDependencies` from `npm ci --include=dev`; `--emit` and `--check` require an explicit `--out <path>`) summarizes review dates, staleness windows, and unverified entries, and preflight-validates candidate trial JSON files offline.
 - Optional cross-repo virtual-cell fixture check (requires sibling `../regen-workbench`): `RUN_SIBLING_INTEGRATION=1 npm test`.
 
 All three checks inspect local metadata only and do not certify external source availability or claim support.
+
+`node scripts/registry-updates.mjs` is the one check that goes online. It asks ClinicalTrials.gov when each entry cited in `docs/data/` was last updated and compares that with the date stored at our last review. `CHANGED` means the entry was edited, so reopen it, correct the record if needed, and update its `sourceDate` and review date. `NO_BASELINE` means the record has no dated source for that entry, and `UNREACHABLE` means the lookup failed twice. Anything other than `CURRENT` exits non-zero. The weekly `Trial source review age` workflow runs it after the review-age report.
 
 ### Check another AI model's work
 
@@ -120,8 +136,11 @@ through `scripts/settlement_007_contract.py`), registry snapshot notes
 ([docs/settlement-005.md](docs/settlement-005.md), [docs/settlement-006.md](docs/settlement-006.md),
 [docs/settlement-007.md](docs/settlement-007.md)). The archived wave snapshot JSONs
 (`catalog-freshness-audit.json`, `owner-s3-worksheet.json`, `owner-review-refresh-checklist.json`)
-remain pinned to their original checkpoint tags, while `emit-settlement-004..007.mjs --check` and
-the live verification commands above run on current `HEAD`.
+remain pinned to their original checkpoint tags. On current `HEAD`, `emit-settlement-004.mjs --check`,
+`emit-settlement-005.mjs --check`, `emit-settlement-007.mjs --check`, and the live verification
+commands above validate directly; `examples/settlement-006/owner-s3-worksheet.json` stays pinned to
+its historical checkpoint hashes and is verified via `scripts/settlement-006.test.mjs` (temp-directory
+round-trip emission and immutable-pin checks) rather than strict live-file pin matching.
 
 ### Related CRISPR & base-editing reference (link-only)
 

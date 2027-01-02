@@ -1,0 +1,44 @@
+{
+  "id": "hair-transplant",
+  "name": "Follicular unit transplant (FUE / FUT)",
+  "compareName": "Follicular Unit Transplant (FUE / FUT)",
+  "org": "Published surgical cohorts and dermatology guidelines",
+  "phase": "Standard surgical option for selected cases",
+  "year": "2018–2026 surgical evidence",
+  "horizon": "rescue",
+  "mechanism": "Surgical relocation of androgen-resistant follicular units from the permanent occipital donor zone into thinning or bare scalp using strip excision (FUT) or microcircular punch extraction (FUE). Transplantation redistributes existing organs rather than increasing total scalp follicle count.",
+  "signal": "An average scalp holds roughly 50,000 follicular units, with about 12,500 in the permanent safe donor zone; practice guidelines place lifetime safe harvest around 4,000–6,500 grafts over multiple sessions without visible donor depletion. Observational series in pattern hair loss commonly report over 90% short-term graft survival. In a four-year blinded photo follow-up of 112 men after FUT (Kumaresan 2020), grafted density was unchanged in 8.92%, slightly reduced in 27.67%, moderately reduced in 55.35%, and greatly reduced in 8.03%.",
+  "why": "Transplantation is the practical coverage benchmark for relocating living, cycling follicles when donor supply is adequate. Finite donor inventory caps achievable density on extensive Norwood VI–VII scalps, and longer-term follow-up shows that transplanted density can decline over four years.",
+  "comparison": {
+    "target": "Surgical redistribution of androgen-resistant donor follicular units",
+    "limits": "Cannot create new follicles or exceed safe occipital donor supply (roughly 4,000–6,500 lifetime grafts). Short-term survival estimates largely come from uncontrolled case series, and four-year follow-up in 112 men showed density reductions in 91.08%. Non-transplanted native hair can continue miniaturizing.",
+    "timeline": "Established clinical procedure (FUE and FUT) in selected cases; serves as the practical benchmark for bioengineered follicle-multiplication programs."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Venkataram and Mysore · follicular unit supply and distribution math (PMC6371726)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6371726/"
+      },
+      {
+        "label": "Mysore et al. · Hair Transplant Practice Guidelines, J Cutan Aesthet Surg",
+        "url": "https://jcasonline.com/hair-transplant-practice-guidelines/"
+      },
+      {
+        "label": "Kumaresan · four-year FUT graft longevity follow-up in 112 men (PMC8061642)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8061642/"
+      },
+      {
+        "label": "Du et al. · review of punch-based FUE outcomes and observational limits (PMC13077225)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077225/",
+        "sourceDate": "2026-04-09"
+      },
+      {
+        "label": "American Academy of Dermatology · male pattern hair loss treatment overview",
+        "url": "https://www.aad.org/public/diseases/hair-loss/treatment/male-pattern-hair-loss-treatment",
+        "sourceDate": "2022-12-13"
+      }
+    ]
+  }
+}

@@ -1,3 +1,88 @@
+import cellSheetRecord from "../../docs/data/pdl-cell-sheets.json";
+import ligamentImplantRecord from "../../docs/data/pdl-integrated-implant.json";
+import regrothRecord from "../../docs/data/regroth.json";
+import trg035Record from "../../docs/data/trg035.json";
+import toothGermRecord from "../../docs/programs/bioengineered-tooth-germ.json";
+import conventionalImplantRecord from "../../docs/programs/conventional-dental-implant.json";
+import toothOrganoidRecord from "../../docs/programs/ipsc-tooth-organoid.json";
+import orthodonticRetentionRecord from "../../docs/programs/orthodontic-retention.json";
+import periodontalRegenRecord from "../../docs/programs/periodontal-regeneration.json";
+import autotransplantRecord from "../../docs/programs/tooth-autotransplantation.json";
+
+const TOOTH_REVIEW_DATES = [
+  trg035Record,
+  ligamentImplantRecord,
+  cellSheetRecord,
+  regrothRecord,
+  toothGermRecord,
+  toothOrganoidRecord,
+  autotransplantRecord,
+  orthodonticRetentionRecord,
+  periodontalRegenRecord,
+  conventionalImplantRecord,
+]
+  .map((record) => record.review.date)
+  .sort();
+
+export const TOOTH_EARLIEST_REVIEW_DATE = TOOTH_REVIEW_DATES[0]!;
+export const TOOTH_LATEST_REVIEW_DATE = TOOTH_REVIEW_DATES.at(-1)!;
+export const TOOTH_AS_OF = `Core map · August 2026; records reviewed ${
+  TOOTH_EARLIEST_REVIEW_DATE === TOOTH_LATEST_REVIEW_DATE
+    ? TOOTH_LATEST_REVIEW_DATE
+    : `${TOOTH_EARLIEST_REVIEW_DATE} to ${TOOTH_LATEST_REVIEW_DATE}`
+}`;
+export const TOOTH_AS_OF_SHORT = `Updated ${TOOTH_LATEST_REVIEW_DATE}`;
+
+export type ToothSource = { label: string; url: string; sourceDate?: string };
+export type ToothRegistryId = { study: string; id: string; url: string };
+export type ToothMilestone = {
+  study: string;
+  phase: string;
+  status: string;
+  sourceDate: string;
+  outcome: string;
+};
+
+export type ToothBenchmarkRecord = {
+  id: string;
+  name: string;
+  signal: string;
+  why: string;
+  sourceStatus?: string;
+  registryIds?: readonly ToothRegistryId[];
+  comparison?: { limits?: string };
+  review: { date: string; sources: readonly ToothSource[] };
+};
+
+export type ToothTreatment = {
+  id: string;
+  name: string;
+  evidence: string;
+  horizon: string;
+  mechanism: string;
+  can: string;
+  cannot: string;
+  benchmark?: ToothBenchmarkRecord;
+};
+
+export type ToothPipelineItem = {
+  id: string;
+  name: string;
+  org: string;
+  phase: string;
+  year: string;
+  mechanism: string;
+  signal: string;
+  why: string;
+  verdict: string;
+  status?: string;
+  statusLabel?: string;
+  sourceStatus?: string;
+  registryIds?: readonly ToothRegistryId[];
+  milestones?: readonly ToothMilestone[];
+  review?: { date: string; sources: readonly ToothSource[] };
+};
+
 export const toothHorizons = [
   {
     id: "rescue",
@@ -61,11 +146,11 @@ export const toothAnatomy = [
   {
     id: "gingiva",
     name: "Gingiva",
-    fact: "Soft-tissue seal. Thermal injury scars. Recession exposes root. Connective-tissue grafts and, in Japan, FGF-2 (trafermin / REGROTH) and PDL cell sheets are how you rebuild the frame, not how you mint a new tooth.",
+    fact: "Gingiva forms a soft-tissue seal. Thermal injury can leave scars, and recession can expose the root. Studies of PDL cell sheets have focused on periodontal defects around existing teeth.",
   },
 ] as const;
 
-export const toothTreatments = [
+export const toothTreatments: readonly ToothTreatment[] = [
   {
     id: "reimplant",
     name: "Reimplantation after avulsion",
@@ -88,185 +173,86 @@ export const toothTreatments = [
   },
   {
     id: "gtr",
-    name: "Periodontal regeneration",
-    evidence: "Approved / indicated",
+    name: periodontalRegenRecord.name,
+    evidence: periodontalRegenRecord.phase,
     horizon: "Rescue",
-    mechanism:
-      "Membranes, enamel-matrix derivatives (amelogenin), rhPDGF-BB, and in Japan 0.3% FGF-2 (REGROTH). Aim: new cementum, PDL, and bone on a tooth that is still there.",
-    can: "Regain attachment on remaining roots. Improve the nest for whatever comes next.",
+    mechanism: periodontalRegenRecord.mechanism,
+    can: "Regain clinical attachment and reduce pocket depth on remaining roots with deep (≥3 mm) intrabony defects.",
     cannot: "Grow a missing tooth. Reverse a scarred, avascular burn of the whole ridge.",
+    benchmark: periodontalRegenRecord,
   },
   {
     id: "pdl-sheet",
     name: "PDL cell sheets",
-    evidence: "Early human",
+    evidence: "Investigational",
     horizon: "Rescue",
-    mechanism:
-      "Autologous periodontal-ligament cells stacked as sheets (Iwata / Okano, Tokyo Medical and Dental) and returned to an infrabony defect, often with a bone filler.",
-    can: "Rebuild ligament-like attachment where a root still exists.",
-    cannot: "Invent a root. Survive in a thermally necrotic bed.",
+    mechanism: cellSheetRecord.mechanism,
+    can: "Researchers can measure attachment and bone healing after surgery with cell sheets.",
+    cannot: "Replace a missing tooth or yet establish added bone gain over surgery and graft alone.",
+    benchmark: cellSheetRecord,
   },
   {
     id: "autotransplant",
-    name: "Autotransplantation",
-    evidence: "Clinical",
+    name: autotransplantRecord.name,
+    evidence: autotransplantRecord.phase,
     horizon: "Replace",
-    mechanism:
-      "Move your own tooth — usually a third molar — into the gap. A living PDL comes along if the extraction is gentle.",
-    can: "A real organ in the real socket. Can erupt and be moved orthodontically.",
-    cannot: "Supply an extra tooth you do not have. Copy the exact crown of the lost incisor.",
+    mechanism: autotransplantRecord.mechanism,
+    can: "Replace a missing tooth with a root and a periodontal ligament. Some healed transplants can be moved orthodontically.",
+    cannot: "Provide a replacement when there is no suitable donor tooth.",
+    benchmark: autotransplantRecord,
   },
   {
     id: "implant",
-    name: "Osseointegrated implant",
-    evidence: "Standard of care",
+    name: conventionalImplantRecord.name,
+    evidence: conventionalImplantRecord.phase,
     horizon: "Replace",
-    mechanism:
-      "Titanium fused to bone. Sometimes a ‘bio-hybrid’ coating of ligament cells is attempted in research. The clinical object is still ankylosis by design.",
-    can: "Chew. Look like a tooth from the outside. Last years to decades.",
+    mechanism: conventionalImplantRecord.mechanism,
+    can: "Restore chewing and appearance with high 10-year implant survival in clinical studies.",
     cannot:
-      "Feel like a tooth. Move like a tooth. Remodel like a tooth. Be the tooth you were born with.",
+      "Feel like a tooth. Move like a tooth. Remodel like a tooth. Replace the periodontal ligament.",
+    benchmark: conventionalImplantRecord,
   },
   {
     id: "ortho",
-    name: "Orthodontics / orthognathic",
-    evidence: "Standard of care",
+    name: orthodonticRetentionRecord.name,
+    evidence: orthodonticRetentionRecord.phase,
     horizon: "Rescue",
-    mechanism:
-      "Alignment is not a property of enamel. It is arch form, jaw relationship, and time. Trauma can fracture teeth and also change the skeleton they sit in.",
-    can: "Restore a bite among whatever organs remain or are added.",
-    cannot: "Be skipped just because a bioengineered tooth has pretty cusps.",
+    mechanism: orthodonticRetentionRecord.mechanism,
+    can: "Restore alignment and occlusion among natural teeth with intact periodontal ligaments, and stabilize positions with ongoing retention.",
+    cannot:
+      "Move ankylosed osseointegrated implants or be skipped just because a bioengineered tooth has pretty cusps.",
+    benchmark: orthodonticRetentionRecord,
   },
-] as const;
+];
 
-export const toothPipeline = [
+export const orthodonticRetentionBenchmark: ToothBenchmarkRecord = orthodonticRetentionRecord;
+
+export const toothPipeline: readonly ToothPipelineItem[] = [
   {
-    id: "trg035",
-    name: "TRG035 — anti-USAG-1 antibody",
-    org: "Toregem BioPharma / Kyoto (Katsu Takahashi)",
-    phase: "Phase I completed; Phase IIa recruiting",
-    year: "2024–2026",
-    mechanism:
-      "USAG-1 (SOSTDC1) antagonizes BMP and Wnt during tooth development. Neutralize it and a suppressed tooth bud can complete. Mice grew missing and even supernumerary teeth. Humans keep a vestigial third dental lamina after the permanent set.",
-    signal:
-      "Phase I (jRCT2051240154): single IV dose in 30 healthy adults, primary outcome safety; registry status Complete, no results posted. Phase IIa (jRCT2011260061): PMDA completed CTN review 17 Aug 2026; registry status Recruiting, up to 24 children with severe congenital partial tooth agenesis, primary outcome at least one growing tooth germ at Week 32. First target is congenital agenesis, not a punched adult socket.",
-    why: "If the latent program is still there, this is better than growing an organ in a dish. A drug. No ex-vivo assembly. Unproven for trauma where the bud and the socket are both gone.",
-    verdict: "Better method — when a bud exists.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "jRCT2051240154, TRG035 Phase I",
-          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2051240154",
-        },
-        {
-          label: "jRCT2011260061, TRG035 Phase IIa",
-          url: "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2011260061",
-        },
-        {
-          label: "Toregem press release, 17 Aug 2026",
-          url: "https://toregem.co.jp/en/archives/10459",
-        },
-      ],
-    },
+    ...trg035Record,
+    verdict: "Investigational for congenital tooth agenesis",
   },
   {
-    id: "bioengineered-tooth-germ",
-    name: "Bioengineered tooth germ",
-    org: "Tsuji / OrganTech",
-    phase: "Preclinical; translation intended",
-    year: "2009–2026",
-    mechanism:
-      "Reconstitute an early-bell germ from epithelial and mesenchymal cells, organ-culture it for days, transplant into a bony hole with correct orientation. In adult mice it erupted, reached occlusion, formed enamel, dentin, pulp, PDL, cementum, bone, and vessels (Ikeda 2009 PNAS; Oshima 2011; autologous large-animal work 2017).",
-    signal:
-      "Proof that a germ, not a finished tooth, is the unit of reconstitution. Tsuji noted the erupted crowns were smaller and that cusp pattern, width, and A–P / B–L polarity are not yet controllable in the dish. Same group is also the hair-germ program.",
-    why: "This is the correct reading of ‘synthesize teeth and ligaments ex vivo.’ You synthesize the germ. The ligament is grown in the jaw.",
-    verdict: "The good ex-vivo method.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Ikeda 2009, PNAS 106:13475-13480",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2720406/",
-        },
-      ],
-    },
+    ...ligamentImplantRecord,
+    verdict: "Investigational implant",
   },
   {
-    id: "pdl-cell-sheets",
-    name: "Autologous PDL cell sheets",
-    org: "TMDU / Iwata",
-    phase: "Human safety/efficacy series",
-    year: "2018–",
-    mechanism:
-      "Cell-sheet engineering of periodontal ligament cells, transplanted onto remaining roots with β-TCP.",
-    signal:
-      "Ten-patient study: clinical and radiographic improvement. Not a tooth factory. A ligament factory for teeth that still exist.",
-    why: "If the punch loosened teeth but left roots, this is closer to original than an implant.",
-    verdict: "Gums and ligament, not a new tooth.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Iwata 2018, Regen Ther 9:38-44 (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/30525074/",
-        },
-      ],
-    },
+    ...toothGermRecord,
+    verdict: "Whole-tooth engineering",
   },
   {
-    id: "regroth",
-    name: "FGF-2 (trafermin, REGROTH)",
-    org: "Kaken — Japan approval",
-    phase: "Approved in Japan (2016–)",
-    year: "2016–",
-    mechanism:
-      "0.3% recombinant FGF-2 in a periodontal defect after flap surgery. Stimulates PDL and bone fill.",
-    signal:
-      "Phase III randomized trials: placebo-controlled and non-inferiority vs enamel matrix derivative. Approved in Japan 2016. Not available as a US indication.",
-    why: "A real regenerative drug for the socket wall and attachment. Prerequisite tissue, not a crown.",
-    verdict: "Frame, not the painting.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Kitamura 2016, J Bone Miner Res 31:806-814 (PubMed)",
-          url: "https://pubmed.ncbi.nlm.nih.gov/26547659/",
-        },
-        {
-          label: "Mikami 2022, Regen Ther 21:271-276",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
-        },
-      ],
-    },
+    ...cellSheetRecord,
+    verdict: "Investigational periodontal repair",
   },
   {
-    id: "ipsc-tooth-organoid",
-    name: "iPSC tooth organoids",
-    org: "Academic",
-    phase: "Preclinical",
-    year: "—",
-    mechanism:
-      "Reprogram a patient’s cells, differentiate odontogenic epithelium and mesenchyme, assemble a germ. Solves the adult epithelial-cell shortage in principle.",
-    signal:
-      "Organoids and chimeric germs in animals. No Phase 3. Tumor and patterning risk identical to other iPSC organs.",
-    why: "How you get a germ when you no longer have a tooth bud to harvest.",
-    verdict: "The cell-source answer.",
-    review: {
-      date: "2026-12-28",
-      sources: [
-        {
-          label: "Cai 2013, Cell Regen 2:6",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4230506/",
-        },
-        {
-          label: "Kim 2023, Front Cell Dev Biol 11:1164811",
-          url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10339106/",
-        },
-      ],
-    },
+    ...regrothRecord,
+    verdict: "Approved in Japan for periodontal alveolar bone defects",
   },
-] as const;
+  {
+    ...toothOrganoidRecord,
+    verdict: "Enamel development",
+  },
+];
 
 export const methods = [
   {
@@ -283,15 +269,15 @@ export const methods = [
   },
   {
     id: "usag",
-    title: "Wake a third dentition in place",
-    rank: "Better, if the bud is there",
-    body: "Humans form a vestigial third dental lamina. USAG-1 helps suppress it. TRG035 tries to take the brake off. No surgery of an organ. No dish. First human target is congenital missing teeth, 2026. For a mouth whose sockets were punched and burned, you still need a nest, and you may no longer have a bud in that address.",
+    title: "Develop a congenitally missing tooth",
+    rank: "Investigational",
+    body: trg035Record.why,
   },
   {
     id: "hybrid",
     title: "Rebuild the nest, then choose the organ",
     rank: "Required after fire",
-    body: "Thermal and laser injury kill osteocytes, scar gingiva, and can necrose the ridge. A germ in dead bone is a sequestered curiosity. Sequence: debride, revascularize, regenerate bone and soft tissue (GBR, FGF-2, grafts, cell sheets), restore vertical dimension, then germ or implant or autotransplant. Alignment is a later orthodontic problem, not a property the germ invents.",
+    body: "Thermal and laser injury kill osteocytes, scar gingiva, and can necrose the ridge. A germ in dead bone is a sequestered curiosity. Sequence: debride, revascularize, regenerate bone and soft tissue (GBR, FGF-2, grafts), restore vertical dimension, then germ or implant or autotransplant. Alignment is a later orthodontic problem, not a property the germ invents.",
   },
 ] as const;
 

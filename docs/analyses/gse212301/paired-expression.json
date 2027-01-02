@@ -1,0 +1,212 @@
+{
+  "geo_series": "GSE212301",
+  "donor_pairs": 10,
+  "normalization": "Counts per million within each source matrix and sample",
+  "pseudocount_cpm": 0.5,
+  "inputs": {
+    "lncRNA": {
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE212nnn/GSE212301/suppl/GSE212301_counts_lncRNA.csv.gz",
+      "sha256": "01b320da95f710f3ecbfbcb80b0cc667e2e72281dc925b2c0ecefbc4bf585a6b",
+      "feature_rows": 21620
+    },
+    "mRNA": {
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE212nnn/GSE212301/suppl/GSE212301_counts_mRNA.csv.gz",
+      "sha256": "daa4ce628d3a9ccb64926cd76021a93f5b5da0f18fb92104c095cf584b068a19",
+      "feature_rows": 35836
+    }
+  },
+  "genes": [
+    {
+      "gene": "AL136131.3",
+      "matrix": "lncRNA",
+      "median_log2_ratio": 0.770218,
+      "higher_in_vertex": 8,
+      "higher_in_occipital": 2,
+      "ties": 0,
+      "leave_one_out_median_range": [
+        0.741299,
+        0.799137
+      ],
+      "donor_log2_ratios": {
+        "h942": 0.48797,
+        "h948": 0.826958,
+        "h936": -0.082361,
+        "h1018": 0.213081,
+        "h872": -0.200423,
+        "h878": 1.112217,
+        "h893": 0.799268,
+        "h898": 0.741299,
+        "h902": 1.538584,
+        "h967": 0.799137
+      }
+    },
+    {
+      "gene": "PPARG",
+      "matrix": "mRNA",
+      "median_log2_ratio": 0.253114,
+      "higher_in_vertex": 6,
+      "higher_in_occipital": 4,
+      "ties": 0,
+      "leave_one_out_median_range": [
+        0.189331,
+        0.316897
+      ],
+      "donor_log2_ratios": {
+        "h942": 0.742644,
+        "h948": 0.316897,
+        "h936": 0.686338,
+        "h1018": 0.873785,
+        "h872": -0.36061,
+        "h878": -0.439,
+        "h893": 0.601045,
+        "h898": -0.28906,
+        "h902": 0.189331,
+        "h967": -0.911776
+      }
+    },
+    {
+      "gene": "PKM",
+      "matrix": "mRNA",
+      "median_log2_ratio": 0.071456,
+      "higher_in_vertex": 7,
+      "higher_in_occipital": 3,
+      "ties": 0,
+      "leave_one_out_median_range": [
+        0.068045,
+        0.074868
+      ],
+      "donor_log2_ratios": {
+        "h942": 0.068045,
+        "h948": 0.383073,
+        "h936": -0.316047,
+        "h1018": 0.074868,
+        "h872": -0.083981,
+        "h878": 0.132443,
+        "h893": 0.098916,
+        "h898": 0.054715,
+        "h902": -0.064175,
+        "h967": 0.272066
+      }
+    },
+    {
+      "gene": "MPC1",
+      "matrix": "mRNA",
+      "median_log2_ratio": 0.211911,
+      "higher_in_vertex": 7,
+      "higher_in_occipital": 3,
+      "ties": 0,
+      "leave_one_out_median_range": [
+        0.183407,
+        0.240415
+      ],
+      "donor_log2_ratios": {
+        "h942": 0.730004,
+        "h948": 0.240415,
+        "h936": 0.552656,
+        "h1018": 0.464043,
+        "h872": 0.005195,
+        "h878": -0.092339,
+        "h893": 0.183407,
+        "h898": -0.014157,
+        "h902": 0.700661,
+        "h967": -0.44281
+      }
+    },
+    {
+      "gene": "MPC2",
+      "matrix": "mRNA",
+      "median_log2_ratio": 0.047446,
+      "higher_in_vertex": 5,
+      "higher_in_occipital": 5,
+      "ties": 0,
+      "leave_one_out_median_range": [
+        -0.003953,
+        0.098845
+      ],
+      "donor_log2_ratios": {
+        "h942": 0.51541,
+        "h948": -0.003953,
+        "h936": 0.395308,
+        "h1018": 0.468894,
+        "h872": -0.017057,
+        "h878": -0.282148,
+        "h893": 0.098845,
+        "h898": -0.088229,
+        "h902": 0.212372,
+        "h967": -0.448145
+      }
+    },
+    {
+      "gene": "LDHA",
+      "matrix": "mRNA",
+      "median_log2_ratio": 0.348399,
+      "higher_in_vertex": 10,
+      "higher_in_occipital": 0,
+      "ties": 0,
+      "leave_one_out_median_range": [
+        0.33917,
+        0.357628
+      ],
+      "donor_log2_ratios": {
+        "h942": 0.412143,
+        "h948": 0.492518,
+        "h936": 0.324062,
+        "h1018": 0.366958,
+        "h872": 0.063563,
+        "h878": 0.357628,
+        "h893": 0.149709,
+        "h898": 0.244098,
+        "h902": 0.33917,
+        "h967": 0.441377
+      }
+    },
+    {
+      "gene": "AR",
+      "matrix": "mRNA",
+      "median_log2_ratio": 0.202647,
+      "higher_in_vertex": 6,
+      "higher_in_occipital": 4,
+      "ties": 0,
+      "leave_one_out_median_range": [
+        0.179483,
+        0.225812
+      ],
+      "donor_log2_ratios": {
+        "h942": 0.61858,
+        "h948": 0.179483,
+        "h936": 0.609099,
+        "h1018": 0.84145,
+        "h872": -0.181316,
+        "h878": -0.057599,
+        "h893": 0.225812,
+        "h898": -0.019937,
+        "h902": 0.489241,
+        "h967": -0.533409
+      }
+    },
+    {
+      "gene": "SRD5A2",
+      "matrix": "mRNA",
+      "median_log2_ratio": 0.07543,
+      "higher_in_vertex": 7,
+      "higher_in_occipital": 3,
+      "ties": 0,
+      "leave_one_out_median_range": [
+        0.022547,
+        0.128314
+      ],
+      "donor_log2_ratios": {
+        "h942": 0.214433,
+        "h948": -0.778537,
+        "h936": 0.022547,
+        "h1018": -0.071676,
+        "h872": 0.128314,
+        "h878": 0.007173,
+        "h893": 0.299627,
+        "h898": 0.57651,
+        "h902": -0.468259,
+        "h967": 0.943425
+      }
+    }
+  ]
+}

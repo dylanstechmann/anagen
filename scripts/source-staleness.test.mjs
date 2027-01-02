@@ -27,9 +27,49 @@ test("canonical trial records and program records have valid schemas and auditab
   assert.ok(records.length >= 3);
   assert.deepEqual(
     records.map((r) => r.id),
-    ["abs-201", "clascoterone", "hmi-115", "pp405", "vdphl01"],
+    [
+      "abs-201",
+      "amp-303",
+      "ccca-wound-pilot",
+      "clascoterone",
+      "dutasteride",
+      "epi-001",
+      "et-02",
+      "gt20029",
+      "hmi-115",
+      "kx-826",
+      "microneedling",
+      "olx72021",
+      "oral-finasteride",
+      "oral-minoxidil",
+      "pdl-cell-sheets",
+      "pdl-integrated-implant",
+      "pp405",
+      "regroth",
+      "rls-1496",
+      "sdsc-cell-therapy",
+      "tdm-105795",
+      "topical-finasteride",
+      "topical-minoxidil",
+      "trg035",
+      "vdphl01",
+      "wihn",
+    ],
   );
-  assert.ok(programs.some((p) => p.id === "organtech"));
+  assert.deepEqual(
+    programs.map((p) => p.id),
+    [
+      "bioengineered-tooth-germ",
+      "conventional-dental-implant",
+      "hair-transplant",
+      "ipsc-organoid",
+      "ipsc-tooth-organoid",
+      "organtech",
+      "orthodontic-retention",
+      "periodontal-regeneration",
+      "tooth-autotransplantation",
+    ],
+  );
 
   const trialSchema = JSON.parse(
     readFileSync(join(root, "docs/data/trial-record.schema.json"), "utf8"),
@@ -354,7 +394,19 @@ test("CLI runs cleanly via symlink, writes GITHUB_STEP_SUMMARY once, and exits 1
     assert.match(run.stdout, /`pp405` \(trial\)/);
     assert.match(run.stdout, /`hmi-115` \(trial\)/);
     assert.match(run.stdout, /`vdphl01` \(trial\)/);
+    assert.match(run.stdout, /`topical-minoxidil` \(trial\)/);
+    assert.match(run.stdout, /`oral-finasteride` \(trial\)/);
+    assert.match(run.stdout, /`microneedling` \(trial\)/);
+    assert.match(run.stdout, /`regroth` \(trial\)/);
+    assert.match(run.stdout, /`amp-303` \(trial\)/);
+    assert.match(run.stdout, /`et-02` \(trial\)/);
+    assert.match(run.stdout, /`sdsc-cell-therapy` \(trial\)/);
+    assert.match(run.stdout, /`wihn` \(trial\)/);
     assert.match(run.stdout, /`organtech` \(program\)/);
+    assert.match(run.stdout, /`orthodontic-retention` \(program\)/);
+    assert.match(run.stdout, /`hair-transplant` \(program\)/);
+    assert.match(run.stdout, /`periodontal-regeneration` \(program\)/);
+    assert.match(run.stdout, /`conventional-dental-implant` \(program\)/);
     assert.equal(run.stdout.includes("**UNVERIFIED**"), false, run.stdout);
 
     const summaryContent = readFileSync(summaryPath, "utf8");

@@ -8,6 +8,7 @@ const root = process.cwd();
 const html = readFileSync(join(root, "docs/index.html"), "utf8");
 const js = readFileSync(join(root, "docs/atlas.js"), "utf8");
 const readme = readFileSync(join(root, "README.md"), "utf8");
+const dataTs = readFileSync(join(root, "src/lib/data.ts"), "utf8");
 
 const baldBlock = extractConstArrayBlock(js, "baldScope");
 const baldCards = parseConstArrayBlock(baldBlock, "baldScope");
@@ -43,21 +44,27 @@ test("every bald card carries an opened-source stamp", () => {
   }
 });
 
-test("all twenty opened sources are cited", () => {
+test("all twenty-eight opened sources are cited", () => {
   const citedUrls = new Set(
     baldCards.flatMap((card) => card.review.sources.map((src) => src.url)),
   );
-  assert.equal(citedUrls.size, 20);
+  assert.equal(citedUrls.size, 28);
   [
     "https://jci.org/articles/view/44478",
     "https://www.frontiersin.org/articles/10.3389/fmed.2021.790597/full",
     "https://pubmed.ncbi.nlm.nih.gov/8496421/",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6371726/",
     "https://jcasonline.com/hair-transplant-practice-guidelines/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13077225/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8061642/",
     "https://web.archive.org/web/20220614051142/https://www.fda.gov/news-events/press-announcements/fda-approves-first-systemic-treatment-alopecia-areata",
     "https://www.nejm.org/doi/full/10.1056/nejmoa2110343",
+    "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2026/207924Orig1s009ltr.pdf",
+    "https://www.ema.europa.eu/en/medicines/human/EPAR/rinvoq",
+    "https://news.abbvie.com/2026-07-29-AbbVie-Announces-European-Commission-Approval-of-RINVOQ-R-upadacitinib-for-the-Treatment-of-Adults-and-Adolescents-with-Severe-Alopecia-Areata",
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/211675s032lbl.pdf",
     "https://www.jaad.org/article/S0190-9622(24)02550-7/fulltext",
-    "https://www.fda.gov/drugs/development-approval-process-drugs/drug-trials-snapshots/litfulo",
+    "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6b2f9446-fb23-4741-b73a-5a2f993733c3",
     "https://doi.org/10.1093/bjd/ljae365",
     "https://www.fda.gov/drugs/drug-trials-snapshots/drug-trials-snapshots-leqselvi",
     "https://jamanetwork.com/journals/jamadermatology/fullarticle/2822460",
@@ -68,6 +75,8 @@ test("all twenty opened sources are cited", () => {
     "https://pelagepharma.com/press-releases/pp405-awaken-trial-first-patient-dosed/",
     "https://clinicaltrials.gov/study/NCT07819435",
     "https://hairclone.me/newlook/hairclone-begins-clinical-testing/",
+    "https://www.hairlosscure2020.com/hairclone-autologous-follicle-cell-therapy/",
+    "https://jrct.mhlw.go.jp/en-latest-detail/jRCTb032200148",
     "https://folliclethought.com/updates/stemson-therapeutics-shuts-down/",
   ].forEach((url) => assert.ok(citedUrls.has(url), url));
 });
@@ -78,18 +87,59 @@ test("immune-route numbers match the opened trials", () => {
     "59.6%",
     "36.1%",
     "SALT ≤20",
-    "80% by week 152",
+    "80% within 100 weeks",
     "boxed warning",
   ].forEach((fragment) => assert.ok(baldBlock.includes(fragment), fragment));
 });
 
 test("pattern and transplant numbers match the opened studies", () => {
   [
-    "25% below controls",
+    "about 25% fewer follicles",
     "86%",
     "4,000-6,500 grafts",
-    "82.7% in the first year, decaying to 39.6%",
+    "82.7% at 7–12 months and 39.6% at 49–72 months",
   ].forEach((fragment) => assert.ok(baldBlock.includes(fragment), fragment));
+});
+
+test("claims corrected against their sources stay corrected", () => {
+  const card = (meta) => {
+    const matches = baldCards.filter((item) => item.meta.startsWith(meta));
+    assert.equal(matches.length, 1, meta);
+    return matches[0];
+  };
+  const totalis = card("Alopecia totalis or universalis").body;
+  const pattern = card("Advanced pattern loss").body;
+  const transplant = card("Surgical redistribution").body;
+  const scarring = card("Cicatricial alopecia").body;
+  const neogenesis = card("Neogenesis frontier").body;
+  const gaps = card("Honest gaps").body;
+
+  // Trials required at least 50% loss; 12 mg deuruxolitinib was never approved.
+  assert.match(totalis, /at least half the scalp to be bare/);
+  assert.match(totalis, /only the 8 mg strength was approved/);
+  // Trial week 152 is 100 weeks after stopping, in 40 people on one drug.
+  assert.match(totalis, /When 40 people .* baricitinib were switched to placebo/);
+  assert.doesNotMatch(totalis, /week 152/);
+  // Upadacitinib: EU approval must not read as a US one.
+  assert.match(totalis, /EU approved a fourth, upadacitinib/);
+  assert.match(totalis, /US label does not list alopecia areata/);
+
+  // Khunkhet biopsied the back of the scalp, not the bald crown.
+  assert.match(pattern, /biopsies from the back of the scalp/);
+  assert.match(gaps, /measured at the back of the scalp, not on the bald crown/);
+
+  // 82.7% falling to 39.6% was measured in scarring alopecia only.
+  assert.match(scarring, /123 patients, survival was 82\.7%/);
+  assert.match(gaps, /does not describe transplants for pattern loss/);
+  assert.doesNotMatch(transplant, /82\.7%|39\.6%/);
+  assert.match(transplant, /112 men at one and four years/);
+  assert.doesNotMatch(dataTs, /Permanent in the transplanted units/);
+
+  // 36.1% carries the last score forward; it does not count dropouts as failures.
+  assert.match(gaps, /carrying each missing person's last score forward yields 36\.1%/);
+  assert.match(neogenesis, /Our own estimate, not a sourced forecast/);
+  assert.match(neogenesis, /no control group, no published paper/);
+  assert.doesNotMatch(baldBlock, /Semin Cutan Med Surg|JCASTF|best-funded/);
 });
 
 test("honest framing stays pinned", () => {

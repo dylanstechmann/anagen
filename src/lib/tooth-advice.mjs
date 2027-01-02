@@ -50,7 +50,7 @@ export function adviseTooth(s) {
       frameIssues.push("fractured sockets need reduction, stabilization, and healing time");
     }
     if (s.gingiva === "scar") {
-      frameIssues.push("a gingival burn scar needs soft-tissue grafts, FGF-2, or cell sheets to restore blood supply and seal");
+      frameIssues.push("a gingival burn scar needs assessment of blood supply and the soft-tissue seal");
     }
     const toothIntact = s.enamel === "ok" && s.pulp === "vital" && s.pdl === "ok";
     const organNote =
@@ -89,7 +89,7 @@ export function adviseTooth(s) {
       );
     }
     notes.push(
-      "The nest is empty and the bone is alive. An implant will chew. A bioengineered germ is how you get a periodontal ligament, proprioception, and a tooth that can still be moved. A vat-grown mineralized tooth is a custom screw. USAG-1 antibody is only in play if a latent third-dentition bud still exists at that address — unlikely after trauma destroyed the site.",
+      "The nest is empty and the bone is alive. An implant will chew. Whole-tooth germ research aims to produce a tooth with a periodontal ligament. The TRG035 clinical program is studying congenital tooth absence. Its effect on human tooth loss after trauma remains unknown.",
     );
     if (s.gingiva === "recede") {
       notes.push("Receded gingiva still requires soft-tissue augmentation to seal the socket margin.");
@@ -157,8 +157,8 @@ export function adviseTooth(s) {
 
   return {
     title: "Ligament destroyed — plan replacement or reconstitution",
-    body: `The socket bone is intact, but a destroyed PDL cannot be wrapped back onto an avulsed root in a dish. Where a salvageable root remains in situ with partial attachment, autologous PDL cell sheets or FGF-2 (REGROTH) target residual defects; otherwise plan for autotransplantation, a bioengineered germ, or an osseointegrated implant.${qualifierSuffix}`,
-    path: "Assess residual attachment (PDL sheets / FGF-2) or extract → autotransplant, germ (research), or implant",
+    body: `The socket bone is intact. With a destroyed PDL, a dentist can assess whether any remaining attachment can support the root. Studies of PDL cell sheets have focused on periodontal defects around existing roots. If the root is lost, autotransplantation and an osseointegrated implant are replacement options in suitable cases. Bioengineered tooth germs remain research.${qualifierSuffix}`,
+    path: "Assess residual attachment → evaluate whether the root can be preserved or needs replacement",
     germ: "Candidate if root is lost",
     original: "Unlikely without PDL",
   };

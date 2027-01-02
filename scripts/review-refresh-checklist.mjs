@@ -604,6 +604,9 @@ export function buildOwnerReviewRefreshChecklist({
     const boundaryDate = valRec.staleness_boundary_date;
     const sourceFile = valRec.source_file;
     const deadlineId = valRec.has_valid_date && reviewDate ? `review-date-${reviewDate}` : null;
+    const atlasSections = allAtlasEntries
+      .filter((entry) => entry.dynamic_source === sourceFile)
+      .map((entry) => `${atlasRel}#${entry.section}`);
 
     for (const reg of record.registryIds ?? []) {
       const snap = studyByNct.get(reg.id) ?? null;
@@ -629,7 +632,7 @@ export function buildOwnerReviewRefreshChecklist({
         study_label: snap?.study_label ?? reg.study,
         study_url: snap?.study_url ?? reg.url,
         target_file: sourceFile,
-        target_sections: [sourceFile, "docs/atlas.js#pipeline", "docs/atlas.js#hairCompareTrials"],
+        target_sections: [sourceFile, ...new Set(atlasSections)],
       });
     }
   }

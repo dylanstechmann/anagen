@@ -1,0 +1,103 @@
+{
+  "geo_series": "GSE327337",
+  "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE327nnn/GSE327337/suppl/GSE327337_RAW.tar",
+  "archive_sha256": "3cdf2220bfd5bc5dafb3027877640cd9c7b0603252fd8e3d8adce5c6b6e29217",
+  "barcode_columns_total": 77638,
+  "libraries": [
+    {
+      "geo_sample": "GSM9653908",
+      "library": "CP",
+      "condition": "Control",
+      "barcode_columns": 16629,
+      "feature_rows": 37487,
+      "nonzero_entries": 16126271,
+      "empty_barcode_columns": 0,
+      "detected_genes_per_barcode": {
+        "q1": 502.0,
+        "median": 818.0,
+        "q3": 1291.0
+      },
+      "umis_per_barcode": {
+        "q1": 850.0,
+        "median": 1411.0,
+        "q3": 2366.0
+      }
+    },
+    {
+      "geo_sample": "GSM9653909",
+      "library": "PP3D",
+      "condition": "Pressure day 3",
+      "barcode_columns": 23289,
+      "feature_rows": 37487,
+      "nonzero_entries": 24075159,
+      "empty_barcode_columns": 0,
+      "detected_genes_per_barcode": {
+        "q1": 441.0,
+        "median": 876.0,
+        "q3": 1458.0
+      },
+      "umis_per_barcode": {
+        "q1": 719.0,
+        "median": 1674.0,
+        "q3": 3211.0
+      }
+    },
+    {
+      "geo_sample": "GSM9653910",
+      "library": "PP7D",
+      "condition": "Pressure day 7",
+      "barcode_columns": 17775,
+      "feature_rows": 37487,
+      "nonzero_entries": 16838328,
+      "empty_barcode_columns": 0,
+      "detected_genes_per_barcode": {
+        "q1": 479.0,
+        "median": 805.0,
+        "q3": 1263.5
+      },
+      "umis_per_barcode": {
+        "q1": 840.0,
+        "median": 1387.0,
+        "q3": 2265.5
+      }
+    },
+    {
+      "geo_sample": "GSM9653911",
+      "library": "TP3D",
+      "condition": "Tension day 3",
+      "barcode_columns": 11583,
+      "feature_rows": 37487,
+      "nonzero_entries": 11131591,
+      "empty_barcode_columns": 0,
+      "detected_genes_per_barcode": {
+        "q1": 591.0,
+        "median": 862.0,
+        "q3": 1233.0
+      },
+      "umis_per_barcode": {
+        "q1": 996.0,
+        "median": 1502.0,
+        "q3": 2409.0
+      }
+    },
+    {
+      "geo_sample": "GSM9653912",
+      "library": "TP7D",
+      "condition": "Tension day 7",
+      "barcode_columns": 8362,
+      "feature_rows": 37487,
+      "nonzero_entries": 5854625,
+      "empty_barcode_columns": 0,
+      "detected_genes_per_barcode": {
+        "q1": 381.0,
+        "median": 585.0,
+        "q3": 947.0
+      },
+      "umis_per_barcode": {
+        "q1": 705.0,
+        "median": 954.0,
+        "q3": 1532.0
+      }
+    }
+  ]
+}

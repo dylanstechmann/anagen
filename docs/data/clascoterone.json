@@ -3,14 +3,14 @@
   "name": "Clascoterone 5% solution",
   "sponsor": "Cosmo Pharmaceuticals",
   "org": "Cosmo Pharmaceuticals",
-  "phase": "Phase 3 completed in registry; sponsor topline reported",
+  "phase": "Phase 3 completed. SCALP-2 results posted in the EU registry.",
   "year": "2025–2026",
   "mechanism": "Topical androgen-receptor antagonist designed to inhibit androgen signaling in scalp follicles. The same active ingredient is used in a separate acne formulation.",
-  "signal": "ClinicalTrials.gov lists both SCALP studies as completed (1,465 participants combined), with no results posted. Cosmo reports six-month target-area hair-count gains. Among six-month responders who entered the extension, Cosmo reports a 2.39× improvement in target-area hair count at Month 12 for those who continued clascoterone versus those switched to vehicle.",
-  "why": "The trials measured hair-count changes in men with mild-to-moderate pattern hair loss, not the creation of new follicles. The sponsor described preparations for filings, not a submission or approval.",
+  "signal": "The SCALP-2 summary in the EU registry reports six-month gains of 9.7 non-vellus hairs/cm² with clascoterone and 1.8 with vehicle, a difference of 7.9. Adjusted patient-rated coverage response was 58.4% versus 47.3%. The trial randomized 503 men to clascoterone and 259 to vehicle.",
+  "why": "The hair-count gain persisted across the reported analyses of missing data. For patient-rated coverage, alternate ways of handling missing data favored clascoterone but yielded statistically inconclusive estimates. The SCALP-2 one-year extension included selected six-month responders.",
   "horizon": "rescue",
   "status": "completed",
-  "sourceStatus": "Phase 3 status verified in registry; efficacy readouts are sponsor-reported. No registry results or peer-reviewed report are linked.",
+  "sourceStatus": "The EU Clinical Trials Information System has a final sponsor results summary for SCALP-2, submitted on 2026-12-30. ClinicalTrials.gov lists both Phase 3 studies as completed with no results posted. SCALP-1 efficacy figures come from Cosmo's topline.",
   "registryIds": [
     {
       "study": "SCALP-1",
@@ -37,6 +37,13 @@
       "status": "completed",
       "sourceDate": "2026-06-08",
       "outcome": "Completed on 2026-01-26 with 703 actual participants; no results posted on ClinicalTrials.gov."
+    },
+    {
+      "study": "SCALP-2",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2026-12-30",
+      "outcome": "Final results summary submitted to the EU registry. The six-month difference was 7.9 non-vellus hairs/cm² versus vehicle (p < 0.0001)."
     }
   ],
   "outcomes": {
@@ -44,16 +51,97 @@
       "enrollment": 1465,
       "scalp1": 703,
       "scalp2": 762,
-      "note": "Combined registry enrollment is not the denominator for the Month 12 comparison. The extension separately re-randomized six-month responders to continued treatment or vehicle; the 2.39× comparison is sponsor-reported."
+      "note": "Cosmo's pooled topline and the SCALP-2 registry summary describe different populations. The 1,465 total is randomized enrollment across the pivotal studies."
+    },
+    "scalp2Part1": {
+      "ctisId": "2023-504421-39-00",
+      "timepointMonths": 6,
+      "randomized": { "clascoterone": 503, "vehicle": 259 },
+      "completed": { "clascoterone": 421, "vehicle": 199 },
+      "nonVellusTargetAreaHairCount": {
+        "unit": "hairs/cm²",
+        "clascoteroneAdjustedMeanChange": 9.7,
+        "vehicleAdjustedMeanChange": 1.8,
+        "difference": 7.9,
+        "pValue": "<0.0001"
+      },
+      "patientRatedCoverage": {
+        "endpoint": "Response on MAA-PRO item 8",
+        "clascoteroneAdjustedPercent": 58.4,
+        "vehicleAdjustedPercent": 47.3,
+        "differencePercentagePoints": 11.1,
+        "pValue": "0.0068",
+        "note": "Alternative methods for imputing missing outcomes favored clascoterone with statistically inconclusive estimates. Item 8 replaced item 2 after a blinded questionnaire assessment."
+      },
+      "treatmentEmergentAdverseEventsPercent": {
+        "clascoterone": { "any": 32.0, "serious": 1.4, "ledToStudyDiscontinuation": 2.4 },
+        "vehicle": { "any": 29.3, "serious": 2.3, "ledToStudyDiscontinuation": 2.3 }
+      }
+    },
+    "scalp2Part2": {
+      "n": 396,
+      "month12VisitCompleted": 315,
+      "note": "The single-blind extension re-randomized eligible responders from both original arms. Its analyses were mainly descriptive."
+    },
+    "phase2Women": {
+      "eudractId": "2019-000950-78",
+      "protocolCode": "CB-03-01/35",
+      "design": "Exploratory, multicenter, randomized, double-blind, vehicle- and 2% minoxidil-controlled dose-ranging study in Germany",
+      "population": "Adult women aged 18–55 with androgenetic alopecia",
+      "timepointMonths": 6,
+      "globalEndOfTrialDate": "2021-04-21",
+      "exposedTotal": 293,
+      "exposedByArm": {
+        "clascoterone5Percent": 72,
+        "clascoterone7_5Percent": 74,
+        "minoxidil2Percent": 74,
+        "vehicle": 73
+      },
+      "perProtocolAnalyzed": {
+        "clascoterone5Percent": 61,
+        "clascoterone7_5Percent": 65,
+        "minoxidil2Percent": 66,
+        "vehicle": 64,
+        "total": 256
+      },
+      "nonVellusTargetAreaHairCountPerProtocol": {
+        "unit": "hairs/cm²",
+        "clascoterone5Percent": { "meanChange": 7.1, "ci95": [4.0, 10.1] },
+        "clascoterone7_5Percent": { "meanChange": 2.8, "ci95": [-0.5, 6.2] },
+        "minoxidil2Percent": { "meanChange": 18.2, "ci95": [13.7, 22.7] },
+        "vehicle": { "meanChange": 9.1, "ci95": [5.2, 12.9] }
+      },
+      "hairGrowthAssessmentMonth6PerProtocol": {
+        "clascoterone5Percent": { "increased": 35, "noChange": 22, "decreased": 4 },
+        "clascoterone7_5Percent": { "increased": 43, "noChange": 19, "decreased": 3 },
+        "minoxidil2Percent": { "increased": 50, "noChange": 15, "decreased": 1 },
+        "vehicle": { "increased": 34, "noChange": 21, "decreased": 9 }
+      },
+      "safetyExposed": {
+        "seriousAdverseEventsAffected": {
+          "clascoterone5Percent": 2,
+          "clascoterone7_5Percent": 0,
+          "minoxidil2Percent": 0,
+          "vehicle": 0
+        },
+        "nonSeriousAdverseEventsAffectedAt5PercentThreshold": {
+          "clascoterone5Percent": 13,
+          "clascoterone7_5Percent": 11,
+          "minoxidil2Percent": 25,
+          "vehicle": 14
+        },
+        "deaths": 0
+      },
+      "note": "No confirmatory hypotheses were formulated for this exploratory study; per-protocol analyses were descriptive without adjustment for multiplicity."
     }
   },
   "comparison": {
     "target": "Androgen receptor (AR)",
-    "timeline": "In April 2026 Cosmo planned a US filing for early 2027. Its July 2026 update still described US and EU filings as in preparation; neither release establishes a submission or approval.",
-    "limits": "The Month 12 comparison applies only to the six-month responders who entered the extension, not all enrollees. It does not show new follicle creation or outcomes beyond Month 12."
+    "timeline": "Cosmo's July 2026 report described U.S. and EU filing preparations and planned an early 2027 U.S. filing.",
+    "limits": "SCALP-2 measured non-vellus hair counts and self-rated coverage. Coverage was sensitive to how missing outcomes were handled. The single-blind month-12 extension applies to selected six-month responders."
   },
   "review": {
-    "date": "2026-12-28",
+    "date": "2027-01-02",
     "sources": [
       {
         "label": "SCALP-1 registry",
@@ -64,6 +152,16 @@
         "label": "SCALP-2 registry",
         "url": "https://clinicaltrials.gov/study/NCT05914805",
         "sourceDate": "2025-12-22"
+      },
+      {
+        "label": "SCALP-2 EU trial record and results summary",
+        "url": "https://euclinicaltrials.eu/search-for-clinical-trials/?lang=en&EUCT=2023-504421-39-00",
+        "sourceDate": "2026-12-30"
+      },
+      {
+        "label": "Women's Phase 2 EU registry results (EudraCT 2019-000950-78)",
+        "url": "https://www.clinicaltrialsregister.eu/ctr-search/trial/2019-000950-78/results",
+        "sourceDate": "2022-10-25"
       },
       {
         "label": "Cosmo six-month sponsor topline",

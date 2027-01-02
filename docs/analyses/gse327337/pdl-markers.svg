@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 938" role="img" aria-labelledby="title desc">
+  <title id="title">Human PDL orthodontic mechanobiology markers in GSE327337</title>
+  <desc id="desc">Two-panel dot plot of 18 pre-specified PDL mechanobiology and bone-remodeling genes across canonical cell compartments (pooled QC cells) and within PDL fibroblasts across five orthodontic force libraries, paired with per-library compartment composition and UMI depth retention.</desc>
+  <rect x="1" y="1" width="998" height="936" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="sans-serif" fill="#182639">
+    <text x="24" y="34" font-size="20" font-weight="700">Human PDL mechanobiology &amp; bone-remodeling markers in GSE327337</text>
+    <text x="24" y="55" font-size="12.5" fill="#475569">QC: &gt;=200 genes &amp; &lt;=20% MT (n = 62,409 of 77,638 deposited barcodes) · dot area = % detected · color = mean log₁p(CP10K), capped at 2.0</text>
+    <text x="369.0" y="82" font-size="12.5" font-weight="700" text-anchor="middle">A. Canonical compartments (pooled QC, n = 62,409)</text>
+    <text x="708.0" y="82" font-size="12.5" font-weight="700" text-anchor="middle">B. Within PDL fibroblasts (n = 8,462)</text>
+    <path d="M 188 89 H 550" stroke="#94a3b8"/>
+    <path d="M 596 89 H 820" stroke="#94a3b8"/>
+    <text x="208" y="106" font-size="11" font-weight="600" text-anchor="middle">PDL fib.</text>
+    <text x="254" y="106" font-size="11" font-weight="600" text-anchor="middle">Osteo.</text>
+    <text x="300" y="106" font-size="11" font-weight="600" text-anchor="middle">Mural</text>
+    <text x="346" y="106" font-size="11" font-weight="600" text-anchor="middle">Endo.</text>
+    <text x="392" y="106" font-size="11" font-weight="600" text-anchor="middle">Myeloid</text>
+    <text x="438" y="106" font-size="11" font-weight="600" text-anchor="middle">Lymph.</text>
+    <text x="484" y="106" font-size="11" font-weight="600" text-anchor="middle">Epith.</text>
+    <text x="530" y="106" font-size="11" font-weight="600" text-anchor="middle">Schwann</text>
+    <text x="616" y="106" font-size="11" font-weight="600" text-anchor="middle">Ctrl</text>
+    <text x="662" y="106" font-size="11" font-weight="600" text-anchor="middle">P d3</text>
+    <text x="708" y="106" font-size="11" font-weight="600" text-anchor="middle">P d7</text>
+    <text x="754" y="106" font-size="11" font-weight="600" text-anchor="middle">T d3</text>
+    <text x="800" y="106" font-size="11" font-weight="600" text-anchor="middle">T d7</text>
+    <text x="862" y="106" font-size="11" font-weight="600" fill="#475569">PDL fib. peak</text>
+    <path d="M 24 116 H 976" stroke="#cbd5e1"/>
+    <text x="26" y="138" font-size="10" font-weight="600" fill="#64748b">Matrix / PDL</text>
+    <text x="184" y="138" font-size="12" font-weight="600" text-anchor="end">POSTN</text>
+    <circle cx="208" cy="134" r="8.98" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="134" r="6.42" fill="#20636d" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="134" r="3.86" fill="#9cc8cc" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="134" r="4.44" fill="#80b9be" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="134" r="3.04" fill="#bfdcdf" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="134" r="3.13" fill="#bad9dc" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="134" r="4.57" fill="#73b2b7" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="134" r="3.98" fill="#90c2c6" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="134" r="8.78" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="134" r="8.91" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="134" r="8.86" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="134" r="9.30" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="134" r="8.38" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="138" font-size="10.5" fill="#334155">T d3 3.89 (94%)</text>
+    <rect x="24" y="147" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="184" y="164" font-size="12" font-weight="600" text-anchor="end">COL1A1</text>
+    <circle cx="208" cy="160" r="9.59" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="160" r="9.15" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="160" r="9.11" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="160" r="7.63" fill="#173c4a" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="160" r="7.00" fill="#257780" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="160" r="7.16" fill="#216772" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="160" r="8.40" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="160" r="8.19" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="160" r="9.60" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="160" r="9.58" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="160" r="9.60" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="160" r="9.59" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="160" r="9.60" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="164" font-size="10.5" fill="#334155">Ctrl 5.79 (100%)</text>
+    <text x="184" y="190" font-size="12" font-weight="600" text-anchor="end">COL3A1</text>
+    <circle cx="208" cy="186" r="9.57" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="186" r="8.84" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="186" r="8.99" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="186" r="6.88" fill="#21656f" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="186" r="6.06" fill="#489aa0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="186" r="6.17" fill="#328e95" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="186" r="7.44" fill="#153645" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="186" r="8.47" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="186" r="9.60" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="186" r="9.55" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="186" r="9.59" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="186" r="9.59" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="186" r="9.60" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="190" font-size="10.5" fill="#334155">Ctrl 5.61 (100%)</text>
+    <path d="M 24 205 H 976" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+    <rect x="24" y="207" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="26" y="224" font-size="10" font-weight="600" fill="#64748b">Osteogenic</text>
+    <text x="184" y="224" font-size="12" font-weight="600" text-anchor="end">RUNX2</text>
+    <circle cx="208" cy="220" r="5.97" fill="#5ea7ac" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="220" r="6.63" fill="#226b75" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="220" r="3.63" fill="#b0d4d7" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="220" r="2.43" fill="#c5dfe2" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="220" r="3.02" fill="#c4dfe1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="220" r="3.04" fill="#bddbde" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="220" r="4.04" fill="#9cc8cc" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="220" r="3.34" fill="#b4d6d9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="220" r="5.69" fill="#6aadb3" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="220" r="6.07" fill="#61a8ae" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="220" r="6.59" fill="#338f96" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="220" r="5.70" fill="#62a9ae" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="220" r="5.32" fill="#6aadb2" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="224" font-size="10.5" fill="#334155">P d7 0.95 (47%)</text>
+    <text x="184" y="250" font-size="12" font-weight="600" text-anchor="end">SP7</text>
+    <circle cx="208" cy="246" r="2.45" fill="#d1e6e8" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="246" r="5.58" fill="#66abb0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="246" r="2.00" fill="#d7e9eb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="246" r="2.00" fill="#e1eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="246" r="2.00" fill="#e1eef1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="246" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="246" r="2.00" fill="#deedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="246" r="2.00" fill="#dcecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="246" r="3.63" fill="#bedbde" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="246" r="2.00" fill="#d8eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="246" r="2.90" fill="#cae2e4" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="246" r="2.43" fill="#d0e5e8" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="246" r="2.15" fill="#d3e7e9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="250" font-size="10.5" fill="#334155">Ctrl 0.20 (14%)</text>
+    <rect x="24" y="259" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="184" y="276" font-size="12" font-weight="600" text-anchor="end">ALPL</text>
+    <circle cx="208" cy="272" r="4.38" fill="#a6ced2" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="272" r="5.67" fill="#509fa5" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="272" r="2.00" fill="#dbebed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="272" r="2.00" fill="#dcecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="272" r="2.00" fill="#ddecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="272" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="272" r="2.00" fill="#d9eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="272" r="2.00" fill="#daeaed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="272" r="5.09" fill="#8abfc3" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="272" r="4.05" fill="#b6d7da" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="272" r="4.63" fill="#99c7cb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="272" r="4.55" fill="#97c6ca" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="272" r="4.05" fill="#a5cdd1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="276" font-size="10.5" fill="#334155">Ctrl 0.48 (28%)</text>
+    <text x="184" y="302" font-size="12" font-weight="600" text-anchor="end">BGLAP</text>
+    <circle cx="208" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="254" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="300" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="346" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="392" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="438" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="484" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="530" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="616" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="662" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="708" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="754" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="800" cy="298" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <text x="862" y="302" font-size="10.5" fill="#334155">0.0%</text>
+    <path d="M 24 317 H 976" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+    <rect x="24" y="319" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="26" y="336" font-size="10" font-weight="600" fill="#64748b">Resorption / MMP</text>
+    <text x="184" y="336" font-size="12" font-weight="600" text-anchor="end">TNFSF11</text>
+    <circle cx="208" cy="332" r="2.00" fill="#deedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="332" r="2.00" fill="#deedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="332" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="346" cy="332" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="332" r="2.00" fill="#e1eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="332" r="2.00" fill="#e1eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="332" r="2.00" fill="#e1eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="332" r="2.00" fill="#e1eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="332" r="2.00" fill="#dcecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="332" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="332" r="2.25" fill="#d3e7e9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="332" r="2.00" fill="#ddecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="332" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <text x="862" y="336" font-size="10.5" fill="#334155">P d7 0.08 (6%)</text>
+    <text x="184" y="362" font-size="12" font-weight="600" text-anchor="end">TNFRSF11B</text>
+    <circle cx="208" cy="358" r="2.00" fill="#daebed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="358" r="2.00" fill="#dfedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="358" r="2.00" fill="#e1eef1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="358" r="2.00" fill="#d9eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="358" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="358" r="2.00" fill="#e1eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="358" r="2.00" fill="#deedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="358" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="358" r="2.00" fill="#e1eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="358" r="2.13" fill="#d5e8ea" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="358" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="358" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="358" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <text x="862" y="362" font-size="10.5" fill="#334155">P d3 0.07 (5%)</text>
+    <rect x="24" y="371" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="184" y="388" font-size="12" font-weight="600" text-anchor="end">CTSK</text>
+    <circle cx="208" cy="384" r="8.40" fill="#143241" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="384" r="5.92" fill="#28848b" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="384" r="4.02" fill="#a8cfd3" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="384" r="2.68" fill="#c4dee1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="384" r="3.21" fill="#aed3d6" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="384" r="2.23" fill="#cfe4e7" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="384" r="3.51" fill="#add2d5" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="384" r="3.53" fill="#afd3d7" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="384" r="7.73" fill="#226973" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="384" r="8.67" fill="#143140" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="384" r="7.83" fill="#1e5964" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="384" r="8.45" fill="#153342" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="384" r="6.27" fill="#489aa0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="388" font-size="10.5" fill="#334155">P d3 2.25 (82%)</text>
+    <text x="184" y="414" font-size="12" font-weight="600" text-anchor="end">MMP1</text>
+    <circle cx="208" cy="410" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="410" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="300" cy="410" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="346" cy="410" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="410" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="410" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="484" cy="410" r="2.00" fill="#dfedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="410" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="616" cy="410" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="662" cy="410" r="2.00" fill="#e1eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="410" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="410" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="800" cy="410" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <text x="862" y="414" font-size="10.5" fill="#334155">P d3 0.003 (0.2%)</text>
+    <rect x="24" y="423" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="184" y="440" font-size="12" font-weight="600" text-anchor="end">MMP13</text>
+    <circle cx="208" cy="436" r="2.41" fill="#c1dde0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="436" r="3.30" fill="#92c3c7" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="436" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="436" r="2.00" fill="#dfedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="436" r="2.00" fill="#dfedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="436" r="2.00" fill="#dfedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="436" r="2.59" fill="#bfdcdf" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="436" r="2.00" fill="#deedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="436" r="2.23" fill="#c9e1e4" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="436" r="2.00" fill="#d1e6e8" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="436" r="3.50" fill="#96c5ca" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="436" r="3.11" fill="#a8cfd3" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="436" r="2.00" fill="#cee4e7" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="440" font-size="10.5" fill="#334155">P d7 0.41 (13%)</text>
+    <path d="M 24 455 H 976" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+    <text x="26" y="474" font-size="10" font-weight="600" fill="#64748b">Mechanosensing</text>
+    <text x="184" y="474" font-size="12" font-weight="600" text-anchor="end">PIEZO1</text>
+    <circle cx="208" cy="470" r="2.00" fill="#dcebee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="470" r="2.00" fill="#daebed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="470" r="2.00" fill="#dcecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="470" r="2.00" fill="#d7e9eb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="470" r="2.00" fill="#d9eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="470" r="2.00" fill="#daeaed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="470" r="2.00" fill="#ddecef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="470" r="2.00" fill="#daeaed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="470" r="2.00" fill="#dcecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="470" r="2.00" fill="#dbebed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="470" r="2.00" fill="#dcecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="470" r="2.00" fill="#ddecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="470" r="2.00" fill="#daebed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="474" font-size="10.5" fill="#334155">T d7 0.04 (3%)</text>
+    <rect x="24" y="483" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="184" y="500" font-size="12" font-weight="600" text-anchor="end">PIEZO2</text>
+    <circle cx="208" cy="496" r="2.00" fill="#d5e8ea" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="496" r="2.00" fill="#d8e9ec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="496" r="2.00" fill="#d8e9ec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="496" r="2.68" fill="#c5dfe2" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="496" r="2.00" fill="#deedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="496" r="2.00" fill="#ddecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="496" r="2.29" fill="#cde3e6" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="496" r="2.13" fill="#d1e6e8" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="496" r="2.00" fill="#d8eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="496" r="2.10" fill="#d5e8ea" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="496" r="2.00" fill="#d5e8ea" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="496" r="2.00" fill="#d5e8ea" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="496" r="2.00" fill="#d7e9eb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="500" font-size="10.5" fill="#334155">P d3 0.07 (5%)</text>
+    <text x="184" y="526" font-size="12" font-weight="600" text-anchor="end">YAP1</text>
+    <circle cx="208" cy="522" r="5.42" fill="#85bcc1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="522" r="4.39" fill="#96c5c9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="522" r="5.96" fill="#5aa4aa" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="522" r="3.83" fill="#a8cfd3" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="522" r="2.00" fill="#d7e9eb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="522" r="2.00" fill="#d7e9eb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="522" r="4.29" fill="#9ac7cb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="522" r="4.35" fill="#99c7cb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="522" r="5.54" fill="#7eb8bd" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="522" r="5.70" fill="#81babf" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="522" r="5.27" fill="#84bbc0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="522" r="4.74" fill="#93c4c8" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="522" r="5.49" fill="#76b4b9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="526" font-size="10.5" fill="#334155">T d7 0.59 (33%)</text>
+    <rect x="24" y="535" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="184" y="552" font-size="12" font-weight="600" text-anchor="end">WWTR1</text>
+    <circle cx="208" cy="548" r="5.70" fill="#77b4b9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="548" r="4.08" fill="#9fcace" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="548" r="4.55" fill="#98c6cb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="548" r="5.88" fill="#489aa0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="548" r="2.00" fill="#d5e8ea" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="548" r="2.00" fill="#d5e8ea" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="548" r="3.74" fill="#a6ced2" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="548" r="4.34" fill="#9cc8cc" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="548" r="5.37" fill="#84bbc0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="548" r="6.04" fill="#6fb0b5" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="548" r="5.55" fill="#7bb6bb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="548" r="5.18" fill="#81babf" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="548" r="5.66" fill="#6eafb5" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="552" font-size="10.5" fill="#334155">T d7 0.63 (35%)</text>
+    <path d="M 24 567 H 976" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+    <text x="26" y="586" font-size="10" font-weight="600" fill="#64748b">Inflammatory</text>
+    <text x="184" y="586" font-size="12" font-weight="600" text-anchor="end">PTGS2</text>
+    <circle cx="208" cy="582" r="3.76" fill="#add2d5" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="582" r="2.00" fill="#daebed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="582" r="2.00" fill="#e1eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="582" r="2.00" fill="#d3e7e9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="582" r="4.12" fill="#98c6ca" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="582" r="2.35" fill="#cae2e4" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="582" r="2.00" fill="#d2e6e9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="582" r="2.00" fill="#d4e7ea" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="582" r="2.00" fill="#deedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="662" cy="582" r="5.06" fill="#82babf" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="582" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="582" r="2.00" fill="#dbebed" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="582" r="2.00" fill="#d8eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="862" y="586" font-size="10.5" fill="#334155">P d3 0.52 (28%)</text>
+    <rect x="24" y="595" width="952" height="26" fill="#f1f5f9" rx="2"/>
+    <text x="184" y="612" font-size="12" font-weight="600" text-anchor="end">IL6</text>
+    <circle cx="208" cy="608" r="2.19" fill="#d3e7e9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="254" cy="608" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="300" cy="608" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="346" cy="608" r="2.00" fill="#ddecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="392" cy="608" r="2.00" fill="#ddecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="438" cy="608" r="2.00" fill="#dfeef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="484" cy="608" r="2.00" fill="#ddecef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="530" cy="608" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="616" cy="608" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <circle cx="662" cy="608" r="3.02" fill="#c6e0e3" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="708" cy="608" r="2.00" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="754" cy="608" r="2.00" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <circle cx="800" cy="608" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <text x="862" y="612" font-size="10.5" fill="#334155">P d3 0.15 (10%)</text>
+    <path d="M 573.0 86 V 628" stroke="#cbd5e1" stroke-width="1"/>
+    <path d="M 24 638 H 976" stroke="#cbd5e1"/>
+    <text x="24" y="658" font-size="11.5" font-weight="600" fill="#475569">Detected %</text>
+    <circle cx="114" cy="654" r="2.15" fill="#2a8a91" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="120.1" y="658" font-size="10.5" fill="#475569">5%</text>
+    <circle cx="172" cy="654" r="4.80" fill="#2a8a91" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="180.8" y="658" font-size="10.5" fill="#475569">25%</text>
+    <circle cx="230" cy="654" r="7.44" fill="#2a8a91" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="241.4" y="658" font-size="10.5" fill="#475569">60%</text>
+    <circle cx="288" cy="654" r="9.60" fill="#2a8a91" stroke="#143140" stroke-opacity="0.35" stroke-width="0.6"/>
+    <text x="301.6" y="658" font-size="10.5" fill="#475569">100%</text>
+    <text x="396" y="658" font-size="11.5" font-weight="600" fill="#475569">Mean log₁p(CP10K)</text>
+    <rect x="520" y="648" width="18" height="11" fill="#e2eff1" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="538" y="648" width="18" height="11" fill="#a5cdd1" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="556" y="648" width="18" height="11" fill="#67acb1" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="574" y="648" width="18" height="11" fill="#2a8a91" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="592" y="648" width="18" height="11" fill="#236c76" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="610" y="648" width="18" height="11" fill="#1b4f5b" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="628" y="648" width="18" height="11" fill="#143140" stroke="#cbd5e1" stroke-width="0.4"/>
+    <text x="520" y="671" font-size="10" fill="#475569">0.0</text>
+    <text x="646" y="671" font-size="10" fill="#475569" text-anchor="end">&gt;=2.0</text>
+    <circle cx="678" cy="654" r="1.6" fill="none" stroke="#cbd5e1" stroke-width="0.9"/>
+    <text x="686" y="658" font-size="10.5" fill="#64748b">0% detected (BGLAP: 1/62,409 QC cells)</text>
+    <path d="M 24 686 H 976" stroke="#cbd5e1"/>
+    <text x="24" y="706" font-size="12.5" font-weight="700">C. Library compartment composition &amp; sequencing-depth retention (n = 1 library / condition)</text>
+    <rect x="24" y="716" width="10" height="10" rx="2" fill="#1f7a8c"/>
+    <text x="38" y="725" font-size="10.5" fill="#475569">PDL fib.</text>
+    <rect x="104" y="716" width="10" height="10" rx="2" fill="#d97706"/>
+    <text x="118" y="725" font-size="10.5" fill="#475569">Osteo.</text>
+    <rect x="178" y="716" width="10" height="10" rx="2" fill="#334155"/>
+    <text x="192" y="725" font-size="10.5" fill="#475569">Mural / perivasc.</text>
+    <rect x="316" y="716" width="10" height="10" rx="2" fill="#3b82f6"/>
+    <text x="330" y="725" font-size="10.5" fill="#475569">Endo.</text>
+    <rect x="388" y="716" width="10" height="10" rx="2" fill="#b45309"/>
+    <text x="402" y="725" font-size="10.5" fill="#475569">Immune (myel. + lymph.)</text>
+    <rect x="564" y="716" width="10" height="10" rx="2" fill="#cbd5e1"/>
+    <text x="578" y="725" font-size="10.5" fill="#475569">Epith. / Schwann / unass.</text>
+    <text x="24" y="751" font-size="11.5" font-weight="600">Control (CP)</text>
+    <rect x="186.00" y="738" width="49.73" height="18" fill="#1f7a8c"/>
+    <text x="210.9" y="750.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">10%</text>
+    <rect x="235.73" y="738" width="31.20" height="18" fill="#d97706"/>
+    <rect x="266.94" y="738" width="179.19" height="18" fill="#334155"/>
+    <text x="356.5" y="750.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">35%</text>
+    <rect x="446.13" y="738" width="34.26" height="18" fill="#3b82f6"/>
+    <text x="463.3" y="750.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">7%</text>
+    <rect x="480.38" y="738" width="69.80" height="18" fill="#b45309"/>
+    <text x="515.3" y="750.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">14%</text>
+    <rect x="550.19" y="738" width="151.81" height="18" fill="#cbd5e1"/>
+    <text x="626.1" y="750.5" font-size="9.5" font-weight="600" fill="#182639" text-anchor="middle">29%</text>
+    <rect x="186" y="738" width="516" height="18" fill="none" stroke="#94a3b8" stroke-width="0.6"/>
+    <text x="720" y="751" font-size="10.5" fill="#475569">n=12,005 · &gt;=1k UMI: 76.6% (med 1,711)</text>
+    <text x="24" y="779" font-size="11.5" font-weight="600">Pressure day 3 (PP3D)</text>
+    <rect x="186.00" y="766" width="104.06" height="18" fill="#1f7a8c"/>
+    <text x="238.0" y="778.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">20%</text>
+    <rect x="290.06" y="766" width="17.48" height="18" fill="#d97706"/>
+    <rect x="307.54" y="766" width="33.60" height="18" fill="#334155"/>
+    <rect x="341.14" y="766" width="51.94" height="18" fill="#3b82f6"/>
+    <text x="367.1" y="778.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">10%</text>
+    <rect x="393.08" y="766" width="108.07" height="18" fill="#b45309"/>
+    <text x="447.1" y="778.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">21%</text>
+    <rect x="501.15" y="766" width="200.85" height="18" fill="#cbd5e1"/>
+    <text x="601.6" y="778.5" font-size="9.5" font-weight="600" fill="#182639" text-anchor="middle">39%</text>
+    <rect x="186" y="766" width="516" height="18" fill="none" stroke="#94a3b8" stroke-width="0.6"/>
+    <text x="720" y="779" font-size="10.5" fill="#475569">n=21,868 · &gt;=1k UMI: 62.2% (med 1,610)</text>
+    <text x="24" y="807" font-size="11.5" font-weight="600">Pressure day 7 (PP7D)</text>
+    <rect x="186.00" y="794" width="29.56" height="18" fill="#1f7a8c"/>
+    <rect x="215.56" y="794" width="28.58" height="18" fill="#d97706"/>
+    <rect x="244.14" y="794" width="192.65" height="18" fill="#334155"/>
+    <text x="340.5" y="806.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">37%</text>
+    <rect x="436.79" y="794" width="18.71" height="18" fill="#3b82f6"/>
+    <rect x="455.51" y="794" width="91.10" height="18" fill="#b45309"/>
+    <text x="501.1" y="806.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">18%</text>
+    <rect x="546.61" y="794" width="155.39" height="18" fill="#cbd5e1"/>
+    <text x="624.3" y="806.5" font-size="9.5" font-weight="600" fill="#182639" text-anchor="middle">30%</text>
+    <rect x="186" y="794" width="516" height="18" fill="none" stroke="#94a3b8" stroke-width="0.6"/>
+    <text x="720" y="807" font-size="10.5" fill="#475569">n=12,602 · &gt;=1k UMI: 75.4% (med 1,657)</text>
+    <text x="24" y="835" font-size="11.5" font-weight="600">Tension day 3 (TP3D)</text>
+    <rect x="186.00" y="822" width="103.37" height="18" fill="#1f7a8c"/>
+    <text x="237.7" y="834.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">20%</text>
+    <rect x="289.37" y="822" width="24.65" height="18" fill="#d97706"/>
+    <rect x="314.01" y="822" width="86.96" height="18" fill="#334155"/>
+    <text x="357.5" y="834.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">17%</text>
+    <rect x="400.97" y="822" width="35.12" height="18" fill="#3b82f6"/>
+    <text x="418.5" y="834.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">7%</text>
+    <rect x="436.09" y="822" width="120.43" height="18" fill="#b45309"/>
+    <text x="496.3" y="834.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">23%</text>
+    <rect x="556.52" y="822" width="145.48" height="18" fill="#cbd5e1"/>
+    <text x="629.3" y="834.5" font-size="9.5" font-weight="600" fill="#182639" text-anchor="middle">28%</text>
+    <rect x="186" y="822" width="516" height="18" fill="none" stroke="#94a3b8" stroke-width="0.6"/>
+    <text x="720" y="835" font-size="10.5" fill="#475569">n=10,343 · &gt;=1k UMI: 73.6% (med 1,559)</text>
+    <text x="24" y="863" font-size="11.5" font-weight="600">Tension day 7 (TP7D)</text>
+    <rect x="186.00" y="850" width="9.32" height="18" fill="#1f7a8c"/>
+    <rect x="195.32" y="850" width="26.58" height="18" fill="#d97706"/>
+    <rect x="221.90" y="850" width="216.88" height="18" fill="#334155"/>
+    <text x="330.3" y="862.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">42%</text>
+    <rect x="438.79" y="850" width="16.61" height="18" fill="#3b82f6"/>
+    <rect x="455.40" y="850" width="56.67" height="18" fill="#b45309"/>
+    <text x="483.7" y="862.5" font-size="9.5" font-weight="600" fill="#f8fafc" text-anchor="middle">11%</text>
+    <rect x="512.06" y="850" width="189.94" height="18" fill="#cbd5e1"/>
+    <text x="607.0" y="862.5" font-size="9.5" font-weight="600" fill="#182639" text-anchor="middle">37%</text>
+    <rect x="186" y="850" width="516" height="18" fill="none" stroke="#94a3b8" stroke-width="0.6"/>
+    <text x="720" y="863" font-size="10.5" fill="#b45309">n=5,591 · &gt;=1k UMI: 58.3% (med 1,166)</text>
+    <text x="24" y="902" font-size="10.5" fill="#475569">Note: COL1A1/COL3A1 appear across non-mesenchymal cells (ambient ECM RNA carryover); PDL fibroblast composition shifts from 20.2% (PP3D) to 1.8% (TP7D).</text>
+    <text x="24" y="916" font-size="10.5" fill="#475569">Descriptive reanalysis only (n = 1 library per condition, no biological replicates or donor IDs). Agent-run public-dataset reanalysis; not clinical proof.</text>
+  </g>
+</svg>

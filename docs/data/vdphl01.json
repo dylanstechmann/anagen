@@ -3,16 +3,16 @@
   "name": "VDPHL01",
   "sponsor": "Veradermics",
   "org": "Veradermics",
-  "phase": "Phase 2/3 Study 302 and Phase 3 Study 304: sponsor topline reported",
-  "year": "April–November 2026",
+  "phase": "Phase 2 and Phase 3 program · sponsor results reported",
+  "year": "2026–ongoing",
   "mechanism": "Extended-release oral minoxidil formulation.",
-  "signal": "In Study 304 Part A (536 men), the sponsor reported six-month co-primary results for the once-daily, twice-daily, and placebo arms: non-vellus target-area hair-count gains of +28.6/+36.4/+6.6 hairs/cm² and AAIRS ‘improved’/‘much improved’ responses of 55.7%/68.7%/15.0%. The secondary ‘any improvement’ result (78.8%/85.0%/35.3%) is patient-reported hair coverage, not hair density. Study 302 Part A (519 men) used the same six-month co-primary measures. Its Part B reported 12-month on-treatment follow-up after the placebo group crossed over at Month 6.",
-  "why": "Study 304 adds a second six-month placebo-controlled signal in men. The Study 302 extension had no concurrent placebo group and does not establish durability after stopping treatment. These sponsor toplines do not establish regulatory approval.",
+  "signal": "In Study 304 Part A (536 men), the sponsor reported six-month non-vellus hair-count gains of +28.6/+36.4/+6.6 hairs/cm² and AAIRS ‘improved’/‘much improved’ responses of 55.7%/68.7%/15.0% for once daily, twice daily, and placebo. The secondary ‘any improvement’ result (78.8%/85.0%/35.3%) measures patient-rated coverage, not hair density. In open-label Study 207, the two active groups of women gained a mean 22.7 and 23.3 non-vellus hairs/cm² from baseline by month six. The sponsor counted adverse events in 15 of 28 women, including unwanted hair growth in six, which led one participant to withdraw.",
+  "why": "Study 302 enrolled 519 men and also reported six-month benefits versus placebo. Its extension followed participants on active treatment after placebo crossover. Study 207 had no placebo group. The separate Study 306 is designed to estimate benefit versus placebo in women.",
   "horizon": "rescue",
   "status": "results-reported",
-  "sourceStatus": "sponsor-reported topline; neither study had results posted on ClinicalTrials.gov on the review date; no peer-reviewed report is linked in this record",
-  "population": "Men with mild-to-moderate pattern hair loss; sponsor-reported enrollment of 519 in Study 302 and 536 in Study 304",
-  "followUp": "Six-month placebo-controlled topline (Studies 302 and 304 Part A); 12-month on-treatment follow-up (Study 302 Part B)",
+  "sourceStatus": "VDPHL01 remains investigational. The results are sponsor-reported. ClinicalTrials.gov has no posted results for Studies 207, 302, 304, or 306. Veradermics reports 556 women enrolled in Study 306 and expects an initial readout in the first half of 2027.",
+  "population": "Men and women with mild-to-moderate pattern hair loss in separate reported cohorts",
+  "followUp": "Six-month placebo-controlled results in men (Studies 302 and 304 Part A), 12-month on-treatment follow-up in men (Study 302 Part B), and six-month open-label results in women (Study 207)",
   "denominatorScope": "Study 302 Part A",
   "denominators": {
     "onceDaily": 171,
@@ -22,7 +22,9 @@
   },
   "registryIds": [
     { "study": "302", "id": "NCT06724614", "url": "https://clinicaltrials.gov/study/NCT06724614" },
-    { "study": "304", "id": "NCT06972264", "url": "https://clinicaltrials.gov/study/NCT06972264" }
+    { "study": "304", "id": "NCT06972264", "url": "https://clinicaltrials.gov/study/NCT06972264" },
+    { "study": "207", "id": "NCT06527365", "url": "https://clinicaltrials.gov/study/NCT06527365" },
+    { "study": "306", "id": "NCT07146022", "url": "https://clinicaltrials.gov/study/NCT07146022" }
   ],
   "milestones": [
     {
@@ -31,6 +33,13 @@
       "status": "results-reported",
       "sourceDate": "2026-04-27",
       "outcome": "Part A: sponsor-reported six-month placebo-controlled topline in 519 men"
+    },
+    {
+      "study": "207",
+      "phase": "Phase 2",
+      "status": "results-reported",
+      "sourceDate": "2026-07-15",
+      "outcome": "Sponsor reported six-month observations from the open-label cohort of women."
     },
     {
       "study": "304",
@@ -93,6 +102,45 @@
         "values": { "onceDailyPercent": 78.8, "twiceDailyPercent": 85.0, "placeboPercent": 35.3 },
         "unit": "percent",
         "interpretation": "Patient-reported hair coverage; not an objective hair-density or hair-count result"
+      },
+      "safety": {
+        "onceDaily": {
+          "n": 178,
+          "anyTeae": 75,
+          "teaeLeadingToDiscontinuation": 4,
+          "seriousTeae": 0,
+          "treatmentRelatedSae": 0,
+          "cardiacAesi": 0,
+          "peripheralEdema": 5,
+          "peripheralEdemaDiscontinuation": 0,
+          "hypertrichosis": 4,
+          "hypertrichosisDiscontinuation": 0
+        },
+        "twiceDaily": {
+          "n": 177,
+          "anyTeae": 76,
+          "teaeLeadingToDiscontinuation": 5,
+          "seriousTeae": 1,
+          "treatmentRelatedSae": 0,
+          "cardiacAesi": 0,
+          "peripheralEdema": 8,
+          "peripheralEdemaDiscontinuation": 1,
+          "hypertrichosis": 16,
+          "hypertrichosisDiscontinuation": 1
+        },
+        "placebo": {
+          "n": 181,
+          "anyTeae": 51,
+          "teaeLeadingToDiscontinuation": 2,
+          "seriousTeae": 2,
+          "treatmentRelatedSae": 0,
+          "cardiacAesi": 0,
+          "peripheralEdema": 1,
+          "peripheralEdemaDiscontinuation": 0,
+          "hypertrichosis": 0,
+          "hypertrichosisDiscontinuation": 0
+        },
+        "note": "Sponsor-reported counts from SEC Exhibit 99.2 slides 28–29 (19 October 2026). The single serious TEAE on VDPHL01 was a humerus fracture assessed as not drug related."
       }
     },
     "study302PartB": {
@@ -102,19 +150,68 @@
         "unit": "hairs/cm²"
       },
       "interpretation": "The original placebo group crossed over at Month 6; there was no concurrent placebo group or off-treatment follow-up at Month 12."
+    },
+    "study207Women": {
+      "design": "Open label with alternating assignment to two active groups and no placebo",
+      "timepointMonths": 6,
+      "registryPrimaryEndpointMonth": 12,
+      "sponsorReportedWomen": 28,
+      "objectiveHairCount": {
+        "endpoint": "Mean change from baseline in non-vellus target-area hair count",
+        "values": { "onceDaily": 22.7, "twiceDaily": 23.3 },
+        "unit": "hairs/cm²"
+      },
+      "patientReportedImproved": {
+        "endpoint": "AAIRS response of improved or much improved",
+        "values": { "onceDailyPercent": 88.9, "twiceDailyPercent": 90.0 },
+        "unit": "percent"
+      },
+      "safety": {
+        "pooling": "Both active groups in the women's cohort",
+        "n": 28,
+        "withTreatmentEmergentAdverseEvent": 15,
+        "withTreatmentRelatedAdverseEvent": 9,
+        "withHypertrichosis": 6,
+        "withPeripheralEdema": 2,
+        "discontinuedDueToAdverseEvent": 1,
+        "withSeriousAdverseEvent": 0
+      },
+      "interpretation": "The six-month sponsor report gives no analyzed denominator by arm or confidence intervals. The registered primary outcomes are evaluated at month 12."
+    },
+    "study306Women": {
+      "design": "Randomized, masked, placebo-controlled for the first six months",
+      "registryPhase": "Phase 3",
+      "sponsorPhase": "Phase 2/3",
+      "registryEstimatedEnrollment": 552,
+      "sponsorReportedEnrollment": 556,
+      "registryStatus": "active, not recruiting",
+      "registryResultsPosted": false,
+      "primaryOutcomesMonth": 6,
+      "primaryOutcomes": [
+        "Change from baseline in non-vellus target-area hair count",
+        "Participant-rated hair coverage benefit"
+      ],
+      "registryEstimatedPrimaryCompletion": "2027-06",
+      "sponsorExpectedTopline": "First half of 2027",
+      "note": "The placebo groups switch to active treatment after month six."
     }
   },
   "comparison": {
     "target": "Minoxidil formulation; clinical outcome record",
-    "timeline": "Sponsor toplines: Study 302 Part A on April 27, Study 304 Part A on October 19, and Study 302 Part B on November 9, 2026.",
-    "limits": "Sponsor topline data in men, not independent replication or regulatory approval. The 12-month extension had no concurrent placebo group; it does not establish off-treatment durability."
+    "timeline": "Men’s randomized reports and women’s open-label report appeared in 2026. Veradermics expects the first controlled Study 306 results in the first half of 2027.",
+    "limits": "Study 207 had no placebo group. In men, the 12-month extension measured continued use after placebo crossover. Superiority to established minoxidil formulations and durability after stopping remain open questions."
   },
   "review": {
-    "date": "2026-12-27",
+    "date": "2027-01-02",
     "sources": [
       {
         "label": "Study 302 Part A: six-month sponsor topline",
         "url": "https://ir.veradermics.com/news-releases/news-release-details/veradermics-oral-vdphl01-achieved-early-consistent-and-robust",
+        "sourceDate": "2026-04-27"
+      },
+      {
+        "label": "Study 302 Part A: sponsor results slides and arm sizes (SEC exhibit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1827635/000162828026027354/exhibit992-8xkb.htm",
         "sourceDate": "2026-04-27"
       },
       {
@@ -131,6 +228,41 @@
         "label": "Study 302 Part B: 12-month sponsor topline (SEC exhibit)",
         "url": "https://www.sec.gov/Archives/edgar/data/0001827635/000182763526000038/exhibit991datarelease11926.htm",
         "sourceDate": "2026-11-09"
+      },
+      {
+        "label": "Study 302 ClinicalTrials.gov entry (no results posted)",
+        "url": "https://clinicaltrials.gov/study/NCT06724614",
+        "sourceDate": "2025-11-06"
+      },
+      {
+        "label": "Study 304 ClinicalTrials.gov entry (no results posted)",
+        "url": "https://clinicaltrials.gov/study/NCT06972264",
+        "sourceDate": "2026-02-12"
+      },
+      {
+        "label": "Study 207: six-month sponsor report in women (SEC exhibit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1827635/000182763526000023/exhibit991datarelease1.htm",
+        "sourceDate": "2026-07-15"
+      },
+      {
+        "label": "Study 207: hair count, self-rated coverage, and adverse event tables (SEC exhibit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1827635/000182763526000023/a207_resultscallxfinal71.htm",
+        "sourceDate": "2026-07-15"
+      },
+      {
+        "label": "Study 207 ClinicalTrials.gov entry (open-label design and month-12 endpoints)",
+        "url": "https://clinicaltrials.gov/study/NCT06527365",
+        "sourceDate": "2025-11-06"
+      },
+      {
+        "label": "Study 306 ClinicalTrials.gov entry (no results posted)",
+        "url": "https://clinicaltrials.gov/study/NCT07146022",
+        "sourceDate": "2026-08-17"
+      },
+      {
+        "label": "Study 306: sponsor enrollment and readout timeline (December investor presentation)",
+        "url": "https://ir.veradermics.com/static-files/1f9077ad-8eb9-4c7a-9c3a-c5c4a57d6529#page=32",
+        "sourceDate": "2026-12-01"
       }
     ]
   }

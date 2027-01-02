@@ -1,0 +1,113 @@
+{
+  "id": "pdl-cell-sheets",
+  "name": "Periodontal ligament cell sheets",
+  "compareName": "Periodontal Ligament Cell Sheets",
+  "org": "Academic teams in Japan and China",
+  "phase": "Early human studies with published results",
+  "year": "2016–2020",
+  "horizon": "rescue",
+  "status": "results-reported",
+  "mechanism": "Researchers studied sheets of cells from the periodontal ligament (PDL) alongside surgery and bone graft material to repair defects around existing teeth.",
+  "signal": "Iwata and colleagues treated ten people in a single-arm study. At six months, mean clinical attachment improved by 2.5 mm and bone height on imaging increased by 2.3 mm. In Chen's randomized study of 30 people, 20 teeth received cell sheets with guided tissue regeneration and bone graft material, and 21 received the same treatment without the sheets. Both groups gained bone height. The difference between groups was not statistically significant.",
+  "why": "The single-arm study measures recovery after the combined treatment. A larger controlled study would help estimate the effect of adding cell sheets and measure how long any extra attachment lasts.",
+  "sourceStatus": "Iwata's and Chen's results are published in journals. ClinicalTrials.gov lists Chen's study status as unknown and has no posted results. The Japanese registry lists a separate study of donor-derived sheets as completed, with a target of six and its results section unfilled.",
+  "registryIds": [
+    {
+      "study": "Chen randomized trial",
+      "id": "NCT01357785",
+      "url": "https://clinicaltrials.gov/study/NCT01357785"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "Chen randomized trial",
+      "phase": "Randomized study",
+      "status": "results-reported",
+      "sourceDate": "2016-02-19",
+      "outcome": "The main radiographic outcome showed bone gain in both groups. The trial found no statistically significant difference between groups through 12 months."
+    },
+    {
+      "study": "Iwata single-arm study",
+      "phase": "Exploratory human study",
+      "status": "results-reported",
+      "sourceDate": "2018-08-24",
+      "outcome": "Twelve people enrolled and ten received the cell sheets. At six months mean probing depth fell by 3.2 mm, clinical attachment improved by 2.5 mm, and bone height on imaging increased by 2.3 mm."
+    },
+    {
+      "study": "TWP-0001 donor-cell study",
+      "phase": "Phase I/IIa",
+      "status": "completed",
+      "sourceDate": "2020-10-23",
+      "outcome": "The Japanese registry lists a target of six and completion in September 2020. The primary outcome was safety. The public results fields are blank."
+    }
+  ],
+  "outcomes": {
+    "chenRandomizedTrial": {
+      "enrolledPeople": 30,
+      "randomizedTeeth": 48,
+      "treatedTeeth": { "cellSheets": 20, "control": 21 },
+      "primaryOutcome": "Radiographic change in alveolar bone height",
+      "followUpMonths": 12,
+      "significantBetweenGroupDifference": false,
+      "registryStatus": "UNKNOWN",
+      "registryResultsPosted": false
+    },
+    "iwataSingleArmStudy": {
+      "registryId": "UMIN000005027",
+      "enrolledPeople": 12,
+      "treatedPeople": 10,
+      "sixMonthOutcomesMm": {
+        "probingDepthReduction": { "mean": 3.2, "standardDeviation": 1.9 },
+        "clinicalAttachmentGain": { "mean": 2.5, "standardDeviation": 2.6 },
+        "radiographicBoneHeightGain": { "mean": 2.3, "standardDeviation": 1.8 }
+      },
+      "controlGroup": false
+    },
+    "twp0001DonorCellStudy": {
+      "registryId": "jRCT2090220391",
+      "targetEnrollment": 6,
+      "primaryOutcome": "Safety",
+      "registryResultsPosted": false
+    }
+  },
+  "comparison": {
+    "target": "Supporting tissue around an existing tooth root",
+    "limits": "Both published studies examined periodontal defects around existing roots. Clinical attachment and bone height show how those sites healed. The randomized study leaves the extra benefit of cell sheets uncertain.",
+    "timeline": "Randomized study published in 2016. Single-arm results published in 2018. Separate donor-cell study listed as completed in Japan in 2020."
+  },
+  "review": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "label": "Chen et al., randomized clinical trial",
+        "url": "https://link.springer.com/article/10.1186/s13287-016-0288-1",
+        "sourceDate": "2016-02-19"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT01357785",
+        "url": "https://clinicaltrials.gov/study/NCT01357785",
+        "sourceDate": "2011-09-13"
+      },
+      {
+        "label": "Iwata et al., ten treated patients",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30525074/",
+        "sourceDate": "2018-08-24"
+      },
+      {
+        "label": "Iwata study registry UMIN000005027",
+        "url": "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000005979",
+        "sourceDate": "2018-09-26"
+      },
+      {
+        "label": "TWP-0001 donor-cell study registry jRCT2090220391",
+        "url": "https://rctportal.mhlw.go.jp/en/detail?trial_id=jRCT2090220391",
+        "sourceDate": "2020-10-23"
+      },
+      {
+        "label": "TWP-0001 UMIN entry with public results fields",
+        "url": "https://center6.umin.ac.jp/cgi-open-bin/ctr_e/ctr_view.cgi?recptno=R000039083",
+        "sourceDate": "2019-10-07"
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "tdm-105795",
+  "name": "TDM-105795",
+  "sponsor": "Technoderma Medicines",
+  "org": "Technoderma Medicines",
+  "phase": "Phase 2 completed with registry results posted",
+  "year": "2023–2025",
+  "mechanism": "Topical thyroid-hormone-receptor agonist. The sponsor proposes that it moves resting follicles into growth, based on work in mice.",
+  "signal": "Randomized, vehicle-controlled Phase 2 trial in 71 men with registry results posted 2025-11-12: at 16 weeks mean non-vellus hair count rose 20.3 with 0.0025%, 22.4 with 0.02% and 14.0 with vehicle. The registry posts no statistical comparison, and the spread within each group was wider than the gap between groups. The share of men rating their hair as increased was similar in all three groups.",
+  "why": "A non-androgen route, and one of the few programs on this map with controlled results posted in a registry. The numbers lean toward the drug but do not establish an effect in a trial this small.",
+  "horizon": "rescue",
+  "status": "results-reported",
+  "sourceStatus": "Results are taken from ClinicalTrials.gov. The sponsor's February 2024 release gave 24.3 for the 0.02% strength where the registry now lists 22.4; the other two figures match. No peer-reviewed report is linked.",
+  "registryIds": [
+    {
+      "study": "239-11651-203",
+      "id": "NCT05802173",
+      "url": "https://clinicaltrials.gov/study/NCT05802173"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "239-11651-203",
+      "phase": "Phase 2",
+      "status": "results-reported",
+      "sourceDate": "2024-02-05",
+      "outcome": "Sponsor release: mean non-vellus hair count rose 24.3 with 0.02%, 20.3 with 0.0025% and 14.0 with placebo; no P value given."
+    },
+    {
+      "study": "239-11651-203",
+      "phase": "Phase 2",
+      "status": "results-reported",
+      "sourceDate": "2025-11-12",
+      "outcome": "Registry results for 71 men at 13 US sites: 22.4 with 0.02%, 20.3 with 0.0025% and 14.0 with vehicle at 16 weeks. 57 completed; 7 of 23 in the 0.02% group did not."
+    }
+  ],
+  "outcomes": {
+    "phase2": {
+      "timepointWeeks": 16,
+      "denominators": {
+        "strength0_0025": 26,
+        "strength0_02": 23,
+        "vehicle": 22,
+        "total": 71
+      },
+      "completed": {
+        "strength0_0025": 23,
+        "strength0_02": 16,
+        "vehicle": 18,
+        "total": 57
+      },
+      "nonVellusHairCountMeanChange": {
+        "strength0_0025": 20.3,
+        "strength0_02": 22.4,
+        "vehicle": 14.0
+      },
+      "nonVellusHairCountStandardDeviation": {
+        "strength0_0025": 29.4,
+        "strength0_02": 18.59,
+        "vehicle": 17.59
+      },
+      "participantsRatingHairIncreased": {
+        "strength0_0025": 9,
+        "strength0_02": 8,
+        "vehicle": 8
+      },
+      "participantsWithErythema": {
+        "strength0_0025": 10,
+        "strength0_02": 10,
+        "vehicle": 2
+      },
+      "interpretation": "No statistical analysis is posted for either primary outcome, so the registry does not establish a difference from vehicle."
+    }
+  },
+  "comparison": {
+    "target": "Thyroid hormone receptor",
+    "evidence": "Registry-posted Phase 2 results in 71 men: hair count rose 20.3 and 22.4 on drug versus 14.0 on vehicle at 16 weeks, with no statistical comparison posted.",
+    "limits": "Small groups, 14 of 71 men did not finish, and scalp redness was recorded in 10 men in each drug group versus 2 on vehicle. It acts on existing follicles and does not show new follicle creation.",
+    "timeline": "Phase 2 completed in January 2024. No later trial under this name was found on ClinicalTrials.gov on the review date."
+  },
+  "review": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label": "ClinicalTrials.gov NCT05802173, results posted",
+        "url": "https://clinicaltrials.gov/study/NCT05802173",
+        "sourceDate": "2025-11-12"
+      },
+      {
+        "label": "Technoderma Phase 2 release, 5 Feb 2024",
+        "url": "https://www.prnewswire.com/news-releases/technoderma-medicines-phase-2-clinical-trial-of-tdm-105795-demonstrates-hair-growth-in-androgenetic-alopecia-302052631.html",
+        "sourceDate": "2024-02-05"
+      }
+    ]
+  }
+}

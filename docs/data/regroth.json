@@ -1,0 +1,217 @@
+{
+  "id": "regroth",
+  "name": "FGF-2 (trafermin, REGROTH)",
+  "compareName": "REGROTH (0.3% rhFGF-2 / trafermin)",
+  "org": "Kaken Pharmaceutical",
+  "sponsor": "Kaken Pharmaceutical",
+  "phase": "Approved in Japan (2016) · not U.S.-approved for dental use",
+  "year": "2016 approval · 2022 3-year cohort",
+  "horizon": "rescue",
+  "status": "approved",
+  "mechanism": "Topical 0.3% recombinant human basic fibroblast growth factor (trafermin) in hydroxypropylcellulose solution applied into an alveolar bone defect during periodontal flap surgery. Non-clinical studies indicate it promotes proliferation of undifferentiated mesenchymal and periodontal ligament cells to support alveolar bone formation around an existing tooth root.",
+  "signal": "In Japanese Phase 3 Study 1D-03 (328 patients randomized; 323 treated), 0.3% trafermin increased week-36 radiographic alveolar bone fill to 37.1% versus 21.6% with placebo (difference 15.6 percentage points, 95% CI 8.3–22.8, p < 0.001; n = 208 vs 100), while clinical attachment gain did not differ significantly (2.1 vs 2.0 mm; difference 0.1 mm, 95% CI −0.3 to 0.5, p = 0.541; n = 213 vs 106). In active-controlled Phase 3 Study 1D-05 (274 randomized; 267 treated), week-36 linear alveolar bone growth in the per-protocol set was 1.93 mm with 0.3% trafermin (n = 108) versus 1.36 mm with enamel matrix derivative (n = 109; difference 0.57 mm, 95% CI 0.18–0.96, meeting non-inferiority and superiority) and 0.67 mm with flap surgery alone (n = 43). In an uncontrolled Japanese post-approval cohort (79 eligible patients; 60 patients / 60 teeth with complete 3-year data), mean probing depth improved from 6.1 to 4.0 mm and radiographic bone defect depth fell from 4.46 to 2.51 mm.",
+  "why": "Japan’s PMDA narrowed the approved indication to alveolar bone defects due to periodontitis because clinical trials measured alveolar bone defect fill rather than direct human histology of periodontal ligament or cementum. The Japanese label states that efficacy and safety in dental implant therapy have not been established. It repairs bone around an existing root and cannot grow or replace a missing tooth.",
+  "sourceStatus": "Japan MHLW/PMDA approved REGROTH Dental Kit 600 µg and 1200 µg on September 28, 2016 for alveolar bone defects due to periodontitis (vertical bone defects ≥3 mm with pocket depth ≥4 mm). ClinicalTrials.gov lists Studies 1D-02, 1D-03, and 1D-04 as completed with no posted results; Study 1D-05 has no ClinicalTrials.gov entry and is reported in Kitamura et al. (2016) and the PMDA English review report. Drugs@FDA lists no U.S.-approved trafermin product.",
+  "registryIds": [
+    {
+      "study": "KCB-1D-03 (Study A)",
+      "id": "NCT00734708",
+      "url": "https://clinicaltrials.gov/study/NCT00734708"
+    },
+    {
+      "study": "KCB-1D-02 (Phase 2b)",
+      "id": "NCT00199290",
+      "url": "https://clinicaltrials.gov/study/NCT00199290"
+    },
+    {
+      "study": "KCB-1D-04 (Phase 3 PK/Safety)",
+      "id": "NCT01015404",
+      "url": "https://clinicaltrials.gov/study/NCT01015404"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "KCB-1D-02",
+      "phase": "Phase 2b",
+      "status": "completed",
+      "sourceDate": "2008-02-05",
+      "outcome": "Completed 267-patient Japanese dose-response study (253 treated; 249 in FAS): week-36 radiographic bone fill reached 50.6% with 0.3% trafermin versus 15.1% with placebo (p < 0.001), selecting the 0.3% concentration for Phase 3."
+    },
+    {
+      "study": "KCB-1D-03 (Study A)",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2015-12-06",
+      "outcome": "Published multicenter double-blind placebo-controlled trial (328 randomized; 323 treated): week-36 alveolar bone fill favored 0.3% trafermin (37.1% vs 21.6%, p < 0.001), whereas clinical attachment gain did not differ significantly (2.1 vs 2.0 mm, p = 0.541)."
+    },
+    {
+      "study": "KCB-1D-05 (Study B)",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2015-12-06",
+      "outcome": "Published multicenter active-controlled trial (274 randomized; 267 treated): week-36 linear alveolar bone growth was 1.93 mm with 0.3% trafermin versus 1.36 mm with enamel matrix derivative (difference 0.57 mm, 95% CI 0.18–0.96) and 0.67 mm with flap surgery alone."
+    },
+    {
+      "study": "REGROTH Dental Kit (Japan)",
+      "phase": "Regulatory approval",
+      "status": "approved",
+      "sourceDate": "2016-09-28",
+      "outcome": "Japan MHLW/PMDA approved REGROTH Dental Kit 600 µg and 1200 µg for alveolar bone defects due to periodontitis, with a mandatory risk management plan and a label precaution that implant-therapy efficacy and safety are unestablished."
+    },
+    {
+      "study": "Mikami 3-year cohort (UMIN000027979)",
+      "phase": "Post-approval observational cohort",
+      "status": "results-reported",
+      "sourceDate": "2022-08-27",
+      "outcome": "Single-arm prospective cohort followed 60 patients (60 intrabony defects out of 79 eligible patients) for 3 years, reporting sustained reductions in probing pocket depth (2.1 mm) and radiographic defect depth (1.95 mm)."
+    }
+  ],
+  "outcomes": {
+    "study1d03PlaceboControlled": {
+      "registryId": "NCT00734708",
+      "design": "Multicenter, randomized (2:1), double-blind, placebo-controlled parallel-group trial (23 Japanese sites in PMDA review; 24 centers in Kitamura et al.)",
+      "population": "Adults aged ≥20 years with periodontitis requiring flap surgery, probing pocket depth ≥4 mm, vertical intrabony defect ≥3 mm, and tooth mobility class 0–2",
+      "timepointWeeks": 36,
+      "missingDataMethod": "Last observation carried forward (LOCF) in the full analysis set (FAS)",
+      "randomizedPeople": 328,
+      "treatedPeople": { "trafermin03": 215, "placebo": 108 },
+      "fasPeople": { "trafermin03": 213, "placebo": 107 },
+      "alveolarBoneFillPercent": {
+        "trafermin03": { "n": 208, "mean": 37.1, "sd": 32.0, "ci95": [32.75, 41.51] },
+        "placebo": { "n": 100, "mean": 21.6, "sd": 26.3, "ci95": [16.36, 26.80] },
+        "difference": 15.6,
+        "ci95": [8.3, 22.8],
+        "pValue": "<0.001"
+      },
+      "clinicalAttachmentGainMm": {
+        "trafermin03": { "n": 213, "mean": 2.1, "sd": 1.6 },
+        "placebo": { "n": 106, "mean": 2.0, "sd": 1.5 },
+        "difference": 0.1,
+        "ci95": [-0.3, 0.5],
+        "pValue": 0.541,
+        "statisticallySignificant": false
+      },
+      "safety": {
+        "trafermin03": { "n": 215, "anyAdverseEvent": 156, "adverseDrugReaction": 31, "seriousAdverseEvent": 1, "deaths": 0 },
+        "placebo": { "n": 108, "anyAdverseEvent": 82, "adverseDrugReaction": 11, "seriousAdverseEvent": 2, "deaths": 0 },
+        "note": "All serious adverse events (1 breast cancer in 0.3% group; 1 hemorrhagic intestinal diverticulitis and 1 sinusitis in placebo) were judged unrelated to study drug."
+      }
+    },
+    "study1d05ActiveControlled": {
+      "registryNote": "No ClinicalTrials.gov entry; reported as Study 1D-05 in the Japan PMDA review report and Study B in Kitamura et al. (2016).",
+      "design": "Multicenter (15 Japanese sites), randomized (5:5:2), patient- and radiograph-evaluator-blinded non-inferiority trial vs enamel matrix derivative (EMD) with flap surgery alone (FOP) reference arm",
+      "population": "Adults aged ≥20 years with periodontitis requiring flap surgery, probing pocket depth ≥6 mm, and vertical intrabony defect ≥4 mm",
+      "timepointWeeks": 36,
+      "randomizedPeople": 274,
+      "treatedPeople": { "trafermin03": 111, "emd": 113, "flapOperationAlone": 43 },
+      "fasPeople": { "trafermin03": 110, "emd": 112, "flapOperationAlone": 43 },
+      "perProtocolPeople": { "trafermin03": 108, "emd": 109, "flapOperationAlone": 43 },
+      "linearAlveolarBoneGrowthMm": {
+        "analysisSet": "Per-protocol set (PPS)",
+        "trafermin03": { "n": 108, "mean": 1.93, "sd": 1.39, "ci95": [1.66, 2.19] },
+        "emd": { "n": 109, "mean": 1.36, "sd": 1.53, "ci95": [1.07, 1.65] },
+        "flapOperationAlone": { "n": 43, "mean": 0.67, "sd": 1.05 },
+        "differenceTraferminMinusEmd": 0.57,
+        "ci95": [0.18, 0.96],
+        "nonInferiorityMarginMm": -0.3,
+        "metNonInferiorityAndSuperiorityVsEmd": true
+      },
+      "safety": {
+        "trafermin03": { "n": 111, "anyAdverseEvent": 72, "adverseDrugReaction": 0, "seriousAdverseEvent": 0, "deaths": 0 },
+        "emd": { "n": 113, "anyAdverseEvent": 84, "adverseDrugReaction": 0, "seriousAdverseEvent": 1, "deaths": 0 },
+        "flapOperationAlone": { "n": 43, "anyAdverseEvent": 30, "adverseDrugReaction": 0, "seriousAdverseEvent": 0, "deaths": 0 }
+      }
+    },
+    "pooledSafetyJapan": {
+      "includedStudies": ["1D-01", "1D-02", "1D-03", "1D-04", "1D-05"],
+      "treatedPeople": { "trafermin03": 429, "anyTraferminDose": 600, "placebo": 191 },
+      "anyAdverseEvent": { "trafermin03": 313, "placebo": 152 },
+      "adverseDrugReaction": { "trafermin03": 54, "placebo": 28 },
+      "intraoralAdverseEvent": { "trafermin03": 77, "placebo": 47 },
+      "specificAntiTraferminAntibodiesDetected": 0,
+      "abnormalBoneOrGingivalOvergrowthObserved": 0,
+      "oralMalignancyObserved": 0,
+      "riskManagementPlanPotentialRisks": [
+        "Promotion of metastasis and growth of malignant tumor at the administration site",
+        "Periodontal tissue overgrowth at the administration site"
+      ]
+    },
+    "mikamiThreeYearCohort": {
+      "registryId": "UMIN000027979",
+      "design": "Single-center prospective single-arm cohort with regular maintenance; no comparator arm; smokers and patients with diabetes excluded",
+      "eligiblePeople": 79,
+      "analyzedCompleteThreeYearData": { "people": 60, "teeth": 60 },
+      "followUpYears": 3,
+      "probingPocketDepthMm": { "baseline": 6.1, "sixMonths": 4.2, "oneYear": 3.7, "threeYears": 4.0, "threeYearReduction": 2.1 },
+      "radiographicBoneDefectDepthMm": {
+        "baseline": 4.46,
+        "sixMonths": 3.08,
+        "oneYear": 2.73,
+        "threeYears": 2.51,
+        "threeYearReduction": 1.95,
+        "pValueVsBaseline": "<0.001"
+      },
+      "note": "Only the 60 patients (one site each) with complete 3-year radiographs and probing records entered the analysis; baseline defect depth positively predicted 3-year radiographic fill (adjusted coef 0.48, 95% CI 0.17–0.78)."
+    },
+    "regulatory": {
+      "japan": {
+        "product": "REGROTH Dental Kit 600 µg and 1200 µg",
+        "approvalDate": "2016-09-28",
+        "indication": "Alveolar bone defect due to periodontitis",
+        "precautions": [
+          "Indicated for vertical bone defects with periodontal pocket depth ≥4 mm and bone defect depth ≥3 mm",
+          "Efficacy and safety in dental implant therapy have not been established"
+        ]
+      },
+      "unitedStates": {
+        "approvedDentalProductFound": false,
+        "note": "No U.S.-approved trafermin product found in Drugs@FDA as of review."
+      }
+    }
+  },
+  "comparison": {
+    "target": "Alveolar bone regeneration around an existing tooth root via FGFR signaling",
+    "limits": "Pivotal trials established 36-week radiographic alveolar bone fill, but Study 1D-03 found no statistically significant extra clinical attachment gain over placebo and clinical trials did not directly measure human periodontal ligament or cementum histology. Approved only in Japan for periodontal alveolar bone defects around natural teeth; implant-therapy safety and efficacy are unestablished, and it cannot replace a missing tooth.",
+    "timeline": "Approved in Japan on September 28, 2016 as REGROTH Dental Kit; 3-year Japanese single-arm cohort published in August 2022. Not U.S.-approved."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Kitamura et al. · Phase 3 trials comparing 0.3% trafermin with placebo and EMD (PMID 26547659)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26547659/",
+        "sourceDate": "2015-12-06"
+      },
+      {
+        "label": "Japan PMDA · Regroth Dental Kit English Review Report (Studies 1D-01 to 1D-05, safety and label boundaries)",
+        "url": "https://www.pmda.go.jp/files/000223081.pdf",
+        "sourceDate": "2016-08-17"
+      },
+      {
+        "label": "Japan PMDA · List of Approved Drugs (FY2016, Regroth approval September 28, 2016)",
+        "url": "https://www.pmda.go.jp/files/000283995.pdf#page=106",
+        "sourceDate": "2026-06"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT00734708 · Phase 3 placebo-controlled Study KCB-1D-03",
+        "url": "https://clinicaltrials.gov/study/NCT00734708",
+        "sourceDate": "2012-06-15"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT00199290 · Phase 2b dose-response Study KCB-1D-02",
+        "url": "https://clinicaltrials.gov/study/NCT00199290",
+        "sourceDate": "2008-02-05"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT01015404 · Phase 3 PK and safety Study KCB-1D-04",
+        "url": "https://clinicaltrials.gov/study/NCT01015404",
+        "sourceDate": "2013-10-21"
+      },
+      {
+        "label": "Mikami et al. · 3-year prospective cohort after rhFGF-2 periodontal therapy (PMC9440263)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9440263/",
+        "sourceDate": "2022-08-27"
+      }
+    ]
+  }
+}

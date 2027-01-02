@@ -1,0 +1,98 @@
+{
+  "id": "trg035",
+  "name": "TRG035 — anti-USAG-1 antibody",
+  "org": "Toregem BioPharma / Katsu Takahashi’s research team",
+  "sponsor": "Toregem BioPharma",
+  "phase": "Phase I completed · Phase IIa listed as recruiting",
+  "year": "2024–ongoing",
+  "mechanism": "TRG035 is an investigational antibody against USAG-1 (SOSTDC1), a regulator of BMP and Wnt signaling. Earlier research antibodies rescued tooth development in congenital mouse models and produced an extra incisor in young ferrets.",
+  "signal": "The adult Phase I safety study had a target of 30 healthy men with at least one missing molar. Japan’s open-label Phase IIa dose-finding study has a target of 24 children with severe congenital partial tooth agenesis. Its primary outcome is the proportion with at least one growing tooth germ at week 32 among teeth that were congenitally absent.",
+  "why": "Tooth-germ growth is an early developmental outcome. Clinical benefit would require follow-up on eruption, position, contact with the opposing teeth, and function.",
+  "status": "recruiting",
+  "sourceStatus": "The sponsor reported completing Phase I and gave a favorable safety summary without a public results table. The November 2026 Japanese registry snapshot lists Phase IIa as recruiting. The public sources reviewed give no actual enrollment counts or human regrowth results.",
+  "registryIds": [],
+  "milestones": [
+    {
+      "study": "jRCT2051240154",
+      "phase": "Phase I",
+      "status": "completed",
+      "sourceDate": "2025-11-27",
+      "outcome": "The sponsor reported that the single-dose adult safety study had finished and that it had received US FDA pre-IND feedback."
+    },
+    {
+      "study": "jRCT2011260061",
+      "phase": "Phase IIa",
+      "status": "recruiting",
+      "sourceDate": "2026-11-25",
+      "outcome": "The Japanese registry listed the pediatric dose-finding study as recruiting."
+    }
+  ],
+  "outcomes": {
+    "phase1": {
+      "registryId": "jRCT2051240154",
+      "targetEnrollment": 30,
+      "population": "Healthy men aged 30–64 with at least one missing molar. The registry does not specify why the molar was missing.",
+      "design": "Randomized, double-blind, placebo-controlled single-dose escalation",
+      "primaryEndpoint": "Safety",
+      "secondaryEndpoints": ["Pharmacokinetics", "Serum anti-TRG035 antibodies"]
+    },
+    "phase2a": {
+      "registryId": "jRCT2011260061",
+      "targetEnrollment": 24,
+      "population": "Children with severe congenital partial tooth agenesis and an assessable missing premolar. Ages at consent are 4–12 for the safety part and 2–12 for dose finding.",
+      "design": "Open-label dose-finding study with active treatment groups",
+      "primaryEndpoint": "Proportion of participants with growth of at least one tooth germ among their congenitally missing permanent teeth",
+      "primaryEndpointWeek": 32
+    },
+    "adultFollowUp": {
+      "design": "Observational dental and imaging follow-up of Phase I participants",
+      "plannedEndMonth": "2030-08",
+      "note": "Kitano’s study notice describes long-term observation and gives no outcomes."
+    }
+  },
+  "comparison": {
+    "target": "Development of congenitally missing permanent teeth by targeting USAG-1",
+    "limits": "Whether a growing germ will erupt into a functional bite remains unknown. Use for acquired loss after decay, gum disease, or trauma remains unproven.",
+    "timeline": "Japan granted orphan designation for severe congenital partial tooth agenesis in September 2025. Japan’s clinical trial notification review concluded in August 2026. These are drug development milestones, and TRG035 remains investigational."
+  },
+  "review": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "label": "Japanese trial portal · adult Phase I (jRCT2051240154, Japanese)",
+        "url": "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2051240154",
+        "sourceDate": "2025-10-03"
+      },
+      {
+        "label": "Japanese trial portal · pediatric Phase IIa (jRCT2011260061, Japanese)",
+        "url": "https://rctportal.mhlw.go.jp/detail/jr?trial_id=jRCT2011260061",
+        "sourceDate": "2026-11-25"
+      },
+      {
+        "label": "Toregem · Phase I completion and US pre-IND feedback",
+        "url": "https://toregem.co.jp/en/english2026/wp-content/uploads/2025/12/Notification-of-receipt-of-response-regarding-Pre-IND-meeting-with-the-US-FDA_20251127.pdf",
+        "sourceDate": "2025-11-27"
+      },
+      {
+        "label": "Japan Ministry of Health · orphan designation (Japanese)",
+        "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc9330&dataType=1&pageNo=1",
+        "sourceDate": "2025-09-29"
+      },
+      {
+        "label": "Toregem · Japan Phase IIa trial notification",
+        "url": "https://toregem.co.jp/en/archives/10459",
+        "sourceDate": "2026-08-17"
+      },
+      {
+        "label": "Kitano Hospital · adult observational follow-up (Japanese)",
+        "url": "https://kitano.bvits.com/rinri/publish_document.aspx?ID=1146",
+        "sourceDate": "2026-07-17"
+      },
+      {
+        "label": "Murashima-Suginami et al. · early anti-USAG-1 animal studies",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33579703/",
+        "sourceDate": "2021-02-12"
+      }
+    ]
+  }
+}

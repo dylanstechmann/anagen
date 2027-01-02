@@ -1,0 +1,130 @@
+{
+  "id": "kx-826",
+  "name": "KX-826 (pyrilutamide)",
+  "sponsor": "Kintor Pharmaceutical",
+  "org": "Kintor Pharmaceutical",
+  "phase": "China drug application accepted for review; second Phase 3 readout positive after a 2023 miss",
+  "year": "2021–2026",
+  "mechanism": "Topical androgen-receptor antagonist that competes with androgens at the receptor in scalp skin. The sponsor describes low absorption through the skin and low-activity breakdown products.",
+  "signal": "Sponsor-reported topline from the Phase 3 stage of a China Phase 2/3 trial in 666 men: at 24 weeks, target-area non-vellus hair count rose 15.33 hairs/cm² with the 1.0% tincture, 14.46 with 0.5% and 4.68 with vehicle, a 10.65 hairs/cm² difference for 1.0% (P<0.0001). An earlier 740-man Phase 3 trial of 0.5% did not reach statistical significance against placebo in November 2023. China's drug regulator accepted the 1.0% application for review on 2026-12-24; acceptance is not approval.",
+  "why": "It is a second topical androgen-receptor blocker beside clascoterone with a positive late-stage hair-count readout. The two Phase 3 trials disagree on the 0.5% strength, and no peer-reviewed Phase 3 report or registry results are linked to explain the difference.",
+  "horizon": "rescue",
+  "status": "results-reported",
+  "sourceStatus": "Phase 3 and safety results are company announcements to the Hong Kong exchange. ClinicalTrials.gov posts no results for either trial: it lists the first Phase 3 as status unknown and still lists the Phase 2/3 trial as not yet recruiting, last updated 2024-10-21. The announcements do not cite that registry number; the match rests on the same design, strengths, start date and total of 756 men.",
+  "registryIds": [
+    {
+      "study": "KX0826-CN-1010",
+      "id": "NCT06622824",
+      "url": "https://clinicaltrials.gov/study/NCT06622824"
+    },
+    {
+      "study": "KX0826-CN-1003",
+      "id": "NCT06126965",
+      "url": "https://clinicaltrials.gov/study/NCT06126965"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "KX0826-CN-1003",
+      "phase": "Phase 3",
+      "status": "results-reported",
+      "sourceDate": "2023-11-27",
+      "outcome": "0.5% tincture versus placebo in 740 men in China: hair count rose from baseline, but the 24-week difference from placebo was not statistically significant."
+    },
+    {
+      "study": "KX0826-CN-1010",
+      "phase": "Phase 2 stage",
+      "status": "results-reported",
+      "sourceDate": "2025-07-24",
+      "outcome": "90 men over 24 weeks: hair count rose 13.14 hairs/cm² more with 1.0% than with placebo (P=0.004) and 13.66 more with 0.5% (P=0.002)."
+    },
+    {
+      "study": "KX0826-CN-1010",
+      "phase": "Phase 3 stage",
+      "status": "results-reported",
+      "sourceDate": "2026-03-18",
+      "outcome": "666 men at 26 centers over 24 weeks: hair count rose 10.65 hairs/cm² more with 1.0% than with placebo and 9.78 more with 0.5% (both P<0.0001). The sponsor reports no drug-related serious adverse events."
+    },
+    {
+      "study": "1.0% one-year safety",
+      "phase": "Open-label safety",
+      "status": "completed",
+      "sourceDate": "2026-11-03",
+      "outcome": "One-year open-label trial at 12 centers finished follow-up. The sponsor calls safety satisfactory but gives no participant count or adverse-event rates."
+    }
+  ],
+  "outcomes": {
+    "phase3Stage": {
+      "n": 666,
+      "timepointWeeks": 24,
+      "endpoint": "Change from baseline in non-vellus target-area hair count",
+      "unit": "hairs/cm²",
+      "changeFromBaseline": {
+        "strength1_0": 15.33,
+        "strength0_5": 14.46,
+        "placebo": 4.68
+      },
+      "differenceFromPlacebo": {
+        "strength1_0": 10.65,
+        "strength0_5": 9.78
+      },
+      "interpretation": "Company topline without confidence intervals, dropout counts or a peer-reviewed report."
+    },
+    "firstPhase3": {
+      "n": 740,
+      "strength": "0.5%",
+      "metPrimaryEndpointVersusPlacebo": false,
+      "interpretation": "The company reported a significant rise from baseline but no statistically significant difference from placebo, and gave no hair-count figures."
+    },
+    "chinaApplication": {
+      "acceptedForReview": "2026-12-24",
+      "approved": false
+    }
+  },
+  "comparison": {
+    "target": "Androgen receptor (AR)",
+    "evidence": "Company topline in 666 men: 1.0% raised hair count 10.65 hairs/cm² more than placebo at 24 weeks. An earlier Phase 3 trial of 0.5% in 740 men did not beat placebo.",
+    "limits": "No peer-reviewed Phase 3 report or registry results are linked, and all Phase 3 trials were in men in China. It acts on existing follicles and does not show new follicle creation.",
+    "timeline": "China accepted the 1.0% application for review on 2026-12-24. The linked filings give no decision date and describe no US or EU application."
+  },
+  "review": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "label": "Kintor: China accepts drug application, 27 Dec 2026",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700029.pdf",
+        "sourceDate": "2026-12-27"
+      },
+      {
+        "label": "Kintor: one-year safety trial completed, 3 Nov 2026",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110300007.pdf",
+        "sourceDate": "2026-11-03"
+      },
+      {
+        "label": "Kintor: Phase 3 stage topline, 18 Mar 2026",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031801532.pdf",
+        "sourceDate": "2026-03-18"
+      },
+      {
+        "label": "Kintor: Phase 2 stage topline, 24 Jul 2025",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0724/2025072400017.pdf",
+        "sourceDate": "2025-07-24"
+      },
+      {
+        "label": "Kintor: first Phase 3 missed against placebo, 27 Nov 2023",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1127/2023112700172.pdf",
+        "sourceDate": "2023-11-27"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT06622824 (Phase 2/3)",
+        "url": "https://clinicaltrials.gov/study/NCT06622824",
+        "sourceDate": "2024-10-21"
+      },
+      {
+        "label": "ClinicalTrials.gov NCT06126965 (first Phase 3)",
+        "url": "https://clinicaltrials.gov/study/NCT06126965",
+        "sourceDate": "2024-04-03"
+      }
+    ]
+  }
+}

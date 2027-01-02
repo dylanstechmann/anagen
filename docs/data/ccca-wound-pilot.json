@@ -1,0 +1,79 @@
+{
+  "id": "ccca-wound-pilot",
+  "name": "CCCA wound-healing pilot",
+  "org": "Johns Hopkins University",
+  "sponsor": "Johns Hopkins University",
+  "phase": "Early Phase 1 completed · registry results posted",
+  "year": "2018–2026",
+  "mechanism": "The exploratory study asked whether a wound-healing response could stimulate new follicle formation in adults with central centrifugal cicatricial alopecia (CCCA), a form of scarring hair loss.",
+  "signal": "The registry reports 24 participants enrolled, 19 started treatment, and 13 were analyzed. Among those 13, the mean before-and-after change was +2.6 visible hairs (standard deviation 5.89), counted from scalp images at baseline and nine weeks after treatment.",
+  "why": "The journal paper describes active treatment on both scalp sides and says 70.5% of the newly counted hairs were fine or miniaturized. The authors identify resumed growth from existing follicles as a possible explanation and call for histological confirmation in a future study.",
+  "horizon": "invent",
+  "status": "results-reported",
+  "sourceStatus": "ClinicalTrials.gov results posted on 12 June 2026. Its registered design describes treated and untreated scalp areas, and its posted results report a single before-and-after comparison. The 2025 paper describes active treatment on both sides and reports a separate summary of +29.6 hairs over nine weeks.",
+  "registryIds": [
+    {
+      "study": "IRB00105061",
+      "id": "NCT03491267",
+      "url": "https://clinicaltrials.gov/study/NCT03491267"
+    }
+  ],
+  "milestones": [
+    {
+      "study": "IRB00105061",
+      "phase": "Early Phase 1",
+      "status": "results-reported",
+      "sourceDate": "2025-04-07",
+      "outcome": "O'Donnell et al. published the analysis of 13 women with CCCA and called for histological confirmation and an untreated comparison in future studies."
+    },
+    {
+      "study": "IRB00105061",
+      "phase": "Early Phase 1",
+      "status": "results-reported",
+      "sourceDate": "2026-06-12",
+      "outcome": "ClinicalTrials.gov posted the before-and-after visible hair count for 13 analyzed participants. The study completed on 1 November 2024."
+    }
+  ],
+  "outcomes": {
+    "participantFlow": {
+      "enrolled": 24,
+      "lostBeforeTreatment": 5,
+      "startedTreatment": 19,
+      "lostAfterTreatment": 6,
+      "analyzed": 13
+    },
+    "registryPrimaryOutcome": {
+      "metric": "Change in visible hair count from baseline, measured on dermatoscopic images",
+      "assessment": "Nine weeks after treatment",
+      "meanChangeHairs": 2.6,
+      "standardDeviationHairs": 5.89
+    },
+    "publishedAnalysis": {
+      "n": 13,
+      "reportedMeanGainOverNineWeeksHairs": 29.6,
+      "modelIncreasePerVisitHairs": 4.926,
+      "vellusOrMiniaturizedPercent": 70.5,
+      "note": "The paper's summary and model are separate from the registry estimate. Both use visible hair counts."
+    }
+  },
+  "comparison": {
+    "target": "Follicle formation after wound healing in scarred scalp",
+    "limits": "The registry posts before-and-after counts for participants with scarring alopecia. Establishing new follicle formation would require evidence beyond a change in visible hairs.",
+    "timeline": "Study completed in November 2024. The journal paper appeared online in April 2025 and registry results were posted in June 2026."
+  },
+  "review": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "label": "ClinicalTrials.gov results, including participant flow and primary outcome",
+        "url": "https://clinicaltrials.gov/study/NCT03491267?tab=results",
+        "sourceDate": "2026-06-12"
+      },
+      {
+        "label": "O'Donnell et al., published pilot analysis (2025)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277064/",
+        "sourceDate": "2025-04-07"
+      }
+    ]
+  }
+}

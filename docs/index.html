@@ -58,8 +58,10 @@
     .seg { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
     .seg button { border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--muted); transition: all 0.2s; }
     .seg button.on { background: var(--fg); color: var(--bg); }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 14px 4px 6px; margin: 0 -4px; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; }
-    .tabs button { flex: 0 0 auto; scroll-snap-align: start; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 13px; color: var(--muted); transition: all 0.2s; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 14px 4px 6px; margin: 0 -4px; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs.has-overflow:not(.at-end) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent 100%); }
+    .tabs button { flex: 0 0 auto; scroll-snap-align: start; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 13px; color: var(--muted); transition: all 0.2s; white-space: nowrap; }
     .tabs button.on { border-color: var(--fg); color: var(--fg); font-weight: 500; }
     .hero { padding: 28px 0 8px; }
     .kicker { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
@@ -71,10 +73,38 @@
     article.card h2 { font-size: 30px; }
     .roman { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--faint); }
     .muted { color: var(--muted); } .faint { color: var(--faint); }
+    .font-medium { font-weight: 500; }
+    .tiny { font-size: 12px; line-height: 1.45; }
     .stack { display: grid; gap: 12px; }
-    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; transition: border-color 0.2s; }
-    .panel h2 { font-size: 24px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; transition: border-color 0.2s; min-width: 0; overflow-wrap: break-word; }
+    .panel h2, .panel h3 { font-size: 24px; }
+    .bio-group-head { font-size: 26px; margin: 18px 0 2px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--fg); }
+    .bio-group-head:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .tooth-lab { display: grid; gap: 18px; }
+    @media (min-width: 780px) { .tooth-lab { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+    .tooth-lab-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; min-width: 0; overflow-wrap: break-word; }
+    .tooth-lab-presets { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 0 0 16px; }
+    .tooth-lab-presets .preset-label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 4px; flex: 0 0 auto; }
+    .tooth-fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+    .tooth-fieldset:last-child { margin-bottom: 0; }
+    .tooth-legend { font-size: 14px; font-weight: 500; color: var(--fg); margin: 0 0 8px; padding: 0; }
+    .tooth-btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tooth-opt-btn { min-height: 40px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--muted); font-size: 13px; text-align: left; transition: all 0.15s ease; }
+    .tooth-opt-btn:hover { border-color: var(--fg); color: var(--fg); }
+    .tooth-opt-btn.on { border-color: var(--fg); background: var(--fg); color: var(--bg); font-weight: 600; }
+    @media (pointer: coarse) { .tooth-opt-btn, .preset-btn { min-height: 44px; } }
+    .tooth-lab-output h2 { font-size: clamp(26px, 4.5vw, 34px); margin-top: 8px; line-height: 1.08; }
+    .tooth-lab-output .tooth-lab-body { font-size: 15px; line-height: 1.55; margin: 12px 0 0; }
+    .tooth-lab-notes { display: grid; gap: 10px; margin: 16px 0 0; }
+    @media (min-width: 640px) { .tooth-lab-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tooth-note { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; min-width: 0; overflow-wrap: break-word; }
+    .tooth-note dt { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
+    .tooth-note dd { margin: 5px 0 0; font-size: 13px; line-height: 1.4; color: var(--fg); }
+    .tooth-lab-disclaimer { font-size: 12px; line-height: 1.45; color: var(--faint); margin: 16px 0 0; }
     .meta { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; }
+    .milestones { list-style: none; margin: 12px 0; padding: 0 0 0 12px; border-left: 2px solid var(--border); display: grid; gap: 8px; }
+    .milestones li { font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .milestone-head { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--fg); display: block; margin-bottom: 2px; }
     .notice { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
     .lab { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
     input[type=range] { width: 100%; accent-color: var(--fg); }
@@ -87,29 +117,43 @@
     [data-theme="light"] .can { color: #2d7a2b; }
     .cannot { color: #d4a59a; }
     [data-theme="light"] .cannot { color: #b84a3c; }
-    .compare-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin: 16px 0; }
+    .compare-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin: 16px 0; min-width: 0; }
     .compare-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
-    .compare-presets .preset-label { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--faint); text-transform: uppercase; margin-right: 4px; }
-    .preset-btn { font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); transition: all 0.15s ease; cursor: pointer; }
+    .compare-presets .preset-label { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--faint); text-transform: uppercase; margin-right: 4px; flex: 0 0 auto; }
+    .preset-btn { font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); transition: all 0.15s ease; cursor: pointer; flex: 0 0 auto; }
     .preset-btn:hover { border-color: var(--fg); color: var(--fg); }
     .preset-btn.active { border-color: var(--fg); background: var(--fg); color: var(--bg); font-weight: 600; }
-    .compare-selectors { display: grid; gap: 12px; margin-bottom: 18px; }
-    @media (min-width: 640px) { .compare-selectors { grid-template-columns: 1fr 1fr; } }
-    .select-group { display: grid; gap: 6px; }
+    .compare-selectors { display: grid; gap: 12px; margin-bottom: 18px; align-items: end; }
+    @media (min-width: 640px) { .compare-selectors { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } }
+    .select-group { display: grid; gap: 6px; min-width: 0; }
     .select-group label { font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; color: var(--faint); letter-spacing: 0.08em; }
-    .select-group select { width: 100%; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; transition: border-color 0.2s; }
+    .select-group select { width: 100%; max-width: 100%; min-width: 0; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; transition: border-color 0.2s; text-overflow: ellipsis; }
     .select-group select:focus { border-color: var(--border-focus); }
+    .swap-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 41px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; white-space: nowrap; transition: all 0.15s ease; }
+    .swap-btn:hover { border-color: var(--fg); color: var(--fg); }
     .compare-grid { display: grid; gap: 16px; }
-    @media (min-width: 760px) { .compare-grid { grid-template-columns: 1fr 1fr; } }
-    .compare-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: grid; gap: 14px; align-content: start; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+    @media (min-width: 760px) { .compare-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+    .compare-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: grid; gap: 14px; align-content: start; box-shadow: 0 4px 16px rgba(0,0,0,0.08); min-width: 0; overflow-wrap: break-word; }
     .compare-card-head { border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .compare-card h2 { font-size: 24px; margin: 4px 0 2px; }
     .compare-card .sponsor { font-size: 13px; color: var(--muted); }
     .compare-badge { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 6px; background: var(--badge-bg); border: 1px solid var(--badge-border); color: var(--badge-fg); margin-top: 6px; }
-    .compare-row { display: grid; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .compare-row { display: grid; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid var(--border); min-width: 0; }
     .compare-row:last-child { border-bottom: none; padding-bottom: 0; }
     .compare-row .row-label { font-family: "IBM Plex Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--faint); }
-    .compare-row .row-val { font-size: 14px; line-height: 1.45; }
+    .compare-row .row-val { font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
+    .evidence-hub { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .evidence-hub h2 { font-size: clamp(26px, 4.5vw, 36px); margin-top: 8px; }
+    .evidence-hub-lede { max-width: 48em; color: var(--muted); font-size: 14px; margin: 10px 0 18px; }
+    .hub-subhead { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 20px 0 10px; }
+    .hub-grid { display: grid; gap: 12px; }
+    @media (min-width: 760px) { .hub-grid.hub-guides { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hub-grid.hub-analyses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .hub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+    .hub-card h3 { font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg); }
+    .hub-card p { margin: 0; font-size: 13px; line-height: 1.45; }
+    .hub-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .hub-link { display: inline-flex; align-items: center; border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 4px 10px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; color: var(--muted); text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+    .hub-link:hover { border-color: var(--fg); color: var(--fg); }
     footer.dock { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 12px calc(10px + var(--safe-b)); background: color-mix(in oklab, var(--bg) 88%, transparent); border-top: 1px solid var(--border); backdrop-filter: blur(16px); }
     .dock-inner { width: min(1100px, 100%); margin: 0 auto; display: flex; gap: 8px; }
     .dock-inner a, .dock-inner button { flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 10px 8px; font-size: 12px; color: var(--muted); transition: all 0.2s; }
@@ -127,6 +171,13 @@
       article.card { padding: 16px; }
       .panel { padding: 14px; }
       .compare-box { padding: 14px; }
+      .compare-presets { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%); }
+      .compare-presets::-webkit-scrollbar, .tooth-lab-presets::-webkit-scrollbar { display: none; }
+      .compare-presets.at-end, .tooth-lab-presets.at-end { -webkit-mask-image: none; mask-image: none; }
+      .tooth-lab-presets { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%); }
+      .tooth-lab-card { padding: 14px; }
+      .preset-btn { white-space: nowrap; scroll-snap-align: start; }
+      .swap-btn { width: 100%; }
       .compare-card { padding: 14px; }
       .compare-card h2 { font-size: 20px; }
     }
@@ -158,18 +209,18 @@
     <div id="hair" role="tabpanel" aria-labelledby="org-hair">
       <div class="tabs" id="hair-tabs" role="tablist" aria-label="Hair sections"></div>
       <section id="hair-panel-home" data-panel="home" role="tabpanel" aria-labelledby="hair-tab-home" class="hero">
-        <p class="kicker">Research atlas · August 2026 baseline</p>
+        <p class="kicker" id="hair-hero-kicker">Research atlas · August 2026 baseline · records reviewed through 2027-01-02</p>
         <h1>Thicker than it<br>ever was.</h1>
         <p class="lede">Height is finished when the plates fuse. Follicles and teeth are mini-organs. The honest project is rescue of what is still there, reconstitution of a germ when it is not, and — only in theory — invention past the original map.</p>
         <div class="grid3" id="hair-horizons"></div>
       </section>
       <section id="hair-panel-stack" data-panel="stack" role="tabpanel" aria-labelledby="hair-tab-stack" class="hidden"><div class="hero"><p class="kicker">Approved and used</p><h1>The stack.</h1><p class="lede">What can actually delay miniaturization today. Not a prescription.</p></div><div class="stack" id="hair-stack"></div></section>
-      <section id="hair-panel-pipeline" data-panel="pipeline" role="tabpanel" aria-labelledby="hair-tab-pipeline" class="hidden"><div class="hero"><p class="kicker">In humans, or close</p><h1>Pipeline.</h1><p class="lede">August 2026 is the atlas baseline, not a single date for trial status. Reviewed rows list their own dates and primary sources. Rows without primary links are marked unverified.</p></div><div class="stack" id="hair-pipe"></div></section>
+      <section id="hair-panel-pipeline" data-panel="pipeline" role="tabpanel" aria-labelledby="hair-tab-pipeline" class="hidden"><div class="hero"><p class="kicker">In humans, or close</p><h1>Pipeline.</h1><p class="lede">Reviewed rows list their own dates and primary sources. Rows without primary links are marked unverified.</p></div><div class="stack" id="hair-pipe"></div></section>
       <section id="hair-panel-compare" data-panel="compare" role="tabpanel" aria-labelledby="hair-tab-compare" class="hidden">
         <div class="hero">
           <p class="kicker">Head-to-head comparison</p>
-          <h1>Trial comparison.</h1>
-          <p class="lede">Compare two hair regeneration programs side-by-side: evaluate molecular targets, clinical phase, trial results, and honest biological limitations.</p>
+          <h1>Compare the evidence.</h1>
+          <p class="lede">Read two records side by side. Each result applies to the population and comparator in its own trial.</p>
         </div>
         <div class="compare-box" id="hair-compare"></div>
       </section>
@@ -181,32 +232,49 @@
           <div><div class="meta">Possibly dormant</div><div class="bar"><i id="bar-dorm"></i></div></div></div>
           <p class="muted" id="lab-copy" aria-live="polite"></p></div></section>
       <section id="hair-panel-myths" data-panel="myths" role="tabpanel" aria-labelledby="hair-tab-myths" class="hidden"><div class="hero"><p class="kicker">Corrections</p><h1>Myths.</h1></div><div class="stack" id="hair-myths"></div></section>
-      <section id="hair-panel-bald" data-panel="bald" role="tabpanel" aria-labelledby="hair-tab-bald" class="hidden"><div class="hero"><p class="kicker">The zero-hair question</p><h1>Completely bald.</h1><p class="lede">Three different diseases end in a bare scalp — immune totalis, advanced pattern loss, scarring. Only one has an approved drug route back today, and each route has honest limits. Reviewed 2026-11-12 with sources opened this session.</p></div><div class="stack" id="hair-bald"></div></section>
-      <section id="hair-panel-regen" data-panel="regen" role="tabpanel" aria-labelledby="hair-tab-regen" class="hidden"><div class="hero"><p class="kicker">The real goal</p><h1>Regenerate.</h1><p class="lede">Moving hair is not the same as regrowing it. Restoring the original endowment means new follicles made, taken, patterned, matured and cycled — throughput × take × patterning × maturation × cycling, five terms no open source has yet shown passing together in humans. Reviewed 2026-11-12 with sources opened this session through the regen-workbench research desk.</p></div><div class="stack" id="hair-regen"></div></section>
+      <section id="hair-panel-bald" data-panel="bald" role="tabpanel" aria-labelledby="hair-tab-bald" class="hidden"><div class="hero"><p class="kicker">The zero-hair question</p><h1>Completely bald.</h1><p class="lede">Three different diseases end in a bare scalp — immune totalis, advanced pattern loss, scarring. Only one has an approved drug route back today, and each route has honest limits. Reviewed 2026-12-28 with sources opened this session.</p></div><div class="stack" id="hair-bald"></div></section>
+      <section id="hair-panel-regen" data-panel="regen" role="tabpanel" aria-labelledby="hair-tab-regen" class="hidden"><div class="hero"><p class="kicker">The real goal</p><h1>Regenerate.</h1><p class="lede">Moving hair is not the same as regrowing it. Restoring the original endowment means new follicles made, taken, patterned, matured and cycled — throughput × take × patterning × maturation × cycling, five terms no open source has yet shown passing together in humans. <span id="regen-review-copy">Reviewed 2026-12-28 with sources opened this session. Cards reviewed 2026-12-28–2027-01-02.</span></p></div><div class="stack" id="hair-regen"></div></section>
     </div>
     <div id="tooth" class="hidden" role="tabpanel" aria-labelledby="org-tooth">
       <div class="tabs" id="tooth-tabs" role="tablist" aria-label="Tooth sections"></div>
       <section id="tooth-panel-home" data-panel="home" role="tabpanel" aria-labelledby="tooth-tab-home" class="hero">
-        <p class="kicker">Second organ · teeth and periodontium</p>
+        <p class="kicker" id="tooth-hero-kicker">Second organ · teeth and periodontium · records reviewed through 2027-01-02</p>
         <h1>A germ, not a<br>tooth in a vat.</h1>
         <p class="lede">You assemble a tooth germ ex vivo. You let it erupt in a living socket. The ligament is not a spare part.</p>
         <div class="grid3" id="tooth-horizons"></div>
       </section>
       <section id="tooth-panel-methods" data-panel="methods" role="tabpanel" aria-labelledby="tooth-tab-methods" class="hidden"><div class="hero"><p class="kicker">Would ex-vivo synthesis work?</p><h1>Methods.</h1></div><div class="stack" id="tooth-methods"></div></section>
       <section id="tooth-panel-stack" data-panel="stack" role="tabpanel" aria-labelledby="tooth-tab-stack" class="hidden"><div class="hero"><p class="kicker">What clinics already do</p><h1>Rescue and replace.</h1></div><div class="stack" id="tooth-stack"></div></section>
-      <section id="tooth-panel-pipeline" data-panel="pipeline" role="tabpanel" aria-labelledby="tooth-tab-pipeline" class="hidden"><div class="hero"><p class="kicker">2026 horizon</p><h1>Pipeline.</h1><p class="lede">Core map dates to August 2026; each reviewed row below lists its own review date and primary sources.</p></div><div class="stack" id="tooth-pipe"></div></section>
+      <section id="tooth-panel-pipeline" data-panel="pipeline" role="tabpanel" aria-labelledby="tooth-tab-pipeline" class="hidden"><div class="hero"><p class="kicker">In humans, or close</p><h1>Pipeline.</h1><p class="lede">The core map dates to August 2026. Trial and program rows include their individual review dates and primary sources.</p></div><div class="stack" id="tooth-pipe"></div></section>
       <section id="tooth-panel-compare" data-panel="compare" role="tabpanel" aria-labelledby="tooth-tab-compare" class="hidden">
         <div class="hero">
           <p class="kicker">Head-to-head comparison</p>
           <h1>Trial comparison.</h1>
-          <p class="lede">Compare two tooth regeneration programs side-by-side: assess third dentition awakeners, bioengineered germs, cell sheets, and recombinant scaffolds.</p>
+          <p class="lede">Compare established donor tooth transplantation with experimental approaches, including bioengineered tooth germs and ligament-integrated implants.</p>
         </div>
         <div class="compare-box" id="tooth-compare"></div>
       </section>
       <section id="tooth-panel-organ" data-panel="organ" role="tabpanel" aria-labelledby="tooth-tab-organ" class="hidden"><div class="hero"><p class="kicker">Seven tissues</p><h1>The organ.</h1></div><div class="stack" id="tooth-org"></div></section>
+      <section id="tooth-panel-lab" data-panel="lab" role="tabpanel" aria-labelledby="tooth-tab-lab" class="hidden">
+        <div class="hero">
+          <p class="kicker">Interactive tissue lab</p>
+          <h1>What is damaged?</h1>
+          <p class="lede">Toggle the state of five tooth and socket tissues to see how bone and soft-tissue constraints sequence organ rescue or replacement. Teaching tool, not a diagnosis.</p>
+        </div>
+        <div id="tooth-lab"></div>
+      </section>
       <section id="tooth-panel-trauma" data-panel="trauma" role="tabpanel" aria-labelledby="tooth-tab-trauma" class="hidden"><div class="hero"><p class="kicker">Injury</p><h1>Punch, fire, laser.</h1></div><div class="stack" id="tooth-trauma"></div></section>
     </div>
-    <p class="fine">Not medical or dental advice. Cite the papers, not this site. Personal research project by Dylan Stechmann. Source: github.com/dylanstechmann/anagen</p>
+    <section id="evidence-hub" class="evidence-hub" aria-labelledby="evidence-hub-heading">
+      <p class="kicker">2027 Evidence &amp; Public Data</p>
+      <h2 id="evidence-hub-heading">2027 guides &amp; reproducible public-dataset checks</h2>
+      <p class="evidence-hub-lede">Zero-build synthesis guides and SHA-256-pinned public GEO reanalyses stored directly in this repository. Public-dataset reanalyses are agent-run descriptive checks and not clinical proof.</p>
+      <p class="hub-subhead">2027 evidence guides</p>
+      <div class="hub-grid hub-guides" id="evidence-hub-guides"></div>
+      <p class="hub-subhead">Public-dataset reanalyses (agent-run · not clinical proof)</p>
+      <div class="hub-grid hub-analyses" id="evidence-hub-analyses"></div>
+    </section>
+    <p class="fine">Not medical or dental advice. Cite the papers, not this site. Personal hobby and learning project by Dylan Stechmann; AI-assisted development; public-dataset reanalyses are agent-run and not clinical proof. Source: github.com/dylanstechmann/anagen</p>
   </main>
   <footer class="dock"><div class="dock-inner">
     <button type="button" id="dock-top" aria-label="Scroll to top">Top</button>

@@ -1,0 +1,40 @@
+{
+  "id": "periodontal-regeneration",
+  "name": "Periodontal regenerative surgery (EFP S3 benchmark)",
+  "compareName": "Periodontal Regenerative Surgery (EFP S3)",
+  "org": "European Federation of Periodontology S3 guideline & meta-analysis",
+  "sponsor": "Published randomized trial meta-analyses (EFP S3 guideline)",
+  "phase": "Clinical guideline standard (Grade A)",
+  "statusLabel": "guideline benchmark",
+  "year": "2020 EFP S3 guideline (1990–2019 RCTs)",
+  "horizon": "rescue",
+  "mechanism": "Tissue-preserving surgical flaps (such as papilla preservation flaps) paired with documented regenerative biomaterials — barrier membranes for guided tissue regeneration (GTR) or enamel matrix derivative (EMD), with or without bone-derived grafts — to rebuild periodontal attachment around teeth with deep (≥3 mm) intrabony defects after non-surgical therapy.",
+  "signal": "Across 79 randomized trials (3,042 patients; 3,612 intrabony defects) in Nibali et al. (2020), the 22 RCTs directly comparing regenerative surgery against open flap debridement (1,182 teeth in 1,000 patients; 4 trials at low risk of bias) underpin EFP S3 Recommendation 3.7. Regenerative surgery added a mean 1.34 mm of clinical attachment gain (95% CI 0.95–1.73) and 1.20 mm of pocket depth reduction (95% CI 0.85–1.55) over open flap debridement, with moderate-to-substantial heterogeneity across studies. By biomaterial (20 RCTs, 972 patients, Recommendation 3.8), added clinical attachment gain over open flap debridement averaged 1.27 mm (95% CI 0.79–1.74) for EMD, 1.43 mm (95% CI 0.76–2.22) for GTR, and 1.50 mm (95% CI 0.66–2.34) for membrane plus bone-derived graft, with no statistically significant difference between EMD and GTR.",
+  "why": "This is the established human surgical benchmark for rescuing teeth with deep intrabony defects. Experimental periodontal add-ons such as PDL cell sheets should be judged on incremental attachment, radiographic bone gain, and long-term tooth retention over this standard. No serious adverse events were reported across the reviewed trials; harms were mainly local wound failure and postoperative morbidity, and lasting tooth retention depends on ongoing supportive periodontal care.",
+  "comparison": {
+    "target": "Residual deep pockets with intrabony periodontal defects ≥3 mm around existing tooth roots",
+    "evidence": "EFP S3 Grade A recommendation (Rec 3.7) based on 22 RCTs vs open flap debridement (1,182 teeth in 1,000 people): +1.34 mm clinical attachment gain (95% CI 0.95–1.73) and +1.20 mm pocket depth reduction (95% CI 0.85–1.55). Within the broader 79-RCT synthesis (3,042 people; 3,612 defects), only 10 trials overall (and 4 of the 22 OFD-controlled trials) were rated at low risk of bias.",
+    "limits": "Applies only to salvageable natural teeth with deep intrabony defects after thorough non-surgical periodontal therapy; cannot replace missing teeth. Adjunctive effect sizes vary widely across trials (moderate-to-substantial heterogeneity), most included studies had unclear or high risk of bias, outcomes depend on operator skill and papilla-preservation technique, and EFP notes that many CE-marked or FDA-cleared biomaterials lack human histological and RCT proof.",
+    "timeline": "Established clinical standard under the 2020 EFP S3 guideline, paired with long-term supportive periodontal care."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "Sanz et al. · EFP S3 clinical practice guideline, Recommendations 3.7–3.9 (PMC7891343)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+        "sourceDate": "2020-07-01"
+      },
+      {
+        "label": "Sanz et al. · EFP S3 guideline PubMed record (PMID 32383274)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32383274/",
+        "sourceDate": "2020-07-01"
+      },
+      {
+        "label": "Nibali et al. · 79-RCT systematic review and meta-analysis of intrabony defects (PMID 31860134)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31860134/",
+        "sourceDate": "2020-07-01"
+      }
+    ]
+  }
+}

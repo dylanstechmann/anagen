@@ -3,14 +3,14 @@
   "name": "ABS-201",
   "sponsor": "Absci",
   "org": "Absci",
-  "phase": "Phase 1/2a recruiting; interim proof-of-concept reported",
-  "year": "2025–2027",
-  "mechanism": "AI-designed monoclonal antibody against the prolactin receptor (PRLR). Sponsor reports it shifts the hair cycle toward anagen and reduces shedding; in a mouse hair-regrowth model it outperformed topical minoxidil.",
-  "signal": "Sponsor-reported interim Phase 2a data from the ongoing HEADLINE trial, blinded at participant level: the lowest-dose cohort (300 mg subcutaneous) showed placebo-adjusted mean increases of 30.6 non-vellus hairs/cm² in target-area hair count and 52.3 total hairs/cm² at 26 weeks. Higher-dose cohorts showed trends at earlier time points. No treatment-related serious adverse events were reported; full 26-week data expected Q2 2027.",
-  "why": "PRLR blockade is a separate endocrine route from DHT and targets the same receptor class as HMI-115; the interim signal is company-reported and needs the full readout to establish durability and dose response.",
+  "phase": "Phase 1/2a recruiting. Interim results reported by sponsor",
+  "year": "2025–2028 (ClinicalTrials.gov estimate)",
+  "mechanism": "Investigational monoclonal antibody designed to block prolactin receptor (PRLR) signaling.",
+  "signal": "Sponsor-reported interim hair counts at day 176 covered seven men on 300 mg and two in pooled placebo groups. The mean gains relative to placebo were 30.6 non-vellus hairs/cm² and 52.3 total hairs/cm². Safety data pooled treatment and placebo within each dose cohort. Absci reported one serious adverse event, appendicitis, assessed as unrelated to treatment.",
+  "why": "Safety is the registered primary outcome. The number of participants measured changed across visits, and the day 176 comparison is descriptive. Absci expects full 26-week results in Q2 2027. Dose response and durability remain open questions.",
   "horizon": "rescue",
   "status": "recruiting",
-  "sourceStatus": "ClinicalTrials.gov lists the HEADLINE trial (NCT07317544) as recruiting, with no results posted; interim safety and efficacy figures are sponsor-reported and remain blinded at participant level.",
+  "sourceStatus": "ClinicalTrials.gov lists HEADLINE (NCT07317544) as recruiting toward 227 participants, with no results posted. The sponsor reported the interim data separately.",
   "registryIds": [
     {
       "study": "HEADLINE",
@@ -31,10 +31,17 @@
       "phase": "Phase 2a",
       "status": "recruiting",
       "sourceDate": "2026-12-15",
-      "outcome": "Sponsor-reported interim proof-of-concept data: 300 mg subcutaneous cohort showed placebo-adjusted mean increases of 30.6 non-vellus hairs/cm² and 52.3 total hairs/cm² at 26 weeks; higher-dose cohorts showed trends at earlier time points; full 26-week data expected Q2 2027."
+      "outcome": "Day 176 interim comparison of seven men on 300 mg and two pooled placebo recipients. Absci reported mean differences of +30.6 non-vellus and +52.3 total hairs/cm²."
     }
   ],
   "outcomes": {
+    "headlineRegistry": {
+      "targetEnrollment": 227,
+      "primaryOutcome": "Incidence of treatment-emergent adverse events, including serious events",
+      "hairCountEndpoint": "Change in target-area hair count from baseline to week 26 in participants with androgenetic alopecia receiving multiple doses",
+      "estimatedPrimaryCompletion": "2028-07",
+      "resultsPosted": false
+    },
     "phase1Sad": {
       "enrollment": 32,
       "halfLifeDaysAtLeast": 65,
@@ -43,29 +50,44 @@
     "interimPhase2a": {
       "cohort": "300 mg subcutaneous",
       "timepointWeeks": 26,
+      "visitDay": 176,
+      "participantsAtVisit": {
+        "treatedMen": 7,
+        "pooledPlaceboMen": 2
+      },
+      "placeboPooling": "Placebo arms from the 300 mg and 600 mg cohorts",
       "targetAreaHairCountNonVellus": {
+        "minimumShaftDiameterMicrometers": 30,
+        "treatedMeanChange": 29.1,
+        "pooledPlaceboMeanChange": -1.5,
         "placeboAdjustedMeanIncrease": 30.6,
         "unit": "hairs/cm²"
       },
       "totalHairCount": {
+        "treatedMeanChange": 53.3,
+        "pooledPlaceboMeanChange": 1.0,
         "placeboAdjustedMeanIncrease": 52.3,
         "unit": "hairs/cm²"
       },
-      "interpretation": "Sponsor-reported interim data from an ongoing trial blinded at participant level; higher-dose cohorts showed trends at earlier time points; full 26-week data expected Q2 2027."
+      "interpretation": "The sponsor's interim efficacy slides separate active treatment and placebo for the two lower-dose cohorts. They pool active treatment and placebo for the 1,200 mg cohort and for the safety summaries within each dose cohort. The day 176 comparison describes the participants measured at that visit."
     }
   },
   "comparison": {
     "target": "Prolactin receptor (PRLR)",
-    "evidence": "Sponsor-reported interim Phase 2a data: 300 mg cohort showed placebo-adjusted +30.6 non-vellus hairs/cm² target-area hair count at 26 weeks; full 26-week data expected Q2 2027.",
-    "limits": "Interim data remain blinded at participant level and no results are posted on ClinicalTrials.gov; same PRLR target as HMI-115, with long-term safety and confirmatory efficacy unknown.",
-    "timeline": "Phase 1/2a HEADLINE trial started December 2025 and is recruiting; interim proof-of-concept reported December 2026, full 26-week data expected Q2 2027."
+    "limits": "The sponsor's day 176 comparison includes only nine men. Safety summaries pool active and placebo participants within each dose cohort. ABS-201 has the same PRLR target as HMI-115. Long-term safety and confirmatory efficacy remain open questions.",
+    "timeline": "Absci expects full 26-week results in Q2 2027. ClinicalTrials.gov estimates primary completion in July 2028."
   },
   "review": {
-    "date": "2026-12-28",
+    "date": "2026-12-30",
     "sources": [
       {
-        "label": "Absci interim Phase 2a release, 15 Dec 2026",
-        "url": "https://investors.absci.com/news-releases/news-release-details/absci-announces-positive-interim-proof-concept-phase-12a-data/",
+        "label": "Absci interim Phase 2a release (SEC exhibit), 15 Dec 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/exhibit991-26x12x15pr.htm",
+        "sourceDate": "2026-12-15"
+      },
+      {
+        "label": "Absci interim results slides (SEC exhibit), including group sizes",
+        "url": "https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/finalabsciheadlineinteri.htm",
         "sourceDate": "2026-12-15"
       },
       {

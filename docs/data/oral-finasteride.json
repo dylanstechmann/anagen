@@ -1,0 +1,143 @@
+{
+  "id": "oral-finasteride",
+  "name": "Oral finasteride 1 mg",
+  "org": "FDA pivotal reviews, U.S. labeling, and EU safety review",
+  "phase": "FDA approved prescription for male pattern hair loss (1997)",
+  "year": "1997–2025 evidence and regulatory updates",
+  "horizon": "rescue",
+  "mechanism": "Competitive, selective inhibitor of type II 5-alpha reductase that reduces conversion of testosterone to dihydrotestosterone (DHT). U.S. labeling reports 65% serum DHT suppression within 24 hours after a 1 mg tablet.",
+  "signal": "Across two 12-month pivotal vertex trials (Studies 087 and 089; 1,553 men randomized, 1,351 in the primary count analysis), visible hair counts in a 5.1 cm² vertex circle changed by +86.0 with finasteride 1 mg versus −21.1 with placebo, a difference of +107.1 hairs (p < 0.001). Blinded photo reviewers rated hair growth as increased in 48% of treated men versus 7% on placebo, and 14% versus 58% had a net hair-count decrease at month 12.",
+  "why": "Across three 12-month trials, 36 of 945 men on finasteride (3.8%) and 20 of 934 on placebo (2.1%, p = 0.04) reported one or more listed drug-related sexual adverse events. Switching from finasteride to placebo reversed the hair-count gain over the following 12 months (n = 48 with counts). In 2025, EU regulators confirmed suicidal ideation as a side effect of finasteride tablets (frequency unknown) and added a patient card to 1 mg packs.",
+  "status": "approved",
+  "sourceStatus": "FDA approved Propecia (finasteride 1 mg tablets) on December 19, 1997 for male pattern hair loss in men only (NDA 020788). It is contraindicated in pregnancy and not indicated for women or children; a 12-month trial in 137 postmenopausal women did not demonstrate effectiveness. The European Commission finalized its Article-31 safety decision on August 22, 2025.",
+  "registryIds": [],
+  "milestones": [
+    {
+      "study": "NDA 020788 (Studies 087, 089, 092)",
+      "phase": "Phase 3 / FDA approval",
+      "status": "approved",
+      "sourceDate": "1997-12-19",
+      "outcome": "FDA approved oral finasteride 1 mg tablets for male pattern hair loss in men based on three 12-month randomized placebo-controlled trials."
+    },
+    {
+      "study": "NDA 020788/S-030",
+      "phase": "Labeling update",
+      "status": "approved",
+      "sourceDate": "2022-08-01",
+      "outcome": "FDA approved updated U.S. prescribing information incorporating 5-year vertex extension outcomes, postmenopausal women study findings, and postmarketing sexual and psychiatric adverse-reaction listings."
+    },
+    {
+      "study": "EU Article-31 referral (EMEA/H/A-31/1539)",
+      "phase": "Regulatory safety review",
+      "status": "approved",
+      "sourceDate": "2025-08-22",
+      "outcome": "European Commission issued its final decision confirming suicidal ideation as a side effect of finasteride tablets (frequency unknown) and requiring a patient card in 1 mg packs while maintaining a positive benefit-risk balance for approved uses."
+    }
+  ],
+  "outcomes": {
+    "pivotalVertexTrials087And089": {
+      "design": "Two 12-month randomized, double-blind, placebo-controlled, multicenter Phase 3 trials with controlled extensions up to 5 years",
+      "population": "Men aged 18–41 with mild-to-moderate vertex male pattern hair loss",
+      "randomizedTotal": 1553,
+      "targetAreaCm2": 5.1,
+      "targetAreaDescription": "1-inch diameter circle (5.1 cm²) in the vertex",
+      "month12HairCount": {
+        "finasterideAnalyzed": 679,
+        "placeboAnalyzed": 672,
+        "baselineMeanHairs": 877,
+        "finasterideMeanChange": 86.0,
+        "placeboMeanChange": -21.1,
+        "betweenGroupDifference": 107.1,
+        "pValue": "<0.001",
+        "netDecreaseFromBaselinePercent": { "finasteride": 14, "placebo": 58 }
+      },
+      "month12GlobalPhotoIncreasePercent": {
+        "finasteride": 48,
+        "placebo": 7,
+        "finasterideAnalyzed": 720,
+        "placeboAnalyzed": 709
+      },
+      "month12InvestigatorIncreasePercent": {
+        "finasteride": 65,
+        "placebo": 37
+      },
+      "extensionAndDiscontinuation": {
+        "year2HairCountDifference": 138,
+        "year2Analyzed": { "finasteride": 433, "placebo": 47 },
+        "year5HairCountDifference": 277,
+        "year5Analyzed": { "finasteride": 219, "placebo": 15 },
+        "year5GlobalPhotoOutcomesPercent": {
+          "finasteride": { "increased": 48, "noChange": 42, "lost": 10 },
+          "placebo": { "increased": 6, "noChange": 19, "lost": 75 }
+        },
+        "discontinuationReversal": {
+          "switchedToPlaceboAfter12MonthsWithCountsN": 48,
+          "outcome": "Switching from finasteride to placebo at month 12 reversed the hair-count gain by month 24."
+        }
+      }
+    },
+    "anteriorMidScalpTrial092": {
+      "randomizedTotal": 326,
+      "durationMonths": 12,
+      "summary": "Showed statistically significant hair-count increases versus placebo in the anterior mid-scalp area; efficacy in bitemporal recession has not been established."
+    },
+    "postmenopausalWomenStudy": {
+      "randomizedTotal": 137,
+      "arms": { "finasteride": 67, "placebo": 70 },
+      "durationMonths": 12,
+      "effectivenessDemonstrated": false
+    },
+    "year1SafetyPooledThreeTrials": {
+      "finasterideN": 945,
+      "placeboN": 934,
+      "anyListedDrugRelatedSexualEvent": {
+        "finasterideCount": 36,
+        "finasteridePercent": 3.8,
+        "placeboCount": 20,
+        "placeboPercent": 2.1,
+        "pValue": "0.04"
+      },
+      "decreasedLibidoPercent": { "finasteride": 1.8, "placebo": 1.3 },
+      "erectileDysfunctionPercent": { "finasteride": 1.3, "placebo": 0.7 },
+      "ejaculationDisorderPercent": { "finasteride": 1.2, "placebo": 0.7 },
+      "discontinuedForDrugRelatedSexualEventPercent": { "finasteride": 1.2, "placebo": 0.9 },
+      "discontinuedForAnyDrugRelatedEventPercent": { "finasteride": 1.4, "placebo": 1.6 },
+      "regulatorySafetyNotes": "U.S. labeling lists postmarketing reports of persistent sexual dysfunction after discontinuation, depression, suicidal ideation and behavior, reduced serum PSA (0.7 to 0.5 ng/mL in men aged 18–41), and pregnancy contraindication due to male fetal genital risk. The 2025 EMA referral identified 313 EudraVigilance suicidal ideation cases for finasteride, confirmed suicidal ideation as a side effect of finasteride tablets (frequency unknown), and mandated a patient card for 1 mg packs."
+    }
+  },
+  "comparison": {
+    "target": "Type II 5-alpha reductase and systemic/scalp DHT reduction",
+    "limits": "Approved for men only and contraindicated in pregnancy; effectiveness was not demonstrated in postmenopausal women, and efficacy in bitemporal recession is not established. Hair-count gains reverse within 12 months after stopping. Sexual adverse events occurred more often than with placebo in year 1, and U.S. and EU regulators include mood and suicidal-ideation warnings.",
+    "timeline": "FDA approved 1 mg tablets in December 1997 (NDA 020788). U.S. prescribing information reflects Supplement S-030 (August 2022). The European Commission finalized suicidal-ideation risk-minimization measures in August 2025."
+  },
+  "review": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "label": "FDA NDA 020788 medical review, part 3 · Table 9.3.3 hair counts and global photographs",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20788_PROPECIA%20TABLETS%2C%201MG_MEDR_P3.PDF#page=1",
+        "sourceDate": "1997-12-11"
+      },
+      {
+        "label": "FDA NDA 020788 approval letter · Propecia 1 mg tablets",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20788_PROPECIA%20TABLETS%2C%201MG_APPROV.PDF#page=2",
+        "sourceDate": "1997-12-19"
+      },
+      {
+        "label": "FDA prescribing information (NDA 020788/S-030) · sections 1, 5, 6, 12, and 14",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/020788s030lbl.pdf",
+        "sourceDate": "2022-08-01"
+      },
+      {
+        "label": "DailyMed · Propecia 1 mg prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6f904709-65aa-44ce-b144-b4c8a0416e36",
+        "sourceDate": "2022-08"
+      },
+      {
+        "label": "EMA · finasteride and dutasteride Article-31 safety review",
+        "url": "https://www.ema.europa.eu/en/medicines/human/referrals/finasteride-dutasteride-containing-medicinal-products",
+        "sourceDate": "2025-08-22"
+      }
+    ]
+  }
+}

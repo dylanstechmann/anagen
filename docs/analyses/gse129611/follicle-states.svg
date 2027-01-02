@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 542" role="img" aria-labelledby="title desc">
+  <title id="title">Adult scalp hair-follicle compartment expression in GSE129611</title>
+  <desc id="desc">Dot plot of target-gene detection percentage (dot area) and mean log1p(CP10K) expression (dot color) across marker-defined adult scalp compartments in GSE129611 10x 3' v2 libraries. SRD5A2 is absent from all deposited matrices.</desc>
+  <rect x="1" y="1" width="818" height="540" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g font-family="sans-serif" fill="#182639">
+    <text x="24" y="34" font-size="20" font-weight="700">Target expression across adult scalp follicle compartments</text>
+    <text x="24" y="56" font-size="13" fill="#475569">GSE129611 · 10x 3' v2 (n = 4,605 QC cells) · dot area = % detected · color = mean log₁p(CP10K)</text>
+    <text x="264" y="92" font-size="13" font-weight="600" text-anchor="middle" fill="#182639">LDHA</text>
+    <text x="330" y="92" font-size="13" font-weight="600" text-anchor="middle" fill="#182639">PKM</text>
+    <text x="396" y="92" font-size="13" font-weight="600" text-anchor="middle" fill="#182639">MPC2</text>
+    <text x="462" y="92" font-size="13" font-weight="600" text-anchor="middle" fill="#182639">MPC1</text>
+    <text x="528" y="92" font-size="13" font-weight="600" text-anchor="middle" fill="#182639">AR</text>
+    <text x="594" y="92" font-size="13" font-weight="600" text-anchor="middle" fill="#182639">PPARG</text>
+    <text x="660" y="92" font-size="13" font-weight="600" text-anchor="middle" fill="#64748b">SRD5A2</text>
+    <text x="740" y="92" font-size="12" font-weight="600" fill="#475569">LDHA mean</text>
+    <path d="M 24 100 H 796" stroke="#cbd5e1"/>
+    <text x="30" y="132" font-size="13" font-weight="500">Bulge / HFSC</text>
+    <text x="224" y="132" font-size="12" fill="#475569" text-anchor="end">n=889</text>
+    <circle cx="264" cy="128" r="10.68" fill="#236d77" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="128" r="10.82" fill="#236d76" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="128" r="9.24" fill="#67abb1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="128" r="6.86" fill="#aad0d4" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="128" r="2.40" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="594" cy="128" r="2.0" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="660" y="132" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="132" font-size="12" fill="#182639">1.52 (91%)</text>
+    <rect x="24" y="145" width="772" height="33" fill="#f1f5f9" rx="3"/>
+    <text x="30" y="165" font-size="13" font-weight="500">ORS / companion</text>
+    <text x="224" y="165" font-size="12" fill="#475569" text-anchor="end">n=583</text>
+    <circle cx="264" cy="161" r="10.72" fill="#1c525e" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="161" r="10.68" fill="#216772" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="161" r="10.06" fill="#4c9da3" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="161" r="8.41" fill="#a0cbcf" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="161" r="2.40" fill="#e1eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="594" cy="161" r="2.40" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="660" y="165" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="165" font-size="12" fill="#182639">1.88 (92%)</text>
+    <text x="30" y="198" font-size="13" font-weight="500">Matrix / IRS / shaft</text>
+    <text x="224" y="198" font-size="12" fill="#475569" text-anchor="end">n=405</text>
+    <circle cx="264" cy="194" r="10.02" fill="#226973" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="194" r="9.66" fill="#28838b" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="194" r="8.73" fill="#86bcc1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="194" r="7.04" fill="#b9d8dc" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="194" r="2.0" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="594" cy="194" r="2.40" fill="#e2eff1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="660" y="198" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="198" font-size="12" fill="#182639">1.58 (80%)</text>
+    <rect x="24" y="211" width="772" height="33" fill="#f1f5f9" rx="3"/>
+    <text x="30" y="231" font-size="13" font-weight="500">Interfollicular epi.</text>
+    <text x="224" y="231" font-size="12" fill="#475569" text-anchor="end">n=633</text>
+    <circle cx="264" cy="227" r="10.70" fill="#153644" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="227" r="10.53" fill="#1f5f6a" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="227" r="9.77" fill="#67acb1" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="227" r="9.05" fill="#9ac8cc" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="227" r="2.40" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="594" cy="227" r="2.0" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="660" y="231" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="231" font-size="12" fill="#182639">2.24 (91%)</text>
+    <text x="30" y="264" font-size="13" font-weight="500">Sweat / apocrine</text>
+    <text x="224" y="264" font-size="12" fill="#475569" text-anchor="end">n=119</text>
+    <circle cx="264" cy="260" r="9.95" fill="#20606b" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="260" r="9.69" fill="#29868d" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="260" r="8.89" fill="#6fb0b5" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="260" r="7.40" fill="#b3d5d9" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="260" r="3.98" fill="#d9eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="594" cy="260" r="3.25" fill="#d8eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="660" y="264" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="264" font-size="12" fill="#182639">1.69 (79%)</text>
+    <rect x="24" y="277" width="772" height="33" fill="#f1f5f9" rx="3"/>
+    <text x="30" y="297" font-size="13" font-weight="500">Mesenchymal / DP-like</text>
+    <text x="224" y="297" font-size="12" fill="#475569" text-anchor="end">n=116</text>
+    <circle cx="264" cy="293" r="10.40" fill="#216670" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="293" r="10.03" fill="#267981" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="293" r="8.32" fill="#71b1b6" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="293" r="7.35" fill="#99c7cb" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="293" r="2.40" fill="#e1eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="594" cy="293" r="2.40" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="660" y="297" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="297" font-size="12" fill="#182639">1.62 (86%)</text>
+    <text x="30" y="330" font-size="13" font-weight="500">Melanocyte</text>
+    <text x="224" y="330" font-size="12" fill="#475569" text-anchor="end">n=285</text>
+    <circle cx="264" cy="326" r="10.72" fill="#18404e" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="326" r="9.24" fill="#29848c" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="326" r="7.27" fill="#90c2c6" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="326" r="7.27" fill="#8cc0c4" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="326" r="2.40" fill="#e1eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="594" cy="326" r="2.0" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="660" y="330" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="330" font-size="12" fill="#182639">2.11 (92%)</text>
+    <rect x="24" y="343" width="772" height="33" fill="#f1f5f9" rx="3"/>
+    <text x="30" y="363" font-size="13" font-weight="500">Immune</text>
+    <text x="224" y="363" font-size="12" fill="#475569" text-anchor="end">n=177</text>
+    <circle cx="264" cy="359" r="9.45" fill="#226a74" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="359" r="9.52" fill="#25767f" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="359" r="7.34" fill="#89bec2" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="359" r="4.76" fill="#c0dcdf" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="359" r="2.0" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="594" cy="359" r="2.40" fill="#dcecee" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="660" y="363" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="363" font-size="12" fill="#182639">1.56 (71%)</text>
+    <text x="30" y="396" font-size="13" font-weight="500">Endothelial</text>
+    <text x="224" y="396" font-size="12" fill="#475569" text-anchor="end">n=88</text>
+    <circle cx="264" cy="392" r="10.48" fill="#1c535f" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="392" r="9.09" fill="#2f8d93" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="392" r="6.09" fill="#abd1d4" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="392" r="4.78" fill="#bfdcdf" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="392" r="2.0" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+    <circle cx="594" cy="392" r="2.40" fill="#d8eaec" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="660" y="396" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="396" font-size="12" fill="#182639">1.86 (88%)</text>
+    <rect x="24" y="409" width="772" height="33" fill="#f1f5f9" rx="3"/>
+    <text x="30" y="429" font-size="13" font-weight="500">Other basal / unass.</text>
+    <text x="224" y="429" font-size="12" fill="#475569" text-anchor="end">n=1,310</text>
+    <circle cx="264" cy="425" r="10.73" fill="#1b4d59" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="330" cy="425" r="10.65" fill="#20636d" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="396" cy="425" r="9.71" fill="#5aa4aa" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="462" cy="425" r="7.28" fill="#aed3d6" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="528" cy="425" r="2.40" fill="#dfedef" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <circle cx="594" cy="425" r="2.40" fill="#e0eef0" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="660" y="429" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+    <text x="740" y="429" font-size="12" fill="#182639">1.94 (92%)</text>
+    <path d="M 24 452 H 796" stroke="#cbd5e1"/>
+    <text x="24" y="472" font-size="12" font-weight="600" fill="#475569">Detected %</text>
+    <circle cx="114" cy="468" r="3.54" fill="#2a8a91" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="122.5" y="472" font-size="11" fill="#475569">10%</text>
+    <circle cx="176" cy="468" r="7.92" fill="#2a8a91" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="188.9" y="472" font-size="11" fill="#475569">50%</text>
+    <circle cx="238" cy="468" r="10.63" fill="#2a8a91" stroke="#143140" stroke-opacity="0.35" stroke-width="0.7"/>
+    <text x="253.6" y="472" font-size="11" fill="#475569">90%</text>
+    <text x="340" y="472" font-size="12" font-weight="600" fill="#475569">Mean log₁p(CP10K)</text>
+    <rect x="468" y="461" width="16" height="12" fill="#e2eff1" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="484" y="461" width="16" height="12" fill="#a5cdd1" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="500" y="461" width="16" height="12" fill="#67acb1" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="516" y="461" width="16" height="12" fill="#2a8a91" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="532" y="461" width="16" height="12" fill="#236c76" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="548" y="461" width="16" height="12" fill="#1b4f5b" stroke="#cbd5e1" stroke-width="0.4"/>
+    <rect x="564" y="461" width="16" height="12" fill="#143140" stroke="#cbd5e1" stroke-width="0.4"/>
+    <text x="468" y="486" font-size="10" fill="#475569">0.0</text>
+    <text x="580" y="486" font-size="10" fill="#475569" text-anchor="end">2.3</text>
+    <text x="598" y="472" font-size="11" fill="#64748b">— absent in matrices (SRD5A2)</text>
+    <text x="24" y="510" font-size="11" fill="#475569">Drop-seq (3 libs, n = 950 QC cells, median 786 vs 9,001 UMIs in 10x) summarized separately in JSON. Agent-run reanalysis; not clinical proof.</text>
+  </g>
+</svg>
